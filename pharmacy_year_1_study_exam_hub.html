@@ -1,0 +1,2551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pharmacy Year 1 — Study & Exam Hub (BUE)</title>
+<style>
+  :root {
+    --navy-950: #0b1628;
+    --navy-900: #0f213d;
+    --navy-800: #173056;
+    --navy-700: #1e3f70;
+    --teal-700: #0f766e;
+    --teal-600: #0d9488;
+    --teal-500: #14b8a6;
+    --teal-100: #ccfbf1;
+    --teal-50: #f0fdfa;
+    --indigo-600: #4f46e5;
+    --indigo-50: #eef2ff;
+    --emerald-600: #059669;
+    --emerald-100: #d1fae5;
+    --emerald-50: #ecfdf5;
+    --amber-600: #d97706;
+    --amber-100: #fef3c7;
+    --amber-50: #fffbeb;
+    --rose-600: #e11d48;
+    --rose-100: #ffe4e6;
+    --rose-50: #fff1f2;
+    --slate-900: #0f172a;
+    --slate-800: #1e293b;
+    --slate-700: #334155;
+    --slate-600: #475569;
+    --slate-500: #64748b;
+    --slate-400: #94a3b8;
+    --slate-300: #cbd5e1;
+    --slate-200: #e2e8f0;
+    --slate-100: #f1f5f9;
+    --slate-50: #f8fafc;
+    --white: #ffffff;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+    --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+    --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.14);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--slate-50);
+    color: var(--slate-800);
+    line-height: 1.55;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  button, input, select, textarea { font-family: inherit; }
+  button { cursor: pointer; border: none; background: none; }
+
+  /* Header */
+  .topbar {
+    background: var(--white);
+    border-bottom: 1px solid var(--slate-200);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    box-shadow: var(--shadow-sm);
+  }
+  .topbar-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 20px;
+    height: 66px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+  }
+  .brand-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--navy-900), var(--teal-700));
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: var(--shadow-sm);
+  }
+  .brand-title {
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: var(--navy-950);
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .brand-badge {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: var(--teal-50);
+    color: var(--teal-700);
+    border: 1px solid var(--teal-100);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .brand-sub { font-size: 0.75rem; color: var(--slate-500); }
+  .topbar-actions { display: flex; align-items: center; gap: 10px; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    font-size: 0.875rem;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+  }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary {
+    background: var(--navy-900);
+    color: var(--white);
+    box-shadow: var(--shadow-sm);
+  }
+  .btn-primary:hover:not(:disabled) { background: var(--navy-800); transform: translateY(-1px); }
+  .btn-teal {
+    background: var(--teal-600);
+    color: var(--white);
+    box-shadow: var(--shadow-sm);
+  }
+  .btn-teal:hover:not(:disabled) { background: var(--teal-700); transform: translateY(-1px); }
+  .btn-outline {
+    background: var(--white);
+    color: var(--slate-700);
+    border: 1px solid var(--slate-300);
+  }
+  .btn-outline:hover:not(:disabled) { background: var(--slate-100); border-color: var(--slate-400); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--slate-600);
+  }
+  .btn-ghost:hover:not(:disabled) { background: var(--slate-100); color: var(--slate-900); }
+  .btn-danger {
+    background: var(--rose-600);
+    color: var(--white);
+  }
+  .btn-danger:hover:not(:disabled) { background: #be123c; }
+  .btn-sm { padding: 7px 13px; font-size: 0.8rem; border-radius: var(--radius-sm); }
+
+  /* Main Container */
+  .container {
+    max-width: 1180px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 26px 20px 60px;
+    flex: 1;
+  }
+  .hidden { display: none !important; }
+
+  /* Hero Banner */
+  .hero {
+    background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-800) 55%, var(--teal-700) 100%);
+    color: var(--white);
+    border-radius: var(--radius-xl);
+    padding: 30px 32px;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+  .hero-content { max-width: 650px; }
+  .hero-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+    color: var(--teal-100);
+  }
+  .hero h1 { font-size: 1.85rem; font-weight: 800; line-height: 1.2; margin-bottom: 10px; letter-spacing: -0.02em; }
+  .hero p { font-size: 0.94rem; color: #cbd5e1; margin-bottom: 20px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn-white { background: var(--white); color: var(--navy-950); font-weight: 700; }
+  .btn-white:hover { background: var(--teal-50); transform: translateY(-1px); }
+  .btn-glass { background: rgba(255,255,255,0.14); color: var(--white); border: 1px solid rgba(255,255,255,0.28); }
+  .btn-glass:hover { background: rgba(255,255,255,0.22); }
+
+  /* Stats Grid */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .stat-card {
+    background: var(--white);
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius-lg);
+    padding: 18px 20px;
+    box-shadow: var(--shadow-sm);
+  }
+  .stat-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--slate-400); }
+  .stat-value { font-size: 1.75rem; font-weight: 800; color: var(--navy-950); margin-top: 4px; }
+  .stat-value.teal { color: var(--teal-600); }
+  .stat-value.indigo { color: var(--indigo-600); }
+  .stat-value.amber { color: var(--amber-600); }
+  .stat-sub { font-size: 0.78rem; color: var(--slate-500); margin-top: 2px; }
+
+  /* Section Header */
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .section-head h2 { font-size: 1.25rem; font-weight: 800; color: var(--navy-950); }
+  .section-head p { font-size: 0.85rem; color: var(--slate-500); }
+
+  /* Lecture Cards Grid */
+  .lecture-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .lecture-card {
+    background: var(--white);
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    transition: all 0.2s ease;
+  }
+  .lecture-card:hover { border-color: var(--teal-500); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+  .lec-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .lec-num {
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--teal-700);
+    background: var(--teal-50);
+    border: 1px solid var(--teal-100);
+    padding: 3px 10px;
+    border-radius: 999px;
+    display: inline-block;
+    margin-bottom: 6px;
+  }
+  .lec-title { font-size: 1.05rem; font-weight: 700; color: var(--navy-950); line-height: 1.3; }
+  .lec-prof { font-size: 0.78rem; color: var(--slate-500); margin-top: 3px; }
+  .grade-badge {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 56px;
+    padding: 6px 10px;
+    border-radius: var(--radius-md);
+    font-weight: 800;
+    font-size: 0.95rem;
+    border: 1px solid var(--slate-200);
+    background: var(--slate-50);
+    color: var(--slate-500);
+    flex-shrink: 0;
+  }
+  .grade-badge span { font-size: 0.68rem; font-weight: 600; }
+  .grade-badge.good { background: var(--emerald-50); border-color: var(--emerald-100); color: var(--emerald-600); }
+  .grade-badge.mid { background: var(--amber-50); border-color: var(--amber-100); color: var(--amber-600); }
+  .grade-badge.low { background: var(--rose-50); border-color: var(--rose-100); color: var(--rose-600); }
+
+  .type-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--slate-100);
+    color: var(--slate-600);
+  }
+  .chip.mcq { background: #eff6ff; color: #1d4ed8; }
+  .chip.tf { background: #f5f3ff; color: #6d28d9; }
+  .chip.match { background: #f5f3ff; color: #6d28d9; }
+  .chip.short { background: #fffbeb; color: #b45309; }
+  .chip.long { background: #fdf2f8; color: #be185d; }
+  .chip.flagged-tag { background: var(--amber-50); color: var(--amber-600); border: 1px solid var(--amber-100); }
+  .lec-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px solid var(--slate-100);
+  }
+  .lec-meta { font-size: 0.78rem; color: var(--slate-500); font-weight: 500; }
+
+  /* Exam Workspace */
+  .exam-layout {
+    display: grid;
+    grid-template-columns: 1fr 290px;
+    gap: 22px;
+    align-items: start;
+  }
+  .exam-header-bar {
+    background: var(--white);
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius-lg);
+    padding: 14px 20px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: var(--shadow-sm);
+  }
+  .exam-title-wrap h2 { font-size: 1.05rem; font-weight: 800; color: var(--navy-950); }
+  .exam-title-wrap p { font-size: 0.78rem; color: var(--slate-500); }
+  .timer-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-weight: 700;
+    font-size: 0.9rem;
+    background: var(--slate-100);
+    color: var(--navy-900);
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+  }
+  .progress-track {
+    width: 100%;
+    height: 7px;
+    background: var(--slate-200);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 18px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--teal-500), var(--indigo-600));
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+
+  .question-card {
+    background: var(--white);
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius-xl);
+    padding: 28px;
+    box-shadow: var(--shadow-sm);
+  }
+  .q-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .q-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .q-num-badge {
+    font-size: 0.75rem;
+    font-weight: 800;
+    background: var(--navy-900);
+    color: var(--white);
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+  .q-pts-badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: var(--slate-100);
+    color: var(--slate-700);
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+  .flag-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--slate-300);
+    color: var(--slate-600);
+    background: var(--white);
+    transition: all 0.15s;
+  }
+  .flag-btn.flagged {
+    background: var(--amber-50);
+    border-color: var(--amber-600);
+    color: var(--amber-600);
+  }
+  .q-prompt {
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: var(--navy-950);
+    margin-bottom: 22px;
+    line-height: 1.5;
+  }
+
+  /* Options */
+  .options-list { display: flex; flex-direction: column; gap: 10px; }
+  .option-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 2px solid var(--slate-200);
+    border-radius: var(--radius-md);
+    background: var(--white);
+    text-align: left;
+    transition: all 0.15s ease;
+    width: 100%;
+  }
+  .option-item:hover { border-color: var(--teal-500); background: var(--teal-50); }
+  .option-item.selected {
+    border-color: var(--navy-900);
+    background: #eff6ff;
+    box-shadow: 0 0 0 1px var(--navy-900);
+  }
+  .opt-letter {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--slate-100);
+    color: var(--slate-700);
+    font-weight: 700;
+    font-size: 0.82rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .option-item.selected .opt-letter { background: var(--navy-900); color: var(--white); }
+  .opt-text { font-size: 0.94rem; font-weight: 500; color: var(--slate-800); padding-top: 2px; }
+
+  /* T/F Grid */
+  .tf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .tf-btn {
+    padding: 18px;
+    border: 2px solid var(--slate-200);
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--slate-700);
+    background: var(--white);
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .tf-btn:hover { border-color: var(--teal-500); background: var(--teal-50); }
+  .tf-btn.selected { border-color: var(--navy-900); background: #eff6ff; color: var(--navy-950); }
+
+  /* Textarea for Short & Long */
+  .answer-textarea {
+    width: 100%;
+    border: 2px solid var(--slate-200);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    font-size: 0.94rem;
+    color: var(--slate-800);
+    background: var(--slate-50);
+    resize: vertical;
+    transition: all 0.15s;
+    line-height: 1.55;
+  }
+  .answer-textarea:focus {
+    outline: none;
+    border-color: var(--teal-600);
+    background: var(--white);
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
+  }
+  .textarea-helper {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.76rem;
+    color: var(--slate-500);
+    margin-top: 8px;
+  }
+
+  .q-nav-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 26px;
+    padding-top: 18px;
+    border-top: 1px solid var(--slate-100);
+    gap: 10px;
+  }
+
+  /* Palette Sidebar */
+  .palette-card {
+    background: var(--white);
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius-lg);
+    padding: 18px;
+    box-shadow: var(--shadow-sm);
+    position: sticky;
+    top: 86px;
+  }
+  .palette-title { font-size: 0.85rem; font-weight: 800; color: var(--navy-950); margin-bottom: 12px; display: flex; justify-content: space-between; }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 7px;
+    margin-bottom: 16px;
+    max-height: 320px;
+    overflow-y: auto;
+    padding: 2px;
+  }
+  .pal-btn {
+    height: 36px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    border: 1px solid var(--slate-200);
+    background: var(--slate-50);
+    color: var(--slate-600);
+    position: relative;
+    transition: all 0.15s;
+  }
+  .pal-btn:hover { border-color: var(--navy-700); }
+  .pal-btn.answered { background: var(--teal-600); border-color: var(--teal-600); color: var(--white); }
+  .pal-btn.current { outline: 2px solid var(--navy-950); outline-offset: 1px; }
+  .pal-btn.flagged::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--amber-600);
+  }
+  .palette-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.72rem;
+    color: var(--slate-500);
+    margin-bottom: 16px;
+  }
+  .legend-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+
+  /* Results View */
+  .results-hero {
+    background: var(--white);
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius-xl);
+    padding: 28px;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 28px;
+    margin-bottom: 22px;
+  }
+  .score-ring-wrap {
+    position: relative;
+    width: 148px;
+    height: 148px;
+    flex-shrink: 0;
+  }
+  .score-ring-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .score-pct { font-size: 1.85rem; font-weight: 800; color: var(--navy-950); line-height: 1; }
+  .score-letter {
+    font-size: 0.85rem;
+    font-weight: 800;
+    margin-top: 4px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--teal-50);
+    color: var(--teal-700);
+  }
+  .results-info { flex: 1; min-width: 240px; }
+  .results-info h2 { font-size: 1.45rem; font-weight: 800; color: var(--navy-950); margin-bottom: 6px; }
+  .results-meta { display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.86rem; color: var(--slate-600); margin-bottom: 16px; }
+  .results-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  .breakdown-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 26px;
+  }
+  .bd-card {
+    background: var(--white);
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius-md);
+    padding: 15px 18px;
+    box-shadow: var(--shadow-sm);
+  }
+  .bd-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--slate-500); }
+  .bd-val { font-size: 1.25rem; font-weight: 800; color: var(--navy-950); margin-top: 4px; }
+  .bd-sub { font-size: 0.76rem; color: var(--slate-500); }
+
+  /* Filter Tabs */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .filter-tab {
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    background: var(--white);
+    border: 1px solid var(--slate-200);
+    color: var(--slate-600);
+    transition: all 0.15s;
+  }
+  .filter-tab.active { background: var(--navy-900); border-color: var(--navy-900); color: var(--white); }
+
+  /* Review Item Card */
+  .review-list { display: flex; flex-direction: column; gap: 16px; }
+  .review-card {
+    background: var(--white);
+    border: 1px solid var(--slate-200);
+    border-left: 5px solid var(--slate-300);
+    border-radius: var(--radius-lg);
+    padding: 20px 22px;
+    box-shadow: var(--shadow-sm);
+  }
+  .review-card.correct { border-left-color: var(--emerald-600); }
+  .review-card.partial { border-left-color: var(--amber-600); }
+  .review-card.incorrect { border-left-color: var(--rose-600); }
+
+  .review-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .score-pill {
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .score-pill.correct { background: var(--emerald-50); color: var(--emerald-600); }
+  .score-pill.partial { background: var(--amber-50); color: var(--amber-600); }
+  .score-pill.incorrect { background: var(--rose-50); color: var(--rose-600); }
+
+  .review-prompt { font-size: 1rem; font-weight: 700; color: var(--navy-950); margin-bottom: 12px; }
+  .review-box {
+    background: var(--slate-50);
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    font-size: 0.87rem;
+    margin-bottom: 10px;
+  }
+  .review-box.model { background: var(--teal-50); border-color: var(--teal-100); }
+  .review-box-label { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--slate-500); margin-bottom: 4px; }
+  .review-box.model .review-box-label { color: var(--teal-700); }
+
+  .side-by-side { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .rubric-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px; }
+  .rubric-chip {
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .rubric-chip.hit { background: var(--emerald-50); color: var(--emerald-600); border: 1px solid var(--emerald-100); }
+  .rubric-chip.miss { background: var(--amber-50); color: var(--amber-600); border: 1px solid var(--amber-100); }
+
+  .override-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--slate-200);
+    font-size: 0.8rem;
+    color: var(--slate-600);
+  }
+  .override-select {
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--slate-300);
+    font-weight: 700;
+    color: var(--navy-900);
+    background: var(--white);
+  }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(11, 22, 40, 0.55);
+    backdrop-filter: blur(3px);
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal {
+    background: var(--white);
+    border-radius: var(--radius-xl);
+    max-width: 540px;
+    width: 100%;
+    padding: 26px;
+    box-shadow: var(--shadow-lg);
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+  .modal-head h3 { font-size: 1.2rem; font-weight: 800; color: var(--navy-950); }
+  .close-btn { font-size: 1.3rem; color: var(--slate-400); padding: 2px 8px; border-radius: 6px; }
+  .close-btn:hover { background: var(--slate-100); color: var(--slate-800); }
+
+  .config-group { margin-bottom: 18px; }
+  .config-label { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--slate-500); margin-bottom: 8px; display: block; }
+  .check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .check-tile {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border: 1.5px solid var(--slate-200);
+    border-radius: var(--radius-md);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .check-tile input { accent-color: var(--teal-600); width: 16px; height: 16px; }
+
+  .radio-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .radio-tile {
+    border: 1.5px solid var(--slate-200);
+    border-radius: var(--radius-md);
+    padding: 10px;
+    text-align: center;
+    cursor: pointer;
+    font-size: 0.84rem;
+    font-weight: 700;
+  }
+  .radio-tile.active { border-color: var(--teal-600); background: var(--teal-50); color: var(--teal-700); }
+
+  .publish-steps { display: flex; flex-direction: column; gap: 12px; margin: 16px 0; }
+  .step-box {
+    background: var(--slate-50);
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    font-size: 0.85rem;
+  }
+  .step-box strong { color: var(--navy-950); }
+
+  /* Mock Exams Hub & Score Progress Chart */
+  .mock-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .mock-card {
+    background: var(--white);
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    transition: all 0.2s ease;
+  }
+  .mock-card:hover { border-color: var(--indigo-600); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+  .mock-card.featured { border-color: var(--teal-500); background: linear-gradient(180deg, #ffffff 0%, #f0fdfa 100%); }
+  .mock-badge {
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--indigo-600);
+    background: var(--indigo-50);
+    padding: 3px 10px;
+    border-radius: 999px;
+    display: inline-block;
+    margin-bottom: 6px;
+  }
+  .chart-card {
+    background: var(--white);
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius-xl);
+    padding: 22px 24px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 24px;
+  }
+  .chart-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .chart-head h3 { font-size: 1.08rem; font-weight: 800; color: var(--navy-950); }
+  .chart-head p { font-size: 0.8rem; color: var(--slate-500); }
+  .chart-compare-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .cmp-box {
+    background: var(--slate-50);
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+  }
+  .cmp-box.highlight { background: var(--teal-50); border-color: var(--teal-100); }
+  .cmp-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--slate-500); }
+  .cmp-val { font-size: 1.35rem; font-weight: 800; color: var(--navy-950); margin-top: 2px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .delta-pill { font-size: 0.72rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
+  .delta-pill.up { background: var(--emerald-100); color: var(--emerald-600); }
+  .delta-pill.down { background: var(--rose-100); color: var(--rose-600); }
+  .delta-pill.same { background: var(--slate-200); color: var(--slate-700); }
+  .chart-svg-wrap { width: 100%; overflow-x: auto; padding-top: 4px; }
+  .chart-toggle-group { display: inline-flex; background: var(--slate-100); padding: 3px; border-radius: 10px; gap: 3px; }
+  .chart-toggle-btn {
+    padding: 5px 12px;
+    border-radius: 7px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--slate-600);
+    transition: all 0.15s;
+  }
+  .chart-toggle-btn.active { background: var(--white); color: var(--navy-950); box-shadow: var(--shadow-sm); }
+
+  /* Home Screen Module Folders */
+  .folder-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+  .folder-card {
+    background: var(--white);
+    border: 1.5px solid var(--slate-200);
+    border-radius: var(--radius-xl);
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    transition: all 0.2s ease;
+    text-align: left;
+    cursor: pointer;
+  }
+  .folder-card:hover {
+    border-color: var(--teal-500);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-3px);
+  }
+  .folder-card.active-mod {
+    border-color: var(--teal-500);
+    background: linear-gradient(180deg, #ffffff 0%, #f0fdfa 100%);
+  }
+  .folder-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .folder-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .folder-icon.ibs { background: linear-gradient(135deg, var(--navy-900), var(--teal-600)); color: var(--white); }
+  .folder-icon.org { background: var(--indigo-50); color: var(--indigo-600); border: 1px solid #c7d2fe; }
+  .folder-icon.ana { background: var(--amber-50); color: var(--amber-600); border: 1px solid var(--amber-100); }
+  .folder-badge {
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .folder-badge.active { background: var(--emerald-50); color: var(--emerald-600); border: 1px solid var(--emerald-100); }
+  .folder-badge.empty { background: var(--slate-100); color: var(--slate-500); border: 1px solid var(--slate-200); }
+  .folder-title { font-size: 1.2rem; font-weight: 800; color: var(--navy-950); margin-top: 4px; }
+  .folder-sub { font-size: 0.84rem; color: var(--slate-500); margin-top: 4px; }
+  .folder-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 12px;
+    background: var(--white);
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius-md);
+  }
+  .f-stat-val { font-size: 0.95rem; font-weight: 800; color: var(--navy-950); }
+  .f-stat-lbl { font-size: 0.68rem; font-weight: 600; color: var(--slate-500); text-transform: uppercase; }
+  .folder-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px solid var(--slate-100);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--teal-700);
+  }
+  .folder-card:not(.active-mod) .folder-footer { color: var(--slate-500); }
+
+  /* Empty Folder View */
+  .empty-folder-card {
+    background: var(--white);
+    border: 2px dashed var(--slate-300);
+    border-radius: var(--radius-xl);
+    padding: 52px 24px;
+    text-align: center;
+    max-width: 640px;
+    margin: 24px auto 0;
+  }
+  .empty-folder-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 20px;
+    background: var(--slate-100);
+    color: var(--slate-400);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+  .empty-folder-card h3 { font-size: 1.25rem; font-weight: 800; color: var(--navy-950); margin-bottom: 8px; }
+  .empty-folder-card p { font-size: 0.9rem; color: var(--slate-500); max-width: 440px; margin: 0 auto 24px; }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--navy-950);
+    color: var(--white);
+    padding: 12px 18px;
+    border-radius: var(--radius-md);
+    font-size: 0.85rem;
+    font-weight: 600;
+    box-shadow: var(--shadow-lg);
+    z-index: 80;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.25s ease;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .stats-grid, .breakdown-grid, .chart-compare-row { grid-template-columns: repeat(2, 1fr); }
+    .lecture-grid, .mock-grid, .folder-grid { grid-template-columns: 1fr; }
+    .exam-layout { grid-template-columns: 1fr; }
+    .palette-card { position: static; }
+    .side-by-side { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .hero { padding: 22px 20px; }
+    .hero h1 { font-size: 1.45rem; }
+    .question-card { padding: 20px 16px; }
+    .tf-grid, .check-grid, .radio-row { grid-template-columns: 1fr; }
+    .brand-sub { display: none; }
+  }
+
+  /* Print Styles */
+  @media print {
+    .topbar, .results-actions, .filter-bar, .override-bar, .toast, .modal-backdrop { display: none !important; }
+    body { background: #fff; }
+    .container { padding: 0; max-width: 100%; }
+    .review-card { break-inside: avoid; box-shadow: none; border-color: #cbd5e1; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP NAVIGATION -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="brand" onclick="goToHomeScreen()">
+      <div class="brand-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">Pharmacy Year 1 <span class="brand-badge">BUE</span></div>
+        <div class="brand-sub">Faculty of Pharmacy • Study & Exam Hub</div>
+      </div>
+    </button>
+    <div class="topbar-actions">
+      <button class="btn btn-outline btn-sm hidden" id="btn-back-home" onclick="goToHomeScreen()">← Home / Modules</button>
+      <button class="btn btn-outline btn-sm" onclick="openPublishModal()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Export / Publish
+      </button>
+      <button class="btn btn-teal btn-sm hidden" id="btn-topbar-mocks" onclick="scrollToMocks()">Mock Exams (7)</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- ==================== VIEW 0: HOME SCREEN (MODULE SELECTOR) ==================== -->
+  <section id="view-home">
+    <div class="hero">
+      <div class="hero-content">
+        <div class="hero-pill">🎓 British University in Egypt • Faculty of Pharmacy • Year 1</div>
+        <h1>Pharmacy Year 1 — Study & Exam Hub</h1>
+        <p>Select a module folder below to access your lecture quizzes, graded mock exams, and progress tracking. IBS 1 is fully loaded; Organic and Analytical folders are ready for your upcoming lectures.</p>
+        <div class="hero-actions">
+          <button class="btn btn-white" onclick="openIBS1()">Open IBS 1 Exam Suite →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <div>
+        <h2>Module Folders</h2>
+        <p>Choose a module to study individual lectures or take timed mock exams.</p>
+      </div>
+    </div>
+
+    <div class="folder-grid" id="home-folder-grid"></div>
+  </section>
+
+  <!-- ==================== VIEW 0B: EMPTY MODULE FOLDER (ORGANIC / ANALYTICAL) ==================== -->
+  <section id="view-empty-folder" class="hidden">
+    <div class="empty-folder-card">
+      <div class="empty-folder-icon">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+        </svg>
+      </div>
+      <h3 id="empty-folder-title">Module Folder</h3>
+      <p id="empty-folder-desc">This folder is currently empty. Upload your lectures here whenever you're ready to build quizzes and mock exams.</p>
+      <button class="btn btn-primary btn-sm" onclick="goToHomeScreen()">← Back to All Modules</button>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 1: IBS 1 FOLDER HUB (3 FOLDERS) ==================== -->
+  <section id="view-ibs-hub" class="hidden">
+    <div class="hero">
+      <div class="hero-content">
+        <div class="hero-pill">🧬 Integrated Body System 1 • PCLc101 • BUE Faculty of Pharmacy</div>
+        <h1>IBS 1 — Select a Study Folder</h1>
+        <p>Choose between Full-Module Mock Exams (Mocks 1–7), the High-Yield Revision Bank (Lectures 1–6), or the Complete Individual Lecture Suite (Lectures 1–12).</p>
+        <div class="hero-actions">
+          <button class="btn btn-white" onclick="openIBSFolder('ibs-revision')">Open IBS Revision (Lecs 1–6) →</button>
+          <button class="btn btn-glass" onclick="goToHomeScreen()">← Back to All Modules</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <div>
+        <h2>IBS 1 Folders</h2>
+        <p>Organized into Mocks, Revision (Lectures 1–6), and Full Lectures (1–12).</p>
+      </div>
+    </div>
+
+    <div class="folder-grid" id="ibs-folder-grid"></div>
+  </section>
+
+  <!-- ==================== VIEW 1A: IBS 1 — MOCKS FOLDER ==================== -->
+  <section id="view-ibs-mocks" class="hidden">
+    <div class="section-head" id="mocks-anchor" style="margin-bottom:20px;">
+      <div>
+        <span class="lec-num">IBS 1 • Mocks Folder</span>
+        <h2 style="font-size:1.5rem;margin-top:4px;">Full-Module Mock Exams (Mock 1 – Mock 7)</h2>
+        <p>Every mock exam covers ALL 11 lecture units (Lectures 1–12) with 66 unique, non-overlapping questions (33 MCQ, 22 T/F, 11 Written).</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-outline btn-sm hidden" id="btn-clear-mock-history" onclick="confirmClearMockHistory()">Clear Mock History</button>
+        <button class="btn btn-outline btn-sm" onclick="openIBS1()">← Back to IBS 1 Folders</button>
+      </div>
+    </div>
+
+    <!-- Dashboard Mock Progress Chart (Hidden until 2+ mock attempts exist) -->
+    <div class="chart-card hidden" id="dash-mock-chart-card">
+      <div class="chart-head">
+        <div>
+          <h3>Your Mock Exam Score History</h3>
+          <p>Tracks your last score vs. latest score across mock exams</p>
+        </div>
+      </div>
+      <div class="chart-compare-row" id="dash-mock-compare"></div>
+      <div class="chart-svg-wrap" id="dash-mock-svg"></div>
+    </div>
+
+    <div class="mock-grid" id="mock-grid"></div>
+  </section>
+
+  <!-- ==================== VIEW 1B: IBS 1 — IBS REVISION FOLDER (LECS 1–6) ==================== -->
+  <section id="view-ibs-revision" class="hidden">
+    <div class="hero" style="margin-bottom:22px;">
+      <div class="hero-content">
+        <div class="hero-pill">📘 Revision IBS-I (Lectures 1–6) • Assoc. Prof. Eman Ramadan</div>
+        <h1>IBS Revision — Lectures 1 to 6</h1>
+        <p>High-yield revision questions built directly from your 104-page Revision IBS-I (1–6) deck. Solve each revision lecture alone or take the combined 75-question Revision 1–6 Exam.</p>
+        <div class="hero-actions">
+          <button class="btn btn-white" onclick="startAllRevisionExam()">Start Full Revision 1–6 Exam (75 Qs) →</button>
+          <button class="btn btn-glass" onclick="openIBS1()">← Back to IBS 1 Folders</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <div>
+        <h2>Revision Lectures (Lectures 1–6)</h2>
+        <p>Each revision lecture includes 15 targeted exam questions: 7 MCQ, 4 True/False, 3 Short Answer, and 1 Long Answer (25 pts).</p>
+      </div>
+      <button class="btn btn-outline btn-sm" onclick="openIBS1()">← Back to IBS 1 Folders</button>
+    </div>
+
+    <div class="lecture-grid" id="revision-grid"></div>
+  </section>
+
+  <!-- ==================== VIEW 1C: IBS 1 — IBS 1–12 LECTURES FOLDER ==================== -->
+  <section id="view-ibs-lectures" class="hidden">
+    <div class="section-head" style="margin-bottom:20px;">
+      <div>
+        <span class="lec-num">IBS 1 • Full Lectures Folder</span>
+        <h2 style="font-size:1.5rem;margin-top:4px;">IBS 1–12 — All 11 Lecture Units (550 Questions)</h2>
+        <p>Every lecture contains 50 graded questions: 24 MCQ, 18 True/False, 6 Short Answer, and 2 Long Answer (70 pts total).</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-outline btn-sm" onclick="confirmResetProgress()">Reset Saved Grades</button>
+        <button class="btn btn-outline btn-sm" onclick="openIBS1()">← Back to IBS 1 Folders</button>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Lectures Completed</div>
+        <div class="stat-value teal" id="dash-completed">0 / 11</div>
+        <div class="stat-sub">Individual lecture exams</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Module Average</div>
+        <div class="stat-value indigo" id="dash-avg">—</div>
+        <div class="stat-sub" id="dash-avg-letter">No exams graded yet</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Best Exam Score</div>
+        <div class="stat-value amber" id="dash-best">—</div>
+        <div class="stat-sub">Highest percentage achieved</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Questions Solved</div>
+        <div class="stat-value" id="dash-solved">0</div>
+        <div class="stat-sub">Total graded responses</div>
+      </div>
+    </div>
+
+    <div class="lecture-grid" id="lecture-grid"></div>
+  </section>
+
+  <!-- ==================== VIEW 2: ACTIVE EXAM ==================== -->
+  <section id="view-exam" class="hidden">
+    <div class="exam-header-bar">
+      <div class="exam-title-wrap">
+        <h2 id="exam-header-title">Lecture Exam</h2>
+        <p id="exam-header-sub">Answers will be graded and revealed after you submit.</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div class="timer-pill hidden" id="exam-timer-pill">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span id="exam-timer-text">00:00</span>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="confirmExitExam()">Exit Exam</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="exam-progress-fill"></div>
+    </div>
+
+    <div class="exam-layout">
+      <div class="question-card">
+        <div class="q-meta-row">
+          <div class="q-badges">
+            <span class="q-num-badge" id="q-counter">Q 1 / 10</span>
+            <span class="chip mcq" id="q-type-chip">Multiple Choice</span>
+            <span class="q-pts-badge" id="q-pts-badge">1 Point</span>
+            <span class="chip" id="q-lec-chip" style="display:none;">Lecture 1</span>
+          </div>
+          <button class="flag-btn" id="q-flag-btn" onclick="toggleFlag()">
+            <span>⚑</span> <span id="q-flag-text">Flag for Review</span>
+          </button>
+        </div>
+
+        <div class="q-prompt" id="q-prompt">Question prompt</div>
+        <div id="q-input-area"></div>
+
+        <div class="q-nav-footer">
+          <button class="btn btn-outline" id="btn-prev" onclick="navQuestion(-1)">← Previous</button>
+          <div style="display:flex;gap:10px;">
+            <button class="btn btn-primary" id="btn-next" onclick="navQuestion(1)">Next →</button>
+            <button class="btn btn-teal hidden" id="btn-submit-inline" onclick="requestSubmitExam()">Submit & Grade Exam ✓</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="palette-card">
+        <div class="palette-title">
+          <span>Question Palette</span>
+          <span id="palette-answered-count" style="color:var(--teal-700);">0 / 10</span>
+        </div>
+        <div class="palette-grid" id="palette-grid"></div>
+        <div class="palette-legend">
+          <span><span class="legend-dot" style="background:var(--teal-600);"></span>Answered</span>
+          <span><span class="legend-dot" style="background:var(--slate-200);"></span>Unanswered</span>
+          <span><span class="legend-dot" style="background:var(--amber-600);border-radius:50%;"></span>Flagged</span>
+        </div>
+        <button class="btn btn-teal" style="width:100%;" onclick="requestSubmitExam()">Submit & Grade Exam</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 3: GRADED RESULTS & ANSWER KEY ==================== -->
+  <section id="view-results" class="hidden">
+    <div class="results-hero">
+      <div class="score-ring-wrap">
+        <svg width="148" height="148" viewBox="0 0 148 148" style="transform:rotate(-90deg);">
+          <circle cx="74" cy="74" r="62" fill="none" stroke="#e2e8f0" stroke-width="12"/>
+          <circle id="res-ring-circle" cx="74" cy="74" r="62" fill="none" stroke="#0d9488" stroke-width="12"
+            stroke-linecap="round" stroke-dasharray="389.56" stroke-dashoffset="389.56"
+            style="transition:stroke-dashoffset 0.8s ease;"/>
+        </svg>
+        <div class="score-ring-center">
+          <div class="score-pct" id="res-pct">0%</div>
+          <div class="score-letter" id="res-letter">F</div>
+        </div>
+      </div>
+      <div class="results-info">
+        <h2 id="res-title">Exam Results</h2>
+        <div class="results-meta" id="res-meta"></div>
+        <div class="results-actions">
+          <button class="btn btn-primary btn-sm" onclick="retakeCurrentExam()">Retake Exam</button>
+          <button class="btn btn-outline btn-sm" onclick="window.print()">Print Report</button>
+          <button class="btn btn-outline btn-sm" onclick="openIBS1()">← Back to IBS 1</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="breakdown-grid" id="res-breakdown"></div>
+
+    <div class="chart-card hidden" id="res-mock-chart-card">
+      <div class="chart-head">
+        <div>
+          <h3>Mock Exam Score History</h3>
+          <p>Compares your last score with your current score</p>
+        </div>
+      </div>
+      <div class="chart-compare-row" id="res-mock-compare"></div>
+      <div class="chart-svg-wrap" id="res-mock-svg"></div>
+    </div>
+
+    <div class="filter-bar" id="review-filters">
+      <button class="filter-tab active" onclick="setReviewFilter('all', this)">All Questions</button>
+      <button class="filter-tab" onclick="setReviewFilter('missed', this)">Incorrect / Partial</button>
+      <button class="filter-tab" id="tab-flagged-filter" onclick="setReviewFilter('flagged', this)">⚑ Flagged / Marked</button>
+      <button class="filter-tab" onclick="setReviewFilter('mcq', this)">MCQ</button>
+      <button class="filter-tab" onclick="setReviewFilter('match', this)">Matching</button>
+      <button class="filter-tab" onclick="setReviewFilter('short', this)">Short Answer</button>
+      <button class="filter-tab" onclick="setReviewFilter('long', this)">Long Answer</button>
+    </div>
+
+    <div class="review-list" id="review-list"></div>
+  </section>
+
+</main>
+
+<!-- ==================== MODALS ==================== -->
+
+<!-- Lecture Config Modal -->
+<div class="modal-backdrop hidden" id="modal-lecture-config">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <span class="lec-num" id="cfg-lec-num">Lecture 1</span>
+        <h3 id="cfg-lec-title">Lecture Title</h3>
+        <div style="font-size:0.8rem;color:var(--slate-500);margin-top:2px;" id="cfg-lec-prof">Lecturer</div>
+      </div>
+      <button class="close-btn" onclick="closeModal('modal-lecture-config')">✕</button>
+    </div>
+
+    <div class="config-group">
+      <span class="config-label">Select Question Types to Include</span>
+      <div class="check-grid">
+        <label class="check-tile"><input type="checkbox" id="cfg-mcq" checked> <span id="cfg-lbl-mcq">MCQ (24 × 1 pt)</span></label>
+        <label class="check-tile"><input type="checkbox" id="cfg-match" checked> <span id="cfg-lbl-match">Matching (18 × 1 pt)</span></label>
+        <label class="check-tile"><input type="checkbox" id="cfg-short" checked> <span id="cfg-lbl-short">Short Answer (6 × 3 pts)</span></label>
+        <label class="check-tile"><input type="checkbox" id="cfg-long" checked> <span id="cfg-lbl-long">Long Answer (2 × 5 pts)</span></label>
+      </div>
+    </div>
+
+    <div class="config-group">
+      <label class="check-tile" style="width:100%;">
+        <input type="checkbox" id="cfg-timer" checked> Show Exam Timer (Stopwatch)
+      </label>
+    </div>
+
+    <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:20px;">
+      <button class="btn btn-outline" onclick="closeModal('modal-lecture-config')">Cancel</button>
+      <button class="btn btn-teal" onclick="startConfiguredLecture()">Start Graded Exam →</button>
+    </div>
+  </div>
+</div>
+
+<!-- Full Module Mock Exam Modal -->
+<div class="modal-backdrop hidden" id="modal-mock">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <span class="lec-num">Mock Exam 7 • Unlimited Practice</span>
+        <h3>Dynamic Random Mock Generator</h3>
+        <div style="font-size:0.8rem;color:var(--slate-500);margin-top:2px;">Fresh shuffled questions across all 11 lecture units</div>
+      </div>
+      <button class="close-btn" onclick="closeModal('modal-mock')">✕</button>
+    </div>
+
+    <div class="config-group">
+      <span class="config-label">Exam Length</span>
+      <div class="radio-row" id="mock-len-row">
+        <div class="radio-tile active" data-len="20" onclick="selectMockLen(20, this)">Quick<br><span style="font-weight:500;font-size:0.75rem;color:var(--slate-500);">20 Questions</span></div>
+        <div class="radio-tile" data-len="30" onclick="selectMockLen(30, this)">Standard<br><span style="font-weight:500;font-size:0.75rem;color:var(--slate-500);">30 Questions</span></div>
+        <div class="radio-tile" data-len="45" onclick="selectMockLen(45, this)">Extended<br><span style="font-weight:500;font-size:0.75rem;color:var(--slate-500);">45 Questions</span></div>
+      </div>
+    </div>
+
+    <div class="config-group">
+      <label class="check-tile" style="width:100%;">
+        <input type="checkbox" id="mock-timer" checked> Enable Exam Timer
+      </label>
+    </div>
+
+    <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:20px;">
+      <button class="btn btn-outline" onclick="closeModal('modal-mock')">Cancel</button>
+      <button class="btn btn-primary" onclick="startRandomMock()">Generate & Start →</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirmation Modal (Replaces native confirm) -->
+<div class="modal-backdrop hidden" id="modal-confirm">
+  <div class="modal" style="max-width:440px;">
+    <div class="modal-head">
+      <h3 id="confirm-title">Confirm Action</h3>
+      <button class="close-btn" onclick="closeModal('modal-confirm')">✕</button>
+    </div>
+    <p id="confirm-msg" style="font-size:0.9rem;color:var(--slate-600);margin-bottom:22px;"></p>
+    <div style="display:flex;justify-content:flex-end;gap:10px;">
+      <button class="btn btn-outline" onclick="closeModal('modal-confirm')">Cancel</button>
+      <button class="btn btn-teal" id="confirm-ok-btn">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- Export / Publish Helper Modal -->
+<div class="modal-backdrop hidden" id="modal-publish">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <span class="lec-num">Share & Deploy</span>
+        <h3>Export or Publish This Website</h3>
+      </div>
+      <button class="close-btn" onclick="closeModal('modal-publish')">✕</button>
+    </div>
+    <p style="font-size:0.86rem;color:var(--slate-600);">This entire exam suite is a single self-contained HTML file with zero external dependencies. You can run it offline or publish it free in under 2 minutes:</p>
+    <div class="publish-steps">
+      <div class="step-box"><strong>Step 1 — Download:</strong> Click the button below to save <code>index.html</code> to your computer.</div>
+      <div class="step-box"><strong>Step 2 — Free Instant Hosting (Netlify Drop):</strong> Put <code>index.html</code> in a folder, visit <code>app.netlify.com/drop</code>, and drag-and-drop the folder to get a live shareable URL immediately.</div>
+      <div class="step-box"><strong>Step 3 — Or GitHub Pages:</strong> Upload <code>index.html</code> to a new GitHub repository, open <em>Settings → Pages</em>, and select the <code>main</code> branch to publish permanently.</div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:10px;">
+      <button class="btn btn-outline" onclick="closeModal('modal-publish')">Close</button>
+      <button class="btn btn-teal" onclick="downloadStandaloneHTML()">Download index.html</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================================================================
+// 1C. IBS REVISION (LECTURES 1–6) QUESTION BANK (75 QUESTIONS)
+// ============================================================================
+const REVISION_LECTURES = [
+  { id: "rev-1", code: "Revision Lecture 1", title: "Cell Structure, Membrane Transport, Organelles, Homeostasis & Body Fluids", prof: "Assoc. Prof. Eman Ramadan (Slides 2–31)" },
+  { id: "rev-2", code: "Revision Lecture 2", title: "Cell Injury, Mechanisms, Adaptations, Dysplasia & Cell Death", prof: "Assoc. Prof. Eman Ramadan (Slides 32–45)" },
+  { id: "rev-3", code: "Revision Lecture 3", title: "Central Dogma, DNA/RNA Structure, Transcription & Translation", prof: "Assoc. Prof. Eman Ramadan (Slides 46–61)" },
+  { id: "rev-4", code: "Revision Lecture 4", title: "Chromatin, Histones, Epigenetics, Cell Cycle, Meiosis & Point Mutations", prof: "Assoc. Prof. Eman Ramadan (Slides 62–77)" },
+  { id: "rev-5", code: "Revision Lectures 5 & 6", title: "Pathophysiology of Cancer, Regulatory Genes & Hallmarks", prof: "Assoc. Prof. Eman Ramadan (Slides 78–103)" }
+];
+
+const REVISION_QUESTIONS = [];
+function addRevisionBatch(revId, mcqs, tfs, shorts, longs) {
+  let c = 1;
+  mcqs.forEach(m => REVISION_QUESTIONS.push({ id:`${revId}-Q${c++}`, lec:revId, type:"mcq", pts:1, prompt:m[0], options:m[1], answer:m[2], explanation:m[3] }));
+  tfs.forEach(t => REVISION_QUESTIONS.push({ id:`${revId}-Q${c++}`, lec:revId, type:"tf", pts:1, prompt:t[0], answer:t[1], explanation:t[2] }));
+  shorts.forEach(s => REVISION_QUESTIONS.push({ id:`${revId}-Q${c++}`, lec:revId, type:"short", pts:3, prompt:s[0], modelAnswer:s[1], rubric:s[2].map(r => ({ label:r[0], keys:r[1] })) }));
+  longs.forEach(l => REVISION_QUESTIONS.push({ id:`${revId}-Q${c++}`, lec:revId, type:"long", pts:5, prompt:l[0], modelAnswer:l[1], rubric:l[2].map(r => ({ label:r[0], keys:r[1] })) }));
+}
+
+// --- REVISION LECTURE 1 (Slides 2–31) ---
+addRevisionBatch("rev-1", [
+  ["Which group lists ONLY non-membranous organelles from the Revision Lecture 1 cell overview?",["Mitochondria, Golgi, Lysosomes, ER","Ribosomes, Microtubules, Filaments, Centrioles, Cilia, Flagella","Endosomes, Lysosomes, Plasma membrane","Nucleus, Mitochondria, Smooth ER"],1,"Rev Slide 2: Non-membranous organelles are ribosomes, microtubules, filaments, centrioles, cilia, and flagella."],
+  ["The fuzzy sugar coat seen on the outer surface of the plasma membrane under electron microscopy is the:",["Phospholipid core","Glycocalyx (oligosaccharides linked to proteins and lipids)","Cytoskeleton","Nuclear pore"],1,"Rev Slide 4: Glycocalyx is the outer sugar coat responsible for EM fuzziness, ECM attachment, antigen/enzyme binding, recognition, and protection."],
+  ["Which transport process moves polar and charged molecules (carbohydrates, amino acids, nucleosides, ions) down their concentration gradient using channel or carrier proteins?",["Simple diffusion","Facilitated diffusion","Active pump transport","Exocytosis"],1,"Rev Slide 9: Facilitated diffusion is passive transport through channel or carrier proteins for polar/charged molecules."],
+  ["Which type of endocytosis uses coated pits and coated vesicles for selective uptake of specific molecules such as hormones?",["Phagocytosis","Pinocytosis","Receptor-mediated endocytosis","Osmosis"],2,"Rev Slide 15: Receptor-mediated endocytosis binds ligands to specific membrane receptors in coated pits."],
+  ["Which secondary lysosome results from fusion of a primary lysosome with a phagosome containing ENDOCYTOSED material from outside the cell?",["Autophagosome","Heterophagosome","Residual body","Golgi cisterna"],1,"Rev Slide 19: Heterophagosomes digest endocytosed external material; autophagosomes digest worn-out internal organelles."],
+  ["Which organelle lacks ribosomes and performs lipid metabolism, glycogenesis, drug detoxification, Ca2+ storage, HCl formation, and steroid hormone synthesis?",["Rough ER","Smooth ER (sER)","Golgi complex","Lysosome"],1,"Rev Slide 23: Smooth ER performs lipid/steroid/phospholipid synthesis, glycogenesis, drug detox, Ca2+ storage, and HCl formation."],
+  ["In human body fluids (~70% body weight), what are the percentages of ICF vs. ECF and their most abundant cations?",["ICF 55% (K+) | ECF 45% (Na+)","ICF 45% (Na+) | ECF 55% (K+)","ICF 80% (Cl-) | ECF 20% (Ca2+)","ICF 70% (Na+) | ECF 30% (K+)"],0,"Rev Slides 30–31: ICF = 55% of total body water (most abundant cation K+); ECF = 45% (most abundant cation Na+)."]
+], [
+  ["In osmosis, water diffuses across a selectively permeable membrane from low solute concentration to high solute concentration.",true,"True (Rev Slide 8). High water concentration corresponds to low solute concentration."],
+  ["Phagocytosis ('cell eating') occurs in all types of body cells, whereas pinocytosis occurs only in macrophages.",false,"False (Rev Slides 13–14). Pinocytosis occurs in ALL cell types; phagocytosis occurs in specialized cells like macrophages and neutrophils."],
+  ["Endogenous pigment inclusions include hemoglobin and melanin, whereas dust, carotene, tattoo ink, and lead are exogenous.",true,"True (Rev Slide 21)."],
+  ["The reproductive system is the main exception among organ systems that do not contribute to homeostasis.",true,"True (Rev Slide 25)."]
+], [
+  ["List the four functions of the Glycocalyx stated in Revision Lecture 1.", "1. Attachment of cells to the extracellular matrix (ECM). 2. Binding antigens and enzymes to the cell surface. 3. Facilitates cell-to-cell recognition. 4. Protects cells from injury.", [["Attachment to ECM",["attachment","extracellular matrix","ecm"]],["Binding antigens & enzymes",["antigen","enzyme"]],["Cell-cell recognition & protection from injury",["recognition","protect","injury"]]]],
+  ["Compare Negative Feedback, Positive Feedback, and Feed-Forward mechanisms with one example of each from the revision slides.", "Negative feedback opposes the initial change to restore homeostasis (e.g., high glucose → beta cells secrete insulin to lower glucose; low glucose → alpha cells secrete glucagon). Positive feedback strengthens/enhances the original stimulus (e.g., oxytocin intensifying contractions during childbirth). Feed-forward anticipates a change before it happens (e.g., smell of food triggers salivation; anticipating exercise increases respiratory rate).", [["Negative feedback opposes change (blood glucose: insulin/glucagon)",["oppos","negative","insulin","glucagon","glucose"]],["Positive feedback enhances stimulus (childbirth/oxytocin)",["enhance","strengthen","positive","oxytocin","childbirth","labor"]],["Feed-forward anticipates change (salivation/exercise)",["anticipate","before","salivation","exercise"]]]],
+  ["State the major functions of Rough ER (rER), Smooth ER (sER), and Lysosomes.", "rER (with polyribosomes): synthesizes secretory proteins (enzymes/hormones), post-translational modification (sulfation, folding, glycosylation), storage & transport. sER (no ribosomes): lipid metabolism, glycogenesis, drug detox, Ca2+ storage/pump, HCl formation, steroid hormones & phospholipids. Lysosomes (from Golgi): hydrolytic enzymes digesting organelles (autophagosomes) and external particles (heterophagosomes).", [["rER: secretory proteins, sulfation/folding/glycosylation",["secretory","ribosom","folding","glycosylation","sulfation"]],["sER: lipid/steroid, drug detox, Ca2+, HCl",["lipid","steroid","detox","calcium","hcl"]],["Lysosomes: hydrolytic enzymes, auto-/heterophagosomes",["hydrolytic","autophagosome","heterophagosome","macrophage"]]]]
+], [
+  ["Explain selective permeability of the plasma membrane by detailing Passive Transport (3 types), Active Transport, and Bulk Transport (Endocytosis types & Exocytosis), and contrast the ionic composition of ECF versus ICF.", "Passive transport (no ATP, down gradient): (1) Simple diffusion (H2O, O2, CO2, steroids), (2) Osmosis (water from high water/low solute to low water/high solute), (3) Facilitated diffusion (polar/charged molecules like carbs, amino acids, ions via channel/carrier proteins). Active transport (uses ATP, against gradient): e.g., Na+/K+ pump keeping K+ high inside and Na+ high outside. Bulk transport (uses energy/vesicles): Endocytosis (invagination→pouch→vesicle) includes Phagocytosis (solid particles, macrophages/neutrophils forming phagosome), Pinocytosis (fluids, all cells), and Receptor-mediated endocytosis (selective hormones via coated pits/vesicles); Exocytosis releases pancreatic enzymes, insulin, and dopamine. Body fluids (~70% weight): ECF (45%) has Na+ (most abundant cation: impulse/muscle/fluid balance) and Cl- (most abundant anion: osmotic pressure/gastric HCl); ICF (55%) has K+ (RMP/AP/cell volume) and proteins/phosphates (HPO4 2-).", [["Passive: simple diffusion, osmosis, facilitated diffusion (down gradient, no ATP)",["simple diffusion","osmosis","facilitated","channel","carrier"]],["Active: against gradient, ATP, Na+/K+ pump",["active","against","atp","pump"]],["Endocytosis (phagocytosis, pinocytosis, receptor-mediated) & Exocytosis examples",["phagocytosis","pinocytosis","receptor","exocytosis","insulin","dopamine"]],["ECF (45%: Na+, Cl-) vs ICF (55%: K+, proteins/phosphates)",["45","55","na+","cl-","k+","phosphate"]]]]
+]);
+
+// --- REVISION LECTURE 2 (Slides 32–45) ---
+addRevisionBatch("rev-2", [
+  ["In Revision Lecture 2, obesity leading to type II diabetes mellitus and fat leading to atherosclerosis are listed under which cause of cell injury?",["Chemical agents","Nutritional defects","Immunological reactions","Physical agents"],1,"Rev Slide 33: Nutritional defects include vitamin deficiencies, obesity→T2DM, and fat→atherosclerosis."],
+  ["During ischemic ATP depletion, switching to anaerobic glycolysis causes:",["Increased glycogen and increased pH","Decreased glycogen, increased lactic acid, decreased pH, and nuclear chromatin clumping","Increased protein synthesis","Efflux of Na+ and Ca2+"],1,"Rev Slides 34–35: Anaerobic glycolysis depletes glycogen and builds up lactic acid/inorganic phosphates, dropping pH and clumping nuclear chromatin."],
+  ["Mitochondrial Permeability Transition (MPT) caused by increased cytosolic Ca2+, oxidative stress, and lipid peroxidation leads to:",["Increased ATP production","Release of cytochrome c and other pro-apoptotic proteins causing apoptosis","Immediate hyperplasia","Ribosome attachment"],1,"Rev Slide 36: MPT reduces ATP production and leaks cytochrome c + pro-apoptotic proteins to trigger apoptosis."],
+  ["Which enzyme activated by increased cytosolic Ca2+ causes disruption of membrane and cytoskeletal proteins?",["ATPase","Phospholipase","Protease","Endonuclease"],2,"Rev Slide 37: ATPase→↓ATP; Phospholipase→↓phospholipids; Protease→disruption of membrane & cytoskeletal proteins; Endonuclease→nuclear chromatin damage."],
+  ["Which three Toxic Reactive Oxygen Species (ROS) are specifically named in Revision Lecture 2?",["O2, CO2, and H2O","Superoxide anion, hydroxyl radicals, and hydrogen peroxide","Lactic acid, phosphate, and sulfate","Sodium, potassium, and calcium"],1,"Rev Slide 38: Superoxide anion, hydroxyl radicals, and hydrogen peroxide (frequently caused by radiation and certain chemicals)."],
+  ["Which adaptive response is seen in skeletal muscles during exercise (physiologic), kidney enlargement when the other fails (compensatory), and left ventricular thickening against high blood pressure (pathologic)?",["Atrophy","Hypertrophy","Metaplasia","Dysplasia"],1,"Rev Slide 41: These are the three classic examples of Hypertrophy."],
+  ["Which two anatomical sites are the MOST common locations of Dysplasia?",["Heart and skeletal muscle","Respiratory tract (metaplastic squamous cells) and Cervix (HPV infection)","Liver and kidney","Brain and bone"],1,"Rev Slide 45: Respiratory tract and cervix (HPV) are the most common sites of dysplasia."]
+], [
+  ["Mild or brief injury causes reversible stress that cells can overcome through adaptive responses (hyperplasia, hypertrophy, atrophy, metaplasia).",true,"True (Rev Slide 39)."],
+  ["Necrosis is mainly physiological, whereas apoptosis is always pathological.",false,"False (Rev Slide 40). Necrosis is ALWAYS pathological; Apoptosis is mainly physiological (internal suicide program)."],
+  ["Hyperplasia can occur in any cell of the body, including non-dividing neurons and cardiac muscle cells.",false,"False (Rev Slide 42). Hyperplasia can ONLY occur in cells that undergo mitosis (e.g., liver, kidney, connective tissue)."],
+  ["Pathologic metaplasia is a response to an extrinsic toxin or stressor (such as respiratory epithelium changing to stratified squamous) and is usually irreversible.",true,"True (Rev Slide 44)."]
+], [
+  ["Explain how loss of calcium homeostasis damages a cell, naming all four enzymes activated by increased cytosolic Ca2+ and their effects.", "Increased cytosolic Ca2+ (influx from ECF or release from mitochondria and ER during ischemia/toxins) activates: (1) ATPases → decreased ATP; (2) Phospholipases → decreased membrane phospholipids; (3) Proteases → disruption of membrane and cytoskeletal proteins; (4) Endonucleases → nuclear chromatin/DNA damage.", [["Ca2+ sources: ECF influx or mitochondria/ER release",["mitochondria","endoplasmic","er","influx"]],["ATPase (↓ATP) & Phospholipase (↓phospholipids)",["atpase","phospholipase","phospholipid"]],["Protease (membrane/cytoskeletal) & Endonuclease (chromatin/DNA)",["protease","cytoskelet","endonuclease","chromatin","dna"]]]],
+  ["List three causes/examples of Atrophy and distinguish Physiologic vs. Pathologic Metaplasia.", "Atrophy examples: (1) Skeletal muscle disuse (prolonged bed rest) or denervation (paralyzed extremities), (2) Breast atrophy after menopause (↓hormonal stimulation), (3) Fat & muscle atrophy in malnutrition/starvation. Metaplasia: Physiologic is a normal transient response (monocytes migrating to inflamed tissue become macrophages); Pathologic is a response to extrinsic toxins/stressors (ciliated columnar airway cells replaced by stratified squamous cells).", [["Atrophy examples (bed rest/denervation, menopause, starvation)",["bed rest","denervation","menopause","malnourish","starv"]],["Physiologic metaplasia (monocytes → macrophages)",["monocyte","macrophage","transient"]],["Pathologic metaplasia (respiratory columnar → squamous)",["squamous","columnar","respiratory","toxin"]]]],
+  ["Define Dysplasia and explain its relationship to chronic irritation, reversibility, and cancer.", "Dysplasia is a derangement in cell growth or abnormal differentiation of dividing cells resulting in abnormal size, shape, and appearance due to chronic irritation and inflammation. It is abnormal, adaptive, and possibly reversible; although not yet cancerous, it can turn into a cancerous condition (most commonly in the respiratory tract and HPV-infected cervix).", [["Abnormal size, shape, appearance / chronic irritation",["abnormal","size","shape","chronic","irritation"]],["Not yet cancerous, possibly reversible, can turn cancerous",["not cancer","reversible","cancerous","malignant"]],["Common sites: respiratory tract & cervix (HPV)",["respiratory","cervix","hpv"]]]]
+], [
+  ["Outline the 8 causes of cell injury, the 5 common mechanisms of cell injury (focusing on ATP depletion, MPT, and Ca2+ homeostasis), and compare Reversible Adaptive Responses versus Irreversible Cell Death.", "8 causes: hypoxia/ischemia, chemical (drugs/alcohol), physical (trauma/heat), immunological (anaphylaxis/autoimmunity), infections, genetic defects (HbS, inborn errors), nutritional defects (vitamin deficiency, obesity→T2DM, fat→atherosclerosis), aging. 5 mechanisms: (1) ATP depletion (↓Na+ pump→swelling/blebs/loss of microvilli; anaerobic glycolysis→lactic acid→↓pH→chromatin clumping; ribosome detachment→↓protein synthesis), (2) Mitochondrial damage/MPT (↓ATP, cytochrome c→apoptosis), (3) Loss of Ca2+ homeostasis (activates ATPase, phospholipase, protease, endonuclease), (4) Altered membrane permeability, (5) ROS (superoxide, hydroxyl, H2O2). Mild/brief reversible injury triggers adaptations: Atrophy (↓size), Hypertrophy (↑size), Hyperplasia (↑number via mitosis), Metaplasia (cell type replacement), and Dysplasia (abnormal differentiation). Severe/prolonged irreversible injury causes Necrosis (always pathological) or Apoptosis (mainly physiological suicide program).", [["8 causes of cell injury",["hypoxia","ischemia","chemical","physical","immun","genetic","nutritional","aging"]],["ATP depletion cascade (Na+ pump/swelling, lactic acid/pH, ribosomes)",["atp","lactic","ph","swelling","ribosom"]],["MPT (cytochrome c) & Ca2+ (4 enzymes) & ROS",["mpt","cytochrome","phospholipase","protease","endonuclease","ros"]],["Adaptations (atrophy, hypertrophy, hyperplasia, metaplasia, dysplasia)",["atrophy","hypertrophy","hyperplasia","metaplasia","dysplasia"]],["Irreversible injury: Necrosis vs Apoptosis",["irreversible","necrosis","apoptosis"]]]]
+]);
+
+// --- REVISION LECTURE 3 (Slides 46–61) ---
+addRevisionBatch("rev-3", [
+  ["In the Central Dogma (Revision Lecture 3), which process transfers genetic information from DNA to RNA (transcriptome) and is noted as 'sometimes reversible'?",["Replication","Transcription","Translation","Splicing"],1,"Rev Slide 47: Replication (DNA→DNA), Transcription (DNA→RNA, sometimes reversible), Translation (RNA→protein, irreversible)."],
+  ["Which structural difference distinguishes 2-Deoxyribose (DNA) from Ribose (RNA)?",["Deoxyribose has 6 carbons","Deoxyribose lacks the hydroxyl (-OH) group on the 2' carbon","Ribose lacks a phosphate binding site","Deoxyribose contains uracil"],1,"Rev Slide 49: 2-Deoxyribose has -H at C-2' instead of -OH."],
+  ["The covalent phosphodiester bond on the DNA backbone links:",["C-1' of one sugar to C-2' of the next","The 3' carbon of one sugar molecule to the 5' carbon of another","Adenine directly to Thymine","Two phosphate groups together"],1,"Rev Slide 50: Phosphodiester linkage joins the 3' carbon of one sugar and the 5' carbon of the next."],
+  ["In DNA hydrogen bonding, how many hydrogen bonds hold Cytosine–Guanine vs. Adenine–Thymine together?",["C–G: 2; A–T: 3","C–G: 3; A–T: 2","Both share 2","Both share 3"],1,"Rev Slide 51: C–G share 3 H-bonds; A–T share 2 H-bonds."],
+  ["During transcription, the newly synthesized RNA transcript is complementary to the ________ strand and almost identical to the ________ strand (with U replacing T).",["Coding; Template","Template; Coding (non-template)","5' UTR; 3' UTR","Antiparallel; Poly-A"],1,"Rev Slide 54: RNA is complementary to the template strand and matches the coding strand (U instead of T)."],
+  ["Which region of mature mRNA contains a sequence recognized by the ribosome to bind and initiate translation?",["3' UTR","5' UTR","Poly-A tail","Intron"],1,"Rev Slide 57: 5' UTR enables ribosome binding/initiation; 3' UTR is critical for translation termination."],
+  ["How many codons encode amino acids, how many are STOP codons, and what is the START codon?",["64 amino acids; 0 stop; UAA start","61 amino acids; 3 stop (UAA, UAG, UGA); AUG start (Methionine)","20 amino acids; 3 stop; UGA start","61 amino acids; 1 stop; AUG start"],1,"Rev Slide 60: 61 amino-acid codons, 3 stop codons, and 1 start codon AUG (Met)."]
+], [
+  ["In DNA, the hydrophobic nitrogenous bases face the inside of the helix while the polar sugar-phosphate exterior touches water.",true,"True (Rev Slide 51)."],
+  ["Transcription requires RNA polymerase to bind the promoter and ends when it reaches termination signals (terminator).",true,"True (Rev Slides 55–56)."],
+  ["Alternative splicing allows a single gene to code for multiple different proteins (e.g., Protein A, B, C).",true,"True (Rev Slide 58)."],
+  ["mRNA codons are read from 3' to 5' to assemble amino acids from C-terminus to N-terminus.",false,"False (Rev Slide 60). mRNA is read 5'→3' to specify amino acids from N-terminus (Met) to C-terminus."]
+], [
+  ["Given the DNA Coding strand 5'-TACGCTGCCCAAGCA-3' (Template 3'-ATGCGACGGGTTCGT-5') from Revision Slide 56, write the transcribed RNA sequence and explain why.", "RNA sequence: 5'-UACGCUGCCCAAGCA-3'. RNA polymerase reads the 3'→5' template strand to synthesize complementary RNA in the 5'→3' direction, matching the coding strand with Uracil (U) replacing Thymine (T).", [["Correct RNA sequence (5'-UACGCUGCCCAAGCA-3')",["uacgcugcccaagca"]],["Complementary to template / matches coding with U for T",["template","coding","uracil","u","t"]]]],
+  ["List the four steps of Transcription and explain the roles of the Promoter, Transcription Bubble, and Terminator.", "Steps: (1) Initiation, (2) Elongation, (3) Termination, (4) Post-transcriptional modification. The DNA unwinds locally into a transcription bubble; RNA polymerase binds the promoter to initiate transcription and falls off when it reaches termination signals (terminator).", [["4 steps: initiation, elongation, termination, post-transcriptional mod",["initiation","elongation","termination","modification"]],["Transcription bubble = unwound DNA",["bubble","unwind"]],["Promoter (start) & Terminator (stop/fall off)",["promoter","terminator"]]]],
+  ["Distinguish the roles of mRNA, rRNA, tRNA, siRNA, and miRNA.", "mRNA carries the genetic code from DNA to the ribosome. rRNA (made by the nucleolus) assembles amino acids brought by tRNA in mRNA order. tRNA transports specific amino acids to the ribosome. siRNA and miRNA are small single-/double-stranded RNAs that regulate which genes get expressed.", [["mRNA (code to ribosome), rRNA (assembles/nucleolus), tRNA (transports amino acids)",["mrna","rrna","nucleolus","trna","amino acid"]],["siRNA & miRNA (regulate gene expression)",["sirna","mirna","regulat","expression"]]]]
+], [
+  ["Explain the Central Dogma of Molecular Biology in detail, covering DNA/RNA chemical differences (sugar, bases, phosphodiester & H-bonds), Transcription (strands, promoter, UTRs, alternative splicing), and Translation (genetic code, start/stop codons, directionality, and RNA types).", "The Central Dogma describes genetic flow: Replication (DNA→DNA), Transcription (DNA→RNA, sometimes reversible), and Translation (RNA→protein, irreversible). Nucleotides have a 5C pentose sugar (2-deoxyribose lacking 2'-OH in DNA vs ribose with 2'-OH in RNA), C-5' phosphate, and C-1' base (purines A, G; pyrimidines C, T in DNA, U in RNA), linked by 3'→5' phosphodiester bonds and paired via H-bonds (A=T 2, G≡C 3). In transcription, DNA forms a transcription bubble; RNA polymerase binds the promoter, reads the template strand to make RNA matching the coding strand (U for T), and stops at a terminator. Post-transcriptional modification adds 5' cap, 3' poly-A tail, retains 5' UTR (ribosome binding) and 3' UTR (termination), and uses alternative splicing so one gene yields multiple proteins. In translation, ribosomes (rRNA) decode mRNA 5'→3' in 3-nt codons (61 amino acid codons, AUG start/Met, 3 stop codons UAA/UAG/UGA) with tRNA bringing amino acids from N- to C-terminus, while siRNA/miRNA regulate gene expression.", [["Central Dogma (replication, transcription, translation)",["replication","transcription","translation"]],["DNA vs RNA chemistry (2-deoxyribose/ribose, T/U, phosphodiester, H-bonds)",["deoxyribose","ribose","phosphodiester","hydrogen","uracil"]],["Transcription (bubble, promoter, template vs coding, terminator)",["bubble","promoter","template","coding","terminator"]],["UTRs (5' ribosome binding, 3' termination) & alternative splicing",["utr","splicing","cap","poly"]],["Translation (61 codons, AUG, 3 stop, 5'→3', N→C, mRNA/rRNA/tRNA/miRNA)",["61","aug","stop","mrna","rrna","trna"]]]]
+]);
+
+// --- REVISION LECTURE 4 (Slides 62–77) ---
+addRevisionBatch("rev-4", [
+  ["What is the primary function of Chromatin (complex of DNA and protein)?",["Synthesizing mRNA","Packaging very long DNA molecules into a compact, denser shape to prevent tangling","Translating polypeptides","Degrading lysosomes"],1,"Rev Slide 62: Chromatin packages long DNA compactly and prevents tangling."],
+  ["Why do histones form ionic bonds with DNA?",["Histones are rich in negatively charged phosphates","Histones are positively charged at physiological pH (high lysine & arginine) and bind negatively charged DNA phosphates","DNA is positively charged","Histones are lipids"],1,"Rev Slide 63: High lysine and arginine give histones a positive charge that binds negative DNA phosphate groups."],
+  ["In epigenetic regulation, what is the effect of DNA methylation vs. demethylation on a gene promoter?",["Methylation turns ON; demethylation turns OFF","Methylation turns OFF (silences) transcription; demethylation activates the gene","Both permanently delete the gene","Neither affects transcription"],1,"Rev Slide 64: DNA methylation silences gene promoters; demethylation activates transcription."],
+  ["How do 21–25 nucleotide RNA interference (RNAi) fragments reduce gene expression?",["By mutating DNA bases","By binding the complementary portion of target mRNA and tagging it for degradation","By stopping mitosis","By adding methyl groups to histones"],1,"Rev Slide 65: RNAi (21–25 nt miRNA/siRNA) binds complementary target mRNA and tags it for degradation."],
+  ["Which two meiotic events are responsible for generating genetic diversity in gametes?",["Mitosis and cytokinesis","Crossing over (recombination) and Independent assortment","DNA methylation and splicing","Transcription and translation"],1,"Rev Slide 73: Crossing over in Meiosis I and independent assortment of chromosomes create genetic diversity."],
+  ["In Revision Slide 76, a DNA change from CAA to CAT still encodes Valine (VAL) because the genetic code is degenerate. This is a:",["Silent mutation","Missense mutation","Nonsense mutation","Frameshift mutation"],0,"Rev Slide 76: Silent mutations produce no change in amino acid or protein activity due to code degeneracy."],
+  ["In Revision Slide 77, changing ATG-GAA (Met-Glu) to ATG-TAA (Met-STOP) is an example of a:",["Silent mutation","Missense mutation","Nonsense mutation","Epigenetic modification"],2,"Rev Slide 77: Introducing a premature STOP codon (TAA) is a nonsense mutation, producing a non-functional protein."]
+], [
+  ["A nucleosome core particle released by nuclease digestion of linker DNA contains 146 nucleotide pairs of DNA wrapped around an octameric core of H2A, H2B, H3, and H4.",true,"True (Rev Slide 63)."],
+  ["Epigenetic phenomena involve changes in gene expression and chromatin configuration that depend on altering the DNA base sequence.",false,"False (Rev Slide 66). Epigenetic phenomena are INDEPENDENT of the DNA sequence."],
+  ["During Meiosis I, homologous pairs of replicated chromosomes separate; during Meiosis II, sister chromatids separate.",true,"True (Rev Slide 72)."],
+  ["A mutation exists only when a DNA mistake is NOT repaired AND the cell does NOT undergo apoptosis.",true,"True (Rev Slide 74)."]
+], [
+  ["Explain the three epigenetic mechanisms shown in Revision Lecture 4 (Slides 64–67).", "1. DNA methylation: adding methyl groups (e.g., to cytosine in CpG) silences/turns off gene transcription; demethylation activates it. 2. Histone modifications: methylation, acetylation, and phosphorylation of histone tails alter chromatin configuration and gene expression. 3. RNA interference (RNAi): 21–25 nt miRNA/siRNA bind complementary target mRNA and tag it for degradation, blocking protein synthesis.", [["DNA methylation (silences) vs demethylation (activates)",["methylation","silenc","off","demethyl"]],["Histone modifications (methylation, acetylation, phosphorylation)",["histone","acetylation","phosphorylation"]],["RNAi (21-25 nt miRNA/siRNA degrades complementary mRNA)",["rnai","mirna","sirna","degrad"]]]],
+  ["Define Homologous Chromosomes, Diploid (2n), Haploid (n), Genotype, and Phenotype.", "Homologous chromosomes are chromosome pairs carrying alleles (e.g., brown/blue eye color) at the same gene locus. Diploid (2n): two homologous chromosomes per type (46 in human somatic cells). Haploid (n): one chromosome per type (23 in gametes). Genotype: genetic information written in DNA. Phenotype: observable outlook of an organism.", [["Homologous chromosomes / alleles / locus",["homologous","allele","locus"]],["Diploid (2n) vs Haploid (n)",["diploid","haploid","two","one"]],["Genotype (DNA) vs Phenotype (outlook)",["genotype","phenotype","outlook","dna"]]]],
+  ["Compare Silent, Missense, and Nonsense point mutations with examples from Revision Slides 75–77.", "Point mutations (single-base substitutions) are the most common mutations: (1) Silent mutation: new codon still codes for the same amino acid due to genetic code degeneracy (e.g., CAA→CAT both Val), causing no change in protein activity. (2) Missense mutation: changes the encoded amino acid (e.g., TGG Trp → TGT Cys). (3) Nonsense mutation: produces a premature STOP codon (e.g., GAA Glu → TAA STOP), yielding a non-functional protein.", [["Silent: degenerate code, same AA, no activity change",["silent","degenerate","same","val"]],["Missense: changes amino acid",["missense","amino acid","change"]],["Nonsense: STOP codon, non-functional protein",["nonsense","stop","non-functional","nonfunctional"]]]]
+], [
+  ["Describe Chromatin & Nucleosome packaging, the Cell Cycle (Interphase & Mitosis), Meiosis (divisions & genetic diversity), and how DNA mistakes lead to Point Mutations.", "Chromatin (DNA + protein) packages DNA compactly: positively charged histones (rich in lysine/arginine) form an octameric core (H2A, H2B, H3, H4) bound ionically to negative DNA phosphates (146 bp core particle; ~200 bp with linker DNA). The Cell Cycle has Interphase (G0 resting, G1 growth/prep for DNA synthesis, S DNA replication, G2 growth/prep for mitosis) and Mitosis (prophase, metaphase, anaphase, telophase). Meiosis converts diploid germ cells (primary oocytes/spermatocytes) via 1 replication + 2 divisions (Meiosis I separates homologous pairs; Meiosis II separates sister chromatids) into 4 haploid (23) gametes, generating diversity via crossing over (cohesin/recombination) and independent assortment. If a DNA error is not corrected by proofreading enzymes and the cell does not undergo apoptosis, a mutation arises — most commonly point mutations (silent, missense, or nonsense).", [["Chromatin & nucleosome (lysine/arginine histones, H2A-H4 octamer, 146 bp)",["chromatin","histone","octamer","146","lysine","arginine"]],["Cell cycle: Interphase (G0, G1, S, G2) & Mitosis (P/M/A/T)",["interphase","g0","g1","s","g2","mitosis"]],["Meiosis: 2 divisions → 4 haploid (23) cells; Meiosis I vs II",["meiosis","haploid","23","four","homologous","chromatid"]],["Genetic diversity: crossing over & independent assortment",["crossing over","independent assortment"]],["Mutations: unrepaired + no apoptosis → silent/missense/nonsense",["proof","apoptosis","silent","missense","nonsense"]]]]
+]);
+
+// --- REVISION LECTURES 5 & 6 (Slides 78–103) ---
+addRevisionBatch("rev-5", [
+  ["According to Revision Slides 79–80, what percentage of cancers are Sporadic, Familial, and Hereditary respectively?",["5–10% Sporadic; 10–20% Familial; 70–85% Hereditary","70–85% Sporadic; 10–20% Familial; 5–10% Hereditary","50% Sporadic; 25% Familial; 25% Hereditary","85% Hereditary; 15% Sporadic"],1,"Rev Slide 80: 70–85% Sporadic (somatic/chance), 10–20% Familial, 5–10% Hereditary (germline)."],
+  ["Which are the FOUR principal classes of normal regulatory genes targeted by mutations in cancer?",["Histones, ribosomes, lysosomes, gap junctions","Proto-oncogenes, Tumor suppressor genes, Apoptosis genes, and DNA repair genes","Only Ras and Myc","Only telomerase and cyclins"],1,"Rev Slide 82: Growth-promoting (proto-oncogenes), growth-inhibiting (TSGs), apoptosis genes, and DNA repair genes."],
+  ["Hyperactive mutated Ras proteins (first human oncogene discovered in bladder cancer) are found in approximately what fraction of all human tumors?",["1/100","1/4 (25%)","3/4 (75%)","9/10 (90%)"],1,"Rev Slide 88: Hyperactive Ras drives proliferation without growth factors in ~1/4 of all human tumors."],
+  ["Mutations in the Rb ('Master Brake') tumor suppressor gene locus are found in up to 70% of individuals with:",["Colorectal cancer","Osteosarcoma (as well as retinoblastoma, breast, bladder, pancreatic, SCLC)","Melanoma","Leukemia"],1,"Rev Slide 90: Rb locus mutations occur in up to 70% of osteosarcomas and in retinoblastoma."],
+  ["The p53 tumor suppressor gene is mutated in ________ of colorectal cancers and ________ of all human tumor types.",["10%; 5%","75%; 50% (most common genetic cause of human cancer)","50%; 75%","100%; 90%"],1,"Rev Slide 91: p53 mutations occur in 75% of colorectal cancers and 50% of all tumor types."],
+  ["Why is knowing that cancer cells spend little time in G stages and are frequently in S and M stages clinically important?",["It prevents metastasis","It is vital when selecting treatment (chemotherapy) for different types of cancer","It restores gap junctions","It stops telomerase"],1,"Rev Slide 101: High S- and M-phase occupancy guides cancer treatment selection."],
+  ["Lung cancers undergoing Anaplasia frequently become ectopic sites producing which hormones?",["Insulin and glucagon","ADH or parathormone (PTH)","Estrogen and testosterone","Oxytocin"],1,"Rev Slide 102: Anaplastic lung cancers frequently secrete ectopic ADH or parathormone."]
+], [
+  ["Germline mutations are present in egg or sperm, affect all cells in offspring, are heritable, and cause cancer family syndromes.",true,"True (Rev Slide 79)."],
+  ["Overstimulated oncogenes produce excess cyclins that interfere with tumor suppressor genes, disrupting the balance between growth initiation and suppression.",true,"True (Rev Slide 94)."],
+  ["Highly differentiated cells like neurons divide frequently and are therefore the most likely cells to become cancerous.",false,"False (Rev Slide 97). Neurons do not divide after development and are unlikely to become cancerous; proliferative skin/mucosal cells are more likely."],
+  ["Putting the brakes on cell division in response to telomere shortening requires functioning Rb and p53 proteins.",true,"True (Rev Slide 99)."]
+], [
+  ["List the five normal controls of Cellular Reproduction from Revision Slides 85–94 and explain the roles of Ras and Myc.", "5 controls: (1) Hormones, growth factors & chemicals; (2) Physical cues (local chemicals & gap junctions); (3) Cytoplasmic second-messenger system (normal Ras relays signals from bound growth factor receptors to nucleus; mutated Ras is always active in ~1/4 of tumors); (4) Tumor suppressor genes (Rb, p53 brakes); (5) Proto-oncogenes (Myc encodes transcription factors active only with growth factors in healthy cells, but constantly on in cancer).", [["5 controls (hormones/GF, gap junctions, 2nd messengers, TSGs, proto-oncogenes)",["hormone","gap junction","second messenger","suppressor","proto-oncogene"]],["Ras: 2nd messenger (mutated in bladder / 1/4 tumors)",["ras","bladder","1/4","25%"]],["Myc: transcription factors (constantly on in cancer)",["myc","transcription factor","growth factor"]]]],
+  ["Compare the Rb gene and the p53 gene as Tumor Suppressor Genes using the exact facts from Revision Slides 90–91.", "Rb gene codes for the Master Brake of the cell cycle; without it, cells divide non-stop (mutated in retinoblastoma, 70% of osteosarcomas, bone, bladder, pancreatic, SCLC, breast). p53 gene codes for a powerful brake that causes damaged cells to pause or undergo apoptosis so errors aren't passed on (mutated in 75% of colorectal cancers and 50% of all tumor types — the most common genetic cause of human cancer).", [["Rb: master brake, retinoblastoma & 70% osteosarcoma",["rb","master brake","retinoblastoma","osteosarcoma","70"]],["p53: pause or apoptosis, prevents passing genetic errors",["p53","pause","apoptosis"]],["p53: 75% colorectal & 50% all cancers",["75","50","colorectal"]]]],
+  ["Explain the four Pathophysiological Concepts of Cancer listed in Revision Slides 100–103.", "1. Uncontrolled Cellular Reproduction & Autonomy: cells divide independently of normal growth controls, spending little time in G stages and mostly in S & M stages. 2. Anaplasia: structural change with loss of differentiation and original function (may produce ectopic hormones like ADH/PTH in lung cancer). 3. Loss of the Cell Clock: cancer cells secrete Telomerase to replace shortened telomeres → immortality & time to accumulate more mutations (immune evasion, stronger growth factors). 4. Nuclear & Cytoplasmic derangement.", [["Autonomy (independent of growth signals; S & M stages)",["autonomy","independent","s stage","m stage"]],["Anaplasia (loss of differentiation, ectopic ADH/PTH)",["anaplasia","differentiation","ectopic","adh","parathormone"]],["Loss of Cell Clock (Telomerase → immortality & more mutations) + Nuclear/cytoplasmic derangement",["telomerase","telomere","immortal","nuclear","cytoplasmic"]]]]
+], [
+  ["Contrast the four Physiological Concepts of normal cell behavior (Cellular Reproduction, Differentiation, Recognition/Adhesion, and The Cell Clock) with the Pathophysiological transformation into Cancer (including Germline vs. Somatic mutations and the 4 target gene classes).", "Cancer arises from accumulated mutations (germline = heritable 5–10%; somatic = nonheritable sporadic 70–85%; familial 10–20%) targeting 4 gene classes: proto-oncogenes (ras, myc; ~70 normal genes overstimulated by carcinogens producing excess cyclins), TSGs (Rb master brake, p53 pause/apoptosis), apoptosis genes, and DNA repair genes. Normal cells: (1) reproduce tightly under hormones, gap junctions, second messengers, TSGs, and proto-oncogenes; (2) differentiate (highly specialized neurons stop dividing, whereas skin/mucosal cells proliferate); (3) recognize and adhere to like cells via Cell Adhesion Molecules; (4) obey the Telomere Cell Clock (telomeres shorten until Rb/p53 halt division). Cancer cells break all four: achieve Autonomy (frequent S/M stages, independent of controls), undergo Anaplasia (loss of differentiation, ectopic ADH/PTH in lung cancer), destroy the Cell Clock via Telomerase (immortality + immune-evasion mutations), and show Nuclear & Cytoplasmic derangement.", [["Germline vs Somatic & 4 target gene classes",["germline","somatic","proto-oncogene","suppressor","apoptosis","dna repair"]],["Normal reproduction (Ras, Myc, Rb, p53, gap junctions)",["ras","myc","rb","p53","gap junction"]],["Differentiation (neurons vs skin/mucosa) & Cell Adhesion Molecules",["differentiation","neuron","adhesion"]],["Cell Clock (telomeres + Rb/p53) vs Telomerase immortality",["telomere","telomerase","immortal"]],["Autonomy (S/M stages), Anaplasia (ectopic hormones), Nuclear/cytoplasmic derangement",["autonomy","anaplasia","ectopic","nuclear"]]]]
+]);
+
+// ============================================================================
+// 2. STATE & PERSISTENCE
+// ============================================================================
+const STORAGE_KEY = "ibs1_pclc101_records_v1";
+let records = { lectures: {}, mockHistory: [], totalSolved: 0, bestPct: null };
+try {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (raw) records = { ...records, ...JSON.parse(raw) };
+  if (!Array.isArray(records.mockHistory)) records.mockHistory = [];
+} catch (e) {}
+
+const LECTURES = REVISION_LECTURES.map((r, idx) => ({
+  id: idx + 1,
+  code: r.code.replace("Revision ", ""),
+  title: r.title,
+  prof: r.prof
+}));
+const QUESTIONS = REVISION_QUESTIONS.map((q, idx) => ({
+  ...q,
+  id: `IBS-Q${idx + 1}`,
+  lec: (REVISION_LECTURES.findIndex(r => r.id === q.lec) + 1) || 1
+}));
+
+const ALL_LEC_IDS = LECTURES.map(l => l.id);
+const MOCK_EXAMS = [
+  { id: "mock-1", num: 1, badge: "Mock Exam 1 • All Lectures", title: "Full-Module Mock Exam 1", sub: "All loaded IBS 1 lecture units • Unique Set 1", lecs: ALL_LEC_IDS, count: 66, mins: 75 },
+  { id: "mock-2", num: 2, badge: "Mock Exam 2 • All Lectures", title: "Full-Module Mock Exam 2", sub: "All loaded IBS 1 lecture units • Unique Set 2", lecs: ALL_LEC_IDS, count: 66, mins: 75 },
+  { id: "mock-3", num: 3, badge: "Mock Exam 3 • All Lectures", title: "Full-Module Mock Exam 3", sub: "All loaded IBS 1 lecture units • Unique Set 3", lecs: ALL_LEC_IDS, count: 66, mins: 75 },
+  { id: "mock-4", num: 4, badge: "Mock Exam 4 • All Lectures", title: "Full-Module Mock Exam 4", sub: "All loaded IBS 1 lecture units • Unique Set 4", lecs: ALL_LEC_IDS, count: 66, mins: 75 },
+  { id: "mock-5", num: 5, badge: "Mock Exam 5 • All Lectures", title: "Full-Module Mock Exam 5", sub: "All loaded IBS 1 lecture units • Unique Set 5", lecs: ALL_LEC_IDS, count: 66, mins: 75 },
+  { id: "mock-6", num: 6, badge: "Mock Exam 6 • All Lectures", title: "Full-Module Mock Exam 6", sub: "All loaded IBS 1 lecture units • Unique Set 6", lecs: ALL_LEC_IDS, count: 66, mins: 75 },
+  { id: "mock-7", num: 7, badge: "Mock Exam 7 • Custom Random", title: "Dynamic Random Mock Generator", sub: "Generate shuffled 20, 30, or 45-question exams", lecs: ALL_LEC_IDS, count: 30, mins: 45 }
+];
+
+let currentExam = null;
+let activeIBSSection = "ibs-hub";
+let timerInterval = null;
+let activeConfigLecId = null;
+let mockSelectedLen = 20;
+let reviewFilter = "all";
+let resChartScope = "all";
+let toastTimeout = null;
+
+function shuffle(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function renderHomeScreen() {
+  const grid = document.getElementById("home-folder-grid");
+  if (!grid) return;
+  const revDone = REVISION_LECTURES.filter(r => records.lectures[r.id]).length;
+  const mockRuns = (records.mockHistory || []).length;
+  const folderSvg = `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>`;
+  grid.innerHTML = `
+    <div class="folder-card active-mod" onclick="openIBS1()">
+      <div>
+        <div class="folder-top">
+          <div class="folder-icon ibs">${folderSvg}</div>
+          <span class="folder-badge active">Active • PCLc101</span>
+        </div>
+        <div class="folder-title">IBS 1</div>
+        <div class="folder-sub">Integrated Body System 1 — Mocks, IBS Revision (Lectures 1–6), and IBS 1–12 lecture folders.</div>
+      </div>
+      <div class="folder-stats">
+        <div><div class="f-stat-val">3</div><div class="f-stat-lbl">Folders</div></div>
+        <div><div class="f-stat-val">${revDone}/${REVISION_LECTURES.length}</div><div class="f-stat-lbl">Rev Done</div></div>
+        <div><div class="f-stat-val">${mockRuns}</div><div class="f-stat-lbl">Mocks</div></div>
+      </div>
+      <div class="folder-footer"><span>Open IBS 1</span><span>→</span></div>
+    </div>
+
+    <div class="folder-card" onclick="openEmptyFolder('Organic Chemistry', 'This folder is ready for your upcoming Organic Chemistry lectures, quizzes, and mock exams.')">
+      <div>
+        <div class="folder-top">
+          <div class="folder-icon org">${folderSvg}</div>
+          <span class="folder-badge empty">0 Lectures</span>
+        </div>
+        <div class="folder-title">Organic</div>
+        <div class="folder-sub">Organic Chemistry — Empty folder reserved for upcoming lectures and quizzes.</div>
+      </div>
+      <div class="folder-footer"><span>Open Folder</span><span>→</span></div>
+    </div>
+
+    <div class="folder-card" onclick="openEmptyFolder('Analytical Chemistry', 'This folder is ready for your upcoming Analytical Chemistry lectures, quizzes, and mock exams.')">
+      <div>
+        <div class="folder-top">
+          <div class="folder-icon ana">${folderSvg}</div>
+          <span class="folder-badge empty">0 Lectures</span>
+        </div>
+        <div class="folder-title">Analytical</div>
+        <div class="folder-sub">Analytical Chemistry — Empty folder reserved for upcoming lectures and quizzes.</div>
+      </div>
+      <div class="folder-footer"><span>Open Folder</span><span>→</span></div>
+    </div>
+  `;
+}
+
+function openEmptyFolder(title, desc) {
+  document.getElementById("empty-folder-title").textContent = title;
+  document.getElementById("empty-folder-desc").textContent = desc;
+  switchView("empty-folder");
+}
+
+function scrollToMocks() {
+  openIBSFolder("ibs-mocks");
+}
+
+function stopTimer() {
+  if (timerInterval) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
+}
+
+function startTimer(show) {
+  stopTimer();
+  const pill = document.getElementById("exam-timer-pill");
+  const txt = document.getElementById("exam-timer-text");
+  if (!show || !pill || !txt) {
+    if (pill) pill.classList.add("hidden");
+    return;
+  }
+  pill.classList.remove("hidden");
+  currentExam.elapsed = 0;
+  txt.textContent = "00:00";
+  timerInterval = setInterval(() => {
+    if (!currentExam || currentExam.graded) return stopTimer();
+    currentExam.elapsed++;
+    txt.textContent = formatTime(currentExam.elapsed);
+  }, 1000);
+}
+
+function renderMockHub() {
+  const grid = document.getElementById("mock-grid");
+  if (!grid) return;
+  grid.innerHTML = MOCK_EXAMS.map(m => `
+    <div class="mock-card ${m.num === 7 ? "featured" : ""}">
+      <div>
+        <span class="mock-badge">${m.badge}</span>
+        <div class="lec-title">${m.title}</div>
+        <div class="lec-prof">${m.sub}</div>
+      </div>
+      <div class="lec-footer">
+        <span class="lec-meta">${m.num === 7 ? "20 / 30 / 45 Qs" : `${Math.min(m.count, QUESTIONS.length)} Qs`} • ~${m.mins} min</span>
+        <button class="btn btn-teal btn-sm" onclick="${m.num === 7 ? "openModal('modal-mock')" : `startPresetMock('${m.id}')`}">${m.num === 7 ? "Configure →" : "Start Mock →"}</button>
+      </div>
+    </div>
+  `).join("");
+  const clearBtn = document.getElementById("btn-clear-mock-history");
+  if (clearBtn) clearBtn.classList.toggle("hidden", (records.mockHistory || []).length === 0);
+}
+
+function confirmClearMockHistory() {
+  showConfirm("Clear Mock History?", "All saved mock exam score history will be removed.", () => {
+    records.mockHistory = [];
+    saveRecords();
+    renderMockHub();
+    showToast("Mock history cleared.");
+  });
+}
+
+function confirmResetProgress() {
+  showConfirm("Reset Saved Grades?", "All saved lecture and revision grades will be cleared.", () => {
+    records.lectures = {};
+    records.totalSolved = 0;
+    records.bestPct = null;
+    saveRecords();
+    renderDashboard();
+    renderRevisionFolder();
+    showToast("Saved grades reset.");
+  });
+}
+
+function startPresetMock(mockId) {
+  const mock = MOCK_EXAMS.find(m => m.id === mockId);
+  if (!mock) return;
+  const qs = shuffle(QUESTIONS).slice(0, Math.min(mock.count, QUESTIONS.length));
+  beginExam(mock.title, mock.sub, qs, true, mock.id);
+}
+
+function selectMockLen(len, el) {
+  mockSelectedLen = len;
+  document.querySelectorAll("#mock-len-row .radio-tile").forEach(t => t.classList.remove("active"));
+  if (el) el.classList.add("active");
+}
+
+function startRandomMock() {
+  closeModal("modal-mock");
+  const showTimer = document.getElementById("mock-timer").checked;
+  const qs = shuffle(QUESTIONS).slice(0, Math.min(mockSelectedLen, QUESTIONS.length));
+  beginExam(`Random Mock Exam (${qs.length} Qs)`, "Shuffled across all loaded lectures", qs, showTimer, "mock-7");
+}
+
+function openLectureConfig(lecId) {
+  activeConfigLecId = lecId;
+  const isRev = typeof lecId === "string" && lecId.startsWith("rev-");
+  const lecObj = isRev ? REVISION_LECTURES.find(r => r.id === lecId) : LECTURES.find(l => l.id === lecId);
+  const pool = isRev ? REVISION_QUESTIONS.filter(q => q.lec === lecId) : QUESTIONS.filter(q => q.lec === lecId);
+  if (!lecObj) return;
+  document.getElementById("cfg-lec-num").textContent = lecObj.code;
+  document.getElementById("cfg-lec-title").textContent = lecObj.title;
+  document.getElementById("cfg-lec-prof").textContent = lecObj.prof;
+  document.getElementById("cfg-lbl-mcq").textContent = `MCQ (${pool.filter(q => q.type === "mcq").length} × 1 pt)`;
+  document.getElementById("cfg-lbl-match").textContent = `Matching (${pool.filter(q => q.type === "match").length} × 1 pt)`;
+  document.getElementById("cfg-lbl-short").textContent = `Short Answer (${pool.filter(q => q.type === "short").length} × 3 pts)`;
+  document.getElementById("cfg-lbl-long").textContent = `Long Answer (${pool.filter(q => q.type === "long").length} × 5 pts)`;
+  openModal("modal-lecture-config");
+}
+
+function startConfiguredLecture() {
+  const isRev = typeof activeConfigLecId === "string" && activeConfigLecId.startsWith("rev-");
+  const lecObj = isRev ? REVISION_LECTURES.find(r => r.id === activeConfigLecId) : LECTURES.find(l => l.id === activeConfigLecId);
+  const pool = isRev ? REVISION_QUESTIONS.filter(q => q.lec === activeConfigLecId) : QUESTIONS.filter(q => q.lec === activeConfigLecId);
+  const allow = {
+    mcq: document.getElementById("cfg-mcq").checked,
+    match: document.getElementById("cfg-match").checked,
+    short: document.getElementById("cfg-short").checked,
+    long: document.getElementById("cfg-long").checked
+  };
+  const qs = pool.filter(q => allow[q.type]);
+  if (!qs.length) return showToast("Select at least one question type.");
+  closeModal("modal-lecture-config");
+  beginExam(`${lecObj.code}: ${lecObj.title}`, lecObj.prof, qs, document.getElementById("cfg-timer").checked, activeConfigLecId);
+}
+
+function startAllRevisionExam() {
+  beginExam("Full Revision IBS-I (Lectures 1–6)", `${REVISION_QUESTIONS.length} high-yield questions`, shuffle(REVISION_QUESTIONS), true, "rev-all");
+}
+
+function beginExam(title, sub, questions, showTimer, examKey) {
+  currentExam = {
+    title, sub, questions, examKey,
+    idx: 0, answers: {}, flags: {},
+    graded: false, results: [], elapsed: 0, showTimer
+  };
+  document.getElementById("exam-header-title").textContent = title;
+  document.getElementById("exam-header-sub").textContent = sub;
+  startTimer(showTimer);
+  renderCurrentQuestion();
+  renderPalette();
+  switchView("exam");
+}
+
+function confirmExitExam() {
+  showConfirm("Exit Exam?", "Your current progress will be lost.", () => {
+    stopTimer();
+    currentExam = null;
+    openIBS1();
+  });
+}
+
+function retakeCurrentExam() {
+  if (!currentExam) return openIBS1();
+  beginExam(currentExam.title, currentExam.sub, currentExam.questions, currentExam.showTimer, currentExam.examKey);
+}
+
+function navQuestion(delta) {
+  if (!currentExam) return;
+  const next = currentExam.idx + delta;
+  if (next < 0 || next >= currentExam.questions.length) return;
+  currentExam.idx = next;
+  renderCurrentQuestion();
+  renderPalette();
+}
+
+function jumpToQuestion(idx) {
+  if (!currentExam) return;
+  currentExam.idx = idx;
+  renderCurrentQuestion();
+  renderPalette();
+}
+
+function toggleFlag() {
+  if (!currentExam) return;
+  const q = currentExam.questions[currentExam.idx];
+  currentExam.flags[q.id] = !currentExam.flags[q.id];
+  renderCurrentQuestion();
+  renderPalette();
+}
+
+function setAnswer(qId, val) {
+  currentExam.answers[qId] = val;
+  renderCurrentQuestion();
+  renderPalette();
+}
+
+function requestSubmitExam() {
+  if (!currentExam) return;
+  const unanswered = currentExam.questions.filter(q => !isAnswered(q.id)).length;
+  const msg = unanswered > 0
+    ? `You have ${unanswered} unanswered question(s). Submit and grade now?`
+    : "Submit your exam and reveal the full graded answer key?";
+  showConfirm("Submit & Grade Exam", msg, gradeExam);
+}
+
+function setReviewFilter(f, btn) {
+  reviewFilter = f;
+  document.querySelectorAll("#review-filters .filter-tab").forEach(t => t.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  renderReviewList();
+}
+
+function handleExamKeydown(e) {
+  if (e.key !== "Enter" || e.shiftKey) return;
+  if (!currentExam || currentExam.graded) return;
+  if (document.getElementById("view-exam").classList.contains("hidden")) return;
+  const anyModalOpen = Array.from(document.querySelectorAll(".modal-backdrop")).some(m => !m.classList.contains("hidden"));
+  if (anyModalOpen) return;
+  e.preventDefault();
+  if (currentExam.idx < currentExam.questions.length - 1) navQuestion(1);
+  else requestSubmitExam();
+}
+
+function renderPalette() {
+  const grid = document.getElementById("palette-grid");
+  const countEl = document.getElementById("palette-answered-count");
+  if (!grid || !currentExam) return;
+  let answered = 0;
+  grid.innerHTML = currentExam.questions.map((q, i) => {
+    const done = isAnswered(q.id);
+    if (done) answered++;
+    const cls = ["pal-btn", done ? "answered" : "", i === currentExam.idx ? "current" : "", currentExam.flags[q.id] ? "flagged" : ""].filter(Boolean).join(" ");
+    return `<button class="${cls}" onclick="jumpToQuestion(${i})">${i + 1}</button>`;
+  }).join("");
+  if (countEl) countEl.textContent = `${answered} / ${currentExam.questions.length}`;
+}
+
+function saveRecords() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+  } catch (e) {}
+}
+
+// ============================================================================
+// 3. UTILITIES, MODALS & VIEW NAVIGATION
+// ============================================================================
+function getLetterGrade(pct) {
+  if (pct >= 90) return "A+";
+  if (pct >= 85) return "A";
+  if (pct >= 80) return "A-";
+  if (pct >= 75) return "B+";
+  if (pct >= 70) return "B";
+  if (pct >= 65) return "C+";
+  if (pct >= 60) return "C";
+  if (pct >= 50) return "D";
+  return "F";
+}
+
+function formatTime(totalSeconds) {
+  const m = String(Math.floor(totalSeconds / 60)).padStart(2, "0");
+  const s = String(totalSeconds % 60).padStart(2, "0");
+  return `${m}:${s}`;
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add("show");
+  if (toastTimeout) clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => el.classList.remove("show"), 3000);
+}
+
+function openModal(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.remove("hidden");
+}
+
+function closeModal(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.add("hidden");
+}
+
+function showConfirm(title, msg, onOk) {
+  document.getElementById("confirm-title").textContent = title;
+  document.getElementById("confirm-msg").textContent = msg;
+  const okBtn = document.getElementById("confirm-ok-btn");
+  okBtn.onclick = () => {
+    closeModal("modal-confirm");
+    if (typeof onOk === "function") onOk();
+  };
+  openModal("modal-confirm");
+}
+
+function switchView(viewName) {
+  const views = ["home", "empty-folder", "ibs-hub", "ibs-mocks", "ibs-revision", "ibs-lectures", "exam", "results"];
+  views.forEach(v => {
+    const el = document.getElementById(`view-${v}`);
+    if (el) el.classList.toggle("hidden", v !== viewName);
+  });
+
+  const backHomeBtn = document.getElementById("btn-back-home");
+  if (backHomeBtn) backHomeBtn.classList.toggle("hidden", viewName === "home");
+
+  const topbarMocksBtn = document.getElementById("btn-topbar-mocks");
+  if (topbarMocksBtn) topbarMocksBtn.classList.toggle("hidden", !["ibs-hub", "ibs-revision", "ibs-lectures", "results"].includes(viewName));
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function goToHomeScreen() {
+  if (currentExam && !currentExam.graded && !document.getElementById("view-exam").classList.contains("hidden")) {
+    showConfirm("Return to Home Screen?", "Your current unsaved exam answers will be lost.", () => {
+      stopTimer();
+      currentExam = null;
+      renderHomeScreen();
+      switchView("home");
+    });
+    return;
+  }
+  stopTimer();
+  renderHomeScreen();
+  switchView("home");
+}
+
+function openIBS1() {
+  activeIBSSection = "ibs-hub";
+  renderIBSHub();
+  switchView("ibs-hub");
+}
+
+function openIBSFolder(section) {
+  activeIBSSection = section;
+  if (section === "ibs-mocks") {
+    renderMockHub();
+  } else if (section === "ibs-revision") {
+    renderRevisionFolder();
+  } else if (section === "ibs-lectures") {
+    renderDashboard();
+  } else {
+    renderIBSHub();
+  }
+  switchView(section);
+}
+
+function renderIBSHub() {
+  const lecDone = LECTURES.filter(l => records.lectures[l.id]).length;
+  const revDone = REVISION_LECTURES.filter(r => records.lectures[r.id]).length;
+  const mockHist = records.mockHistory || [];
+  const bestMock = mockHist.length ? `${Math.max(...mockHist.map(h => h.pct))}%` : "—";
+  const folderSvg = `
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+    </svg>
+  `;
+
+  document.getElementById("ibs-folder-grid").innerHTML = `
+    <div class="folder-card active-mod" onclick="openIBSFolder('ibs-mocks')">
+      <div>
+        <div class="folder-top">
+          <div class="folder-icon org">${folderSvg}</div>
+          <span class="folder-badge active">7 Full-Module Mocks</span>
+        </div>
+        <div class="folder-title">Mocks</div>
+        <div class="folder-sub">Mock Exams 1–7 — Each mock covers ALL 11 lecture units (Lectures 1–12) with 66 unique questions and score progress chart.</div>
+      </div>
+      <div class="folder-stats">
+        <div><div class="f-stat-val">7</div><div class="f-stat-lbl">Mocks</div></div>
+        <div><div class="f-stat-val">${mockHist.length}</div><div class="f-stat-lbl">Runs</div></div>
+        <div><div class="f-stat-val">${bestMock}</div><div class="f-stat-lbl">Best</div></div>
+      </div>
+      <div class="folder-footer"><span>Open Mocks Folder</span><span>→</span></div>
+    </div>
+
+    <div class="folder-card active-mod" onclick="openIBSFolder('ibs-revision')">
+      <div>
+        <div class="folder-top">
+          <div class="folder-icon ana">${folderSvg}</div>
+          <span class="folder-badge active">Lectures 1–6 • ${REVISION_QUESTIONS.length} Qs</span>
+        </div>
+        <div class="folder-title">IBS Revision</div>
+        <div class="folder-sub">High-yield revision questions from Revision IBS-I (Lectures 1–6) by Assoc. Prof. Eman Ramadan — MCQ, T/F, Short & Long.</div>
+      </div>
+      <div class="folder-stats">
+        <div><div class="f-stat-val">${revDone}/${REVISION_LECTURES.length}</div><div class="f-stat-lbl">Done</div></div>
+        <div><div class="f-stat-val">${REVISION_QUESTIONS.length}</div><div class="f-stat-lbl">Questions</div></div>
+        <div><div class="f-stat-val">1–6</div><div class="f-stat-lbl">Lectures</div></div>
+      </div>
+      <div class="folder-footer"><span>Open IBS Revision</span><span>→</span></div>
+    </div>
+
+    <div class="folder-card active-mod" onclick="openIBSFolder('ibs-lectures')">
+      <div>
+        <div class="folder-top">
+          <div class="folder-icon ibs">${folderSvg}</div>
+          <span class="folder-badge active">11 Units • ${QUESTIONS.length} Qs</span>
+        </div>
+        <div class="folder-title">IBS 1–12</div>
+        <div class="folder-sub">Solve every lecture (Lectures 1–12) individually with 50 graded questions per lecture (24 MCQ, 18 T/F, 6 Short, 2 Long).</div>
+      </div>
+      <div class="folder-stats">
+        <div><div class="f-stat-val">${lecDone}/${LECTURES.length}</div><div class="f-stat-lbl">Done</div></div>
+        <div><div class="f-stat-val">${QUESTIONS.length}</div><div class="f-stat-lbl">Questions</div></div>
+        <div><div class="f-stat-val">50</div><div class="f-stat-lbl">Per Lec</div></div>
+      </div>
+      <div class="folder-footer"><span>Open IBS 1–12 Lectures</span><span>→</span></div>
+    </div>
+  `;
+}
+
+function renderRevisionFolder() {
+  const grid = document.getElementById("revision-grid");
+  grid.innerHTML = REVISION_LECTURES.map(rev => {
+    const rec = records.lectures[rev.id];
+    const rqs = REVISION_QUESTIONS.filter(q => q.lec === rev.id);
+    const nMcq = rqs.filter(q => q.type === "mcq").length;
+    const nMatch = rqs.filter(q => q.type === "match").length;
+    const nShort = rqs.filter(q => q.type === "short").length;
+    const nLong = rqs.filter(q => q.type === "long").length;
+    const totalPts = rqs.reduce((s, q) => s + q.pts, 0);
+    let badgeClass = "";
+    let badgeHtml = `<span>Not Taken</span>`;
+    if (rec) {
+      badgeClass = rec.pct >= 80 ? "good" : rec.pct >= 60 ? "mid" : "low";
+      badgeHtml = `${getLetterGrade(rec.pct)}<span>${rec.pct}%</span>`;
+    }
+    return `
+      <div class="lecture-card">
+        <div>
+          <div class="lec-top">
+            <div>
+              <span class="lec-num">${rev.code}</span>
+              <div class="lec-title">${rev.title}</div>
+              <div class="lec-prof">${rev.prof}</div>
+            </div>
+            <div class="grade-badge ${badgeClass}">${badgeHtml}</div>
+          </div>
+          <div class="type-chips" style="margin-top:14px;">
+            <span class="chip mcq">${nMcq} MCQ</span>
+            <span class="chip match">${nMatch} Match</span>
+            <span class="chip short">${nShort} Short</span>
+            <span class="chip long">${nLong} Long</span>
+          </div>
+        </div>
+        <div class="lec-footer">
+          <span class="lec-meta">${rqs.length} Questions • ${totalPts} Pts</span>
+          <button class="btn btn-teal btn-sm" onclick="openLectureConfig('${rev.id}')">Solve Revision →</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderDashboard() {
+  const grid = document.getElementById("lecture-grid");
+  if (!grid || typeof LECTURES === "undefined") return;
+  grid.innerHTML = LECTURES.map(lec => {
+    const rec = records.lectures[lec.id];
+    const lqs = QUESTIONS.filter(q => q.lec === lec.id);
+    const nMcq = lqs.filter(q => q.type === "mcq").length;
+    const nMatch = lqs.filter(q => q.type === "match").length;
+    const nShort = lqs.filter(q => q.type === "short").length;
+    const nLong = lqs.filter(q => q.type === "long").length;
+    const totalPts = lqs.reduce((s, q) => s + q.pts, 0);
+    let badgeClass = "";
+    let badgeHtml = `<span>Not Taken</span>`;
+    if (rec) {
+      badgeClass = rec.pct >= 80 ? "good" : rec.pct >= 60 ? "mid" : "low";
+      badgeHtml = `${getLetterGrade(rec.pct)}<span>${rec.pct}%</span>`;
+    }
+    return `
+      <div class="lecture-card">
+        <div>
+          <div class="lec-top">
+            <div>
+              <span class="lec-num">${lec.code}</span>
+              <div class="lec-title">${lec.title}</div>
+              <div class="lec-prof">${lec.prof}</div>
+            </div>
+            <div class="grade-badge ${badgeClass}">${badgeHtml}</div>
+          </div>
+          <div class="type-chips" style="margin-top:14px;">
+            <span class="chip mcq">${nMcq} MCQ</span>
+            <span class="chip match">${nMatch} Match</span>
+            <span class="chip short">${nShort} Short</span>
+            <span class="chip long">${nLong} Long</span>
+          </div>
+        </div>
+        <div class="lec-footer">
+          <span class="lec-meta">${lqs.length} Questions • ${totalPts} Pts</span>
+          <button class="btn btn-primary btn-sm" onclick="openLectureConfig(${lec.id})">Solve Lecture →</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function buildPresetMockQuestions(mock) {
+  const qs = shuffle(QUESTIONS);
+  return qs.slice(0, Math.min(mock.count, qs.length));
+}
+
+// ============================================================================
+// 5B. CONVERT ALL TRUE/FALSE QUESTIONS TO MATCHING QUESTIONS
+// ============================================================================
+function convertTFToMatching(pool) {
+  const list = pool || [];
+  const tfItems = list.filter(q => q.type === "tf");
+  if (!tfItems.length) return;
+
+  // Group T/F items by lecture so every matching question uses same-lecture statements
+  const byLec = {};
+  tfItems.forEach(q => {
+    if (!byLec[q.lec]) byLec[q.lec] = [];
+    byLec[q.lec].push(q);
+  });
+
+  Object.keys(byLec).forEach(lecKey => {
+    const group = byLec[lecKey];
+    const total = group.length;
+    group.forEach((q, idx) => {
+      // Pick 2 peer statements from the same lecture to form a 3-pair Matching question
+      const partners = [];
+      for (let step = 1; step < total && partners.length < 2; step++) {
+        const candidate = group[(idx + step) % total];
+        if (candidate && candidate.id !== q.id) partners.push(candidate);
+      }
+      const rawPairs = [
+        { term: q.prompt, def: q.answer ? "Correct (True)" : "Incorrect (False)", expl: q.explanation || "" },
+        ...partners.map(p => ({ term: p.prompt, def: p.answer ? "Correct (True)" : "Incorrect (False)", expl: p.explanation || "" }))
+      ];
+      // Extract meaningful distinct match targets from each statement + explanation
+      const pairs = rawPairs.map((item, pIdx) => {
+        const isTrue = item.def.startsWith("Correct");
+        const cleanExpl = item.expl
+          .replace(/^(True|False)\s*(\([^)]*\))?\.?\s*/i, "")
+          .trim();
+        const shortLabel = cleanExpl
+          ? (cleanExpl.length > 95 ? cleanExpl.slice(0, 92).trim() + "..." : cleanExpl)
+          : (isTrue ? "Verified statement from lecture" : "Incorrect statement (check lecture notes)");
+        return {
+          term: item.term,
+          match: `${isTrue ? "✓ True — " : "✕ False — "}${shortLabel}`
+        };
+      });
+
+      q.type = "match";
+      q.prompt = "Match each statement below with its correct verification & explanation:";
+      q.pairs = pairs;
+      q.shuffledOptions = shuffle(pairs.map(p => p.match));
+      q.explanation = pairs.map((p, i) => `<strong>${i + 1}.</strong> ${p.match}`).join("<br>");
+      delete q.answer;
+    });
+  });
+}
+
+// ============================================================================
+// 6. ACTIVE EXAM RENDERING & NAVIGATION
+// ============================================================================
+const TYPE_LABELS = { mcq: "Multiple Choice", match: "Matching", short: "Short Answer", long: "Long Answer" };
+
+function isAnswered(qId) {
+  const val = currentExam.answers[qId];
+  if (val === undefined || val === null) return false;
+  if (typeof val === "string") return val.trim().length > 0;
+  if (typeof val === "object") {
+    return Object.values(val).some(v => v !== undefined && v !== null && String(v).trim() !== "");
+  }
+  return true;
+}
+
+function renderCurrentQuestion() {
+  if (!currentExam) return;
+  const q = currentExam.questions[currentExam.idx];
+  const saved = currentExam.answers[q.id];
+  document.getElementById("q-counter").textContent = `Q ${currentExam.idx + 1} / ${currentExam.questions.length}`;
+  document.getElementById("q-type-chip").textContent = TYPE_LABELS[q.type] || q.type;
+  document.getElementById("q-type-chip").className = `chip ${q.type}`;
+  document.getElementById("q-pts-badge").textContent = `${q.pts} Point${q.pts === 1 ? "" : "s"}`;
+  document.getElementById("q-prompt").textContent = q.prompt;
+  const pct = Math.round(((currentExam.idx + 1) / currentExam.questions.length) * 100);
+  document.getElementById("exam-progress-fill").style.width = `${pct}%`;
+
+  const flagBtn = document.getElementById("q-flag-btn");
+  const isFlagged = !!currentExam.flags[q.id];
+  flagBtn.classList.toggle("flagged", isFlagged);
+  document.getElementById("q-flag-text").textContent = isFlagged ? "Flagged" : "Flag for Review";
+
+  const area = document.getElementById("q-input-area");
+  if (q.type === "mcq") {
+    const letters = ["A", "B", "C", "D"];
+    area.innerHTML = `<div class="options-list">` + q.options.map((opt, i) => `
+      <button class="option-item ${saved === i ? "selected" : ""}" onclick="setAnswer('${q.id}', ${i})">
+        <span class="opt-letter">${letters[i]}</span>
+        <span class="opt-text">${opt}</span>
+      </button>
+    `).join("") + `</div>`;
+  } else if (q.type === "match") {
+    const ansObj = (saved && typeof saved === "object") ? saved : {};
+    const choices = q.shuffledOptions || q.pairs.map(p => p.match);
+    area.innerHTML = `<div class="match-list">` + q.pairs.map((p, i) => `
+      <div class="match-row">
+        <div class="match-term">${i + 1}. ${p.term}</div>
+        <select class="match-select" onchange="setMatchAnswer('${q.id}', ${i}, this.value)">
+          <option value="">— Select matching answer —</option>
+          ${choices.map(opt => {
+            const safeOpt = opt.replace(/"/g, "&quot;");
+            const isSel = ansObj[i] === opt ? "selected" : "";
+            return `<option value="${safeOpt}" ${isSel}>${opt}</option>`;
+          }).join("")}
+        </select>
+      </div>
+    `).join("") + `</div>`;
+  } else {
+    area.innerHTML = `
+      <textarea class="answer-textarea" rows="${q.type === "long" ? 7 : 4}" placeholder="Type your answer here..." oninput="setTextAnswer('${q.id}', this.value)">${typeof saved === "string" ? saved : ""}</textarea>
+      <div class="textarea-helper"><span>Press <strong>Enter</strong> for next question • <strong>Shift+Enter</strong> for new line</span></div>
+    `;
+  }
+
+  document.getElementById("btn-prev").disabled = currentExam.idx === 0;
+  const isLast = currentExam.idx === currentExam.questions.length - 1;
+  document.getElementById("btn-next").classList.toggle("hidden", isLast);
+  document.getElementById("btn-submit-inline").classList.toggle("hidden", !isLast);
+}
+
+function setMatchAnswer(qId, pairIdx, value) {
+  if (!currentExam.answers[qId] || typeof currentExam.answers[qId] !== "object") {
+    currentExam.answers[qId] = {};
+  }
+  currentExam.answers[qId][pairIdx] = value;
+  renderPalette();
+}
+
+function setTextAnswer(qId, value) {
+  currentExam.answers[qId] = value;
+  renderPalette();
+}
+
+function overrideScore(qId, newScore) {
+  const r = currentExam.results.find(item => item.q.id === qId);
+  if (!r) return;
+  r.earned = newScore;
+  r.status = newScore >= r.q.pts ? "correct" : newScore > 0 ? "partial" : "incorrect";
+  renderReviewList();
+  showToast("Score updated.");
+}
+
+function gradeExam() {
+  stopTimer();
+  currentExam.graded = true;
+  let totalPts = 0, earnedPts = 0, fullCount = 0;
+  const breakdown = {
+    mcq: { earned: 0, total: 0, count: 0 },
+    match: { earned: 0, total: 0, count: 0 },
+    short: { earned: 0, total: 0, count: 0 },
+    long: { earned: 0, total: 0, count: 0 }
+  };
+
+  currentExam.results = currentExam.questions.map(q => {
+    totalPts += q.pts;
+    breakdown[q.type].total += q.pts;
+    breakdown[q.type].count += 1;
+    const ans = currentExam.answers[q.id];
+    let earned = 0;
+    let status = "incorrect";
+    let matchedLabels = [];
+    let missedLabels = [];
+
+    if (q.type === "mcq") {
+      if (ans === q.answer) { earned = q.pts; status = "correct"; fullCount++; }
+    } else if (q.type === "match") {
+      const ansObj = (ans && typeof ans === "object") ? ans : {};
+      const pairCount = (q.pairs && q.pairs.length) || 1;
+      let hits = 0;
+      (q.pairs || []).forEach((p, i) => {
+        if (ansObj[i] === p.match) hits++;
+      });
+      earned = Number(((hits / pairCount) * q.pts).toFixed(2));
+      if (hits === pairCount) { status = "correct"; fullCount++; }
+      else if (hits > 0) { status = "partial"; }
+    } else {
+      const text = (typeof ans === "string" ? ans : "").toLowerCase();
+      if (q.rubric && q.rubric.length > 0 && text.trim().length > 0) {
+        q.rubric.forEach(r => {
+          const hit = r.keys.some(k => text.includes(k.toLowerCase()));
+          if (hit) matchedLabels.push(r.label);
+          else missedLabels.push(r.label);
+        });
+        const ratio = matchedLabels.length / q.rubric.length;
+        earned = Math.round(ratio * q.pts);
+        if (earned >= q.pts) { earned = q.pts; status = "correct"; fullCount++; }
+        else if (earned > 0) status = "partial";
+      } else if (q.rubric) {
+        missedLabels = q.rubric.map(r => r.label);
+      }
+    }
+
+    earnedPts += earned;
+    breakdown[q.type].earned += earned;
+    return { q, ans, earned, status, matchedLabels, missedLabels, flagged: !!currentExam.flags[q.id] };
+  });
+
+  earnedPts = Number(earnedPts.toFixed(2));
+  const pct = totalPts > 0 ? Math.round((earnedPts / totalPts) * 100) : 0;
+
+  if (typeof currentExam.examKey === "string" && currentExam.examKey.startsWith("mock-")) {
+    records.mockHistory.push({ id: currentExam.examKey, title: currentExam.title, pct, date: new Date().toLocaleDateString() });
+  } else if (currentExam.examKey) {
+    records.lectures[currentExam.examKey] = { pct, earnedPts, totalPts };
+  }
+  records.totalSolved += currentExam.questions.length;
+  if (records.bestPct === null || pct > records.bestPct) records.bestPct = pct;
+  saveRecords();
+
+  document.getElementById("res-title").textContent = currentExam.title;
+  document.getElementById("res-pct").textContent = `${pct}%`;
+  document.getElementById("res-letter").textContent = getLetterGrade(pct);
+  document.getElementById("res-meta").innerHTML = `<span><strong>${earnedPts} / ${totalPts}</strong> pts</span><span><strong>${fullCount} / ${currentExam.questions.length}</strong> fully correct</span>`;
+  const ring = document.getElementById("res-ring-circle");
+  if (ring) ring.style.strokeDashoffset = String(389.56 - (389.56 * pct) / 100);
+
+  document.getElementById("res-breakdown").innerHTML = Object.keys(breakdown).map(k => {
+    const b = breakdown[k];
+    const bPct = b.total > 0 ? Math.round((b.earned / b.total) * 100) : 0;
+    return `<div class="bd-card"><div class="bd-label">${TYPE_LABELS[k]}</div><div class="bd-val">${b.total > 0 ? `${b.earned} / ${b.total} pts` : "—"}</div><div class="bd-sub">${b.total > 0 ? `${bPct}% (${b.count} Qs)` : "Not included"}</div></div>`;
+  }).join("");
+
+  reviewFilter = "all";
+  document.querySelectorAll("#review-filters .filter-tab").forEach((t, i) => t.classList.toggle("active", i === 0));
+
+  const flaggedCount = currentExam.results.filter(r => r.flagged).length;
+  const flaggedTab = document.getElementById("tab-flagged-filter");
+  if (flaggedTab) {
+    flaggedTab.textContent = `⚑ Flagged / Marked (${flaggedCount})`;
+  }
+
+  renderReviewList();
+  switchView("results");
+}
+
+function renderReviewList() {
+  const list = document.getElementById("review-list");
+  if (!list || !currentExam || !currentExam.results) return;
+
+  const filtered = currentExam.results.filter(r => {
+    if (reviewFilter === "all") return true;
+    if (reviewFilter === "missed") return r.status !== "correct";
+    if (reviewFilter === "flagged") return !!r.flagged;
+    return r.q.type === reviewFilter;
+  });
+
+  if (filtered.length === 0) {
+    const emptyMsg = reviewFilter === "flagged"
+      ? "No questions were flagged for review during this exam."
+      : "No questions match this filter.";
+    list.innerHTML = `<div class="review-card" style="text-align:center;color:var(--slate-500);padding:36px 20px;">${emptyMsg}</div>`;
+    return;
+  }
+
+  const letters = ["A", "B", "C", "D"];
+  list.innerHTML = filtered.map((r, idx) => {
+    const q = r.q;
+    const lecObj = LECTURES.find(l => l.id === q.lec) || REVISION_LECTURES.find(l => l.id === q.lec);
+    const flagBadge = r.flagged ? `<span class="chip flagged-tag">⚑ Marked</span>` : "";
+
+    let bodyHtml = "";
+    if (q.type === "mcq") {
+      const userTxt = (r.ans !== undefined && r.ans !== null)
+        ? `${letters[r.ans]}. ${q.options[r.ans]}`
+        : "No answer selected";
+      const corrTxt = `${letters[q.answer]}. ${q.options[q.answer]}`;
+      bodyHtml = `
+        <div class="side-by-side">
+          <div class="review-box"><div class="review-box-label">Your Answer</div>${userTxt}</div>
+          <div class="review-box model"><div class="review-box-label">Correct Answer</div>${corrTxt}</div>
+        </div>
+        <div style="font-size:0.86rem;color:var(--slate-600);"><strong>Explanation:</strong> ${q.explanation || ""}</div>
+      `;
+    } else if (q.type === "match") {
+      const ansObj = (r.ans && typeof r.ans === "object") ? r.ans : {};
+      bodyHtml = `<div style="margin-bottom:8px;">` + (q.pairs || []).map((p, i) => {
+        const picked = ansObj[i] || "No match selected";
+        const isHit = picked === p.match;
+        return `
+          <div class="match-review-row ${isHit ? "hit" : "miss"}">
+            <div style="flex:1;min-width:200px;"><strong>${i + 1}. ${p.term}</strong></div>
+            <div style="flex:1;min-width:200px;font-size:0.82rem;">
+              <div><strong>Your match:</strong> ${picked}</div>
+              ${isHit ? "" : `<div style="color:var(--teal-700);margin-top:2px;"><strong>Correct:</strong> ${p.match}</div>`}
+            </div>
+          </div>
+        `;
+      }).join("") + `</div>`;
+    } else {
+      const userTxt = (typeof r.ans === "string" && r.ans.trim()) ? r.ans : "<em>No response written</em>";
+      const chipsHtml = [
+        ...r.matchedLabels.map(l => `<span class="rubric-chip hit">✓ ${l}</span>`),
+        ...r.missedLabels.map(l => `<span class="rubric-chip miss">○ ${l}</span>`)
+      ].join("");
+      const opts = Array.from({ length: q.pts + 1 }, (_, n) =>
+        `<option value="${n}" ${r.earned === n ? "selected" : ""}>${n} / ${q.pts} pts</option>`
+      ).join("");
+      bodyHtml = `
+        <div class="side-by-side">
+          <div class="review-box"><div class="review-box-label">Your Answer</div>${userTxt}</div>
+          <div class="review-box model"><div class="review-box-label">Model Answer</div>${q.modelAnswer || ""}</div>
+        </div>
+        ${chipsHtml ? `<div class="rubric-chips">${chipsHtml}</div>` : ""}
+        <div class="override-bar">
+          <span>Self-Grade Override:</span>
+          <select class="override-select" onchange="overrideScore('${q.id}', Number(this.value))">${opts}</select>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="review-card ${r.status}">
+        <div class="review-head">
+          <div class="q-badges">
+            <span class="chip ${q.type}">${TYPE_LABELS[q.type]}</span>
+            ${lecObj ? `<span class="chip">${lecObj.code}</span>` : ""}
+            ${flagBadge}
+          </div>
+          <span class="score-pill ${r.status}">${r.earned} / ${q.pts} pts</span>
+        </div>
+        <div class="review-prompt">${q.prompt}</div>
+        ${bodyHtml}
+      </div>
+    `;
+  }).join("");
+}
+
+// ============================================================================
+// 9B. EXPORT / PUBLISH HELPERS
+// ============================================================================
+function openPublishModal() {
+  openModal("modal-publish");
+}
+
+function downloadStandaloneHTML() {
+  try {
+    const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+    const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "index.html";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast("Downloaded index.html!");
+  } catch (err) {
+    showToast("Download failed — please try again.");
+  }
+}
+
+// ============================================================================
+// 10. INITIALIZE
+// ============================================================================
+window.onload = function () {
+  convertTFToMatching(QUESTIONS);
+  convertTFToMatching(REVISION_QUESTIONS);
+  renderHomeScreen();
+  renderIBSHub();
+  renderDashboard();
+  renderRevisionFolder();
+  switchView("home");
+  document.addEventListener("keydown", handleExamKeydown);
+};
+</script>
+</body>
+</html>
