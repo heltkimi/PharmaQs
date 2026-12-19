@@ -474,6 +474,7 @@ function setupOptionalAuthListener() {
     }
     await hydrateUserProgressOnLogin(user);
     trackLoggedInVisitor(user);
+    sendPresenceHeartbeat(true);
   });
 
   // Flush any debounced progress sync if the student closes or switches tabs
@@ -641,6 +642,48 @@ async function trackDailyVisit() {
       localStorage.setItem(VISIT_STAMP_KEY, dateId);
     }
   } catch (e) {}
+}
+
+let presenceTimer = null;
+let lastPresencePingAt = 0;
+
+async function sendPresenceHeartbeat(force = false) {
+  if (!cloudReady || !db) return;
+  if (!force && document.visibilityState === "hidden") return;
+  const now = Date.now();
+  if (!force && now - lastPresencePingAt < 45000) return;
+  lastPresencePingAt = now;
+
+  const deviceId = getAnonDeviceId();
+  const isMobile = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent || "");
+  const view = typeof window.getCurrentPharmaView === "function"
+    ? String(window.getCurrentPharmaView() || "home").slice(0, 40)
+    : "home";
+  try {
+    await setDoc(doc(db, "analytics_presence", deviceId), {
+      deviceId,
+      deviceType: isMobile ? "mobile" : "desktop",
+      loggedIn: Boolean(currentUser),
+      view,
+      lastSeen: serverTimestamp()
+    });
+  } catch (e) {}
+}
+
+function startPresenceHeartbeat() {
+  if (presenceTimer) return;
+  sendPresenceHeartbeat(true);
+  presenceTimer = setInterval(() => {
+    if (document.visibilityState === "visible") {
+      sendPresenceHeartbeat(false);
+    }
+  }, 60000);
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") {
+      sendPresenceHeartbeat(false);
+    }
+  });
 }
 
 async function trackLoggedInVisitor(user) {
@@ -895,6 +938,7 @@ window.PharmaCloud = {
   isReady: () => cloudReady,
   isAIReady: () => aiReady,
   askGeminiTutor,
+  sendPresenceHeartbeat,
   getCurrentUser: () => currentUser,
   getSyncState: () => syncState,
   signInWithGoogle,
@@ -914,11 +958,13 @@ if (document.readyState === "loading") {
     setTimeout(() => {
       fetchAndApplyQuestionOverrides();
       trackDailyVisit();
+      startPresenceHeartbeat();
     }, 150);
   });
 } else {
   setTimeout(() => {
     fetchAndApplyQuestionOverrides();
     trackDailyVisit();
+    startPresenceHeartbeat();
   }, 150);
 }

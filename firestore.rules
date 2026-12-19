@@ -91,6 +91,16 @@ rules_version = '2';
 //   - createdAt: timestamp (required, == request.time on create, immutable on update)
 //   - updatedAt: timestamp (required, == request.time on create and update)
 //
+// Collection: analytics_presence
+// Document ID: {deviceId} (string, 4..40 chars)
+// Access: Public create/update (lightweight real-time online heartbeat); Admin read/delete.
+// Fields (all 5 required on create and update, strict schema):
+//   - deviceId: string (required, 4..40 chars, == doc ID, immutable on update)
+//   - deviceType: string (required, enum: 'mobile' | 'desktop')
+//   - loggedIn: bool (required; if true, requires Firebase Auth)
+//   - view: string (required, 0..40 chars)
+//   - lastSeen: timestamp (required, == request.time on create and update)
+//
 // ===============================================================
 
 service cloud.firestore {
@@ -513,6 +523,37 @@ service cloud.firestore {
         after.createdAt == before.createdAt;
     }
 
+    // --- 7. analytics_presence ---
+    function allowedAnalyticsPresenceKeys() {
+      return ['deviceId', 'deviceType', 'loggedIn', 'view', 'lastSeen'];
+    }
+
+    function isValidAnalyticsPresenceBase(deviceId, data) {
+      return deviceId is string &&
+        deviceId.size() >= 4 &&
+        deviceId.size() <= 40 &&
+        hasOnlyAllowedFields(data, allowedAnalyticsPresenceKeys()) &&
+        hasRequiredFields(data, allowedAnalyticsPresenceKeys()) &&
+        isValidString(data, 'deviceId', 4, 40) &&
+        data.deviceId == deviceId &&
+        data.deviceType is string &&
+        data.deviceType in ['mobile', 'desktop'] &&
+        data.loggedIn is bool &&
+        (data.loggedIn == false || isAuthenticated()) &&
+        isValidString(data, 'view', 0, 40) &&
+        data.lastSeen is timestamp &&
+        data.lastSeen == request.time;
+    }
+
+    function isValidAnalyticsPresenceCreate(deviceId, data) {
+      return isValidAnalyticsPresenceBase(deviceId, data);
+    }
+
+    function isValidAnalyticsPresenceUpdate(deviceId, after, before) {
+      return isValidAnalyticsPresenceBase(deviceId, after) &&
+        after.deviceId == before.deviceId;
+    }
+
     // ===============================================================
     // Collection Match Rules
     // ===============================================================
@@ -562,7 +603,14 @@ service cloud.firestore {
       allow delete: if isOwner(uid);
     }
 
-    // 7. Explicit default deny for all other paths and subcollections
+    // 7. Lightweight real-time online presence heartbeat (public heartbeat write; admin-only read/delete)
+    match /analytics_presence/{deviceId} {
+      allow read, delete: if isAdmin();
+      allow create: if isValidAnalyticsPresenceCreate(deviceId, request.resource.data);
+      allow update: if isValidAnalyticsPresenceUpdate(deviceId, request.resource.data, resource.data);
+    }
+
+    // 8. Explicit default deny for all other paths and subcollections
     match /{document=**} {
       allow read, write: if false;
     }

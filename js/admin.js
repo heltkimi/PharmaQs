@@ -12,6 +12,7 @@ import {
   collection,
   doc,
   getDocs,
+  onSnapshot,
   setDoc,
   updateDoc,
   deleteDoc,
@@ -37,6 +38,10 @@ let overridesMap = {};
 let dailyAnalytics = [];
 let visitorsData = [];
 let questionAnalytics = [];
+let presenceData = [];
+let unsubscribePresence = null;
+let presenceRefreshTimer = null;
+const ONLINE_WINDOW_MS = 150 * 1000; // 2.5 minutes (heartbeats fire every 60s)
 
 let activeTab = "reports";
 let activeReportFilter = "pending";
@@ -114,6 +119,7 @@ function initFirebase() {
 
     if (!user) {
       currentUser = null;
+      stopPresenceListener();
       gate.classList.remove("hidden");
       dash.classList.add("hidden");
       pill?.classList.add("hidden");
@@ -146,8 +152,44 @@ function initFirebase() {
     outBtn?.classList.remove("hidden");
     populateLectureFilterDropdown();
     await refreshAll();
+    startPresenceListener();
   });
   return true;
+}
+
+function stopPresenceListener() {
+  if (typeof unsubscribePresence === "function") {
+    try { unsubscribePresence(); } catch (e) {}
+    unsubscribePresence = null;
+  }
+  if (presenceRefreshTimer) {
+    clearInterval(presenceRefreshTimer);
+    presenceRefreshTimer = null;
+  }
+  presenceData = [];
+}
+
+function startPresenceListener() {
+  if (!db || !currentUser || unsubscribePresence) return;
+  try {
+    unsubscribePresence = onSnapshot(collection(db, "analytics_presence"), snap => {
+      const next = [];
+      snap.forEach(d => next.push({ id: d.id, ...d.data() }));
+      presenceData = next;
+      renderAnalytics();
+    }, err => {
+      console.warn("Presence listener error:", err?.message || err);
+    });
+  } catch (e) {
+    console.warn("Could not start presence listener:", e?.message || e);
+  }
+  if (!presenceRefreshTimer) {
+    presenceRefreshTimer = setInterval(() => {
+      if (document.visibilityState === "visible" && currentUser) {
+        renderAnalytics();
+      }
+    }, 15000);
+  }
 }
 
 async function signInAdmin() {
@@ -354,11 +396,31 @@ function renderAnalytics() {
   const loggedInDevices = new Set(visitorsData.filter(v => v.loggedIn === true).map(v => v.deviceId)).size;
   const loggedInPct = uniqueDevices > 0 ? Math.round((loggedInDevices / uniqueDevices) * 100) : 0;
   const now = new Date();
+  const nowMs = now.getTime();
   const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
   const todayDevices = new Set(visitorsData.filter(v => v.date === todayStr).map(v => v.deviceId)).size;
   const todayLoggedIn = new Set(visitorsData.filter(v => v.date === todayStr && v.loggedIn === true).map(v => v.deviceId)).size;
 
+  const activeNow = presenceData.filter(p => {
+    const ms = p.lastSeen?.toMillis ? p.lastSeen.toMillis() : 0;
+    return ms > 0 && (nowMs - ms) <= ONLINE_WINDOW_MS;
+  });
+  const onlineCount = activeNow.length;
+  const onlineMobile = activeNow.filter(p => p.deviceType === "mobile").length;
+  const onlineDesktop = onlineCount - onlineMobile;
+  const onlineSub = onlineCount > 0
+    ? `${onlineDesktop} desktop · ${onlineMobile} mobile`
+    : "No active sessions right now";
+
   kpiGrid.innerHTML = `
+    <div class="p-4 rounded-2xl rd-card border-emerald-200/80 dark:border-emerald-500/30">
+      <div class="text-[10px] font-bold uppercase text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+        <span class="relative flex h-2 w-2"><span class="${onlineCount > 0 ? "animate-ping" : ""} absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 ${onlineCount > 0 ? "bg-emerald-500" : "bg-slate-400"}"></span></span>
+        <span>Online Right Now</span>
+      </div>
+      <div class="font-display text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1 tabular-nums">${onlineCount}</div>
+      <div class="text-[11px] text-slate-500">${onlineSub}</div>
+    </div>
     <div class="p-4 rounded-2xl rd-card"><div class="text-[10px] font-bold uppercase text-slate-400">Total Visits</div><div class="font-display text-2xl font-extrabold text-slate-900 dark:text-white mt-1 tabular-nums">${totalVisits}</div><div class="text-[11px] text-slate-500">Page sessions</div></div>
     <div class="p-4 rounded-2xl rd-card"><div class="text-[10px] font-bold uppercase text-slate-400">Unique Students</div><div class="font-display text-2xl font-extrabold text-dojo-600 dark:text-indigo-400 mt-1 tabular-nums">${uniqueDevices}</div><div class="text-[11px] text-slate-500">${todayDevices} active today</div></div>
     <div class="p-4 rounded-2xl rd-card"><div class="text-[10px] font-bold uppercase text-slate-400">Logged In (Google)</div><div class="font-display text-2xl font-extrabold text-violet-600 dark:text-violet-400 mt-1 tabular-nums flex items-baseline gap-1.5"><span>${loggedInDevices}</span><span class="text-sm font-bold px-1.5 py-0.5 rounded-md bg-violet-50 dark:bg-violet-500/15 text-violet-700 dark:text-violet-300">${uniqueDevices > 0 ? loggedInPct + "%" : "—"}</span></div><div class="text-[11px] text-slate-500">${todayLoggedIn} signed in today</div></div>
