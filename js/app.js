@@ -589,7 +589,10 @@
       const grid = document.getElementById("ibs-videos-grid");
       if (!grid) return;
 
-      const cards = IBS_VIDEOS.map(v => `
+      const ytCat = window.PHARMADOJO_YOUTUBE_CATALOG || {};
+      const cards = IBS_VIDEOS.map(v => {
+        const yts = ytCat[v.id] || [];
+        return `
         <div class="p-5 sm:p-6 rounded-3xl rd-card rd-card-interactive flex flex-col justify-between gap-4">
           <div class="space-y-3">
             <div class="flex items-start justify-between gap-3">
@@ -609,16 +612,23 @@
             <div class="flex flex-wrap gap-1.5">
               ${v.tags.map(t => `<span class="text-[10.5px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${escapeHtml(t)}</span>`).join("")}
             </div>
+            ${yts.length ? `
+              <div class="pt-1 flex flex-wrap items-center gap-1.5">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400">YouTube:</span>
+                ${yts.map(yt => `<a href="https://www.youtube.com/watch?v=${yt.id}" target="_blank" rel="noopener" class="text-[10.5px] font-bold px-2 py-0.5 rounded-md bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-200/80 dark:border-rose-500/25 hover:bg-rose-100 dark:hover:bg-rose-500/25 transition-colors">▶ ${escapeHtml(yt.channel)}</a>`).join("")}
+              </div>
+            ` : ""}
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-slate-800/80">
-            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">${v.chapters} Animated Chapters · Studio Neural Voice</span>
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">${v.chapters} Chapters · Neural Voice${yts.length ? ` · ${yts.length} YT` : ""}</span>
             <div class="flex items-center gap-2">
               <a href="${v.videoUrl}" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 transition-colors">↗ Full Tab</a>
               <button onclick="openIBSVideo('${v.id}')" class="px-4 py-2 rounded-xl bg-dojo-500 hover:bg-dojo-600 text-white text-xs font-bold shadow-sm transition-colors">▶ Watch Video</button>
             </div>
           </div>
         </div>
-      `).join("");
+      `;
+      }).join("");
 
       const summaryCard = `
         <div class="p-6 rounded-3xl rd-card flex flex-col justify-center items-center text-center gap-2 min-h-[210px] border-dashed">

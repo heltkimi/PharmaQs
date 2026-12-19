@@ -736,8 +736,111 @@
   window.PDPlayer = {
     togglePlay, jumpToChapter, prevChapter, nextChapter, restartVideo,
     handleScrubInput, handleScrubCommit, toggleVoice, toggleCaptions,
-    toggleAmbience, setSpeed, toggleFullscreen, toggleRecordWebM
+    toggleAmbience, setSpeed, toggleFullscreen, toggleRecordWebM,
+    switchSource: null,
+    pickYouTube: null
   };
+
+  function setupYouTubeExplainers() {
+    const list = (window.PHARMADOJO_YOUTUBE_CATALOG && config && window.PHARMADOJO_YOUTUBE_CATALOG[config.id]) || [];
+    if (!list.length) return;
+    const shell = document.getElementById("player-shell");
+    const stage = document.getElementById("stage-wrapper");
+    if (!shell || !stage) return;
+
+    let activeYtIdx = 0;
+
+    // Insert clean 2-tab bar directly above the 16:9 stage
+    const bar = document.createElement("div");
+    bar.id = "video-source-tabs";
+    bar.className = "flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 bg-[#0a0f1d] border-b border-white/[0.08]";
+    bar.innerHTML = `
+      <div class="flex items-center gap-1.5">
+        <button id="src-tab-slide" type="button" onclick="window.PDPlayer.switchSource('slide')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-sky-500 text-slate-950 transition-colors">⚡ BUE Slide Walkthrough</button>
+        <button id="src-tab-yt" type="button" onclick="window.PDPlayer.switchSource('youtube')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-white/[0.06] hover:bg-white/[0.12] text-slate-200 border border-white/10 transition-colors">▶ YouTube Explainers (${list.length})</button>
+      </div>
+      <span class="text-[11px] text-slate-400 hidden sm:inline">Switch between our exact BUE slide animation &amp; curated YouTube animations</span>
+    `;
+    shell.insertBefore(bar, stage);
+
+    // Insert YouTube panel (hidden by default) right after stage
+    const ytWrap = document.createElement("div");
+    ytWrap.id = "yt-stage-wrapper";
+    ytWrap.className = "hidden bg-[#060912]";
+    ytWrap.innerHTML = `
+      <div class="relative w-full aspect-video bg-black">
+        <iframe id="yt-embed-frame" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="Curated YouTube Mechanism Video"></iframe>
+      </div>
+      <div class="p-3.5 sm:p-4 bg-[#0c1120] border-t border-white/[0.08] space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div id="yt-active-title" class="text-xs sm:text-sm font-extrabold text-white truncate"></div>
+            <div id="yt-active-channel" class="text-[11px] text-slate-400"></div>
+          </div>
+          <a id="yt-direct-link" href="#" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/35 text-rose-200 text-xs font-bold shrink-0 transition-colors">Open on YouTube ↗</a>
+        </div>
+        <div id="yt-picker-pills" class="flex flex-wrap gap-1.5"></div>
+      </div>
+    `;
+    stage.insertAdjacentElement("afterend", ytWrap);
+
+    const controlsEl = ytWrap.nextElementSibling;
+
+    function pickYouTube(idx) {
+      activeYtIdx = Math.max(0, Math.min(list.length - 1, idx));
+      const item = list[activeYtIdx];
+      const frame = document.getElementById("yt-embed-frame");
+      if (frame) frame.src = `https://www.youtube-nocookie.com/embed/${item.id}?rel=0`;
+      const tEl = document.getElementById("yt-active-title");
+      const cEl = document.getElementById("yt-active-channel");
+      const lEl = document.getElementById("yt-direct-link");
+      if (tEl) tEl.textContent = item.title;
+      if (cEl) cEl.textContent = `${item.channel} · Verified Curated Explainer`;
+      if (lEl) lEl.href = `https://www.youtube.com/watch?v=${item.id}`;
+      const pills = document.getElementById("yt-picker-pills");
+      if (pills) {
+        pills.innerHTML = list.map((v, i) => `
+          <button type="button" onclick="window.PDPlayer.pickYouTube(${i})" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition-colors ${
+            i === activeYtIdx
+              ? "bg-rose-500 text-white border-rose-400"
+              : "bg-white/[0.05] hover:bg-white/[0.1] text-slate-300 border-white/10"
+          }">▶ ${v.channel}: ${v.title}</button>
+        `).join("");
+      }
+    }
+
+    function switchSource(mode) {
+      const isYt = mode === "youtube";
+      const tSlide = document.getElementById("src-tab-slide");
+      const tYt = document.getElementById("src-tab-yt");
+      if (isYt) {
+        if (state.playing) togglePlay();
+        stage.classList.add("hidden");
+        if (controlsEl) controlsEl.classList.add("hidden");
+        ytWrap.classList.remove("hidden");
+        pickYouTube(activeYtIdx);
+        tSlide.className = "px-3 py-1.5 rounded-xl text-xs font-extrabold bg-white/[0.06] hover:bg-white/[0.12] text-slate-200 border border-white/10 transition-colors";
+        tYt.className = "px-3 py-1.5 rounded-xl text-xs font-extrabold bg-rose-500 text-white transition-colors";
+      } else {
+        const frame = document.getElementById("yt-embed-frame");
+        if (frame) frame.src = "about:blank";
+        ytWrap.classList.add("hidden");
+        stage.classList.remove("hidden");
+        if (controlsEl) controlsEl.classList.remove("hidden");
+        tSlide.className = "px-3 py-1.5 rounded-xl text-xs font-extrabold bg-sky-500 text-slate-950 transition-colors";
+        tYt.className = "px-3 py-1.5 rounded-xl text-xs font-extrabold bg-white/[0.06] hover:bg-white/[0.12] text-slate-200 border border-white/10 transition-colors";
+        resizeCanvas();
+      }
+    }
+
+    window.PDPlayer.switchSource = switchSource;
+    window.PDPlayer.pickYouTube = pickYouTube;
+
+    // Support direct ?tab=youtube hash/query launch
+    if (window.location.search.includes("tab=youtube")) {
+      switchSource("youtube");
+    }
+  }
 
   window.addEventListener("keydown", e => {
     const tag = e.target?.tagName || "";
@@ -779,6 +882,7 @@
 
     canvas = document.getElementById("video-canvas");
     ctx = canvas.getContext("2d");
+    setupYouTubeExplainers();
     buildPlaylist();
     updateChapterUI(0);
     updateTimelineUI();

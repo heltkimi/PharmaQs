@@ -167,39 +167,92 @@
           "Facilitated diffusion: open channel pores OR conformational-change carrier proteins."
         ],
         draw(c, t, p, ch) {
-          PD.header(c, ch, "Zero ATP  •  Always Moves DOWN the Concentration Gradient (High → Low)", "#0f3d4c");
+          PD.header(c, ch, "Zero ATP  •  Crowded (HIGH)  →  Sparse (LOW)  •  Watch the Labeled Molecules & Ions", "#0f3d4c");
           const step = PD.stepOf(p, 3);
+          const drawIon = (x, y, r, fill, stroke, txt, txtCol = "#090f1e") => {
+            PD.circle(c, x, y, r, fill, stroke, 1.5);
+            c.save();
+            c.textAlign = "center"; c.textBaseline = "middle";
+            c.fillStyle = txtCol; c.font = `900 ${r >= 12 ? 9.5 : 8}px Inter, sans-serif`;
+            c.fillText(txt, x, y + 0.5);
+            c.restore();
+          };
           const cols = [
-            { x: 64, title: "1. Simple Diffusion", sub: "O₂, CO₂, Steroids\nDirect through bilayer", col: "#38bdf8", act: step === 0 || step === 1 },
-            { x: 462, title: "2. Osmosis (Water)", sub: "H₂O moves:\nLow solute → High solute", col: "#2dd4bf", act: step === 1 },
-            { x: 860, title: "3. Facilitated Diffusion", sub: "Glucose, Amino acids, Ions\nVia Channel or Carrier", col: "#a78bfa", act: step === 2 }
+            { x: 64,  title: "1. Simple Diffusion",    sub: "Small uncharged O₂, CO₂, Steroids\nSlip directly between lipid tails", col: "#38bdf8", act: step === 0 },
+            { x: 462, title: "2. Osmosis (Water)",     sub: "H₂O moves from LOW solute (top)\ntoward HIGH solute Na⁺ (bottom)",     col: "#2dd4bf", act: step === 1 },
+            { x: 860, title: "3. Facilitated Diffusion", sub: "Charged Na⁺/K⁺ & Glucose blocked by\nlipids → MUST use Channel Protein", col: "#a78bfa", act: step === 2 }
           ];
           cols.forEach((panel, idx) => {
-            PD.roundRect(c, panel.x, 185, 356, 392, 22, "rgba(15,23,42,0.8)", panel.act ? panel.col : "rgba(148,163,184,0.22)", panel.act ? 2.8 : 1.5);
+            PD.roundRect(c, panel.x, 178, 356, 404, 22, "rgba(15,23,42,0.86)", panel.act ? panel.col : "rgba(148,163,184,0.22)", panel.act ? 2.8 : 1.5);
             c.textAlign = "center";
-            c.fillStyle = panel.col; c.font = "800 18px Inter, sans-serif"; c.fillText(panel.title, panel.x + 178, 222);
-            c.fillStyle = "#cbd5e1"; c.font = "500 13px Inter, sans-serif";
-            panel.sub.split("\n").forEach((ln, li) => c.fillText(ln, panel.x + 178, 535 + li * 20));
+            c.fillStyle = panel.col; c.font = "800 17.5px Inter, sans-serif"; c.fillText(panel.title, panel.x + 178, 212);
+            c.fillStyle = "#cbd5e1"; c.font = "500 12.5px Inter, sans-serif";
+            panel.sub.split("\n").forEach((ln, li) => c.fillText(ln, panel.x + 178, 542 + li * 18));
 
-            // Mini membrane
+            const my = 382;
             if (idx < 2) {
-              PD.membrane(c, panel.x + 36, panel.x + 320, 380);
+              PD.membrane(c, panel.x + 28, panel.x + 328, my);
             } else {
-              PD.membrane(c, panel.x + 36, panel.x + 320, 380, panel.x + 148, panel.x + 208);
-              PD.roundRect(c, panel.x + 148, 344, 60, 72, 12, "rgba(167,139,250,0.28)", "#a78bfa", 2.5);
-              PD.roundRect(c, panel.x + 168, 344, 20, 72, 4, "#070b14", null);
+              PD.membrane(c, panel.x + 28, panel.x + 140, my);
+              PD.membrane(c, panel.x + 216, panel.x + 328, my);
+              PD.roundRect(c, panel.x + 146, my - 38, 64, 76, 14, "rgba(167,139,250,0.3)", "#a78bfa", 2.6);
+              PD.roundRect(c, panel.x + 165, my - 38, 26, 76, 5, "#070b14", null);
             }
 
-            // Moving particles down gradient (top -> bottom)
-            for (let i = 0; i < 6; i++) {
-              const frac = (t * 0.45 + i * 0.17) % 1;
-              const px = idx === 2 ? panel.x + 178 : panel.x + 74 + i * 42;
-              const py = 262 + frac * 222;
-              PD.circle(c, px, py, idx === 1 ? 6 : 7.5, panel.col, "#ffffff", 1);
+            if (idx === 0) {
+              // PANEL 1: Crowded O2 at top -> sparse O2 at bottom
+              PD.badge(c, panel.x + 178, 240, "HIGH [O₂] · Crowded Outside", "#38bdf8", "rgba(56,189,248,0.16)");
+              const topPts = [[70,272],[112,268],[156,276],[202,268],[246,274],[290,270],[92,306],[140,312],[188,304],[234,312],[276,306]];
+              topPts.forEach(([dx, y], i) => drawIon(panel.x + dx, y + Math.sin(t * 2.5 + i) * 3, 12, "#38bdf8", "#e0f2fe", "O₂"));
+              // Crossing O2 molecules
+              for (let i = 0; i < 3; i++) {
+                const frac = (t * 0.42 + i * 0.33) % 1;
+                drawIon(panel.x + 115 + i * 62, 326 + frac * 116, 12, "#7dd3fc", "#ffffff", "O₂");
+              }
+              PD.arrow(c, panel.x + 314, 325, panel.x + 314, 442, "#38bdf8", 3, 9);
+              // Sparse bottom
+              [[110,468],[236,464]].forEach(([dx, y], i) => drawIon(panel.x + dx, y + Math.sin(t * 2 + i) * 2, 12, "#38bdf8", "#e0f2fe", "O₂"));
+              PD.badge(c, panel.x + 178, 506, "LOW [O₂] · Sparse Inside", "#94a3b8", "rgba(15,23,42,0.85)");
+            } else if (idx === 1) {
+              // PANEL 2: Osmosis — LOW solute (1 Na+, many H2O) top -> HIGH solute (6 Na+, fewer H2O) bottom
+              PD.badge(c, panel.x + 178, 240, "LOW Solute · HIGH Water (H₂O)", "#2dd4bf", "rgba(45,212,191,0.16)");
+              // 1 lone orange solute on top
+              drawIon(panel.x + 286, 290, 14, "#f59e0b", "#fef3c7", "Na⁺");
+              // Many cyan H2O on top
+              [[68,274],[104,268],[144,278],[184,270],[224,276],[86,310],[126,314],[168,308],[212,314],[248,308]].forEach(([dx, y], i) => {
+                drawIon(panel.x + dx, y + Math.sin(t * 2.8 + i) * 2.5, 10, "#2dd4bf", "#ccfbf1", "H₂O");
+              });
+              // Crossing H2O downward
+              for (let i = 0; i < 3; i++) {
+                const frac = (t * 0.44 + i * 0.33) % 1;
+                drawIon(panel.x + 110 + i * 66, 330 + frac * 112, 10, "#5eead4", "#ffffff", "H₂O");
+              }
+              PD.arrow(c, panel.x + 316, 326, panel.x + 316, 440, "#2dd4bf", 3, 9);
+              // Crowded big Na+ solutes on bottom (salty side!)
+              [[74,458],[122,474],[168,452],[214,474],[262,456],[296,476]].forEach(([dx, y], i) => {
+                drawIon(panel.x + dx, y + Math.sin(t * 2 + i) * 2, 14, "#f59e0b", "#fef3c7", "Na⁺");
+              });
+              PD.badge(c, panel.x + 178, 506, "HIGH Solute (6 Na⁺) · Draws H₂O In!", "#fcd34d", "rgba(245,158,11,0.18)");
+            } else {
+              // PANEL 3: Facilitated Diffusion — crowded Na+/Glu top, blocked by lipids, flows through channel
+              PD.badge(c, panel.x + 178, 240, "HIGH [Na⁺ / Glucose] · Crowded", "#c4b5fd", "rgba(167,139,250,0.18)");
+              [[76,274],[118,268],[162,276],[206,270],[250,276],[290,272],[136,310],[178,306],[224,310]].forEach(([dx, y], i) => {
+                drawIon(panel.x + dx, y + Math.sin(t * 2.5 + i) * 2.5, 12, i % 2 ? "#a78bfa" : "#f43f5e", "#f5f3ff", i % 2 ? "Glu" : "Na⁺", "#fff");
+              });
+              // Bouncing ion off lipid bilayer (showing why it needs a channel!)
+              const bounceY = 336 - Math.abs(Math.sin(t * 3.5)) * 22;
+              drawIon(panel.x + 76, bounceY, 12, "#f43f5e", "#fecdd3", "Na⁺", "#fff");
+              c.fillStyle = "#fb7185"; c.font = "900 13px Inter, sans-serif"; c.fillText("✕ Blocked", panel.x + 76, 355);
+              // Streaming through channel
+              for (let i = 0; i < 3; i++) {
+                const frac = (t * 0.45 + i * 0.33) % 1;
+                drawIon(panel.x + 178, 326 + frac * 124, 11.5, i % 2 ? "#a78bfa" : "#f43f5e", "#ffffff", i % 2 ? "Glu" : "Na⁺", "#fff");
+              }
+              PD.arrow(c, panel.x + 258, 336, panel.x + 258, 434, "#a78bfa", 3, 9);
+              // Sparse bottom
+              [[116,468],[242,464]].forEach(([dx, y], i) => drawIon(panel.x + dx, y, 12, i ? "#a78bfa" : "#f43f5e", "#f5f3ff", i ? "Glu" : "Na⁺", "#fff"));
+              PD.badge(c, panel.x + 178, 506, "LOW [Na⁺ / Glucose] · Sparse", "#94a3b8", "rgba(15,23,42,0.85)");
             }
-            // High / Low badges
-            PD.badge(c, panel.x + 78, 260, "HIGH", panel.col, "rgba(15,23,42,0.85)");
-            PD.badge(c, panel.x + 286, 488, "LOW", "#94a3b8", "rgba(15,23,42,0.85)");
           });
           c.textAlign = "left";
         }

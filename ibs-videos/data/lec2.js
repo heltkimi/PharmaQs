@@ -45,12 +45,15 @@
           c.textAlign = "center";
           c.fillStyle = "#f8fafc"; c.font = "800 14px Inter, sans-serif"; c.fillText("Nucleus", cx, cy - 3);
           if (step >= 1) {
-            for (let i = 0; i < 4; i++) {
-              const ang = i * 1.57 + t * 0.6;
-              const rx = cx + Math.cos(ang) * (155 - ((t * 45) % 60));
-              const ry = cy + Math.sin(ang) * (155 - ((t * 45) % 60));
-              PD.badge(c, rx, ry, i % 2 === 0 ? "Na⁺" : "Ca²⁺", "#fda4af", "rgba(244,63,94,0.25)");
-            }
+            // Failed pump badge + Na+/Ca2+/H2O rushing IN while K+ leaks OUT
+            PD.badge(c, cx - 125, cy - 88, "Na⁺/K⁺ Pump ✕ (No ATP)", "#fcd34d", "rgba(245,158,11,0.2)");
+            const ions = [["Na⁺ IN","#fb7185"],["H₂O IN","#38bdf8"],["Ca²⁺ IN","#f59e0b"],["K⁺ OUT","#34d399"]];
+            ions.forEach(([lbl, col], i) => {
+              const ang = i * 1.57 + 0.4;
+              const isOut = i === 3;
+              const d = isOut ? 92 + ((t * 36) % 62) : 162 - ((t * 40) % 62);
+              PD.badge(c, cx + Math.cos(ang) * d, cy + Math.sin(ang) * d, lbl, col, "rgba(15,23,42,0.88)");
+            });
           }
           if (step >= 3) {
             PD.badge(c, cx, cy + 56, "↑ Lactic Acid  →  ↓ pH", "#fcd34d", "rgba(245,158,11,0.22)");

@@ -26,35 +26,61 @@
           "Depolarized = less negative (−60…+30 mV)  |  Hyperpolarized = more negative (−90 mV)."
         ],
         draw(c, t, p, ch) {
-          PD.header(c, ch, "RMP = −70 mV   •   93% Passive Selective Permeability  +  7% Na⁺/K⁺ Pump", "#162d5e");
-          const step = PD.stepOf(p, 4);
+          PD.header(c, ch, "RMP = −70 mV   •   93% Passive K⁺ Leak  +  7% Na⁺/K⁺ Pump (Labeled Ions)", "#162d5e");
+          const drawIon = (x, y, r, fill, stroke, txt) => {
+            PD.circle(c, x, y, r, fill, stroke, 1.5);
+            c.save(); c.textAlign = "center"; c.textBaseline = "middle";
+            c.fillStyle = "#ffffff"; c.font = "900 10px Inter, sans-serif";
+            c.fillText(txt, x, y + 0.5); c.restore();
+          };
           // Membrane across middle
-          PD.membrane(c, 80, 304, 350);
-          PD.membrane(c, 396, 742, 350);
-          PD.membrane(c, 878, 1200, 350);
+          PD.membrane(c, 80, 304, 355);
+          PD.membrane(c, 396, 742, 355);
+          PD.membrane(c, 878, 1200, 355);
+
+          // Crowded Na+ OUTSIDE (ECF)
+          PD.badge(c, 180, 188, "OUTSIDE (ECF) · HIGH [Na⁺]", "#fda4af", "rgba(244,63,94,0.18)");
+          [[98,236],[140,224],[182,240],[226,226],[510,234],[560,222],[610,238],[980,232],[1030,222],[1080,238],[1130,228]].forEach(([x,y], i) => {
+            drawIon(x, y + Math.sin(t * 2 + i) * 3, 13, "#e11d48", "#fecdd3", "Na⁺");
+          });
+
+          // Crowded K+ INSIDE (ICF) + Trapped A- proteins
+          PD.badge(c, 180, 540, "INSIDE (ICF) · HIGH [K⁺] + Trapped A⁻", "#6ee7b7", "rgba(16,185,129,0.18)");
+          [[105,478],[152,492],[200,474],[248,490],[510,484],[560,470],[610,488],[980,476],[1030,492],[1080,476]].forEach(([x,y], i) => {
+            drawIon(x, y + Math.sin(t * 2.2 + i) * 3, 13, "#059669", "#a7f3d0", "K⁺");
+          });
+          [[430,492],[666,482],[1138,484]].forEach(([x,y]) => {
+            PD.circle(c, x, y, 18, "rgba(244,63,94,0.28)", "#fb7185", 2);
+            c.save(); c.textAlign = "center"; c.textBaseline = "middle";
+            c.fillStyle = "#fecdd3"; c.font = "900 11px Inter, sans-serif"; c.fillText("A⁻", x, y); c.restore();
+          });
+
           // K+ leak channel
-          PD.roundRect(c, 316, 314, 68, 72, 12, "rgba(16,185,129,0.28)", "#34d399", 2.5);
-          PD.arrow(c, 350, 445, 350, 260, "#34d399", 3.5);
-          const ky = 435 - ((t * 58) % 165);
-          PD.circle(c, 350, ky, 9, "#34d399");
-          PD.badge(c, 350, 224, "K⁺ Leaks Out Easily (93% Passive)", "#6ee7b7", "rgba(16,185,129,0.16)");
+          PD.roundRect(c, 316, 316, 68, 78, 12, "rgba(16,185,129,0.28)", "#34d399", 2.5);
+          PD.arrow(c, 350, 456, 350, 260, "#34d399", 3.5);
+          const ky = 444 - ((t * 62) % 175);
+          drawIon(350, ky, 13, "#10b981", "#ffffff", "K⁺");
+          PD.badge(c, 350, 212, "K⁺ Leaks Out (93% Passive)", "#6ee7b7", "rgba(16,185,129,0.18)");
 
           // Na+/K+ pump
-          PD.roundRect(c, 754, 308, 112, 84, 18, "rgba(245,158,11,0.28)", "#f59e0b", 3);
+          PD.roundRect(c, 754, 312, 112, 86, 18, "rgba(245,158,11,0.28)", "#f59e0b", 3);
           c.textAlign = "center";
-          c.fillStyle = "#fef3c7"; c.font = "800 12px Inter, sans-serif"; c.fillText("Na⁺/K⁺", 810, 346); c.fillText("Pump", 810, 364);
-          PD.arrow(c, 772, 430, 772, 268, "#fb7185", 3);
-          PD.arrow(c, 848, 268, 848, 430, "#34d399", 3);
-          PD.badge(c, 810, 224, "7% Active: 3 Na⁺ Out / 2 K⁺ In", "#fcd34d", "rgba(245,158,11,0.16)");
+          c.fillStyle = "#fef3c7"; c.font = "800 12px Inter, sans-serif"; c.fillText("Na⁺/K⁺", 810, 350); c.fillText("Pump", 810, 368);
+          PD.arrow(c, 770, 444, 770, 262, "#fb7185", 3);
+          const naY = 434 - ((t * 60) % 160);
+          drawIon(770, naY, 12, "#f43f5e", "#ffffff", "Na⁺");
+          PD.arrow(c, 850, 262, 850, 444, "#34d399", 3);
+          const kInY = 274 + ((t * 60) % 160);
+          drawIon(850, kInY, 12, "#10b981", "#ffffff", "K⁺");
+          PD.badge(c, 810, 212, "7% Active: 3 Na⁺ OUT / 2 K⁺ IN", "#fcd34d", "rgba(245,158,11,0.18)");
 
-          // Charge signs
-          c.fillStyle = "#7dd3fc"; c.font = "900 22px Inter, sans-serif";
-          c.fillText("+  +  +  +  +  +  +  +  +  +  +  +  +  +  +", 640, 286);
+          // Charge signs along membrane
+          c.fillStyle = "#7dd3fc"; c.font = "900 20px Inter, sans-serif";
+          c.fillText("+  +  +  +  +  +  +  +  +  +  +  +  +  +  +", 640, 294);
           c.fillStyle = "#fda4af";
-          c.fillText("−  −  −  −  −  −  −  −  −  −  −  −  −  −  −", 640, 424);
+          c.fillText("−  −  −  −  −  −  −  −  −  −  −  −  −  −  −", 640, 426);
 
-          PD.badge(c, 160, 476, "Trapped (−) Proteins & PO₄³⁻", "#fda4af", "rgba(244,63,94,0.18)");
-          PD.badge(c, 640, 520, "Inside Resting Nerve = −70 mV (Polarized)", "#38bdf8", "rgba(56,189,248,0.18)");
+          PD.badge(c, 640, 540, "Net Result: Inside Resting Nerve = −70 mV (Polarized)", "#38bdf8", "rgba(56,189,248,0.18)");
           c.textAlign = "left";
         }
       },
@@ -141,18 +167,27 @@
           PD.card(c, 460, 195, 360, 170, "2. K⁺ Opens (300×)", ["• Voltage-gated K⁺ opens", "• Massive K⁺ efflux OUT", "• Restores (−) inside"], "#34d399", step === 1 || step === 2);
           PD.card(c, 856, 195, 360, 170, "3. Slow K⁺ Closure", ["• Extra K⁺ leaves cell", "• Undershoots below −70 mV", "• After-hyperpolarization"], "#a78bfa", step === 3);
 
-          // Visual membrane ion efflux strip
-          PD.roundRect(c, 64, 396, 1152, 180, 22, "rgba(15,23,42,0.86)", "#34d399", 2);
-          PD.membrane(c, 110, 1170, 488, 570, 710);
-          PD.roundRect(c, 580, 446, 120, 84, 16, "rgba(16,185,129,0.28)", "#34d399", 3);
+          // Visual membrane ion efflux strip with labeled Na+ closed + K+ efflux
+          PD.roundRect(c, 64, 396, 1152, 182, 22, "rgba(15,23,42,0.86)", "#34d399", 2);
+          PD.membrane(c, 108, 310, 488);
+          PD.membrane(c, 424, 572, 488);
+          PD.membrane(c, 708, 1170, 488);
+          // Closed Na+ channel
+          PD.roundRect(c, 318, 448, 98, 80, 14, "rgba(244,63,94,0.24)", "#fb7185", 2.5);
           c.textAlign = "center";
-          c.fillStyle = "#a7f3d0"; c.font = "800 13px Inter, sans-serif"; c.fillText("K⁺ Channel", 640, 484); c.fillText("300× Open", 640, 502);
+          c.fillStyle = "#fecdd3"; c.font = "800 12px Inter, sans-serif"; c.fillText("Na⁺ Gate", 367, 482); c.fillText("CLOSED ✕", 367, 500);
+          // Open K+ channel with labeled K+ ions flowing OUT
+          PD.roundRect(c, 580, 446, 120, 84, 16, "rgba(16,185,129,0.28)", "#34d399", 3);
+          c.fillStyle = "#a7f3d0"; c.font = "800 13px Inter, sans-serif"; c.fillText("K⁺ Channel", 640, 482); c.fillText("300× OPEN", 640, 500);
           for (let i = 0; i < 4; i++) {
-            const ky = 540 - ((t * 68 + i * 32) % 130);
-            PD.circle(c, 608 + i * 21, ky, 8, "#34d399");
+            const ky = 548 - ((t * 68 + i * 32) % 136);
+            const kx = 602 + i * 26;
+            PD.circle(c, kx, ky, 11, "#10b981", "#ffffff", 1.4);
+            c.fillStyle = "#ffffff"; c.font = "900 9px Inter, sans-serif"; c.fillText("K⁺", kx, ky + 3);
           }
-          PD.badge(c, 320, 428, "OUTSIDE: + Charge Restored", "#6ee7b7", "rgba(16,185,129,0.16)");
-          PD.badge(c, 960, 548, "Undershoot ≈ −86 to −90 mV", "#d8b4fe", "rgba(167,139,250,0.18)");
+          PD.badge(c, 200, 428, "OUTSIDE: + Restored", "#6ee7b7", "rgba(16,185,129,0.16)");
+          PD.badge(c, 960, 428, "K⁺ Rushes Out (HIGH ICF → ECF)", "#6ee7b7", "rgba(16,185,129,0.16)");
+          PD.badge(c, 960, 548, "Slow Close → Undershoot −86 mV", "#d8b4fe", "rgba(167,139,250,0.18)");
           c.textAlign = "left";
         }
       },
