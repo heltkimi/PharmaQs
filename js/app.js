@@ -15,7 +15,9 @@
       totalSolved: 0,
       bestPct: null,
       dailyLog: {},
-      streak: 0
+      streak: 0,
+      solvedQuestions: {},
+      clientUpdatedAt: 0
     };
 
     try {
@@ -28,7 +30,9 @@
           totalSolved: Number(parsed.totalSolved) || 0,
           bestPct: parsed.bestPct !== undefined ? parsed.bestPct : null,
           dailyLog: parsed.dailyLog && typeof parsed.dailyLog === "object" ? parsed.dailyLog : {},
-          streak: Number(parsed.streak) || 0
+          streak: Number(parsed.streak) || 0,
+          solvedQuestions: parsed.solvedQuestions && typeof parsed.solvedQuestions === "object" ? parsed.solvedQuestions : {},
+          clientUpdatedAt: Number(parsed.clientUpdatedAt) || 0
         };
       }
     } catch (e) {}
@@ -72,8 +76,201 @@
       records.streak = computeStreak();
     }
 
-    function saveRecords() {
+    function saveRecords(opts = {}) {
+      if (!opts.preserveTimestamp) {
+        records.clientUpdatedAt = Date.now();
+      }
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); } catch (e) {}
+      if (!opts.skipCloud) {
+        window.PharmaCloud?.scheduleProgressSync?.(records, { immediate: !!opts.immediate });
+      }
+    }
+
+    // Optional Google Sign-In & Cloud Progress Sync Bridge
+    let signedInUser = null;
+
+    window.getLocalPharmaRecords = function () {
+      return records;
+    };
+
+    function refreshAllProgressViews() {
+      try {
+        renderHomeScreen();
+        renderIBSHub();
+        renderDashboard();
+        renderRevisionFolder();
+        renderMockHub();
+        updateSidebarWidgets();
+        if (activeView === "exam" && currentExam && !currentExam.submitted) {
+          renderCurrentQuestion();
+        }
+      } catch (e) {}
+    }
+
+    window.applySyncedPharmaRecords = function (synced, meta = {}) {
+      if (!synced || typeof synced !== "object") return;
+      records = {
+        lectures: synced.lectures || {},
+        mockHistory: Array.isArray(synced.mockHistory) ? synced.mockHistory : [],
+        totalSolved: Number(synced.totalSolved) || 0,
+        bestPct: synced.bestPct !== undefined ? synced.bestPct : null,
+        dailyLog: synced.dailyLog && typeof synced.dailyLog === "object" ? synced.dailyLog : {},
+        streak: computeStreakFromMap(synced.dailyLog || {}),
+        solvedQuestions: synced.solvedQuestions && typeof synced.solvedQuestions === "object" ? synced.solvedQuestions : {},
+        clientUpdatedAt: Number(synced.clientUpdatedAt) || Date.now()
+      };
+      saveRecords({ skipCloud: true, preserveTimestamp: true });
+      refreshAllProgressViews();
+
+      if (meta.explicitSignIn) {
+        const name = meta.userName || "back";
+        if (meta.source === "merged") {
+          showToast(`Signed in as ${name} — merged & synced ${records.totalSolved} solved Qs!`);
+        } else if (records.totalSolved > 0) {
+          showToast(`Welcome back, ${name} — restored ${records.totalSolved} solved Qs!`);
+        } else {
+          showToast(`Signed in as ${name} — progress will auto-save to Google!`);
+        }
+      }
+    };
+
+    function computeStreakFromMap(logMap) {
+      let streak = 0;
+      const d = new Date();
+      for (let i = 0; i < 365; i++) {
+        const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+        if ((logMap[key] || 0) > 0) {
+          streak++;
+          d.setDate(d.getDate() - 1);
+        } else if (i === 0) {
+          d.setDate(d.getDate() - 1);
+        } else {
+          break;
+        }
+      }
+      return streak;
+    }
+
+    window.onPharmaFirstCloudBackup = function ({ userName, totalSolved } = {}) {
+      const name = userName || "Student";
+      if (totalSolved > 0) {
+        showToast(`Signed in as ${name} — backed up ${totalSolved} solved Qs to Google!`);
+      } else {
+        showToast(`Signed in as ${name} — progress will auto-save to Google!`);
+      }
+    };
+
+    window.onPharmaAuthStateChanged = function ({ user, syncState } = {}) {
+      signedInUser = user || null;
+      const guestEl = document.getElementById("sidebar-auth-guest");
+      const userEl = document.getElementById("sidebar-auth-user");
+      const avatarEl = document.getElementById("sidebar-user-avatar");
+      const nameEl = document.getElementById("sidebar-user-name");
+      const statusEl = document.getElementById("sidebar-sync-status");
+      const heroBtn = document.getElementById("hero-google-btn");
+      const heroBadge = document.getElementById("hero-sync-badge");
+      const mobileBtn = document.getElementById("mobile-auth-btn");
+
+      if (!user) {
+        guestEl?.classList.remove("hidden");
+        userEl?.classList.add("hidden");
+        heroBtn?.classList.remove("hidden");
+        if (heroBadge) {
+          heroBadge.classList.add("hidden");
+          heroBadge.classList.remove("inline-flex");
+        }
+        if (mobileBtn) {
+          mobileBtn.innerHTML = `
+            <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+              <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29A11.99 11.99 0 0 0 0 12c0 1.94.46 3.77 1.29 5.38l3.98-3.09z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+            </svg>
+            <span id="mobile-auth-label">Sign in</span>
+          `;
+        }
+        return;
+      }
+
+      const firstName = (user.displayName || user.email || "Student").split(" ")[0];
+      const initial = firstName.charAt(0).toUpperCase() || "S";
+
+      guestEl?.classList.add("hidden");
+      userEl?.classList.remove("hidden");
+      heroBtn?.classList.add("hidden");
+
+      if (heroBadge) {
+        heroBadge.classList.remove("hidden");
+        heroBadge.classList.add("inline-flex");
+        const statusSpan = heroBadge.querySelector("span:last-child");
+        if (statusSpan) statusSpan.textContent = `☁️ Synced · ${firstName}`;
+      }
+
+      if (nameEl) nameEl.textContent = user.displayName || user.email || "Student";
+      if (avatarEl) {
+        if (user.photoURL) {
+          avatarEl.innerHTML = `<img src="${escapeHtml(user.photoURL)}" alt="" referrerpolicy="no-referrer" class="w-full h-full object-cover" onerror="this.parentElement.textContent='${escapeHtml(initial)}'" />`;
+        } else {
+          avatarEl.textContent = initial;
+        }
+      }
+
+      if (statusEl) {
+        if (syncState === "loading") {
+          statusEl.textContent = "⏳ Loading cloud data…";
+          statusEl.className = "text-[10px] font-semibold text-indigo-300 truncate mt-0.5";
+        } else if (syncState === "syncing") {
+          statusEl.textContent = "⏳ Saving to Google…";
+          statusEl.className = "text-[10px] font-semibold text-indigo-300 truncate mt-0.5";
+        } else if (syncState === "error") {
+          statusEl.textContent = "⚠️ Saved locally (retry soon)";
+          statusEl.className = "text-[10px] font-semibold text-amber-400 truncate mt-0.5";
+        } else {
+          statusEl.textContent = "☁️ Synced to Google";
+          statusEl.className = "text-[10px] font-semibold text-emerald-400 truncate mt-0.5";
+        }
+      }
+
+      if (mobileBtn) {
+        if (user.photoURL) {
+          mobileBtn.innerHTML = `<img src="${escapeHtml(user.photoURL)}" alt="${escapeHtml(firstName)}" referrerpolicy="no-referrer" class="w-5 h-5 rounded-full object-cover" /><span class="max-w-[70px] truncate">${escapeHtml(firstName)}</span>`;
+        } else {
+          mobileBtn.innerHTML = `<span class="w-5 h-5 rounded-full bg-indigo-500 text-white text-[10px] font-extrabold inline-flex items-center justify-center">${escapeHtml(initial)}</span><span class="max-w-[70px] truncate">${escapeHtml(firstName)}</span>`;
+        }
+      }
+    };
+
+    async function handleGoogleSignIn() {
+      if (!window.PharmaCloud?.signInWithGoogle) {
+        showToast("Cloud sync is still loading — please try again in a second.");
+        return;
+      }
+      const res = await window.PharmaCloud.signInWithGoogle();
+      if (!res.ok && !res.cancelled) {
+        showToast(res.error || "Could not sign in with Google.");
+      }
+    }
+
+    async function handleGoogleSignOut() {
+      if (!window.PharmaCloud?.signOutGoogle) return;
+      const res = await window.PharmaCloud.signOutGoogle();
+      if (res.ok) {
+        showToast("Signed out — your progress stays backed up in Google.");
+      }
+    }
+
+    function handleMobileAuthClick() {
+      if (!signedInUser) {
+        handleGoogleSignIn();
+        return;
+      }
+      const label = signedInUser.displayName || signedInUser.email || "your Google account";
+      showConfirm(
+        "Google Cloud Sync Active",
+        `Signed in as ${label}. Your ${records.totalSolved} solved questions, grades, and streak are backed up automatically. Sign out on this device?`,
+        () => handleGoogleSignOut()
+      );
     }
 
     function escapeHtml(str) {
@@ -1024,6 +1221,7 @@
         ? allUnitQs.filter(q => q.type === activeTypeFilter)
         : allUnitQs;
       const rec = records.lectures[item.id];
+      const solvedInDeck = allUnitQs.filter(q => records.solvedQuestions && records.solvedQuestions[q.id]).length;
       const counts = {
         mcq: allUnitQs.filter(q => q.type === "mcq").length,
         match: allUnitQs.filter(q => q.type === "match").length,
@@ -1042,7 +1240,9 @@
               <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-dojo-50 text-dojo-600 dark:bg-dojo-500/20 dark:text-indigo-300">${escapeHtml(item.code)}</span>
               ${rec
                 ? `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 tabular-nums">Best ${rec.bestPct}% (${getLetterGrade(rec.bestPct)})</span>`
-                : `<span class="text-[11px] font-medium text-slate-400">New</span>`}
+                : solvedInDeck > 0
+                  ? `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 tabular-nums">${solvedInDeck}/${allUnitQs.length} solved</span>`
+                  : `<span class="text-[11px] font-medium text-slate-400">New</span>`}
             </div>
             <div>
               <h3 class="font-display text-[15.5px] font-extrabold text-slate-900 dark:text-white leading-snug">${escapeHtml(item.title)}</h3>
@@ -1058,7 +1258,7 @@
             </div>
           </div>
           <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-slate-800/80">
-            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums">${filteredQs.length} Qs${activeTypeFilter && activeTypeFilter !== "all" ? " filtered" : ""}</span>
+            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums">${filteredQs.length} Qs${activeTypeFilter && activeTypeFilter !== "all" ? " filtered" : (solvedInDeck > 0 && rec ? ` · ${solvedInDeck} solved` : "")}</span>
             <div class="flex items-center gap-1.5">
               <button type="button" onclick="openLectureConfig(${idArg}, ${isRev})" title="Customize question types, timer & shuffle" class="px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-bold text-slate-600 dark:text-slate-300 transition-colors">⚙</button>
               <button type="button" onclick="quickStartDeck(${idArg}, ${isRev})" ${filteredQs.length === 0 ? "disabled" : ""} class="px-4 py-2 rounded-xl bg-dojo-500 hover:bg-dojo-600 disabled:opacity-40 text-white text-xs font-bold shadow-sm transition-colors">
@@ -1465,6 +1665,7 @@
         aiGrades: {},
         overrides: {},
         trackedCloud: new Set(),
+        countedSolved: new Set(),
         idx: 0,
         elapsed: 0,
         submitted: false,
@@ -1551,6 +1752,20 @@
       typeChip.className = `text-[11px] font-bold px-2.5 py-1 rounded-lg ${tm.cls}`;
       document.getElementById("q-pts-badge").textContent = `${q.pts} pt${q.pts === 1 ? "" : "s"}`;
       document.getElementById("q-lec-chip").textContent = getLecShortLabel(q.lec);
+
+      const solvedChip = document.getElementById("q-solved-chip");
+      if (solvedChip) {
+        const prevStatus = records.solvedQuestions && q.id ? records.solvedQuestions[q.id] : null;
+        if (prevStatus === "correct") {
+          solvedChip.textContent = "✓ Solved";
+          solvedChip.className = "text-[11px] font-bold px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300";
+        } else if (prevStatus === "wrong") {
+          solvedChip.textContent = "↺ Practiced";
+          solvedChip.className = "text-[11px] font-bold px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300";
+        } else {
+          solvedChip.className = "hidden";
+        }
+      }
 
       // Flag button state
       const isFlagged = currentExam.flagged.has(idx);
@@ -1678,8 +1893,24 @@
       if (!currentExam || currentExam.trackedCloud.has(idx)) return;
       const q = currentExam.questions[idx];
       const ev = getEffectiveScore(idx);
+      const isCorrect = ev.earned >= q.pts;
       currentExam.trackedCloud.add(idx);
-      window.PharmaCloud?.trackQuestionAnswered(q, ev.earned >= q.pts);
+      window.PharmaCloud?.trackQuestionAnswered(q, isCorrect);
+
+      // Persist solved progress immediately so Dojo answers are saved locally & to Google even before clicking Finish
+      if (q && q.id) {
+        if (!records.solvedQuestions || typeof records.solvedQuestions !== "object") {
+          records.solvedQuestions = {};
+        }
+        records.solvedQuestions[q.id] = isCorrect ? "correct" : "wrong";
+      }
+      if (!currentExam.countedSolved.has(idx)) {
+        currentExam.countedSolved.add(idx);
+        records.totalSolved = (Number(records.totalSolved) || 0) + 1;
+        recordDailySolved(1);
+        saveRecords();
+        updateSidebarWidgets();
+      }
     }
 
     function selectMCQ(optIdx) {
@@ -2352,7 +2583,7 @@
       if (records.bestPct === null || sum.pct > records.bestPct) {
         records.bestPct = sum.pct;
       }
-      saveRecords();
+      saveRecords({ immediate: true });
       updateSidebarWidgets();
     }
 
@@ -2363,9 +2594,25 @@
       reviewFilter = "all";
 
       const sum = computeExamSummary();
-      const answeredCount = currentExam.questions.filter((_, i) => isQuestionAnswered(i)).length;
-      records.totalSolved += Math.max(answeredCount, 0);
-      recordDailySolved(answeredCount);
+      let newlyCounted = 0;
+      if (!records.solvedQuestions || typeof records.solvedQuestions !== "object") {
+        records.solvedQuestions = {};
+      }
+      currentExam.questions.forEach((q, i) => {
+        if (!isQuestionAnswered(i)) return;
+        const ok = getEffectiveScore(i).earned >= q.pts;
+        if (q && q.id) {
+          records.solvedQuestions[q.id] = ok ? "correct" : "wrong";
+        }
+        if (!currentExam.countedSolved.has(i)) {
+          currentExam.countedSolved.add(i);
+          newlyCounted++;
+        }
+      });
+      if (newlyCounted > 0) {
+        records.totalSolved += newlyCounted;
+        recordDailySolved(newlyCounted);
+      }
 
       // Push anonymous session analytics for untracked questions (no double-counting with Dojo Mode!)
       let untrackedAns = 0, untrackedCorrect = 0;
@@ -2406,7 +2653,7 @@
         records.bestPct = sum.pct;
       }
 
-      saveRecords();
+      saveRecords({ immediate: true });
       updateSidebarWidgets();
       switchView("results");
       renderResults();
@@ -2811,9 +3058,11 @@
             totalSolved: Number(parsed.totalSolved) || 0,
             bestPct: parsed.bestPct !== undefined ? parsed.bestPct : null,
             dailyLog: parsed.dailyLog || {},
-            streak: Number(parsed.streak) || 0
+            streak: Number(parsed.streak) || 0,
+            solvedQuestions: parsed.solvedQuestions && typeof parsed.solvedQuestions === "object" ? parsed.solvedQuestions : {},
+            clientUpdatedAt: Date.now()
           };
-          saveRecords();
+          saveRecords({ immediate: true });
           renderHomeScreen();
           renderIBSHub();
           renderDashboard();
@@ -2832,7 +3081,7 @@
     function confirmClearMockHistory() {
       showConfirm("Clear Mock History?", "Delete all saved Mock Exam scores and chart history?", () => {
         records.mockHistory = [];
-        saveRecords();
+        saveRecords({ immediate: true });
         renderMockHub();
         renderHomeScreen();
         showToast("Mock history cleared.");
@@ -2840,9 +3089,9 @@
     }
 
     function confirmResetProgress() {
-      showConfirm("Reset All Grades?", "Clear all saved lecture grades, streaks, and mock scores in this browser?", () => {
-        records = { lectures: {}, mockHistory: [], totalSolved: 0, bestPct: null, dailyLog: {}, streak: 0 };
-        saveRecords();
+      showConfirm("Reset All Grades?", "Clear all saved lecture grades, streaks, solved questions, and mock scores?", () => {
+        records = { lectures: {}, mockHistory: [], totalSolved: 0, bestPct: null, dailyLog: {}, streak: 0, solvedQuestions: {}, clientUpdatedAt: Date.now() };
+        saveRecords({ immediate: true });
         renderHomeScreen();
         renderIBSHub();
         renderDashboard();
@@ -2950,6 +3199,16 @@
         }
         syncGlobalModeButtons();
         attachTouchSwipe();
+
+        if (window.PharmaCloud?.getCurrentUser) {
+          const u = window.PharmaCloud.getCurrentUser();
+          if (u) {
+            window.onPharmaAuthStateChanged({
+              user: { uid: u.uid, displayName: u.displayName || "", email: u.email || "", photoURL: u.photoURL || "" },
+              syncState: window.PharmaCloud.getSyncState?.() || "synced"
+            });
+          }
+        }
 
         document.addEventListener("keydown", handleGlobalKeydown);
         switchView("home");

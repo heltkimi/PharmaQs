@@ -5,7 +5,8 @@ rules_version = '2';
 // ===============================================================
 //
 // Access Model:
-//   - Students access the static site anonymously (no sign-in required).
+//   - Students access the static site anonymously (no sign-in required),
+//     or optionally sign in with Google (Firebase Auth) for private cloud progress sync.
 //   - Admin authenticates via Firebase Auth with verified email:
 //     heltkimi@gmail.com (email_verified == true).
 //
@@ -68,6 +69,26 @@ rules_version = '2';
 //   - updatedAt: timestamp (required, == request.time)
 //   - Counters (optional int >= 0, at least one present on create):
 //     attempts, correct, wrong, reports
+//
+// Collection: user_progress
+// Document ID: {uid} (Firebase Auth UID, 1..128 chars)
+// Access: Strictly private per-user document. Only the authenticated owner
+//   (request.auth.uid == uid) may get, create, update, or delete their own doc.
+//   Collection listing is explicitly denied (allow list: if false) for everyone,
+//   including admin.
+// Fields (all 12 required on create and update, strict schema):
+//   - uid: string (required, 1..128 chars, == {uid} and request.auth.uid, immutable on update)
+//   - schemaVersion: int (required, == 1)
+//   - totalSolved: int (required, 0..500000)
+//   - bestPct: int | null (required, null or int 0..100)
+//   - streak: int (required, 0..3650)
+//   - lectures: map (required, size <= 100)
+//   - mockHistory: list (required, size <= 200)
+//   - dailyLog: map (required, size <= 1000)
+//   - solvedQuestions: map (required, size <= 2500)
+//   - clientUpdatedAt: int (required, 0..9999999999999)
+//   - createdAt: timestamp (required, == request.time on create, immutable on update)
+//   - updatedAt: timestamp (required, == request.time on create and update)
 //
 // ===============================================================
 
@@ -428,6 +449,63 @@ service cloud.firestore {
         isValidCounterUpdate(after, before, changed, 'reports', 1);
     }
 
+    // --- 6. user_progress ---
+    function allowedUserProgressKeys() {
+      return [
+        'uid', 'schemaVersion', 'totalSolved', 'bestPct', 'streak',
+        'lectures', 'mockHistory', 'dailyLog', 'solvedQuestions',
+        'clientUpdatedAt', 'createdAt', 'updatedAt'
+      ];
+    }
+
+    function isValidUserProgressBase(uid, data) {
+      return uid is string &&
+        uid.size() > 0 &&
+        uid.size() <= 128 &&
+        hasOnlyAllowedFields(data, allowedUserProgressKeys()) &&
+        hasRequiredFields(data, allowedUserProgressKeys()) &&
+        data.uid is string &&
+        data.uid == uid &&
+        data.uid == request.auth.uid &&
+        data.schemaVersion is int &&
+        data.schemaVersion == 1 &&
+        data.totalSolved is int &&
+        data.totalSolved >= 0 &&
+        data.totalSolved <= 500000 &&
+        (data.bestPct == null || (data.bestPct is int && data.bestPct >= 0 && data.bestPct <= 100)) &&
+        data.streak is int &&
+        data.streak >= 0 &&
+        data.streak <= 3650 &&
+        data.lectures is map &&
+        data.lectures.size() <= 100 &&
+        data.mockHistory is list &&
+        data.mockHistory.size() <= 200 &&
+        data.dailyLog is map &&
+        data.dailyLog.size() <= 1000 &&
+        data.solvedQuestions is map &&
+        data.solvedQuestions.size() <= 2500 &&
+        data.clientUpdatedAt is int &&
+        data.clientUpdatedAt >= 0 &&
+        data.clientUpdatedAt <= 9999999999999 &&
+        data.updatedAt is timestamp &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidUserProgressCreate(uid, data) {
+      return isValidUserProgressBase(uid, data) &&
+        uidUnchanged() &&
+        data.createdAt is timestamp &&
+        data.createdAt == request.time;
+    }
+
+    function isValidUserProgressUpdate(uid, after, before) {
+      return isValidUserProgressBase(uid, after) &&
+        uidNotModified() &&
+        after.uid == before.uid &&
+        after.createdAt is timestamp &&
+        after.createdAt == before.createdAt;
+    }
+
     // ===============================================================
     // Collection Match Rules
     // ===============================================================
@@ -468,7 +546,16 @@ service cloud.firestore {
       allow update: if isValidAnalyticsQuestionUpdate(questionId, request.resource.data, resource.data);
     }
 
-    // 6. Explicit default deny for all other paths and subcollections
+    // 6. Private per-user study progress sync (strict owner-only; no listing)
+    match /user_progress/{uid} {
+      allow get: if isOwner(uid);
+      allow list: if false;
+      allow create: if isOwner(uid) && isValidUserProgressCreate(uid, request.resource.data);
+      allow update: if isOwner(uid) && isValidUserProgressUpdate(uid, request.resource.data, resource.data);
+      allow delete: if isOwner(uid);
+    }
+
+    // 7. Explicit default deny for all other paths and subcollections
     match /{document=**} {
       allow read, write: if false;
     }
