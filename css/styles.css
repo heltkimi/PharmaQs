@@ -2,12 +2,12 @@
 @layer base {
   :root {
     color-scheme: light dark;
-    --bg-canvas: #E8EEF7;
-    --bg-surface: #FFFFFF;
+    --bg-canvas: #E6ECF6;
+    --bg-surface: rgba(255, 255, 255, 0.9);
     --bg-subtle: #EDF2FA;
-    --border-hairline: #D5DFEE;
+    --border-hairline: rgba(15, 23, 42, 0.09);
     --ink-primary: #0F172A;
-    --ink-secondary: #475569;
+    --ink-secondary: #334155;
     --ink-muted: #64748B;
     --accent: #4F46E5;
     --accent-hover: #4338CA;
@@ -42,10 +42,10 @@ body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   background-color: var(--bg-canvas);
   background-image:
-    radial-gradient(circle, rgba(59, 89, 214, 0.085) 1px, transparent 1px),
-    radial-gradient(1100px 680px at 56% 58%, rgba(59, 130, 246, 0.14), transparent 66%),
-    radial-gradient(880px 520px at 82% 8%, rgba(99, 102, 241, 0.15), transparent 62%),
-    radial-gradient(760px 520px at 14% 88%, rgba(14, 165, 233, 0.12), transparent 60%);
+    radial-gradient(circle, rgba(79, 70, 229, 0.11) 1px, transparent 1px),
+    radial-gradient(1150px 720px at 58% 54%, rgba(99, 102, 241, 0.16), transparent 64%),
+    radial-gradient(920px 560px at 86% 6%, rgba(56, 189, 248, 0.18), transparent 60%),
+    radial-gradient(840px 540px at 12% 90%, rgba(167, 139, 250, 0.15), transparent 60%);
   background-size: 24px 24px, 100% 100%, 100% 100%, 100% 100%;
   background-attachment: fixed;
   color: var(--ink-primary);
@@ -80,12 +80,96 @@ html.dark .hero-dojo-banner {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 22px 48px -20px rgba(0, 0, 0, 0.72);
 }
 
-/* Crisp elevated cards */
+/* Crisp elevated cards (Porcelain glass in Light Mode, Obsidian glass in Dark Mode) */
 .rd-card {
   background: var(--bg-surface);
+  backdrop-filter: blur(10px);
   border: 1px solid var(--border-hairline);
-  box-shadow: 0 2px 10px -4px rgba(15, 23, 42, 0.07);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 6px 22px -12px rgba(30, 41, 90, 0.14);
   transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+html:not(.dark) .rd-card {
+  border-top-width: 1px !important;
+  border-top-color: rgba(255, 255, 255, 0.95) !important;
+}
+html:not(.dark) .rd-card-featured {
+  background: linear-gradient(150deg, rgba(224, 231, 255, 0.86) 0%, rgba(255, 255, 255, 0.94) 55%, rgba(255, 255, 255, 0.94) 100%) !important;
+  border-color: rgba(99, 102, 241, 0.28) !important;
+  border-top-color: rgba(99, 102, 241, 0.42) !important;
+}
+html:not(.dark) .rd-card-muted {
+  background: rgba(244, 247, 252, 0.82) !important;
+  border-color: rgba(15, 23, 42, 0.07) !important;
+}
+html:not(.dark) .hero-dojo-banner {
+  background: linear-gradient(135deg, #273270 0%, #3743A2 52%, #4F46E5 100%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 22px 44px -18px rgba(49, 46, 129, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+html:not(.dark) #sidebar {
+  background: rgba(246, 248, 253, 0.9);
+  backdrop-filter: blur(14px);
+  color: #1E293B;
+  border-right: 1px solid rgba(15, 23, 42, 0.09);
+  box-shadow: 1px 0 20px -12px rgba(15, 23, 42, 0.08);
+}
+html:not(.dark) #sidebar .text-white,
+html:not(.dark) #sidebar .text-slate-100 { color: #0F172A; }
+html:not(.dark) #sidebar .text-slate-200 { color: #1E293B; }
+html:not(.dark) #sidebar .text-slate-300 { color: #334155; }
+html:not(.dark) #sidebar .text-slate-400 { color: #64748B; }
+html:not(.dark) #sidebar .border-white\/\[0\.08\],
+html:not(.dark) #sidebar .border-white\/10 { border-color: rgba(15, 23, 42, 0.09); }
+html:not(.dark) #sidebar .bg-white\/\[0\.05\],
+html:not(.dark) #sidebar .bg-white\/\[0\.06\] { background-color: rgba(15, 23, 42, 0.04); }
+html:not(.dark) #sidebar .bg-white\/10 { background-color: rgba(79, 70, 229, 0.1); color: #4338CA; }
+html:not(.dark) #sidebar .bg-slate-800 { background-color: #E2E8F0; }
+html:not(.dark) #sidebar .bg-indigo-500\/25 { background-color: #EEF2FF; color: #4338CA; border-color: #C7D2FE; }
+html:not(.dark) #sidebar .text-indigo-200,
+html:not(.dark) #sidebar .text-indigo-300 { color: #4338CA; }
+html:not(.dark) #sidebar .bg-emerald-500\/20 { background-color: #D1FAE5; color: #047857; }
+html:not(.dark) #sidebar .bg-sky-500\/20 { background-color: #E0F2FE; color: #0369A1; }
+html:not(.dark) #sidebar .kbd-dark {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #64748B;
+}
+html:not(.dark) #sidebar .sidebar-link[data-nav]:not(.bg-indigo-500\/20):hover {
+  background-color: rgba(79, 70, 229, 0.07);
+  color: #0F172A;
+}
+html:not(.dark) #sidebar .sidebar-link.bg-indigo-500\/20 {
+  background-color: #E0E7FF !important;
+  color: #3730A3 !important;
+  box-shadow: inset 0 0 0 1px rgba(79, 70, 229, 0.22);
+}
+html:not(.dark) #sidebar button.bg-indigo-500 {
+  color: #FFFFFF !important;
+}
+html:not(.dark) #mobile-topbar {
+  background: rgba(246, 248, 253, 0.94);
+  color: #0F172A;
+  border-bottom-color: rgba(15, 23, 42, 0.09);
+}
+html:not(.dark) #mobile-topbar .text-white,
+html:not(.dark) #mobile-topbar .text-slate-200,
+html:not(.dark) #mobile-topbar .text-slate-300 { color: #0F172A; }
+html:not(.dark) #mobile-topbar button.bg-indigo-500 { color: #FFFFFF; }
+html:not(.dark) #admin-header {
+  background: rgba(246, 248, 253, 0.94) !important;
+  color: #0F172A !important;
+  border-bottom-color: rgba(15, 23, 42, 0.09) !important;
+}
+html:not(.dark) #admin-header .text-white { color: #0F172A !important; }
+html:not(.dark) #admin-header .text-slate-200 { color: #1E293B !important; }
+html:not(.dark) #admin-header .text-slate-400 { color: #64748B !important; }
+html:not(.dark) #admin-header .bg-white\/\[0\.06\] { background: rgba(15, 23, 42, 0.05) !important; border-color: rgba(15, 23, 42, 0.12) !important; }
+html:not(.dark) #admin-header .bg-indigo-500\/25 { background: #E0E7FF !important; color: #3730A3 !important; border-color: #C7D2FE !important; }
+html:not(.dark) #admin-header #btn-admin-signout { background: #0F172A !important; color: #FFFFFF !important; }
+html:not(.dark) .rd-card-interactive:hover {
+  background: rgba(255, 255, 255, 0.98);
+  border-color: rgba(79, 70, 229, 0.38) !important;
+  box-shadow: inset 0 1px 0 #ffffff, 0 14px 30px -14px rgba(49, 46, 129, 0.22);
 }
 html.dark .rd-card {
   background: rgba(18, 21, 32, 0.86);

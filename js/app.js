@@ -293,6 +293,72 @@
     // =========================================================================
     const IBS_VIDEOS = [
       {
+        id: "lec1",
+        code: "Lecture 1 Video",
+        title: "Cell Biology, Transport, Homeostasis & Body Fluids",
+        prof: "Assoc. Prof. Eman Ramadan",
+        duration: "04:23",
+        chapters: 6,
+        videoUrl: "ibs-videos/lecture-1.html",
+        tags: ["Bilayer & Glycocalyx", "Passive vs Active", "Na⁺/K⁺ Pump", "Golgi Pathway", "ICF/ECF"],
+        desc: "6 animated chapters covering membrane structure, diffusion/osmosis, 3 Na⁺/2 K⁺ pump, organelles, feedback loops, and fluid compartments."
+      },
+      {
+        id: "lec2",
+        code: "Lecture 2 Video",
+        title: "Cell Injury, Cell Death & Adaptations",
+        prof: "Assoc. Prof. Eman Ramadan",
+        duration: "04:05",
+        chapters: 6,
+        videoUrl: "ibs-videos/lecture-2.html",
+        tags: ["ATP Depletion", "Ca²⁺ & 4 Enzymes", "ROS", "Adaptations", "Necrosis vs Apoptosis"],
+        desc: "Visualize hypoxic pump failure, Ca²⁺ destructive enzymes, free radical defenses, atrophy/hypertrophy/hyperplasia, metaplasia, and nuclear changes."
+      },
+      {
+        id: "lec3",
+        code: "Lecture 3 Video",
+        title: "Central Dogma, Transcription & Translation",
+        prof: "Assoc. Prof. Eman Ramadan",
+        duration: "03:53",
+        chapters: 6,
+        videoUrl: "ibs-videos/lecture-3.html",
+        tags: ["DNA vs RNA", "Transcription Bubble", "Alternative Splicing", "E·P·A Ribosome", "Codons"],
+        desc: "See the double helix, promoter binding, RNA splicing isoforms, ribosome translocation across E/P/A sites, and genetic code signals."
+      },
+      {
+        id: "lec4",
+        code: "Lecture 4 Video",
+        title: "Epigenetics, Genome, Cell Cycle & Mutations",
+        prof: "Assoc. Prof. Eman Ramadan",
+        duration: "03:57",
+        chapters: 6,
+        videoUrl: "ibs-videos/lecture-4.html",
+        tags: ["Histones & DNA", "Methylation & RNAi", "SNPs", "Cell Cycle", "Point Mutations"],
+        desc: "How 2 meters of DNA pack into 6 µm, epigenetic ON/OFF switches, G1/S/G2/M checkpoints, meiotic crossing over, and silent/missense/nonsense mutations."
+      },
+      {
+        id: "lec5",
+        code: "Lectures 5 & 6 Video",
+        title: "Pathophysiology of Cancer & Tumour Biology",
+        prof: "Assoc. Prof. Eman Ramadan & Dr. Yasmeen M. Attia",
+        duration: "03:50",
+        chapters: 6,
+        videoUrl: "ibs-videos/lecture-5-6.html",
+        tags: ["Clonal Expansion", "Ras Oncogene", "Rb & p53", "MYC", "Telomerase"],
+        desc: "Compare germline vs somatic hits, hyperactive Ras signaling, master brakes Rb & p53, contact inhibition, anaplasia, and telomerase immortality."
+      },
+      {
+        id: "lec7",
+        code: "Lecture 7 Video",
+        title: "Nerve Physiology & Action Potentials",
+        prof: "Dr. Ienass Mohamed Bahaa El-Dein",
+        duration: "03:46",
+        chapters: 6,
+        videoUrl: "ibs-videos/lecture-7.html",
+        tags: ["RMP −70 mV", "Depolarization", "Saltatory (50×)", "Nav Block (LA)", "Graded vs AP"],
+        desc: "Animated ion fluxes behind −70 mV rest, +30 mV Na⁺ positive feedback, K⁺ repolarization, saltatory jumping across myelin, and lidocaine action."
+      },
+      {
         id: "lec8",
         code: "Lecture 8 Video",
         title: "Muscle Physiology & Contraction (Full Lecture)",
@@ -302,6 +368,50 @@
         videoUrl: "ibs-videos/lecture-8.html",
         tags: ["NMJ & 8 Steps", "Sarcomere & Triad", "DHP / RyR", "Cross-Bridge Cycle", "Myasthenia & Botox"],
         desc: "9 animated 60fps chapters with instant studio neural voiceover, live captions, high-yield chapter notes, and WebM recording."
+      },
+      {
+        id: "lec9",
+        code: "Lecture 9 Video",
+        title: "Central & Peripheral Nervous System",
+        prof: "Dr. Ienass Mohamed Bahaa El-Dein",
+        duration: "04:02",
+        chapters: 6,
+        videoUrl: "ibs-videos/lecture-9.html",
+        tags: ["Cerebrum Lobes", "Meninges & CSF", "Synapse", "EPSP / IPSP", "UMN vs LMN"],
+        desc: "Explore CNS/PNS wiring, 150 mL CSF cushion & BBB, synaptic transmission, excitatory vs inhibitory NT, nociceptors, and motor lesions."
+      },
+      {
+        id: "lec10",
+        code: "Lecture 10 Video",
+        title: "Autonomic Nervous System (Symp & Parasymp)",
+        prof: "Dr. Ienass Mohamed Bahaa El-Dein",
+        duration: "04:25",
+        chapters: 6,
+        videoUrl: "ibs-videos/lecture-10.html",
+        tags: ["1 vs 2 Neurons", "5 S's Only", "T1–L2 vs CN", "Nicotinic / Muscarinic", "α1·α2·β1·β2"],
+        desc: "Visual guide to somatic vs ANS wiring, ganglia, thoracolumbar vs craniosacral fibers, organ contrasts, vagal tone, and drug receptors."
+      },
+      {
+        id: "lec11",
+        code: "Lecture 11 Video",
+        title: "Anatomy: Body Plan, Planes, Bones & Joints",
+        prof: "Ass Prof. Eman Ramadan / Dr. Ienass Bahaa",
+        duration: "03:37",
+        chapters: 6,
+        videoUrl: "ibs-videos/lecture-11.html",
+        tags: ["Directional Terms", "Movements", "Body Planes", "Serous Mem.", "Bones & Joints"],
+        desc: "Anatomical position compass, joint movements, animated slicing planes, 9 abdominal regions, serous membranes, long bone anatomy, and 3 joint types."
+      },
+      {
+        id: "lec12",
+        code: "Lecture 12 Video",
+        title: "Medical Terminology: Roots, Prefixes & Suffixes",
+        prof: "Dr. Ienass Bahaa",
+        duration: "03:22",
+        chapters: 6,
+        videoUrl: "ibs-videos/lecture-12.html",
+        tags: ["Term Formula", "brady-/tachy-", "-itis/-ectomy", "System Roots", "Synergy / Antagonism"],
+        desc: "Snap-together prefix/root/suffix decoder, 6 organ system roots, clinical term pairs (sign vs symptom, acute vs chronic), and drug synergy."
       }
     ];
     let activeIBSVideoId = null;
@@ -510,15 +620,15 @@
         </div>
       `).join("");
 
-      const comingSoonCard = `
-        <div class="p-6 rounded-3xl bg-slate-50/70 dark:bg-[#10141E] border border-dashed border-slate-300/90 dark:border-slate-800 flex flex-col justify-center items-center text-center gap-2 min-h-[210px]">
-          <div class="w-10 h-10 rounded-xl bg-slate-200/70 dark:bg-slate-800 text-slate-500 dark:text-slate-400 flex items-center justify-center">🎬</div>
-          <div class="font-display text-sm font-extrabold text-slate-800 dark:text-slate-200">More IBS 1 Videos Coming Soon</div>
-          <p class="text-xs text-slate-500 dark:text-slate-400 max-w-xs">Animated narrated walkthroughs for Lectures 1–7 and 9–12 will appear right here.</p>
+      const summaryCard = `
+        <div class="p-6 rounded-3xl rd-card flex flex-col justify-center items-center text-center gap-2 min-h-[210px] border-dashed">
+          <div class="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-600 dark:text-sky-300 flex items-center justify-center font-bold">✓</div>
+          <div class="font-display text-sm font-extrabold text-slate-900 dark:text-white">Complete IBS 1 Video Library</div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 max-w-xs">All 11 lecture decks (69 animated chapters) are live with instant Studio Neural Narration &amp; study notes.</p>
         </div>
       `;
 
-      grid.innerHTML = cards + comingSoonCard;
+      grid.innerHTML = cards + summaryCard;
     }
 
     function openIBSVideo(videoId) {
@@ -880,17 +990,17 @@
               <div class="w-11 h-11 rounded-2xl bg-sky-50 dark:bg-sky-500/15 text-sky-600 dark:text-sky-300 flex items-center justify-center">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="3"/><polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none"/></svg>
               </div>
-              <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-sky-50 dark:bg-sky-500/15 text-sky-700 dark:text-sky-300">${IBS_VIDEOS.length} Video · Instant Audio</span>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-sky-50 dark:bg-sky-500/15 text-sky-700 dark:text-sky-300">${IBS_VIDEOS.length} Videos · Instant Audio</span>
             </div>
             <div>
               <h2 class="font-display text-lg font-extrabold text-slate-900 dark:text-white">IBS Videos</h2>
-              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Animated 60fps walkthroughs with instant studio neural narration, captions, and chapter notes.</p>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Animated mechanism walkthroughs for every lecture (1–12) with instant studio neural narration &amp; notes.</p>
             </div>
           </div>
           <div class="space-y-2.5">
             <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 text-xs font-semibold text-slate-600 dark:text-slate-300 flex items-center justify-between">
-              <span class="truncate">▶ Lecture 8: Muscle Physiology</span>
-              <span class="text-[10px] font-mono text-sky-600 dark:text-sky-400 shrink-0 ml-2">9 Ch</span>
+              <span class="truncate">▶ All 11 Lectures · 69 Animated Chapters</span>
+              <span class="text-[10px] font-mono text-sky-600 dark:text-sky-400 shrink-0 ml-2">HD 60fps</span>
             </div>
             <div class="flex items-center justify-between text-xs font-bold text-sky-600 dark:text-sky-400"><span>Open IBS Videos</span><span class="group-hover:translate-x-1 transition-transform">→</span></div>
           </div>
