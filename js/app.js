@@ -193,9 +193,9 @@
     }
 
     function applyTheme(storedOverride) {
+      const resolved = storedOverride === "light" ? "light" : "dark";
       const meta = document.querySelector('meta[name="color-scheme"]');
-      if (meta) meta.content = storedOverride || "light dark";
-      const resolved = storedOverride || getSystemScheme();
+      if (meta) meta.content = resolved;
       const isDark = resolved === "dark";
       document.documentElement.classList.toggle("dark", isDark);
       const icon = document.getElementById("theme-icon");
@@ -208,11 +208,6 @@
 
     function initTheme() {
       applyTheme(getStoredScheme());
-      if (window.matchMedia) {
-        window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
-          if (!getStoredScheme()) applyTheme(null);
-        });
-      }
       window.addEventListener("storage", e => {
         if (e.key === THEME_KEY) applyTheme(getStoredScheme());
       });
@@ -221,13 +216,11 @@
     function toggleTheme() {
       const renderedDark = document.documentElement.classList.contains("dark");
       const target = renderedDark ? "light" : "dark";
-      const sys = getSystemScheme();
       try {
         localStorage.removeItem(LEGACY_THEME_KEY);
-        if (target === sys) localStorage.removeItem(THEME_KEY);
-        else localStorage.setItem(THEME_KEY, target);
+        localStorage.setItem(THEME_KEY, target);
       } catch (e) {}
-      applyTheme(target === sys ? null : target);
+      applyTheme(target);
       showToast(`${target === "dark" ? "Dark" : "Light"} mode enabled`);
     }
 

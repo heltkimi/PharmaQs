@@ -1,20 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="color-scheme" content="light dark" />
+  <meta name="color-scheme" content="dark light" />
   <script>
     try {
       const saved = localStorage.getItem("color-scheme") || localStorage.getItem("pharmadojo_theme_v1");
       const meta = document.querySelector('meta[name="color-scheme"]');
-      if (saved === "dark" || saved === "light") {
-        if (meta) meta.content = saved;
-        document.documentElement.classList.toggle("dark", saved === "dark");
-      } else {
-        const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-        document.documentElement.classList.toggle("dark", prefersDark);
-      }
+      const mode = saved === "light" ? "light" : "dark";
+      if (meta) meta.content = mode;
+      document.documentElement.classList.toggle("dark", mode === "dark");
     } catch (e) {}
   </script>
   <title>PharmaDojo — Pharmacy Year 1 Study Hub (BUE)</title>
@@ -51,10 +47,11 @@
       }
     };
   </script>
-  <link rel="stylesheet" href="css/styles.css?v=4" />
+  <link rel="stylesheet" href="css/styles.css?v=5" />
 </head>
 
-<body class="bg-[#E8EEF7] text-slate-900 dark:bg-[#090A0F] dark:text-slate-100 min-h-screen antialiased">
+<body class="bg-[#E8EEF7] text-slate-900 dark:bg-[#07080E] dark:text-slate-100 min-h-screen antialiased">
+  <canvas id="ambient-particles" aria-hidden="true"></canvas>
 
   <!-- ==================== GLOBAL MOBILE BACKDROP ==================== -->
   <div id="mobile-backdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-slate-950/55 backdrop-blur-[2px] z-40 hidden lg:hidden"></div>
@@ -908,9 +905,10 @@
   <!-- ==================== TOAST NOTIFICATION ==================== -->
   <div id="toast" class="fixed bottom-5 right-5 z-[90] px-4 py-2.5 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs sm:text-sm font-bold shadow-xl translate-y-24 opacity-0 pointer-events-none transition-all duration-200"></div>
 
-  <script src="js/firebase-config.js?v=4"></script>
-  <script src="js/questions-data.js?v=4"></script>
-  <script src="js/app.js?v=4"></script>
-  <script type="module" src="js/firebase-client.js?v=4"></script>
+  <script src="js/firebase-config.js?v=5"></script>
+  <script src="js/questions-data.js?v=5"></script>
+  <script src="js/app.js?v=5"></script>
+  <script src="js/ambient-particles.js?v=5"></script>
+  <script type="module" src="js/firebase-client.js?v=5"></script>
 </body>
 </html>
