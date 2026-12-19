@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme") || localStorage.getItem("pharmadojo_theme_v1");
+      const meta = document.querySelector('meta[name="color-scheme"]');
+      if (saved === "dark" || saved === "light") {
+        if (meta) meta.content = saved;
+        document.documentElement.classList.toggle("dark", saved === "dark");
+      } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        document.documentElement.classList.add("dark");
+      }
+    } catch (e) {}
+  </script>
+  <title>PharmaDojo Admin — Analytics &amp; Moderation</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
+          },
+          colors: {
+            dojo: {
+              50: '#EEF2FF', 100: '#E0E7FF', 200: '#C7D2FE',
+              500: '#4F46E5', 600: '#4338CA', 700: '#3730A3', 900: '#1E1B4B'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="css/styles.css?v=2" />
+</head>
+
+<body class="bg-[#F8F9FB] text-slate-900 dark:bg-[#0B0E14] dark:text-slate-100 min-h-screen antialiased">
+
+  <!-- ==================== TOP ADMIN BAR ==================== -->
+  <header class="sticky top-0 z-30 h-16 px-4 sm:px-6 lg:px-8 bg-white/90 dark:bg-[#10141E]/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-4">
+    <div class="flex items-center gap-3">
+      <a href="index.html" class="w-8 h-8 rounded-xl bg-dojo-500 text-white flex items-center justify-center shadow-sm" title="Back to PharmaDojo">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      </a>
+      <div>
+        <div class="font-display font-extrabold text-[15px] text-slate-900 dark:text-white flex items-center gap-2">
+          <span>PharmaDojo</span>
+          <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-slate-900 text-white dark:bg-white dark:text-slate-900">Admin</span>
+        </div>
+        <div class="text-[11px] text-slate-500 dark:text-slate-400">Live Analytics &amp; Question Moderation</div>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2.5">
+      <span id="admin-user-pill" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-bold"></span>
+      <a href="index.html" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">Open Site ↗</a>
+      <button id="btn-admin-refresh" onclick="window.AdminApp?.refreshAll()" class="hidden px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">↻ Refresh</button>
+      <button id="btn-admin-signout" onclick="window.AdminApp?.signOutAdmin()" class="hidden px-3 py-1.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold">Sign Out</button>
+    </div>
+  </header>
+
+  <main class="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-20">
+
+    <!-- ==================== AUTH GATE ==================== -->
+    <section id="admin-auth-gate" class="max-w-md mx-auto mt-12 p-8 rounded-3xl rd-card text-center space-y-5">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-dojo-50 dark:bg-dojo-500/20 text-dojo-600 dark:text-indigo-300 flex items-center justify-center">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <div class="space-y-1.5">
+        <h1 class="font-display text-xl font-extrabold text-slate-900 dark:text-white">Admin Sign-In Required</h1>
+        <p id="admin-auth-msg" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+          Sign in with your authorized Google account to view live site analytics and moderate reported questions.
+        </p>
+      </div>
+      <div id="admin-auth-actions" class="pt-1 space-y-2.5">
+        <button id="btn-google-signin" onclick="window.AdminApp?.signInAdmin()" class="w-full py-3 px-4 rounded-xl bg-dojo-500 hover:bg-dojo-600 text-white font-bold text-sm shadow-sm transition-colors flex items-center justify-center gap-2">
+          <span>Sign in with Google</span>
+        </button>
+        <div id="admin-auth-error" class="hidden text-xs font-semibold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-500/10 p-3 rounded-xl border border-rose-200 dark:border-rose-500/25"></div>
+      </div>
+    </section>
+
+    <!-- ==================== ADMIN WORKSPACE ==================== -->
+    <section id="admin-dashboard" class="hidden space-y-6 view-enter">
+
+      <!-- Accessible Tabs (Modern Web Guidance) -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-0">
+        <div role="tablist" aria-label="Admin sections" class="flex items-center gap-1 overflow-x-auto">
+          <button type="button" role="tab" id="tab-btn-reports" aria-selected="true" onclick="window.AdminApp?.switchTab('reports')" class="admin-tab px-4 py-3 text-sm font-bold text-dojo-600 dark:text-indigo-300 flex items-center gap-2 whitespace-nowrap">
+            <span>⚑ Reported Questions</span>
+            <span id="badge-pending-reports" class="text-[11px] px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300 tabular-nums">0</span>
+          </button>
+          <button type="button" role="tab" id="tab-btn-analytics" aria-selected="false" onclick="window.AdminApp?.switchTab('analytics')" class="admin-tab px-4 py-3 text-sm font-bold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 whitespace-nowrap">
+            📊 Site Analytics
+          </button>
+          <button type="button" role="tab" id="tab-btn-questions" aria-selected="false" onclick="window.AdminApp?.switchTab('questions')" class="admin-tab px-4 py-3 text-sm font-bold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 flex items-center gap-2 whitespace-nowrap">
+            <span>🛠 Overrides &amp; Question Bank</span>
+            <span id="badge-active-overrides" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 tabular-nums">0</span>
+          </button>
+        </div>
+        <div id="admin-sync-status" class="text-[11px] font-semibold text-slate-400 pb-2">Live Firestore Sync</div>
+      </div>
+
+      <!-- TAB 1: REPORTED QUESTIONS -->
+      <div id="panel-reports" role="tabpanel" aria-labelledby="tab-btn-reports" class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-1.5" id="report-status-filters">
+            <button type="button" data-rfilt="pending" onclick="window.AdminApp?.setReportFilter('pending')" class="rfilt-btn px-3.5 py-1.5 rounded-full border text-xs font-bold">Pending</button>
+            <button type="button" data-rfilt="replaced" onclick="window.AdminApp?.setReportFilter('replaced')" class="rfilt-btn px-3.5 py-1.5 rounded-full border text-xs font-bold">Replaced</button>
+            <button type="button" data-rfilt="deleted" onclick="window.AdminApp?.setReportFilter('deleted')" class="rfilt-btn px-3.5 py-1.5 rounded-full border text-xs font-bold">Deleted</button>
+            <button type="button" data-rfilt="ignored" onclick="window.AdminApp?.setReportFilter('ignored')" class="rfilt-btn px-3.5 py-1.5 rounded-full border text-xs font-bold">Ignored</button>
+            <button type="button" data-rfilt="all" onclick="window.AdminApp?.setReportFilter('all')" class="rfilt-btn px-3.5 py-1.5 rounded-full border text-xs font-bold">All Reports</button>
+          </div>
+          <div class="text-xs text-slate-500 dark:text-slate-400">Replace or Delete updates the live site for all classmates immediately.</div>
+        </div>
+
+        <div id="admin-reports-list" class="space-y-3.5"></div>
+      </div>
+
+      <!-- TAB 2: SITE ANALYTICS -->
+      <div id="panel-analytics" role="tabpanel" aria-labelledby="tab-btn-analytics" hidden class="space-y-6">
+        <div id="analytics-kpi-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <!-- Daily Activity Chart -->
+          <div class="lg:col-span-2 p-5 sm:p-6 rounded-3xl rd-card space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h2 class="font-display text-base font-extrabold text-slate-900 dark:text-white">Daily Activity (Last 14 Days)</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Class visits and questions answered across all students.</p>
+              </div>
+              <div class="flex items-center gap-3 text-[11px] font-bold">
+                <span class="flex items-center gap-1.5 text-dojo-600 dark:text-indigo-400"><span class="w-2.5 h-2.5 rounded-full bg-dojo-500 inline-block"></span>Questions</span>
+                <span class="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span>Visits</span>
+              </div>
+            </div>
+            <div id="analytics-daily-chart" class="w-full overflow-x-auto"></div>
+          </div>
+
+          <!-- Top Lectures -->
+          <div class="p-5 sm:p-6 rounded-3xl rd-card space-y-4">
+            <div>
+              <h2 class="font-display text-base font-extrabold text-slate-900 dark:text-white">Most Studied Units</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Questions answered per lecture/revision deck.</p>
+            </div>
+            <div id="analytics-lecture-bars" class="space-y-2.5"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="p-5 sm:p-6 rounded-3xl rd-card space-y-3.5">
+            <div>
+              <h2 class="font-display text-base font-extrabold text-slate-900 dark:text-white">Hardest Questions (Lowest Class Accuracy)</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Questions students miss most frequently — click Edit to inspect or improve.</p>
+            </div>
+            <div id="analytics-hardest-list" class="space-y-2"></div>
+          </div>
+
+          <div class="p-5 sm:p-6 rounded-3xl rd-card space-y-3.5">
+            <div>
+              <h2 class="font-display text-base font-extrabold text-slate-900 dark:text-white">Most Reported Questions</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Highest report volume across the question bank.</p>
+            </div>
+            <div id="analytics-reported-list" class="space-y-2"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: OVERRIDES & FULL QUESTION MANAGER -->
+      <div id="panel-questions" role="tabpanel" aria-labelledby="tab-btn-questions" hidden class="space-y-6">
+        <!-- Active Overrides Section -->
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-display text-base font-extrabold text-slate-900 dark:text-white">Active Live Overrides (Replaced &amp; Deleted)</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Changes currently live for all classmates. You can re-edit or restore any original question anytime.</p>
+            </div>
+            <button type="button" onclick="window.AdminApp?.exportOverridesJSON()" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">Export Overrides (.json)</button>
+          </div>
+          <div id="admin-overrides-list" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Proactive Question Search -->
+        <div class="space-y-3 pt-4 border-t border-slate-200 dark:border-slate-800">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="font-display text-base font-extrabold text-slate-900 dark:text-white">Browse &amp; Edit Any Question (1,052 Bank)</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Search by ID, keyword, or lecture to proactively edit or delete out-of-syllabus questions.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="admin-q-lec-filter" onchange="window.AdminApp?.renderQuestionBrowser()" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#121621] text-xs font-bold">
+                <option value="all">All Lectures &amp; Revisions</option>
+              </select>
+              <input id="admin-q-search" type="text" oninput="window.AdminApp?.renderQuestionBrowser()" placeholder="Search question text or ID…" class="w-60 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#121621] text-xs focus:outline-none focus:border-dojo-500" />
+            </div>
+          </div>
+          <div id="admin-q-browser-list" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- ==================== NATIVE DIALOG: REPLACE / EDIT QUESTION ==================== -->
+  <dialog id="modal-edit-question" closedby="any" aria-labelledby="edit-q-title" class="rd-dialog w-full max-w-2xl">
+    <div class="rounded-3xl bg-white dark:bg-[#121621] border border-slate-200 dark:border-slate-800 shadow-2xl p-6 max-h-[90dvh] overflow-y-auto space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span id="edit-q-badge" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-dojo-50 dark:bg-dojo-500/20 text-dojo-600 dark:text-indigo-300">Question</span>
+          <h1 id="edit-q-title" class="font-display text-lg font-extrabold text-slate-900 dark:text-white mt-1">Replace / Edit Question</h1>
+        </div>
+        <button type="button" onclick="window.AdminApp?.closeEditDialog()" aria-label="Close" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Question Prompt</label>
+          <textarea id="edit-q-prompt" rows="3" class="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-900 text-sm font-medium focus:outline-none focus:border-dojo-500"></textarea>
+        </div>
+
+        <!-- MCQ Fields -->
+        <div id="edit-mcq-fields" class="hidden space-y-2.5">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Options (Select the Correct Answer)</div>
+          <div class="space-y-2">
+            <div class="flex items-center gap-2"><input type="radio" name="edit-mcq-ans" value="0" class="w-4 h-4 accent-emerald-600" /><span class="font-bold w-5">A</span><input id="edit-opt-0" type="text" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-medium" /></div>
+            <div class="flex items-center gap-2"><input type="radio" name="edit-mcq-ans" value="1" class="w-4 h-4 accent-emerald-600" /><span class="font-bold w-5">B</span><input id="edit-opt-1" type="text" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-medium" /></div>
+            <div class="flex items-center gap-2"><input type="radio" name="edit-mcq-ans" value="2" class="w-4 h-4 accent-emerald-600" /><span class="font-bold w-5">C</span><input id="edit-opt-2" type="text" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-medium" /></div>
+            <div class="flex items-center gap-2"><input type="radio" name="edit-mcq-ans" value="3" class="w-4 h-4 accent-emerald-600" /><span class="font-bold w-5">D</span><input id="edit-opt-3" type="text" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-medium" /></div>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Exam Pearl / Explanation</label>
+            <textarea id="edit-q-explanation" rows="2" class="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-900 text-xs focus:outline-none focus:border-dojo-500"></textarea>
+          </div>
+        </div>
+
+        <!-- Written / Quick Fields -->
+        <div id="edit-written-fields" class="hidden space-y-2.5">
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Model Answer</label>
+            <textarea id="edit-q-model" rows="3" class="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-900 text-xs focus:outline-none focus:border-dojo-500"></textarea>
+          </div>
+          <div id="edit-quick-accepted-wrap" class="hidden">
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Accepted 1–2 Word Answers (comma separated)</label>
+            <input id="edit-q-accepted" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Slide Source Label (Optional)</label>
+          <input id="edit-q-slide" type="text" placeholder="e.g., Final Rev 7–12 · Slide 25" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs" />
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+        <button type="button" onclick="window.AdminApp?.closeEditDialog()" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300">Cancel</button>
+        <button id="btn-save-replacement" type="button" onclick="window.AdminApp?.saveReplacement()" class="px-5 py-2 rounded-xl bg-dojo-500 hover:bg-dojo-600 text-white text-xs font-bold shadow-sm">Save &amp; Publish Live</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="fixed bottom-5 right-5 z-[90] px-4 py-2.5 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs sm:text-sm font-bold shadow-xl translate-y-24 opacity-0 pointer-events-none transition-all duration-200"></div>
+
+  <script src="js/firebase-config.js?v=2"></script>
+  <script src="js/questions-data.js?v=2"></script>
+  <script type="module" src="js/admin.js?v=2"></script>
+</body>
+</html>

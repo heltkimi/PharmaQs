@@ -1,0 +1,17 @@
+{
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "auth": {
+    "providers": {
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "PharmaDojo BUE",
+        "supportEmail": "heltkimi@gmail.com",
+        "authorizedRedirectUris": [
+          "https://pharmadojo-bue-hub.firebaseapp.com/__/auth/handler"
+        ]
+      }
+    }
+  }
+}

@@ -3,12 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PharmaDojo — Pharmacy Year 1 Study &amp; Exam Hub (BUE)</title>
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme") || localStorage.getItem("pharmadojo_theme_v1");
+      const meta = document.querySelector('meta[name="color-scheme"]');
+      if (saved === "dark" || saved === "light") {
+        if (meta) meta.content = saved;
+        document.documentElement.classList.toggle("dark", saved === "dark");
+      } else {
+        const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.classList.toggle("dark", prefersDark);
+      }
+    } catch (e) {}
+  </script>
+  <title>PharmaDojo — Pharmacy Year 1 Study Hub (BUE)</title>
 
-  <!-- Google Font: Inter -->
+  <!-- Fonts: Plus Jakarta Sans (Display) + Inter (UI/Body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -19,151 +33,52 @@
         extend: {
           fontFamily: {
             sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
             mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
           },
           colors: {
             dojo: {
-              50: '#f3f2ff',
-              100: '#e8e5ff',
-              200: '#d4cfff',
-              500: '#635bff',
-              600: '#5046e5',
-              700: '#4238c8',
-              900: '#1f1b52'
+              50: '#EEF2FF',
+              100: '#E0E7FF',
+              200: '#C7D2FE',
+              500: '#4F46E5',
+              600: '#4338CA',
+              700: '#3730A3',
+              900: '#1E1B4B'
             }
           }
         }
       }
     };
   </script>
-
-  <!-- Custom Design Tokens, Smooth Transitions & Print Styles -->
-  <style>
-    :root {
-      color-scheme: light;
-    }
-    html.dark {
-      color-scheme: dark;
-    }
-    html {
-      scroll-behavior: smooth;
-      -webkit-tap-highlight-color: transparent;
-    }
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      overflow-x: hidden;
-    }
-
-    /* Subtle tactile scrollbars */
-    ::-webkit-scrollbar {
-      width: 7px;
-      height: 7px;
-    }
-    ::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(148, 163, 184, 0.35);
-      border-radius: 999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: rgba(100, 116, 139, 0.55);
-    }
-
-    /* Keyboard keycap styling */
-    .kbd {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 22px;
-      height: 20px;
-      padding: 0 5px;
-      border-radius: 5px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11px;
-      font-weight: 700;
-      line-height: 1;
-      border: 1px solid rgba(148, 163, 184, 0.45);
-      background: rgba(248, 250, 252, 0.9);
-      color: #475569;
-      box-shadow: 0 1px 0 rgba(15, 23, 42, 0.08);
-    }
-    html.dark .kbd {
-      background: rgba(30, 41, 59, 0.9);
-      border-color: rgba(71, 85, 105, 0.7);
-      color: #cbd5e1;
-      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
-    }
-
-    /* Soft slide-in view animation */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .view-enter {
-      animation: fadeUp 0.22s ease-out both;
-    }
-
-    /* Flagged dot indicator on palette buttons */
-    .pal-flagged-dot::after {
-      content: '';
-      position: absolute;
-      top: 3px;
-      right: 3px;
-      width: 6px;
-      height: 6px;
-      border-radius: 999px;
-      background: #f59e0b;
-    }
-
-    /* Print / Save PDF formatting */
-    @media print {
-      aside, header, #mobile-backdrop, #review-filters, .no-print, #toast, .modal-backdrop {
-        display: none !important;
-      }
-      body, main {
-        background: #ffffff !important;
-        color: #0f172a !important;
-        margin: 0 !important;
-        padding: 0 !important;
-      }
-      .review-card {
-        break-inside: avoid;
-        box-shadow: none !important;
-        border: 1px solid #cbd5e1 !important;
-      }
-      #app-shell {
-        display: block !important;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="css/styles.css?v=2" />
 </head>
 
-<body class="bg-[#F7F8FC] text-slate-800 dark:bg-[#0B0D14] dark:text-slate-100 min-h-screen antialiased transition-colors duration-200">
+<body class="bg-[#F8F9FB] text-slate-900 dark:bg-[#0B0E14] dark:text-slate-100 min-h-screen antialiased">
 
   <!-- ==================== GLOBAL MOBILE BACKDROP ==================== -->
-  <div id="mobile-backdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-slate-950/50 backdrop-blur-[2px] z-40 hidden lg:hidden"></div>
+  <div id="mobile-backdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-slate-950/45 backdrop-blur-[2px] z-40 hidden lg:hidden"></div>
 
   <!-- ==================== APP SHELL ==================== -->
   <div id="app-shell" class="flex min-h-screen w-full">
 
-    <!-- ==================== LEFT SIDEBAR (REVISIONDOJO-STYLE) ==================== -->
-    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-[264px] shrink-0 bg-white dark:bg-[#111420] border-r border-slate-200/80 dark:border-slate-800/80 flex flex-col justify-between -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">
+    <!-- ==================== LEFT SIDEBAR (REVISIONDOJO-INSPIRED) ==================== -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-[256px] shrink-0 bg-white dark:bg-[#10141E] border-r border-slate-200/80 dark:border-slate-800/80 flex flex-col justify-between -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">
       <div class="flex flex-col min-h-0 flex-1">
         <!-- Brand Header -->
         <div class="px-5 h-16 flex items-center justify-between border-b border-slate-100 dark:border-slate-800/70 shrink-0">
           <button onclick="navigateWithGuard(() => goToHomeScreen())" class="flex items-center gap-2.5 text-left group">
-            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-dojo-500 via-indigo-600 to-emerald-500 text-white flex items-center justify-center shadow-sm shadow-dojo-500/25 group-hover:scale-105 transition-transform">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <div class="w-8 h-8 rounded-xl bg-dojo-500 text-white flex items-center justify-center shadow-sm shadow-dojo-500/20 group-hover:scale-105 transition-transform">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
               </svg>
             </div>
             <div>
-              <div class="font-extrabold text-[15px] tracking-tight text-slate-900 dark:text-white leading-tight flex items-center gap-1.5">
+              <div class="font-display font-extrabold text-[15px] tracking-tight text-slate-900 dark:text-white leading-tight flex items-center gap-1.5">
                 PharmaDojo
-                <span class="text-[9px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-dojo-50 text-dojo-600 dark:bg-dojo-500/15 dark:text-indigo-300 border border-dojo-200/70 dark:border-indigo-500/30">BUE</span>
+                <span class="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-dojo-50 text-dojo-600 dark:bg-dojo-500/20 dark:text-indigo-300">BUE</span>
               </div>
-              <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Pharmacy Year 1 Hub</div>
+              <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Year 1 Study Hub</div>
             </div>
           </button>
           <button onclick="toggleMobileSidebar(false)" class="lg:hidden p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Close navigation">
@@ -172,11 +87,11 @@
         </div>
 
         <!-- Quick Search Trigger -->
-        <div class="px-4 pt-4 pb-2 shrink-0">
-          <button onclick="openSearchModal()" class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-900/70 text-slate-500 dark:text-slate-400 hover:border-dojo-500/50 hover:text-slate-700 dark:hover:text-slate-200 transition-colors text-[13px]">
+        <div class="px-3.5 pt-3.5 pb-1.5 shrink-0">
+          <button onclick="openSearchModal()" class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl border border-slate-200/90 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/60 text-slate-500 dark:text-slate-400 hover:border-dojo-500/40 hover:text-slate-700 dark:hover:text-slate-200 transition-colors text-[13px]">
             <span class="flex items-center gap-2">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-              <span>Search lectures…</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <span>Search…</span>
             </span>
             <span class="kbd text-[10px]">Ctrl K</span>
           </button>
@@ -185,103 +100,95 @@
         <!-- Navigation Links -->
         <nav class="px-3 py-2 space-y-5 overflow-y-auto flex-1">
           <div>
-            <div class="px-2.5 mb-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">Workspace</div>
-            <div class="space-y-1">
-              <button data-nav="home" onclick="navigateWithGuard(() => goToHomeScreen())" class="sidebar-link w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[13px] font-semibold transition-colors">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-                <span>Dashboard</span>
-              </button>
-            </div>
+            <div class="px-2.5 mb-1 text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">Home</div>
+            <button data-nav="home" onclick="navigateWithGuard(() => goToHomeScreen())" class="sidebar-link w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] font-semibold transition-colors">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              <span>Dashboard</span>
+            </button>
           </div>
 
           <div>
-            <div class="px-2.5 mb-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">IBS 1 • PCLc101</div>
-            <div class="space-y-1">
-              <button data-nav="ibs-hub" onclick="navigateWithGuard(() => openIBS1())" class="sidebar-link w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-[13px] font-semibold transition-colors">
+            <div class="px-2.5 mb-1 text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">IBS 1 · PCLc101</div>
+            <div class="space-y-0.5">
+              <button data-nav="ibs-hub" onclick="navigateWithGuard(() => openIBS1())" class="sidebar-link w-full flex items-center justify-between px-3 py-2 rounded-xl text-[13px] font-semibold transition-colors">
                 <span class="flex items-center gap-2.5">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
                   <span>IBS 1 Overview</span>
                 </span>
               </button>
-              <button data-nav="ibs-revision" onclick="navigateWithGuard(() => openIBSFolder('ibs-revision'))" class="sidebar-link w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-[13px] font-semibold transition-colors">
+              <button data-nav="ibs-revision" onclick="navigateWithGuard(() => openIBSFolder('ibs-revision'))" class="sidebar-link w-full flex items-center justify-between px-3 py-2 rounded-xl text-[13px] font-semibold transition-colors">
                 <span class="flex items-center gap-2.5">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
-                  <span>IBS Revision 1–12</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                  <span>Revision 1–12</span>
                 </span>
-                <span id="nav-badge-rev" class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300">507</span>
+                <span id="nav-badge-rev" class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 tabular-nums">507</span>
               </button>
-              <button data-nav="ibs-lectures" onclick="navigateWithGuard(() => openIBSFolder('ibs-lectures'))" class="sidebar-link w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-[13px] font-semibold transition-colors">
+              <button data-nav="ibs-lectures" onclick="navigateWithGuard(() => openIBSFolder('ibs-lectures'))" class="sidebar-link w-full flex items-center justify-between px-3 py-2 rounded-xl text-[13px] font-semibold transition-colors">
                 <span class="flex items-center gap-2.5">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
-                  <span>IBS 1–12</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+                  <span>Lectures 1–12</span>
                 </span>
-                <span id="nav-badge-ibs" class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">545</span>
+                <span id="nav-badge-ibs" class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 tabular-nums">545</span>
               </button>
-              <button data-nav="ibs-mocks" onclick="navigateWithGuard(() => openIBSFolder('mocks'))" class="sidebar-link w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-[13px] font-semibold transition-colors">
+              <button data-nav="ibs-mocks" onclick="navigateWithGuard(() => openIBSFolder('mocks'))" class="sidebar-link w-full flex items-center justify-between px-3 py-2 rounded-xl text-[13px] font-semibold transition-colors">
                 <span class="flex items-center gap-2.5">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                   <span>Mock Exams</span>
                 </span>
-                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">7</span>
+                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">7</span>
               </button>
-              <button data-nav="ibs-videos" onclick="navigateWithGuard(() => openIBSFolder('ibs-videos'))" class="sidebar-link w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-[13px] font-semibold transition-colors">
+              <button data-nav="ibs-videos" onclick="navigateWithGuard(() => openIBSFolder('ibs-videos'))" class="sidebar-link w-full flex items-center justify-between px-3 py-2 rounded-xl text-[13px] font-semibold transition-colors">
                 <span class="flex items-center gap-2.5">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="3"/><polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none"/></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="3"/><polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none"/></svg>
                   <span>IBS Videos</span>
                 </span>
-                <span id="nav-badge-videos" class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-sky-100 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300">1</span>
+                <span id="nav-badge-videos" class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-sky-50 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300">1</span>
               </button>
             </div>
           </div>
 
           <div>
-            <div class="px-2.5 mb-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">Upcoming Modules</div>
-            <div class="space-y-1">
-              <button data-nav="empty-org" onclick="navigateWithGuard(() => openEmptyFolder('Organic Chemistry', 'This Organic Chemistry folder is ready for upcoming lecture slides, quizzes, and mock exams. Check back as new Year 1 modules are added for the class.'))" class="sidebar-link w-full flex items-center justify-between px-3 py-2 rounded-xl text-[13px] font-medium transition-colors">
+            <div class="px-2.5 mb-1 text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">Upcoming</div>
+            <div class="space-y-0.5">
+              <button data-nav="empty-org" onclick="navigateWithGuard(() => openEmptyFolder('Organic Chemistry', 'This Organic Chemistry folder is ready for upcoming lecture slides, Dojo practice decks, and mock exams.'))" class="sidebar-link w-full flex items-center justify-between px-3 py-2 rounded-xl text-[13px] font-medium transition-colors">
                 <span class="flex items-center gap-2.5">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"/></svg>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"/></svg>
                   <span>Organic</span>
                 </span>
-                <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-400">Soon</span>
+                <span class="text-[10px] font-semibold text-slate-400">Soon</span>
               </button>
-              <button data-nav="empty-ana" onclick="navigateWithGuard(() => openEmptyFolder('Analytical Chemistry', 'This Analytical Chemistry folder is ready for upcoming lecture slides, quizzes, and mock exams. Check back as new Year 1 modules are added for the class.'))" class="sidebar-link w-full flex items-center justify-between px-3 py-2 rounded-xl text-[13px] font-medium transition-colors">
+              <button data-nav="empty-ana" onclick="navigateWithGuard(() => openEmptyFolder('Analytical Chemistry', 'This Analytical Chemistry folder is ready for upcoming lecture slides, Dojo practice decks, and mock exams.'))" class="sidebar-link w-full flex items-center justify-between px-3 py-2 rounded-xl text-[13px] font-medium transition-colors">
                 <span class="flex items-center gap-2.5">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6"/><path d="M10 3v7.4a2 2 0 0 1-.5 1.3L4 19a2 2 0 0 0 1.5 3.3h13A2 2 0 0 0 20 19l-5.5-7.3a2 2 0 0 1-.5-1.3V3"/></svg>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6"/><path d="M10 3v7.4a2 2 0 0 1-.5 1.3L4 19a2 2 0 0 0 1.5 3.3h13A2 2 0 0 0 20 19l-5.5-7.3a2 2 0 0 1-.5-1.3V3"/></svg>
                   <span>Analytical</span>
                 </span>
-                <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-400">Soon</span>
+                <span class="text-[10px] font-semibold text-slate-400">Soon</span>
               </button>
             </div>
           </div>
         </nav>
       </div>
 
-      <!-- Sidebar Footer: Daily Goal & Utilities -->
-      <div class="p-4 border-t border-slate-100 dark:border-slate-800/70 space-y-3 shrink-0">
-        <!-- Daily Goal Card -->
-        <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800">
+      <!-- Sidebar Footer: Compact Daily Goal & Clean Utilities (NO Question Reviser!) -->
+      <div class="p-3.5 border-t border-slate-100 dark:border-slate-800/70 space-y-2.5 shrink-0">
+        <div class="p-3 rounded-2xl bg-slate-50/90 dark:bg-slate-900/70 border border-slate-200/70 dark:border-slate-800">
           <div class="flex items-center justify-between text-[11px] font-bold mb-1.5">
             <span class="text-slate-700 dark:text-slate-200 flex items-center gap-1">🔥 Daily Goal</span>
             <span id="sidebar-daily-text" class="text-dojo-600 dark:text-indigo-400 tabular-nums">0 / 30 Qs</span>
           </div>
-          <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
-            <div id="sidebar-daily-bar" class="h-full rounded-full bg-gradient-to-r from-dojo-500 to-emerald-500 transition-all duration-300" style="width:0%"></div>
+          <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+            <div id="sidebar-daily-bar" class="h-full rounded-full bg-dojo-500 transition-all duration-300" style="width:0%"></div>
           </div>
-          <div id="sidebar-streak-text" class="mt-1.5 text-[10px] font-medium text-slate-500 dark:text-slate-400">Start solving to build your streak</div>
+          <div id="sidebar-streak-text" class="mt-1.5 text-[10.5px] font-medium text-slate-500 dark:text-slate-400">Start solving to build your streak</div>
         </div>
 
-        <button onclick="openQAAgentModal()" class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl border border-dojo-200 dark:border-indigo-500/30 bg-dojo-50/80 dark:bg-dojo-500/15 text-[12px] font-bold text-dojo-700 dark:text-indigo-300 hover:bg-dojo-100 dark:hover:bg-dojo-500/25 transition-colors">
-          <span class="flex items-center gap-1.5"><span>🤖</span><span>Question Reviser Agent</span></span>
-          <span id="qa-agent-flag-badge" class="text-[10px] px-1.5 py-0.5 rounded-md bg-white/80 dark:bg-slate-900/80 tabular-nums">Scan</span>
-        </button>
-
         <div class="flex items-center gap-2">
-          <button onclick="toggleTheme()" class="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-[12px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" title="Toggle Dark/Light Theme">
+          <button onclick="toggleTheme()" class="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-[12px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" title="Switch Light / Dark Mode">
             <span id="theme-icon">🌙</span>
             <span id="theme-label">Dark</span>
           </button>
           <button onclick="openPublishModal()" class="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-[12px] font-bold hover:opacity-90 transition-opacity">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
             <span>Share</span>
           </button>
         </div>
@@ -291,121 +198,98 @@
     <!-- ==================== MAIN CONTENT AREA ==================== -->
     <div class="flex-1 flex flex-col min-w-0">
 
-      <!-- Mobile / Compact Sticky Topbar (Hidden on Desktop except during Exam) -->
-      <header id="mobile-topbar" class="sticky top-0 z-30 h-14 px-4 bg-white/85 dark:bg-[#111420]/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80 flex lg:hidden items-center justify-between gap-2">
+      <!-- Mobile Sticky Topbar -->
+      <header id="mobile-topbar" class="sticky top-0 z-30 h-14 px-4 bg-white/90 dark:bg-[#10141E]/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80 flex lg:hidden items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
           <button onclick="toggleMobileSidebar(true)" class="p-2 -ml-1 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Open menu">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
           </button>
-          <span class="font-extrabold text-[15px] text-slate-900 dark:text-white truncate">PharmaDojo</span>
+          <span class="font-display font-extrabold text-[15px] text-slate-900 dark:text-white truncate">PharmaDojo</span>
         </div>
         <div class="flex items-center gap-1.5">
           <button onclick="openSearchModal()" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Search">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           </button>
           <button onclick="toggleTheme()" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Toggle theme">
             <span id="theme-icon-mobile">🌙</span>
           </button>
-          <button onclick="openPublishModal()" class="px-2.5 py-1.5 rounded-lg bg-dojo-500 text-white text-xs font-bold">Share</button>
+          <button onclick="openPublishModal()" class="px-3 py-1.5 rounded-xl bg-dojo-500 text-white text-xs font-bold">Share</button>
         </div>
       </header>
 
       <!-- Main Scrollable Container -->
-      <main id="main-container" class="flex-1 w-full max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 pb-20">
+      <main id="main-container" class="flex-1 w-full max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-10 py-6 sm:py-9 pb-20">
 
-        <!-- ==================== VIEW 0: HOME DASHBOARD ==================== -->
-        <section id="view-home" class="view-enter space-y-7">
-          <!-- Hero Banner -->
-          <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0F172A] via-[#27206A] to-[#0D9488] text-white p-6 sm:p-9 shadow-xl shadow-slate-900/10">
-            <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-indigo-400/20 blur-3xl pointer-events-none"></div>
-            <div class="absolute -bottom-24 -left-12 w-64 h-64 rounded-full bg-emerald-400/20 blur-3xl pointer-events-none"></div>
-            <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-              <div class="max-w-2xl space-y-3">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-[11px] font-bold tracking-wide text-indigo-100 backdrop-blur-sm">
-                  <span>⚡ Active Recall Platform</span>
-                  <span class="opacity-60">•</span>
-                  <span>BUE Faculty of Pharmacy • Year 1</span>
+        <!-- ==================== VIEW 0: HOME DASHBOARD (CALM REVISIONDOJO STYLE) ==================== -->
+        <section id="view-home" class="view-enter space-y-8">
+          <!-- Calm, Airy Welcome Card -->
+          <div class="rd-card relative overflow-hidden rounded-3xl p-6 sm:p-8 lg:p-9">
+            <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-dojo-500/[0.07] dark:bg-dojo-500/[0.14] blur-3xl pointer-events-none"></div>
+            <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div class="space-y-3 max-w-2xl">
+                <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-dojo-50 dark:bg-dojo-500/15 text-dojo-600 dark:text-indigo-300 text-[11px] font-bold">
+                  <span>BUE Faculty of Pharmacy</span>
+                  <span class="opacity-40">·</span>
+                  <span>Year 1 · Dojo Mode</span>
                 </div>
-                <h1 class="text-2xl sm:text-4xl font-black tracking-tight leading-[1.12]">
-                  Master IBS 1 the smart way.
+                <h1 class="font-display text-2xl sm:text-[34px] font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.15]">
+                  Master IBS 1 with calm, focused practice.
                 </h1>
-                <p class="text-sm sm:text-[15px] text-slate-200/90 leading-relaxed max-w-xl">
-                  Built for focused exam prep with balanced MCQs, genuine Term ↔ Definition matching, rapid 1–2 word recall, definitions, rubric-graded essays, and timed full-module mocks.
+                <p class="text-sm sm:text-[15px] text-slate-500 dark:text-slate-400 leading-relaxed max-w-xl">
+                  Solve slide-referenced questions with instant mark schemes &amp; Exam Pearls in <strong class="text-slate-800 dark:text-slate-200 font-semibold">Dojo Mode</strong>, or switch to Timed Exam Mode anytime.
                 </p>
-                <div class="flex flex-wrap items-center gap-3 pt-2">
-                  <button onclick="openIBSFolder('ibs-revision')" class="px-5 py-2.5 rounded-xl bg-white text-slate-900 font-bold text-sm hover:bg-indigo-50 transition-all shadow-sm flex items-center gap-2">
-                    <span>Open IBS Revision 1–12</span>
+                <div class="flex flex-wrap items-center gap-2.5 pt-1.5">
+                  <button onclick="openIBSFolder('ibs-revision')" class="px-5 py-2.5 rounded-xl bg-dojo-500 hover:bg-dojo-600 text-white font-bold text-sm shadow-sm shadow-dojo-500/20 transition-all inline-flex items-center gap-2">
+                    <span>Start Dojo Practice</span>
                     <span>→</span>
                   </button>
-                  <button onclick="openIBSFolder('mocks')" class="px-5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold text-sm transition-all backdrop-blur-sm">
-                    Timed Mock Exams (1–7)
+                  <button onclick="openIBSFolder('mocks')" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-sm transition-colors">
+                    Mock Exams (1–7)
+                  </button>
+                  <button onclick="openIBSFolder('ibs-videos')" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-sm transition-colors">
+                    ▶ Lecture 8 Video
                   </button>
                 </div>
               </div>
 
-              <!-- Keyboard Shortcut Preview Pill (Desktop) -->
-              <div class="hidden xl:flex flex-col gap-2 p-4 rounded-2xl bg-slate-950/35 border border-white/15 backdrop-blur-md text-xs text-slate-200 min-w-[215px]">
-                <div class="font-bold text-white/90 text-[11px] uppercase tracking-wider mb-0.5">Exam Shortcuts</div>
-                <div class="flex items-center justify-between gap-3"><span>Prev / Next</span><span class="flex gap-1"><kbd class="px-1.5 py-0.5 rounded bg-white/15 font-mono text-[10px]">←</kbd><kbd class="px-1.5 py-0.5 rounded bg-white/15 font-mono text-[10px]">→</kbd></span></div>
-                <div class="flex items-center justify-between gap-3"><span>Advance / Submit</span><kbd class="px-1.5 py-0.5 rounded bg-white/15 font-mono text-[10px]">Enter</kbd></div>
-                <div class="flex items-center justify-between gap-3"><span>MCQ Quick Pick</span><kbd class="px-1.5 py-0.5 rounded bg-white/15 font-mono text-[10px]">1–4 / A–D</kbd></div>
-                <div class="flex items-center justify-between gap-3"><span>Flag Question</span><kbd class="px-1.5 py-0.5 rounded bg-white/15 font-mono text-[10px]">F</kbd></div>
+              <!-- Compact Keyboard Hint Box (Desktop) -->
+              <div class="hidden xl:flex flex-col gap-2 p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300 min-w-[215px]">
+                <div class="font-bold text-slate-400 text-[10px] uppercase tracking-wider mb-0.5">Quick Shortcuts</div>
+                <div class="flex items-center justify-between gap-3"><span>Navigate</span><span class="flex gap-1"><kbd class="kbd">←</kbd><kbd class="kbd">→</kbd></span></div>
+                <div class="flex items-center justify-between gap-3"><span>Check / Next</span><kbd class="kbd">Enter</kbd></div>
+                <div class="flex items-center justify-between gap-3"><span>Pick MCQ</span><kbd class="kbd">1–4</kbd></div>
+                <div class="flex items-center justify-between gap-3"><span>Flag</span><kbd class="kbd">F</kbd></div>
               </div>
             </div>
           </div>
 
-          <!-- Top KPI Strip -->
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4" id="home-kpi-grid"></div>
+          <!-- Compact KPI Strip -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5" id="home-kpi-grid"></div>
 
           <!-- Module Folders -->
-          <div class="space-y-4">
+          <div class="space-y-3.5">
             <div class="flex flex-wrap items-end justify-between gap-2">
               <div>
-                <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">Year 1 Module Folders</h2>
-                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Pick a module to open its lecture quizzes, revision decks, and timed mocks.</p>
+                <h2 class="font-display text-lg font-extrabold text-slate-900 dark:text-white">Your Subjects</h2>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Pick a module to open its Dojo question bank, mocks, and lecture videos.</p>
               </div>
-              <button onclick="openPublishModal()" class="text-xs font-bold text-dojo-600 dark:text-indigo-400 hover:underline flex items-center gap-1">
+              <button onclick="openPublishModal()" class="text-xs font-bold text-dojo-600 dark:text-indigo-400 hover:underline inline-flex items-center gap-1">
                 <span>Share with classmates</span><span>→</span>
               </button>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5" id="home-folder-grid"></div>
-          </div>
-
-          <!-- Classmate-Ready Feature Strip -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div class="p-4 rounded-2xl bg-white dark:bg-[#141824] border border-slate-200/80 dark:border-slate-800 flex items-start gap-3">
-              <div class="w-9 h-9 shrink-0 rounded-xl bg-indigo-50 dark:bg-indigo-500/15 text-dojo-600 dark:text-indigo-300 flex items-center justify-center font-bold">⚡</div>
-              <div>
-                <div class="font-bold text-sm text-slate-900 dark:text-white">Dojo &amp; Exam Modes</div>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Instant checking for active recall or classic graded submission for real exam practice.</p>
-              </div>
-            </div>
-            <div class="p-4 rounded-2xl bg-white dark:bg-[#141824] border border-slate-200/80 dark:border-slate-800 flex items-start gap-3">
-              <div class="w-9 h-9 shrink-0 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 flex items-center justify-center font-bold">🎯</div>
-              <div>
-                <div class="font-bold text-sm text-slate-900 dark:text-white">Zero Answer Spoilers</div>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Balanced options, concise Exam Pearls, and diagrams shown only on visual-only questions.</p>
-              </div>
-            </div>
-            <div class="p-4 rounded-2xl bg-white dark:bg-[#141824] border border-slate-200/80 dark:border-slate-800 flex items-start gap-3">
-              <div class="w-9 h-9 shrink-0 rounded-xl bg-amber-50 dark:bg-amber-500/15 text-amber-600 dark:text-amber-300 flex items-center justify-center font-bold">🔒</div>
-              <div>
-                <div class="font-bold text-sm text-slate-900 dark:text-white">Private Local Progress</div>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Every classmate gets their own grades &amp; streak saved privately in their browser.</p>
-              </div>
-            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="home-folder-grid"></div>
           </div>
         </section>
 
         <!-- ==================== VIEW 0B: EMPTY MODULE FOLDER ==================== -->
         <section id="view-empty-folder" class="hidden view-enter">
-          <div class="max-w-lg mx-auto mt-10 p-8 sm:p-10 rounded-3xl bg-white dark:bg-[#141824] border-2 border-dashed border-slate-300 dark:border-slate-700 text-center space-y-4">
-            <div class="w-16 h-16 mx-auto rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-400 flex items-center justify-center">
-              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          <div class="max-w-md mx-auto mt-10 p-8 rounded-3xl rd-card text-center space-y-4">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-400 flex items-center justify-center">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
             </div>
-            <h2 id="empty-folder-title" class="text-xl font-extrabold text-slate-900 dark:text-white">Module Folder</h2>
+            <h2 id="empty-folder-title" class="font-display text-xl font-extrabold text-slate-900 dark:text-white">Module Folder</h2>
             <p id="empty-folder-desc" class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed"></p>
-            <div class="pt-2">
+            <div class="pt-1">
               <button onclick="goToHomeScreen()" class="px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold text-sm hover:opacity-90 transition-opacity">← Back to Dashboard</button>
             </div>
           </div>
@@ -415,232 +299,249 @@
         <section id="view-ibs-hub" class="hidden view-enter space-y-6">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div class="space-y-1">
-              <div class="inline-flex items-center gap-1.5 text-xs font-bold text-dojo-600 dark:text-indigo-400">
-                <button onclick="goToHomeScreen()" class="hover:underline">Modules</button>
-                <span class="text-slate-400">/</span>
-                <span>IBS 1</span>
-              </div>
-              <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">IBS 1 — Study Folders</h1>
-              <p class="text-sm text-slate-500 dark:text-slate-400">Organized into full-module Mocks, slide-referenced IBS Revision 1–12, all 11 lecture units, and IBS Videos.</p>
+              <nav aria-label="Breadcrumb" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                <button onclick="goToHomeScreen()" class="hover:text-dojo-600 dark:hover:text-indigo-400">Dashboard</button>
+                <span>/</span>
+                <span class="text-slate-900 dark:text-white font-bold">IBS 1</span>
+              </nav>
+              <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">IBS 1 · Integrated Body System 1</h1>
+              <p class="text-sm text-slate-500 dark:text-slate-400">Choose a study section below — everything opens in instant-feedback Dojo Mode by default.</p>
             </div>
-            <button onclick="goToHomeScreen()" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#141824] text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">← Back</button>
+            <button onclick="goToHomeScreen()" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#121621] text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">← Back</button>
           </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5" id="ibs-folder-grid"></div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="ibs-folder-grid"></div>
         </section>
 
         <!-- ==================== VIEW 1A: MOCKS ==================== -->
         <section id="view-ibs-mocks" class="hidden view-enter space-y-6">
           <div class="flex flex-wrap items-end justify-between gap-4">
             <div class="space-y-1">
-              <div class="inline-flex items-center gap-1.5 text-xs font-bold text-dojo-600 dark:text-indigo-400">
-                <button onclick="openIBS1()" class="hover:underline">IBS 1</button>
-                <span class="text-slate-400">/</span>
-                <span>Mocks</span>
-              </div>
-              <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">Mock Exams 1–7</h1>
-              <p class="text-sm text-slate-500 dark:text-slate-400">Balanced full-module exams drawn exclusively from IBS Revision 1–12 materials (all 12 lectures).</p>
+              <nav aria-label="Breadcrumb" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                <button onclick="openIBS1()" class="hover:text-dojo-600 dark:hover:text-indigo-400">IBS 1</button>
+                <span>/</span>
+                <span class="text-slate-900 dark:text-white font-bold">Mock Exams</span>
+              </nav>
+              <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Mock Exams 1–7</h1>
+              <p class="text-sm text-slate-500 dark:text-slate-400">Balanced 66-question sets drawn strictly from IBS Revision 1–12 across all 12 lectures (0 overlap across Mocks 1–6).</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
-              <button id="btn-clear-mock-history" onclick="confirmClearMockHistory()" class="hidden px-3.5 py-2 rounded-xl border border-rose-200 dark:border-rose-500/30 bg-rose-50 dark:bg-rose-500/10 text-xs font-bold text-rose-700 dark:text-rose-300 hover:bg-rose-100">Clear History</button>
-              <button onclick="openIBS1()" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#141824] text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">← IBS 1 Folders</button>
+              <!-- Default Mode Switcher for Mocks (Dojo Mode Default!) -->
+              <div class="inline-flex items-center p-1 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-xs font-bold">
+                <button type="button" id="mock-hub-mode-dojo" onclick="setGlobalStudyMode('dojo')" class="px-3 py-1.5 rounded-lg transition-all">⚡ Dojo Mode</button>
+                <button type="button" id="mock-hub-mode-exam" onclick="setGlobalStudyMode('exam')" class="px-3 py-1.5 rounded-lg transition-all">⏱ Exam Mode</button>
+              </div>
+              <button id="btn-clear-mock-history" onclick="confirmClearMockHistory()" class="hidden px-3 py-2 rounded-xl border border-rose-200 dark:border-rose-500/30 bg-rose-50 dark:bg-rose-500/10 text-xs font-bold text-rose-700 dark:text-rose-300 hover:bg-rose-100">Clear</button>
             </div>
           </div>
 
           <!-- Mock Score Chart Card -->
-          <div id="dash-mock-chart-card" class="hidden p-5 sm:p-6 rounded-3xl bg-white dark:bg-[#141824] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h2 class="text-base font-extrabold text-slate-900 dark:text-white">Mock Score Progress</h2>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Track improvement across your timed mock attempts.</p>
-              </div>
+          <div id="dash-mock-chart-card" class="hidden p-5 sm:p-6 rounded-3xl rd-card space-y-4">
+            <div>
+              <h2 class="font-display text-base font-extrabold text-slate-900 dark:text-white">Mock Score Progress</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Track your improvement across attempts.</p>
             </div>
             <div id="dash-mock-compare" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
             <div id="dash-mock-svg" class="w-full overflow-x-auto pt-1"></div>
           </div>
 
-          <div id="mock-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5"></div>
+          <div id="mock-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
         </section>
 
-        <!-- ==================== VIEW 1B: IBS REVISION 1-12 ==================== -->
-        <section id="view-ibs-revision" class="hidden view-enter space-y-6">
-          <div class="rounded-3xl bg-gradient-to-br from-[#121629] via-[#1E3A5F] to-[#0D9488] text-white p-6 sm:p-8 shadow-lg">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
-              <div class="space-y-2 max-w-2xl">
-                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-[11px] font-bold text-teal-100">
-                  📘 Revision IBS-I (Lecs 1–6) + Final Revision 6–12 (Lecs 7–12) • 215 Slides
-                </div>
-                <h1 class="text-2xl sm:text-3xl font-black tracking-tight">IBS Revision 1–12</h1>
-                <p class="text-sm text-slate-200/90">Slide-referenced revision banks covering all 12 lectures — balanced MCQs, genuine Term ↔ Definition matching, 1–2 Word recall, Definitions, Short &amp; Long answers.</p>
+        <!-- ==================== VIEW 1B: IBS REVISION 1-12 (EXAMMATE FILTER + DOJO FIRST) ==================== -->
+        <section id="view-ibs-revision" class="hidden view-enter space-y-5">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div class="space-y-1">
+              <nav aria-label="Breadcrumb" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                <button onclick="openIBS1()" class="hover:text-dojo-600 dark:hover:text-indigo-400">IBS 1</button>
+                <span>/</span>
+                <span class="text-slate-900 dark:text-white font-bold">Revision 1–12</span>
+              </nav>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">IBS Revision 1–12</h1>
+                <span id="rev-total-chip" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-dojo-50 dark:bg-dojo-500/15 text-dojo-600 dark:text-indigo-300"></span>
               </div>
-              <div class="flex flex-wrap gap-2.5 shrink-0">
-                <button id="btn-start-all-rev" onclick="startAllRevisionExam()" class="px-5 py-2.5 rounded-xl bg-white text-slate-900 font-bold text-sm hover:bg-teal-50 transition-colors shadow-sm">Full Revision Exam →</button>
-                <button onclick="openIBS1()" class="px-4 py-2.5 rounded-xl bg-white/15 border border-white/25 text-white font-bold text-sm hover:bg-white/25 transition-colors">← Folders</button>
-              </div>
+              <p class="text-sm text-slate-500 dark:text-slate-400">Slide-referenced revision banks covering all 12 lectures — instant Dojo Mode by default.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btn-start-all-rev" onclick="startAllRevisionExam()" class="px-4 py-2.5 rounded-xl bg-dojo-500 hover:bg-dojo-600 text-white font-bold text-xs sm:text-sm shadow-sm transition-colors">Practice All Revision →</button>
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div class="relative flex-1 min-w-[220px] max-w-sm">
-              <svg class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-              <input id="rev-search-input" type="text" oninput="renderRevisionFolder()" placeholder="Filter revision lectures…" class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#141824] text-sm focus:outline-none focus:ring-2 focus:ring-dojo-500/30 focus:border-dojo-500" />
+          <!-- ExamMate-Inspired Clean Filter Bar -->
+          <div class="p-3.5 rounded-2xl rd-card flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div class="relative flex-1 min-w-[200px] max-w-xs">
+              <svg class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input id="rev-search-input" type="text" oninput="renderRevisionFolder()" placeholder="Filter revision unit…" class="w-full pl-9 pr-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-900 text-xs sm:text-sm focus:outline-none focus:border-dojo-500" />
             </div>
-            <div id="rev-total-chip" class="text-xs font-bold px-3 py-1.5 rounded-full bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-200/70 dark:border-amber-500/30"></div>
+
+            <div id="rev-type-pills" class="filter-strip text-xs font-bold"></div>
+
+            <div class="inline-flex items-center p-0.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-[11px] font-bold shrink-0 self-start lg:self-auto">
+              <button type="button" data-gmode="dojo" onclick="setGlobalStudyMode('dojo')" class="gmode-btn px-2.5 py-1.5 rounded-lg transition-all">⚡ Dojo</button>
+              <button type="button" data-gmode="exam" onclick="setGlobalStudyMode('exam')" class="gmode-btn px-2.5 py-1.5 rounded-lg transition-all">⏱ Exam</button>
+            </div>
           </div>
 
-          <div id="revision-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5"></div>
+          <div id="revision-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
         </section>
 
         <!-- ==================== VIEW 1C: IBS 1-12 FULL LECTURES ==================== -->
-        <section id="view-ibs-lectures" class="hidden view-enter space-y-6">
+        <section id="view-ibs-lectures" class="hidden view-enter space-y-5">
           <div class="flex flex-wrap items-end justify-between gap-4">
             <div class="space-y-1">
-              <div class="inline-flex items-center gap-1.5 text-xs font-bold text-dojo-600 dark:text-indigo-400">
-                <button onclick="openIBS1()" class="hover:underline">IBS 1</button>
-                <span class="text-slate-400">/</span>
-                <span>IBS 1–12</span>
-              </div>
-              <h1 id="ibs-lecs-heading" class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">IBS 1–12</h1>
-              <p class="text-sm text-slate-500 dark:text-slate-400">Individual lecture banks scaled proportionally to slide density and topic depth.</p>
+              <nav aria-label="Breadcrumb" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                <button onclick="openIBS1()" class="hover:text-dojo-600 dark:hover:text-indigo-400">IBS 1</button>
+                <span>/</span>
+                <span class="text-slate-900 dark:text-white font-bold">Lectures 1–12</span>
+              </nav>
+              <h1 id="ibs-lecs-heading" class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">IBS Lectures 1–12</h1>
+              <p class="text-sm text-slate-500 dark:text-slate-400">Complete lecture banks scaled to slide depth. Filter by question type and jump straight into Dojo Mode.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
-              <button onclick="confirmResetProgress()" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#141824] text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 dark:hover:bg-rose-500/10 transition-colors">Reset Grades</button>
-              <button onclick="openIBS1()" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#141824] text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">← IBS 1 Folders</button>
+              <button onclick="confirmResetProgress()" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#121621] text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-rose-600 hover:border-rose-300 transition-colors">Reset Grades</button>
             </div>
           </div>
 
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
-            <div class="p-4 rounded-2xl bg-white dark:bg-[#141824] border border-slate-200/80 dark:border-slate-800">
-              <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Completed</div>
-              <div id="dash-completed" class="text-2xl font-black text-emerald-600 dark:text-emerald-400 mt-1 tabular-nums">0 / 11</div>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <div class="p-4 rounded-2xl rd-card">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Completed</div>
+              <div id="dash-completed" class="font-display text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1 tabular-nums">0 / 11</div>
               <div class="text-xs text-slate-500 dark:text-slate-400">Lecture units</div>
             </div>
-            <div class="p-4 rounded-2xl bg-white dark:bg-[#141824] border border-slate-200/80 dark:border-slate-800">
-              <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Average</div>
-              <div id="dash-avg" class="text-2xl font-black text-dojo-600 dark:text-indigo-400 mt-1 tabular-nums">—</div>
-              <div id="dash-avg-letter" class="text-xs text-slate-500 dark:text-slate-400">No exams graded</div>
+            <div class="p-4 rounded-2xl rd-card">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Average</div>
+              <div id="dash-avg" class="font-display text-2xl font-extrabold text-dojo-600 dark:text-indigo-400 mt-1 tabular-nums">—</div>
+              <div id="dash-avg-letter" class="text-xs text-slate-500 dark:text-slate-400">Start practicing</div>
             </div>
-            <div class="p-4 rounded-2xl bg-white dark:bg-[#141824] border border-slate-200/80 dark:border-slate-800">
-              <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Best Score</div>
-              <div id="dash-best" class="text-2xl font-black text-amber-600 dark:text-amber-400 mt-1 tabular-nums">—</div>
+            <div class="p-4 rounded-2xl rd-card">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Best Score</div>
+              <div id="dash-best" class="font-display text-2xl font-extrabold text-amber-600 dark:text-amber-400 mt-1 tabular-nums">—</div>
               <div class="text-xs text-slate-500 dark:text-slate-400">Peak accuracy</div>
             </div>
-            <div class="p-4 rounded-2xl bg-white dark:bg-[#141824] border border-slate-200/80 dark:border-slate-800">
-              <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Solved</div>
-              <div id="dash-solved" class="text-2xl font-black text-slate-900 dark:text-white mt-1 tabular-nums">0</div>
+            <div class="p-4 rounded-2xl rd-card">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Solved</div>
+              <div id="dash-solved" class="font-display text-2xl font-extrabold text-slate-900 dark:text-white mt-1 tabular-nums">0</div>
               <div class="text-xs text-slate-500 dark:text-slate-400">Total questions</div>
             </div>
           </div>
 
-          <div class="relative max-w-sm">
-            <svg class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            <input id="lec-search-input" type="text" oninput="renderDashboard()" placeholder="Search lecture title or professor…" class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#141824] text-sm focus:outline-none focus:ring-2 focus:ring-dojo-500/30 focus:border-dojo-500" />
+          <!-- ExamMate-Inspired Clean Filter Bar -->
+          <div class="p-3.5 rounded-2xl rd-card flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div class="relative flex-1 min-w-[200px] max-w-xs">
+              <svg class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input id="lec-search-input" type="text" oninput="renderDashboard()" placeholder="Search lecture or professor…" class="w-full pl-9 pr-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-900 text-xs sm:text-sm focus:outline-none focus:border-dojo-500" />
+            </div>
+
+            <div id="lec-type-pills" class="filter-strip text-xs font-bold"></div>
+
+            <div class="inline-flex items-center p-0.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-[11px] font-bold shrink-0 self-start lg:self-auto">
+              <button type="button" data-gmode="dojo" onclick="setGlobalStudyMode('dojo')" class="gmode-btn px-2.5 py-1.5 rounded-lg transition-all">⚡ Dojo</button>
+              <button type="button" data-gmode="exam" onclick="setGlobalStudyMode('exam')" class="gmode-btn px-2.5 py-1.5 rounded-lg transition-all">⏱ Exam</button>
+            </div>
           </div>
 
-          <div id="lecture-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5"></div>
+          <div id="lecture-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
         </section>
 
         <!-- ==================== VIEW 1D: IBS VIDEOS ==================== -->
         <section id="view-ibs-videos" class="hidden view-enter space-y-6">
-          <!-- Folder Library View -->
           <div id="ibs-videos-library" class="space-y-6">
-            <div class="rounded-3xl bg-gradient-to-br from-[#0B1120] via-[#172554] to-[#0284C7] text-white p-6 sm:p-8 shadow-lg">
-              <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
-                <div class="space-y-2 max-w-2xl">
-                  <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-[11px] font-bold text-sky-100">
-                    🎬 IBS 1 • Animated Narrated Lecture Videos
-                  </div>
-                  <h1 class="text-2xl sm:text-3xl font-black tracking-tight">IBS Videos</h1>
-                  <p class="text-sm text-slate-200/90">Interactive 60fps medical animations with instant studio neural human voiceover, live subtitles, high-yield chapter notes, and WebM recording.</p>
-                </div>
-                <div class="flex flex-wrap gap-2.5 shrink-0">
-                  <button onclick="openIBS1()" class="px-4 py-2.5 rounded-xl bg-white/15 border border-white/25 text-white font-bold text-sm hover:bg-white/25 transition-colors">← IBS 1 Folders</button>
-                </div>
+            <div class="flex flex-wrap items-end justify-between gap-4">
+              <div class="space-y-1">
+                <nav aria-label="Breadcrumb" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                  <button onclick="openIBS1()" class="hover:text-dojo-600 dark:hover:text-indigo-400">IBS 1</button>
+                  <span>/</span>
+                  <span class="text-slate-900 dark:text-white font-bold">IBS Videos</span>
+                </nav>
+                <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">IBS Videos</h1>
+                <p class="text-sm text-slate-500 dark:text-slate-400">Animated 60fps medical walkthroughs with instant studio neural narration, live captions, and chapter notes.</p>
               </div>
+              <button onclick="openIBS1()" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#121621] text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">← Back</button>
             </div>
 
-            <div id="ibs-videos-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5"></div>
+            <div id="ibs-videos-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
           </div>
 
-          <!-- Embedded Video Cinema Player View -->
           <div id="ibs-videos-player" class="hidden space-y-3">
-            <div class="p-3.5 sm:p-4 rounded-2xl bg-white dark:bg-[#141824] border border-slate-200/90 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-3">
+            <div class="p-3.5 sm:p-4 rounded-2xl rd-card flex flex-wrap items-center justify-between gap-3">
               <div class="flex items-center gap-3 min-w-0">
-                <button onclick="closeIBSVideoPlayer()" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 shrink-0 transition-colors">← Back to IBS Videos</button>
+                <button onclick="closeIBSVideoPlayer()" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 shrink-0 transition-colors">← Back to Videos</button>
                 <div class="min-w-0">
-                  <div id="active-video-code" class="text-[10px] font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">IBS Video</div>
-                  <h2 id="active-video-title" class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white truncate">Lecture Video</h2>
+                  <div id="active-video-code" class="text-[10px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">IBS Video</div>
+                  <h2 id="active-video-title" class="font-display text-sm sm:text-base font-extrabold text-slate-900 dark:text-white truncate">Lecture Video</h2>
                 </div>
               </div>
-              <div class="flex items-center gap-2 shrink-0">
-                <a id="btn-open-video-tab" href="ibs-videos/lecture-8.html" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 transition-colors">↗ Open Full Tab</a>
-              </div>
+              <a id="btn-open-video-tab" href="ibs-videos/lecture-8.html" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 transition-colors">↗ Open Full Tab</a>
             </div>
 
-            <div class="w-full rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-2xl bg-[#090d16]">
-              <iframe id="ibs-video-iframe" title="IBS Lecture Video Player" class="w-full block bg-[#090d16]" style="height: calc(100vh - 155px); min-height: 720px; border: 0;" allow="autoplay; fullscreen; microphone" allowfullscreen></iframe>
+            <div class="w-full rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-xl bg-[#090d16]">
+              <iframe id="ibs-video-iframe" title="IBS Lecture Video Player" class="w-full block bg-[#090d16]" style="height: calc(100vh - 155px); min-height: 700px; border: 0;" allow="autoplay; fullscreen; microphone" allowfullscreen></iframe>
             </div>
           </div>
-
         </section>
 
-        <!-- ==================== VIEW 2: FOCUS EXAM & DOJO RUNNER ==================== -->
+        <!-- ==================== VIEW 2: FOCUS DOJO & EXAM RUNNER ==================== -->
         <section id="view-exam" class="hidden view-enter space-y-4">
-          <!-- Exam Header Bar -->
-          <div class="p-3.5 sm:p-4 rounded-2xl bg-white dark:bg-[#141824] border border-slate-200/90 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-3">
-            <div class="min-w-0 flex-1">
-              <div class="flex flex-wrap items-center gap-2">
-                <span id="exam-mode-badge" class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-dojo-50 text-dojo-600 dark:bg-dojo-500/20 dark:text-indigo-300">Exam Mode</span>
-                <h2 id="exam-header-title" class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white truncate">Exam</h2>
+          <!-- Quiet Minimal Runner Header -->
+          <div class="px-4 py-3 rounded-2xl rd-card flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0 flex-1">
+              <button onclick="confirmExitExam()" class="p-2 -ml-1 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors" title="Exit session">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span id="exam-mode-badge" class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-dojo-50 text-dojo-600 dark:bg-dojo-500/20 dark:text-indigo-300">⚡ Dojo Mode</span>
+                  <h2 id="exam-header-title" class="font-display text-sm sm:text-[15px] font-extrabold text-slate-900 dark:text-white truncate">Dojo Session</h2>
+                </div>
+                <p id="exam-header-sub" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 hidden sm:flex items-center gap-2">
+                  <span><span class="kbd">←</span> <span class="kbd">→</span> navigate</span>
+                  <span>·</span>
+                  <span><span class="kbd">1–4</span> pick MCQ</span>
+                  <span>·</span>
+                  <span><span class="kbd">F</span> flag</span>
+                </p>
               </div>
-              <p id="exam-header-sub" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                <span>Use <span class="kbd">←</span> <span class="kbd">→</span> or <span class="kbd">Enter</span> to navigate</span>
-                <span>•</span>
-                <span><span class="kbd">F</span> to flag</span>
-                <span>•</span>
-                <span class="hidden sm:inline">Swipe left/right on touch</span>
-              </p>
             </div>
             <div class="flex items-center gap-2 shrink-0">
-              <div id="exam-timer-pill" class="hidden px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 font-mono font-extrabold text-xs sm:text-sm text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
+              <div id="exam-timer-pill" class="hidden px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 font-mono font-bold text-xs text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
                 <span>⏱</span>
                 <span id="exam-timer-text">00:00</span>
               </div>
-              <button onclick="confirmExitExam()" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Exit</button>
+              <button onclick="requestSubmitExam()" class="px-3.5 py-1.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold hover:opacity-90 transition-opacity">Finish &amp; Summary</button>
             </div>
           </div>
 
-          <!-- Progress Track -->
-          <div class="w-full h-2 rounded-full bg-slate-200/80 dark:bg-slate-800 overflow-hidden">
-            <div id="exam-progress-fill" class="h-full rounded-full bg-gradient-to-r from-dojo-500 via-indigo-500 to-emerald-500 transition-all duration-300" style="width:0%"></div>
+          <!-- Slim Progress Track -->
+          <div class="w-full h-1.5 rounded-full bg-slate-200/80 dark:bg-slate-800 overflow-hidden">
+            <div id="exam-progress-fill" class="h-full rounded-full bg-dojo-500 transition-all duration-300" style="width:0%"></div>
           </div>
 
-          <!-- Runner Grid -->
-          <div class="grid grid-cols-1 xl:grid-cols-[1fr_292px] gap-5 items-start">
+          <!-- Focused Split Layout -->
+          <div class="grid grid-cols-1 xl:grid-cols-[1fr_276px] gap-5 items-start">
             <!-- Question Card (Touch Swipeable) -->
-            <div id="question-card" class="p-5 sm:p-7 rounded-3xl bg-white dark:bg-[#141824] border border-slate-200/90 dark:border-slate-800 shadow-sm">
-              <!-- Meta Chips + Flag -->
+            <div id="question-card" class="p-5 sm:p-8 rounded-3xl rd-card">
+              <!-- Meta Chips + Report + Flag (NO Revise Q button!) -->
               <div class="flex flex-wrap items-center justify-between gap-2.5 mb-5">
-                <div class="flex flex-wrap items-center gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
                   <span id="q-counter" class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 tabular-nums">Q 1 / 10</span>
                   <span id="q-type-chip" class="text-[11px] font-bold px-2.5 py-1 rounded-lg">MCQ</span>
-                  <span id="q-pts-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">1 pt</span>
-                  <span id="q-lec-chip" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-dojo-50 dark:bg-dojo-500/20 text-dojo-600 dark:text-indigo-300 border border-dojo-200/60 dark:border-indigo-500/30">Lecture 1</span>
+                  <span id="q-pts-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">1 pt</span>
+                  <span id="q-lec-chip" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-dojo-50 dark:bg-dojo-500/15 text-dojo-600 dark:text-indigo-300">Lecture 1</span>
                 </div>
                 <div class="flex items-center gap-1.5">
-                  <button id="q-revise-btn" onclick="reviseCurrentQuestionWithAgent()" title="Ask the Gemini Question Reviser Agent to rewrite weak distractors or wording" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-dojo-500 hover:text-dojo-600 dark:hover:text-indigo-300 text-xs font-bold transition-all min-h-[36px]">
-                    <span>🤖</span>
-                    <span id="q-revise-text" class="hidden sm:inline">Revise Q</span>
+                  <button id="q-report-btn" type="button" onclick="openReportCurrentQuestion()" title="Report out-of-syllabus question or error" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400 hover:border-rose-300 hover:text-rose-600 dark:hover:text-rose-400 text-xs font-semibold transition-colors min-h-[34px]">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+                    <span>Report</span>
                   </button>
-                  <button id="q-flag-btn" onclick="toggleFlag()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition-all min-h-[36px]">
-                    <span>⚑</span>
+                  <button id="q-flag-btn" type="button" onclick="toggleFlag()" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-semibold transition-all min-h-[34px]">
+                    <span>☆</span>
                     <span id="q-flag-text">Flag</span>
-                    <span class="kbd hidden sm:inline-flex">F</span>
                   </button>
                 </div>
               </div>
 
               <!-- Prompt -->
-              <div id="q-prompt" class="text-base sm:text-[19px] font-bold text-slate-900 dark:text-white leading-snug mb-5"></div>
+              <div id="q-prompt" class="font-display text-[17px] sm:text-[20px] font-bold text-slate-900 dark:text-white leading-[1.45] mb-6"></div>
 
               <!-- Optional Visual-Only Diagram -->
               <div id="q-diagram-area" class="hidden"></div>
@@ -648,40 +549,38 @@
               <!-- Input Area -->
               <div id="q-input-area"></div>
 
-              <!-- Instant Check Feedback (Dojo Practice Mode only) -->
-              <div id="dojo-check-area" class="hidden mt-5 space-y-3"></div>
+              <!-- Dojo Instant Check & Mark Scheme Drawer -->
+              <div id="dojo-check-area" class="hidden mt-6 space-y-3"></div>
 
-              <!-- Slide Source Footer (Always Visible) -->
-              <div id="q-source-bar" class="mt-5 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/70 dark:border-slate-800 text-[11px] font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-2"></div>
+              <!-- Slide Source Footer -->
+              <div id="q-source-bar" class="mt-6 px-3.5 py-2 rounded-xl bg-slate-50/90 dark:bg-slate-900/70 border border-slate-200/70 dark:border-slate-800 text-[11px] font-medium text-slate-500 dark:text-slate-400 flex flex-wrap items-center justify-between gap-2"></div>
 
               <!-- Navigation Footer -->
-              <div class="mt-5 pt-5 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
+              <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
                 <button id="btn-prev" onclick="navQuestion(-1)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors min-h-[44px]">
                   <span>← Prev</span>
-                  <span class="kbd hidden sm:inline-flex">←</span>
                 </button>
 
-                <div class="flex items-center gap-2">
-                  <button id="btn-dojo-check" onclick="checkCurrentDojoAnswer()" class="hidden px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold transition-colors min-h-[44px]">Check Answer</button>
-                  <button id="btn-next" onclick="navQuestion(1)" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-dojo-500 hover:bg-dojo-600 text-white text-sm font-bold shadow-sm shadow-dojo-500/25 transition-all min-h-[44px]">
+                <div class="flex flex-wrap items-center gap-2">
+                  <button id="btn-dojo-peek" type="button" onclick="peekMarkScheme()" class="hidden px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-bold transition-colors min-h-[44px]">Mark Scheme</button>
+                  <button id="btn-dojo-check" type="button" onclick="checkCurrentDojoAnswer()" class="hidden px-4 py-2.5 rounded-xl bg-dojo-500 hover:bg-dojo-600 text-white text-sm font-bold shadow-sm transition-colors min-h-[44px]">Check Answer</button>
+                  <button id="btn-next" onclick="navQuestion(1)" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:opacity-90 text-sm font-bold transition-all min-h-[44px]">
                     <span>Next →</span>
-                    <span class="kbd !bg-white/20 !border-white/30 !text-white !shadow-none hidden sm:inline-flex">→</span>
                   </button>
                   <button id="btn-submit-inline" onclick="requestSubmitExam()" class="hidden inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition-all min-h-[44px]">
-                    <span>Submit &amp; Grade ✓</span>
+                    <span>Finish &amp; Grade ✓</span>
                   </button>
                 </div>
               </div>
             </div>
 
-            <!-- Question Palette Sidebar -->
-            <aside class="xl:sticky xl:top-6 p-4 sm:p-5 rounded-3xl bg-white dark:bg-[#141824] border border-slate-200/90 dark:border-slate-800 shadow-sm space-y-4">
+            <!-- Question Navigator Sidebar -->
+            <aside class="xl:sticky xl:top-6 p-4 rounded-3xl rd-card space-y-3.5">
               <div class="flex items-center justify-between">
-                <span class="text-sm font-extrabold text-slate-900 dark:text-white">Question Palette</span>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Questions</span>
                 <span id="palette-answered-count" class="text-xs font-extrabold text-dojo-600 dark:text-indigo-400 tabular-nums">0 / 10</span>
               </div>
 
-              <!-- Palette Mini Filters -->
               <div class="flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-900 text-[11px] font-bold">
                 <button onclick="setPaletteFilter('all')" id="pfilt-all" class="flex-1 py-1 rounded-lg bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm">All</button>
                 <button onclick="setPaletteFilter('unanswered')" id="pfilt-unanswered" class="flex-1 py-1 rounded-lg text-slate-500 dark:text-slate-400">Left</button>
@@ -690,40 +589,40 @@
 
               <div id="palette-grid" class="grid grid-cols-6 sm:grid-cols-8 xl:grid-cols-5 gap-1.5 max-h-[300px] overflow-y-auto p-0.5"></div>
 
-              <div class="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-slate-500 dark:text-slate-400">
+              <div class="flex flex-wrap gap-x-3 gap-y-1 text-[10.5px] text-slate-500 dark:text-slate-400 pt-1">
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></span>Correct</span>
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500 inline-block"></span>Wrong</span>
                 <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-dojo-500 inline-block"></span>Done</span>
-                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-slate-200 dark:bg-slate-700 inline-block"></span>Left</span>
                 <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span>Flagged</span>
               </div>
 
-              <button onclick="requestSubmitExam()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition-colors">Submit &amp; Grade Exam</button>
+              <button onclick="requestSubmitExam()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-colors">Finish &amp; View Summary</button>
             </aside>
           </div>
         </section>
 
-        <!-- ==================== VIEW 3: RESULTS & DETAILED ANSWER KEY ==================== -->
+        <!-- ==================== VIEW 3: RESULTS & DETAILED MARK SCHEME ==================== -->
         <section id="view-results" class="hidden view-enter space-y-6">
-          <!-- Score Ring Hero -->
-          <div class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#141824] border border-slate-200/90 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row items-center gap-6 sm:gap-8">
-            <div class="relative w-[148px] h-[148px] shrink-0">
-              <svg width="148" height="148" viewBox="0 0 148 148" class="-rotate-90">
-                <circle cx="74" cy="74" r="62" fill="none" stroke="currentColor" class="text-slate-200 dark:text-slate-800" stroke-width="12" />
-                <circle id="res-ring-circle" cx="74" cy="74" r="62" fill="none" stroke="#635bff" stroke-width="12" stroke-linecap="round" stroke-dasharray="389.56" stroke-dashoffset="389.56" style="transition: stroke-dashoffset 0.7s ease, stroke 0.3s ease;" />
+          <div class="p-6 sm:p-8 rounded-3xl rd-card flex flex-col sm:flex-row items-center gap-6 sm:gap-8">
+            <div class="relative w-[140px] h-[140px] shrink-0">
+              <svg width="140" height="140" viewBox="0 0 148 148" class="-rotate-90">
+                <circle cx="74" cy="74" r="62" fill="none" stroke="currentColor" class="text-slate-100 dark:text-slate-800" stroke-width="11" />
+                <circle id="res-ring-circle" cx="74" cy="74" r="62" fill="none" stroke="#4F46E5" stroke-width="11" stroke-linecap="round" stroke-dasharray="389.56" stroke-dashoffset="389.56" style="transition: stroke-dashoffset 0.7s ease, stroke 0.3s ease;" />
               </svg>
               <div class="absolute inset-0 flex flex-col items-center justify-center">
-                <div id="res-pct" class="text-3xl font-black text-slate-900 dark:text-white leading-none tabular-nums">0%</div>
+                <div id="res-pct" class="font-display text-3xl font-extrabold text-slate-900 dark:text-white leading-none tabular-nums">0%</div>
                 <div id="res-letter" class="mt-1.5 text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-dojo-50 dark:bg-dojo-500/20 text-dojo-600 dark:text-indigo-300">F</div>
               </div>
             </div>
 
             <div class="flex-1 text-center sm:text-left space-y-3 min-w-0">
               <div>
-                <span class="text-[10px] font-extrabold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Exam Graded</span>
-                <h2 id="res-title" class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight mt-0.5">Results</h2>
+                <span class="text-[10px] font-extrabold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Session Complete</span>
+                <h2 id="res-title" class="font-display text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">Results</h2>
               </div>
               <div id="res-meta" class="flex flex-wrap items-center justify-center sm:justify-start gap-x-5 gap-y-1 text-sm text-slate-600 dark:text-slate-300"></div>
               <div class="results-actions flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-1 no-print">
-                <button onclick="retakeCurrentExam()" class="px-4 py-2 rounded-xl bg-dojo-500 hover:bg-dojo-600 text-white text-xs sm:text-sm font-bold shadow-sm">↻ Retake Exam</button>
+                <button onclick="retakeCurrentExam()" class="px-4 py-2 rounded-xl bg-dojo-500 hover:bg-dojo-600 text-white text-xs sm:text-sm font-bold shadow-sm">↻ Practice Again</button>
                 <button onclick="filterToMissedQuick()" class="px-4 py-2 rounded-xl border border-rose-200 dark:border-rose-500/30 bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-300 text-xs sm:text-sm font-bold">Review Missed</button>
                 <button onclick="window.print()" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-bold hover:bg-slate-50 dark:hover:bg-slate-800">Print / PDF</button>
                 <button onclick="openIBS1()" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-bold hover:bg-slate-50 dark:hover:bg-slate-800">← IBS 1 Hub</button>
@@ -731,48 +630,44 @@
             </div>
           </div>
 
-          <!-- Type Breakdown Grid -->
           <div id="res-breakdown" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
 
-          <!-- Gemini AI Grader Status Banner -->
-          <div id="ai-grading-banner" class="hidden p-4 sm:p-5 rounded-3xl bg-gradient-to-r from-dojo-50 via-indigo-50/70 to-emerald-50/60 dark:from-dojo-500/15 dark:via-indigo-500/10 dark:to-emerald-500/10 border border-dojo-200/80 dark:border-indigo-500/30 flex flex-wrap items-center justify-between gap-3 no-print">
+          <div id="ai-grading-banner" class="hidden p-4 sm:p-5 rounded-2xl rd-card flex flex-wrap items-center justify-between gap-3 no-print">
             <div class="flex items-center gap-3 min-w-0">
-              <div id="ai-banner-icon" class="w-10 h-10 shrink-0 rounded-2xl bg-dojo-500 text-white flex items-center justify-center text-base shadow-sm">✨</div>
+              <div id="ai-banner-icon" class="w-9 h-9 shrink-0 rounded-xl bg-dojo-50 dark:bg-dojo-500/20 text-dojo-600 dark:text-indigo-300 flex items-center justify-center text-base">✓</div>
               <div class="min-w-0">
-                <div id="ai-banner-title" class="text-sm font-extrabold text-slate-900 dark:text-white">Gemini AI Grader Ready</div>
-                <div id="ai-banner-sub" class="text-xs text-slate-600 dark:text-slate-300">Automatically evaluates Definitions, Short/Long essays, and unmatched 1–2 Word answers for meaning, synonyms, and spelling.</div>
+                <div id="ai-banner-title" class="text-sm font-bold text-slate-900 dark:text-white">Graded with Strict Medical Rubric</div>
+                <div id="ai-banner-sub" class="text-xs text-slate-500 dark:text-slate-400">Adjust any written question live with Self-Grade Override below.</div>
               </div>
             </div>
-            <button id="btn-ai-grade-all" onclick="gradeExamWrittenWithAI(true)" class="shrink-0 px-4 py-2 rounded-xl bg-dojo-500 hover:bg-dojo-600 disabled:opacity-50 text-white text-xs font-bold shadow-sm transition-all">✨ Grade Written with Gemini</button>
+            <button id="btn-ai-grade-all" onclick="gradeExamWrittenWithAI(true)" class="shrink-0 px-3.5 py-2 rounded-xl bg-dojo-500 hover:bg-dojo-600 disabled:opacity-50 text-white text-xs font-bold transition-all">✨ Grade with AI</button>
           </div>
 
-          <!-- Post-Mock Progress Chart -->
-          <div id="res-mock-chart-card" class="hidden p-5 sm:p-6 rounded-3xl bg-white dark:bg-[#141824] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
+          <div id="res-mock-chart-card" class="hidden p-5 sm:p-6 rounded-3xl rd-card space-y-4">
             <div>
-              <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Mock Score History</h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Latest score compared against your previous attempt.</p>
+              <h3 class="font-display text-base font-extrabold text-slate-900 dark:text-white">Mock Score History</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Latest score compared against your previous attempts.</p>
             </div>
             <div id="res-mock-compare" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
             <div id="res-mock-svg" class="w-full overflow-x-auto pt-1"></div>
           </div>
 
-          <!-- Full Answer Key Header & Filters -->
           <div class="space-y-4">
             <div>
-              <h3 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white tracking-tight">Full Answer Key &amp; Detailed Review</h3>
-              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Incorrect questions are sorted to the top for fast review. Adjusting Self-Grade Override recalculates your total score live.</p>
+              <h3 class="font-display text-lg font-extrabold text-slate-900 dark:text-white">Mark Scheme &amp; Detailed Review</h3>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Incorrect questions appear first so you can fix mistakes fast.</p>
             </div>
 
-            <div id="review-filters" class="flex flex-wrap gap-2 no-print">
-              <button class="filter-tab px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all" data-filter="all" onclick="setReviewFilter('all', this)">All Questions</button>
-              <button class="filter-tab px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all" id="tab-missed-filter" data-filter="missed" onclick="setReviewFilter('missed', this)">Incorrect / Partial (0)</button>
-              <button class="filter-tab px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all" id="tab-flagged-filter" data-filter="flagged" onclick="setReviewFilter('flagged', this)">⚑ Flagged / Marked (0)</button>
-              <button class="filter-tab px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all" data-filter="mcq" onclick="setReviewFilter('mcq', this)">MCQ</button>
-              <button class="filter-tab px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all" data-filter="match" onclick="setReviewFilter('match', this)">Matching</button>
-              <button class="filter-tab px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all" data-filter="quick" onclick="setReviewFilter('quick', this)">1–2 Word</button>
-              <button class="filter-tab px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all" data-filter="def" onclick="setReviewFilter('def', this)">Definitions</button>
-              <button class="filter-tab px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all" data-filter="short" onclick="setReviewFilter('short', this)">Short Answer</button>
-              <button class="filter-tab px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all" data-filter="long" onclick="setReviewFilter('long', this)">Long Answer</button>
+            <div id="review-filters" class="filter-strip no-print pb-1">
+              <button class="filter-tab filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all" data-filter="all" onclick="setReviewFilter('all', this)">All</button>
+              <button class="filter-tab filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all" id="tab-missed-filter" data-filter="missed" onclick="setReviewFilter('missed', this)">Incorrect / Partial (0)</button>
+              <button class="filter-tab filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all" id="tab-flagged-filter" data-filter="flagged" onclick="setReviewFilter('flagged', this)">Flagged (0)</button>
+              <button class="filter-tab filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all" data-filter="mcq" onclick="setReviewFilter('mcq', this)">MCQ</button>
+              <button class="filter-tab filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all" data-filter="match" onclick="setReviewFilter('match', this)">Matching</button>
+              <button class="filter-tab filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all" data-filter="quick" onclick="setReviewFilter('quick', this)">1–2 Word</button>
+              <button class="filter-tab filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all" data-filter="def" onclick="setReviewFilter('def', this)">Definitions</button>
+              <button class="filter-tab filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all" data-filter="short" onclick="setReviewFilter('short', this)">Short</button>
+              <button class="filter-tab filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all" data-filter="long" onclick="setReviewFilter('long', this)">Long</button>
             </div>
 
             <div id="review-list" class="space-y-4"></div>
@@ -783,29 +678,66 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL: LECTURE / REVISION CONFIG ==================== -->
-  <div id="modal-lecture-config" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-lg rounded-3xl bg-white dark:bg-[#141824] border border-slate-200 dark:border-slate-800 shadow-2xl p-6 max-h-[90vh] overflow-y-auto space-y-5">
+  <!-- ==================== NATIVE DIALOG: REPORT QUESTION ==================== -->
+  <dialog id="modal-report" closedby="any" aria-labelledby="report-dialog-title" class="rd-dialog w-full max-w-md">
+    <div class="rounded-3xl bg-white dark:bg-[#121621] border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-4">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <span id="cfg-lec-num" class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-dojo-50 dark:bg-dojo-500/20 text-dojo-600 dark:text-indigo-300">Lecture</span>
-          <h3 id="cfg-lec-title" class="text-lg font-black text-slate-900 dark:text-white mt-1.5 leading-snug">Title</h3>
-          <p id="cfg-lec-prof" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5"></p>
+          <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-300">Report Question</span>
+          <h1 id="report-dialog-title" class="font-display text-lg font-extrabold text-slate-900 dark:text-white mt-1.5">Flag an issue with this question</h1>
         </div>
-        <button onclick="closeModal('modal-lecture-config')" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+        <button type="button" onclick="closeModal('modal-report')" aria-label="Close" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
       </div>
 
-      <!-- Mode Selector: Exam vs Dojo Instant Check -->
+      <div id="report-q-preview" class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300 line-clamp-3"></div>
+
       <div class="space-y-2">
-        <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Study Mode</div>
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Why are you reporting this?</div>
+        <div id="report-reason-grid" class="grid grid-cols-1 gap-1.5">
+          <button type="button" data-reason="Out of syllabus / Not required" onclick="selectReportReason(this)" class="report-reason-btn text-left px-3.5 py-2.5 rounded-xl border text-xs font-bold transition-all">📚 Out of syllabus / Not required in exam</button>
+          <button type="button" data-reason="Wrong answer or typo" onclick="selectReportReason(this)" class="report-reason-btn text-left px-3.5 py-2.5 rounded-xl border text-xs font-bold transition-all">❌ Wrong answer or medical typo</button>
+          <button type="button" data-reason="Unclear wording" onclick="selectReportReason(this)" class="report-reason-btn text-left px-3.5 py-2.5 rounded-xl border text-xs font-bold transition-all">💬 Unclear or confusing wording</button>
+          <button type="button" data-reason="Wrong slide reference" onclick="selectReportReason(this)" class="report-reason-btn text-left px-3.5 py-2.5 rounded-xl border text-xs font-bold transition-all">📄 Wrong lecture or slide reference</button>
+        </div>
+      </div>
+
+      <div class="space-y-1.5">
+        <label for="report-note-input" class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Optional note</label>
+        <textarea id="report-note-input" rows="2" maxlength="500" placeholder="e.g., Doctor said slide 14 is skipped this semester…" class="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-900 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-dojo-500"></textarea>
+      </div>
+
+      <div id="report-error-msg" class="hidden p-3 rounded-xl bg-rose-50 dark:bg-rose-500/15 border border-rose-200 dark:border-rose-500/30 text-xs font-semibold text-rose-700 dark:text-rose-200"></div>
+
+      <div class="flex justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+        <button type="button" onclick="closeModal('modal-report')" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300">Cancel</button>
+        <button id="btn-submit-report" type="button" onclick="submitActiveReport()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 disabled:opacity-50 text-white text-xs font-bold shadow-sm transition-colors">Send Report</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ==================== NATIVE DIALOG: LECTURE / REVISION CONFIG ==================== -->
+  <dialog id="modal-lecture-config" closedby="any" aria-labelledby="cfg-lec-title" class="rd-dialog w-full max-w-lg">
+    <div class="rounded-3xl bg-white dark:bg-[#121621] border border-slate-200 dark:border-slate-800 shadow-2xl p-6 max-h-[88dvh] overflow-y-auto space-y-5">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span id="cfg-lec-num" class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-dojo-50 dark:bg-dojo-500/20 text-dojo-600 dark:text-indigo-300">Lecture</span>
+          <h1 id="cfg-lec-title" class="font-display text-lg font-extrabold text-slate-900 dark:text-white mt-1.5 leading-snug">Title</h1>
+          <p id="cfg-lec-prof" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5"></p>
+        </div>
+        <button type="button" onclick="closeModal('modal-lecture-config')" aria-label="Close" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+      </div>
+
+      <!-- Mode Selector: Dojo Practice FIRST (Primary Default!) -->
+      <div class="space-y-2">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Study Mode</div>
         <div class="grid grid-cols-2 gap-2.5" id="cfg-mode-grid">
-          <button type="button" data-mode="exam" onclick="selectConfigMode('exam')" class="cfg-mode-btn p-3 rounded-2xl border-2 text-left transition-all">
-            <div class="font-extrabold text-sm text-slate-900 dark:text-white">📝 Exam Mode</div>
-            <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Answers revealed after submit</div>
-          </button>
           <button type="button" data-mode="dojo" onclick="selectConfigMode('dojo')" class="cfg-mode-btn p-3 rounded-2xl border-2 text-left transition-all">
-            <div class="font-extrabold text-sm text-slate-900 dark:text-white">⚡ Dojo Practice</div>
-            <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Instant check &amp; Exam Pearls</div>
+            <div class="font-extrabold text-sm text-slate-900 dark:text-white">⚡ Dojo Mode</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Instant check &amp; mark scheme</div>
+          </button>
+          <button type="button" data-mode="exam" onclick="selectConfigMode('exam')" class="cfg-mode-btn p-3 rounded-2xl border-2 text-left transition-all">
+            <div class="font-extrabold text-sm text-slate-900 dark:text-white">⏱ Exam Mode</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Grade all at the end</div>
           </button>
         </div>
       </div>
@@ -813,7 +745,7 @@
       <!-- Question Type Checkboxes -->
       <div class="space-y-2">
         <div class="flex items-center justify-between">
-          <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Question Types</span>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Question Types</span>
           <button type="button" onclick="selectAllConfigTypes()" class="text-[11px] font-bold text-dojo-600 dark:text-indigo-400 hover:underline">Select All</button>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -838,37 +770,36 @@
         </div>
       </div>
 
-      <!-- Extra Options -->
       <div class="grid grid-cols-2 gap-2">
         <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 cursor-pointer text-xs font-semibold">
           <input type="checkbox" id="cfg-timer" checked class="w-4 h-4 accent-dojo-500" /><span>Show Timer</span>
         </label>
         <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 cursor-pointer text-xs font-semibold">
-          <input type="checkbox" id="cfg-shuffle" class="w-4 h-4 accent-dojo-500" /><span>Shuffle Questions</span>
+          <input type="checkbox" id="cfg-shuffle" class="w-4 h-4 accent-dojo-500" /><span>Shuffle Order</span>
         </label>
       </div>
 
       <div class="flex justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
-        <button onclick="closeModal('modal-lecture-config')" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-bold text-slate-600 dark:text-slate-300">Cancel</button>
-        <button onclick="startConfiguredLecture()" class="px-5 py-2.5 rounded-xl bg-dojo-500 hover:bg-dojo-600 text-white text-sm font-bold shadow-sm">Start Session →</button>
+        <button type="button" onclick="closeModal('modal-lecture-config')" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-bold text-slate-600 dark:text-slate-300">Cancel</button>
+        <button type="button" onclick="startConfiguredLecture()" class="px-5 py-2.5 rounded-xl bg-dojo-500 hover:bg-dojo-600 text-white text-sm font-bold shadow-sm">Start Session →</button>
       </div>
     </div>
-  </div>
+  </dialog>
 
-  <!-- ==================== MODAL: RANDOM MOCK 7 GENERATOR ==================== -->
-  <div id="modal-mock" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-md rounded-3xl bg-white dark:bg-[#141824] border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-5">
+  <!-- ==================== NATIVE DIALOG: RANDOM MOCK 7 GENERATOR ==================== -->
+  <dialog id="modal-mock" closedby="any" aria-labelledby="mock-dialog-title" class="rd-dialog w-full max-w-md">
+    <div class="rounded-3xl bg-white dark:bg-[#121621] border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-5">
       <div class="flex items-start justify-between">
         <div>
-          <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300">Mock Exam 7</span>
-          <h3 class="text-lg font-black text-slate-900 dark:text-white mt-1.5">Custom Random Mock</h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Unlimited shuffled sets drawn exclusively from IBS Revision 1–12 materials.</p>
+          <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300">Mock Exam 7</span>
+          <h1 id="mock-dialog-title" class="font-display text-lg font-extrabold text-slate-900 dark:text-white mt-1.5">Custom Random Mock</h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Shuffled questions drawn strictly from IBS Revision 1–12.</p>
         </div>
-        <button onclick="closeModal('modal-mock')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+        <button type="button" onclick="closeModal('modal-mock')" aria-label="Close" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
       </div>
 
       <div class="space-y-2">
-        <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Exam Length</div>
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Length</div>
         <div class="grid grid-cols-3 gap-2" id="mock-len-row">
           <button type="button" data-len="20" onclick="selectMockLen(20, this)" class="mock-len-btn py-2.5 rounded-xl border-2 text-sm font-extrabold">20 Qs</button>
           <button type="button" data-len="30" onclick="selectMockLen(30, this)" class="mock-len-btn py-2.5 rounded-xl border-2 text-sm font-extrabold">30 Qs</button>
@@ -877,58 +808,56 @@
       </div>
 
       <div class="space-y-2">
-        <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Study Mode</div>
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Study Mode</div>
         <div class="grid grid-cols-2 gap-2" id="mock-mode-grid">
-          <button type="button" data-mode="exam" onclick="selectMockMode('exam')" class="mock-mode-btn p-2.5 rounded-xl border-2 text-xs font-extrabold">📝 Exam Mode</button>
-          <button type="button" data-mode="dojo" onclick="selectMockMode('dojo')" class="mock-mode-btn p-2.5 rounded-xl border-2 text-xs font-extrabold">⚡ Dojo Practice</button>
+          <button type="button" data-mode="dojo" onclick="selectMockMode('dojo')" class="mock-mode-btn p-2.5 rounded-xl border-2 text-xs font-extrabold">⚡ Dojo Mode</button>
+          <button type="button" data-mode="exam" onclick="selectMockMode('exam')" class="mock-mode-btn p-2.5 rounded-xl border-2 text-xs font-extrabold">⏱ Exam Mode</button>
         </div>
       </div>
 
       <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 cursor-pointer text-xs font-semibold">
-        <input type="checkbox" id="mock-timer" checked class="w-4 h-4 accent-dojo-500" /><span>Show Countdown/Elapsed Timer</span>
+        <input type="checkbox" id="mock-timer" checked class="w-4 h-4 accent-dojo-500" /><span>Show Elapsed Timer</span>
       </label>
 
       <div class="flex justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
-        <button onclick="closeModal('modal-mock')" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-bold text-slate-600 dark:text-slate-300">Cancel</button>
-        <button onclick="startRandomMock()" class="px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-bold">Generate Mock →</button>
+        <button type="button" onclick="closeModal('modal-mock')" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-bold text-slate-600 dark:text-slate-300">Cancel</button>
+        <button type="button" onclick="startRandomMock()" class="px-5 py-2.5 rounded-xl bg-dojo-500 hover:bg-dojo-600 text-white text-sm font-bold">Start Mock →</button>
       </div>
     </div>
-  </div>
+  </dialog>
 
-  <!-- ==================== MODAL: GLOBAL SEARCH (CTRL+K) ==================== -->
-  <div id="modal-search" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-start justify-center p-4 pt-16 sm:pt-24">
-    <div class="w-full max-w-xl rounded-3xl bg-white dark:bg-[#141824] border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+  <!-- ==================== NATIVE DIALOG: GLOBAL SEARCH (CTRL+K) ==================== -->
+  <dialog id="modal-search" closedby="any" aria-label="Search lectures and decks" class="rd-dialog w-full max-w-xl mt-16 sm:mt-24">
+    <div class="rounded-3xl bg-white dark:bg-[#121621] border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
       <div class="flex items-center gap-3 px-4 py-3.5 border-b border-slate-100 dark:border-slate-800">
-        <svg class="text-slate-400 shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input id="global-search-input" type="text" oninput="renderSearchResults()" placeholder="Jump to any lecture, revision deck, or mock…" class="flex-1 bg-transparent text-sm text-slate-900 dark:text-white focus:outline-none" />
-        <button onclick="closeModal('modal-search')" class="kbd cursor-pointer">Esc</button>
+        <svg class="text-slate-400 shrink-0" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="global-search-input" type="text" autofocus oninput="renderSearchResults()" placeholder="Jump to any lecture, revision deck, mock, or video…" class="flex-1 bg-transparent text-sm text-slate-900 dark:text-white focus:outline-none" />
+        <button type="button" onclick="closeModal('modal-search')" class="kbd cursor-pointer">Esc</button>
       </div>
       <div id="global-search-results" class="max-h-[55vh] overflow-y-auto p-2 space-y-1"></div>
     </div>
-  </div>
+  </dialog>
 
-  <!-- ==================== MODAL: SHARE & BACKUP ==================== -->
-  <div id="modal-publish" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-lg rounded-3xl bg-white dark:bg-[#141824] border border-slate-200 dark:border-slate-800 shadow-2xl p-6 max-h-[90vh] overflow-y-auto space-y-5">
+  <!-- ==================== NATIVE DIALOG: SHARE & BACKUP ==================== -->
+  <dialog id="modal-publish" closedby="any" aria-labelledby="share-dialog-title" class="rd-dialog w-full max-w-lg">
+    <div class="rounded-3xl bg-white dark:bg-[#121621] border border-slate-200 dark:border-slate-800 shadow-2xl p-6 max-h-[88dvh] overflow-y-auto space-y-5">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-dojo-50 dark:bg-dojo-500/20 text-dojo-600 dark:text-indigo-300">Pharmacy Year 1 • BUE</span>
-          <h3 class="text-lg font-black text-slate-900 dark:text-white mt-1.5">Share PharmaDojo</h3>
+          <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-dojo-50 dark:bg-dojo-500/20 text-dojo-600 dark:text-indigo-300">Pharmacy Year 1 · BUE</span>
+          <h1 id="share-dialog-title" class="font-display text-lg font-extrabold text-slate-900 dark:text-white mt-1.5">Share PharmaDojo</h1>
           <p class="text-xs text-slate-500 dark:text-slate-400">Share this study hub with your classmates or back up your own progress.</p>
         </div>
-        <button onclick="closeModal('modal-publish')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+        <button type="button" onclick="closeModal('modal-publish')" aria-label="Close" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
       </div>
 
-      <!-- Direct Link Copy -->
       <div class="space-y-2">
-        <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Website Link</div>
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Website Link</div>
         <div class="flex gap-2">
           <input id="share-link-input" type="text" readonly class="flex-1 px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-xs font-medium text-slate-700 dark:text-slate-200 focus:outline-none" />
           <button type="button" onclick="copyShareLink()" class="shrink-0 px-4 py-2.5 rounded-xl bg-dojo-500 hover:bg-dojo-600 text-white text-xs font-bold shadow-sm transition-colors">Copy Link</button>
         </div>
       </div>
 
-      <!-- Classmate Invite & Privacy -->
       <div class="p-3.5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-500/10 border border-emerald-200/80 dark:border-emerald-500/25 flex items-center justify-between gap-3 text-xs">
         <div>
           <div class="font-bold text-emerald-900 dark:text-emerald-200">Private Student Progress</div>
@@ -937,9 +866,8 @@
         <button type="button" onclick="copyClassmateMsg()" class="shrink-0 px-3.5 py-2 rounded-xl bg-emerald-600 text-white font-bold hover:bg-emerald-700 transition-colors">Copy Invite</button>
       </div>
 
-      <!-- Progress Backup & Restore -->
       <div class="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2.5">
-        <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Backup / Transfer My Progress</div>
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Backup / Transfer My Progress</div>
         <div class="flex flex-wrap gap-2">
           <button type="button" onclick="exportProgressJSON()" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">Export Progress (.json)</button>
           <label class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer">
@@ -949,7 +877,6 @@
         </div>
       </div>
 
-      <!-- Optional Personal AI Grader Key (Collapsed by Default) -->
       <details class="pt-3 border-t border-slate-100 dark:border-slate-800 text-xs">
         <summary class="cursor-pointer font-bold text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 select-none">Advanced: Optional AI Grader Key</summary>
         <div class="mt-2.5 flex gap-2">
@@ -962,75 +889,29 @@
         <button type="button" onclick="closeModal('modal-publish')" class="px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-bold">Done</button>
       </div>
     </div>
-  </div>
+  </dialog>
 
-  <!-- ==================== MODAL: AI QUESTION REVISER AGENT ==================== -->
-  <div id="modal-qa-agent" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-2xl rounded-3xl bg-white dark:bg-[#141824] border border-slate-200 dark:border-slate-800 shadow-2xl p-6 max-h-[90vh] flex flex-col gap-4">
-      <div class="flex items-start justify-between gap-3 shrink-0">
-        <div>
-          <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-dojo-50 dark:bg-dojo-500/20 text-dojo-600 dark:text-indigo-300">AI Quality Auditor</span>
-          <h3 class="text-lg font-black text-slate-900 dark:text-white mt-1.5">🤖 Question Reviser Agent</h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Scans MCQs for weak distractors ("Only…", length giveaways, mismatched item counts) and deploys Gemini to rewrite them to exam standard. Saved locally.</p>
-        </div>
-        <button onclick="closeModal('modal-qa-agent')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
-      </div>
-
-      <div class="flex flex-wrap items-center gap-2 shrink-0">
-        <select id="qa-agent-scope" onchange="renderQAAgentList()" class="flex-1 min-w-[200px] px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-xs font-bold text-slate-800 dark:text-slate-100 focus:outline-none focus:border-dojo-500">
-          <option value="all-flagged">All Flagged MCQs Across Entire Bank</option>
-          <option value="rev-all">IBS Revision 1–12 (All Units)</option>
-          <option value="ibs-all">IBS 1–12 Full Lectures (All Units)</option>
-        </select>
-        <button id="btn-qa-run-batch" onclick="runQAAgentBatch()" class="px-4 py-2 rounded-xl bg-dojo-500 hover:bg-dojo-600 disabled:opacity-50 text-white text-xs font-bold shadow-sm">✨ Auto-Revise All Flagged</button>
-        <button id="btn-qa-stop" onclick="stopQAAgent()" class="hidden px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm">Stop</button>
-        <button onclick="resetQuestionRevisions()" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-rose-50 hover:text-rose-700 dark:hover:bg-rose-500/10">Reset Revisions</button>
-      </div>
-
-      <!-- Auto-Revise Toggle & Live Progress Bar -->
-      <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 space-y-2 shrink-0">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <label class="flex items-center gap-2 text-xs font-bold text-slate-700 dark:text-slate-200 cursor-pointer">
-            <input type="checkbox" id="qa-auto-revise-toggle" checked onchange="toggleAutoRevise(this.checked)" class="w-4 h-4 accent-dojo-500" />
-            <span>Automatically revise flagged MCQs on load</span>
-          </label>
-          <span id="qa-agent-status-text" class="text-[11px] font-bold text-dojo-600 dark:text-indigo-400">Ready</span>
-        </div>
-        <div id="qa-agent-progress-wrap" class="hidden w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
-          <div id="qa-agent-progress-bar" class="h-full rounded-full bg-gradient-to-r from-dojo-500 to-emerald-500 transition-all duration-300" style="width:0%"></div>
-        </div>
-      </div>
-
-      <div id="qa-agent-stats" class="grid grid-cols-3 gap-2.5 text-center shrink-0"></div>
-
-      <div id="qa-agent-list" class="flex-1 overflow-y-auto space-y-2.5 pr-1"></div>
-
-      <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800 shrink-0 text-[11px] text-slate-500 dark:text-slate-400">
-        <span>Tip: You can also click <strong>🤖 Revise Q</strong> inside any active exam or review card.</span>
-        <button onclick="closeModal('modal-qa-agent')" class="px-4 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold">Done</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== MODAL: CUSTOM CONFIRM ==================== -->
-  <div id="modal-confirm" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-sm rounded-3xl bg-white dark:bg-[#141824] border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-4">
+  <!-- ==================== NATIVE DIALOG: CONFIRM ==================== -->
+  <dialog id="modal-confirm" aria-labelledby="confirm-title" class="rd-dialog w-full max-w-sm">
+    <div class="rounded-3xl bg-white dark:bg-[#121621] border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-4">
       <div class="flex items-start justify-between gap-2">
-        <h3 id="confirm-title" class="text-base font-black text-slate-900 dark:text-white">Confirm</h3>
-        <button onclick="closeModal('modal-confirm')" class="p-1 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+        <h1 id="confirm-title" class="font-display text-base font-extrabold text-slate-900 dark:text-white">Confirm</h1>
+        <button type="button" onclick="closeModal('modal-confirm')" aria-label="Close" class="p-1 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
       </div>
       <p id="confirm-msg" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
       <div class="flex justify-end gap-2 pt-2">
-        <button onclick="closeModal('modal-confirm')" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300">Cancel</button>
-        <button id="confirm-ok-btn" class="px-4 py-2 rounded-xl bg-dojo-500 hover:bg-dojo-600 text-white text-xs font-bold">Confirm</button>
+        <button type="button" autofocus onclick="closeModal('modal-confirm')" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300">Cancel</button>
+        <button type="button" id="confirm-ok-btn" class="px-4 py-2 rounded-xl bg-dojo-500 hover:bg-dojo-600 text-white text-xs font-bold">Confirm</button>
       </div>
     </div>
-  </div>
+  </dialog>
 
   <!-- ==================== TOAST NOTIFICATION ==================== -->
   <div id="toast" class="fixed bottom-5 right-5 z-[90] px-4 py-2.5 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs sm:text-sm font-bold shadow-xl translate-y-24 opacity-0 pointer-events-none transition-all duration-200"></div>
 
-  <script src="js/questions-data.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/firebase-config.js?v=2"></script>
+  <script src="js/questions-data.js?v=2"></script>
+  <script src="js/app.js?v=2"></script>
+  <script type="module" src="js/firebase-client.js?v=2"></script>
 </body>
 </html>

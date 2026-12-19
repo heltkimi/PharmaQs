@@ -1,11 +1,12 @@
-// PharmaDojo — BUE Pharmacy Year 1 Study & Exam Hub Application
-    // 1. CORE STATE, STORAGE, THEME & UTILITIES
+// PharmaDojo v2 — RevisionDojo × ExamMate Study Hub (Dojo-First, Cloud Reports & Live Overrides)
+    // =========================================================================
+    // 1. CORE STATE, STORAGE, MODERN THEME & NATIVE DIALOGS
     // =========================================================================
     const STORAGE_KEY = "bue_pharm_y1_ibs1_v4";
-    const THEME_KEY = "pharmadojo_theme_v1";
+    const THEME_KEY = "color-scheme";
+    const LEGACY_THEME_KEY = "pharmadojo_theme_v1";
     const AI_KEY_STORAGE = "pharmadojo_gemini_key_v1";
-    const CF_PROXY_STORAGE = "pharmadojo_cf_proxy_v1";
-    const REVISED_QS_STORAGE = "pharmadojo_revised_qs_v1";
+    const REPORTED_QS_KEY = "pharmadojo_reported_qs_v1";
     const DAILY_GOAL = 30;
 
     let records = {
@@ -32,6 +33,16 @@
       }
     } catch (e) {}
 
+    let reportedQuestionIds = new Set();
+    try {
+      const rawRep = localStorage.getItem(REPORTED_QS_KEY);
+      if (rawRep) reportedQuestionIds = new Set(JSON.parse(rawRep));
+    } catch (e) {}
+
+    function saveReportedIds() {
+      try { localStorage.setItem(REPORTED_QS_KEY, JSON.stringify([...reportedQuestionIds])); } catch (e) {}
+    }
+
     function todayISO() {
       const d = new Date();
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -46,7 +57,6 @@
           streak++;
           d.setDate(d.getDate() - 1);
         } else if (i === 0) {
-          // Allow streak from yesterday if user hasn't solved yet today
           d.setDate(d.getDate() - 1);
         } else {
           break;
@@ -63,9 +73,7 @@
     }
 
     function saveRecords() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
-      } catch (e) {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); } catch (e) {}
     }
 
     function escapeHtml(str) {
@@ -77,11 +85,10 @@
         .replace(/'/g, "&#39;");
     }
 
-    // Concise Exam Pearl helper — trims overly verbose textbook paragraphs
     function keepPearl(text) {
       if (!text) return "";
       const clean = String(text).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
-      return clean.length > 175 ? clean.slice(0, 172).trim() + "…" : clean;
+      return clean.length > 185 ? clean.slice(0, 182).trim() + "…" : clean;
     }
 
     function shuffle(arr) {
@@ -122,14 +129,44 @@
       }, 2600);
     }
 
+    // Native <dialog> modal helpers (Modern Web Guidance)
     function openModal(id) {
       const el = document.getElementById(id);
-      if (el) el.classList.remove("hidden");
+      if (!el) return;
+      if (el.tagName === "DIALOG") {
+        if (!el.open) el.showModal();
+      } else {
+        el.classList.remove("hidden");
+      }
     }
 
     function closeModal(id) {
       const el = document.getElementById(id);
-      if (el) el.classList.add("hidden");
+      if (!el) return;
+      if (el.tagName === "DIALOG") {
+        if (el.open) {
+          el.returnValue = "";
+          el.close();
+        }
+      } else {
+        el.classList.add("hidden");
+      }
+    }
+
+    // Progressive fallback for Safari light-dismiss on <dialog closedby="any">
+    function initDialogLightDismissFallback() {
+      if ("closedBy" in HTMLDialogElement.prototype) return;
+      const outside = (e, dialog) => {
+        const r = dialog.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      document.querySelectorAll('dialog[closedby="any"]').forEach(dialog => {
+        let pressedOutside = false;
+        dialog.addEventListener("pointerdown", e => { pressedOutside = outside(e, dialog); });
+        dialog.addEventListener("pointerup", e => {
+          if (pressedOutside && outside(e, dialog)) dialog.close();
+        });
+      });
     }
 
     function showConfirm(title, msg, onOk) {
@@ -143,9 +180,23 @@
       openModal("modal-confirm");
     }
 
-    // Light / Dark Mode
-    function applyTheme(theme) {
-      const isDark = theme === "dark";
+    // Modern Two-State Dark Mode (respects system preference, stores only explicit override)
+    function getSystemScheme() {
+      return (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+    }
+
+    function getStoredScheme() {
+      try {
+        const v = localStorage.getItem(THEME_KEY) || localStorage.getItem(LEGACY_THEME_KEY);
+        return (v === "dark" || v === "light") ? v : null;
+      } catch (e) { return null; }
+    }
+
+    function applyTheme(storedOverride) {
+      const meta = document.querySelector('meta[name="color-scheme"]');
+      if (meta) meta.content = storedOverride || "light dark";
+      const resolved = storedOverride || getSystemScheme();
+      const isDark = resolved === "dark";
       document.documentElement.classList.toggle("dark", isDark);
       const icon = document.getElementById("theme-icon");
       const iconM = document.getElementById("theme-icon-mobile");
@@ -156,40 +207,95 @@
     }
 
     function initTheme() {
-      let theme = "light";
-      try {
-        const saved = localStorage.getItem(THEME_KEY);
-        if (saved === "dark" || saved === "light") {
-          theme = saved;
-        } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
-          theme = "dark";
-        }
-      } catch (e) {}
-      applyTheme(theme);
+      applyTheme(getStoredScheme());
+      if (window.matchMedia) {
+        window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+          if (!getStoredScheme()) applyTheme(null);
+        });
+      }
+      window.addEventListener("storage", e => {
+        if (e.key === THEME_KEY) applyTheme(getStoredScheme());
+      });
     }
 
     function toggleTheme() {
-      const isDark = document.documentElement.classList.contains("dark");
-      const next = isDark ? "light" : "dark";
-      applyTheme(next);
-      try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
-      showToast(`${next === "dark" ? "Dark" : "Light"} mode enabled`);
+      const renderedDark = document.documentElement.classList.contains("dark");
+      const target = renderedDark ? "light" : "dark";
+      const sys = getSystemScheme();
+      try {
+        localStorage.removeItem(LEGACY_THEME_KEY);
+        if (target === sys) localStorage.removeItem(THEME_KEY);
+        else localStorage.setItem(THEME_KEY, target);
+      } catch (e) {}
+      applyTheme(target === sys ? null : target);
+      showToast(`${target === "dark" ? "Dark" : "Light"} mode enabled`);
     }
 
-    // Global runtime session state
+    // Global runtime state — DOJO MODE IS THE PRIMARY DEFAULT MODE EVERYWHERE!
     let currentExam = null;
     let activeView = "home";
     let reviewFilter = "all";
     let paletteFilter = "all";
+    let globalStudyMode = "dojo";
+    let revTypeFilter = "all";
+    let lecTypeFilter = "all";
     let activeConfigLec = null;
     let activeConfigIsRev = false;
-    let selectedConfigMode = "exam";
+    let selectedConfigMode = "dojo";
     let selectedMockLen = 20;
-    let selectedMockMode = "exam";
+    let selectedMockMode = "dojo";
     let timerInterval = null;
 
-    // =========================================================================
+    // Live Admin Overrides Support (keeps raw immutable snapshots so overrides can apply/restore cleanly)
+    let BASE_QUESTIONS = [];
+    let BASE_REVISION_QUESTIONS = [];
+    let activeOverridesMap = {};
 
+    function snapshotBaseQuestionBanks() {
+      if (!BASE_QUESTIONS.length) {
+        BASE_QUESTIONS = QUESTIONS.map(q => JSON.parse(JSON.stringify(q)));
+      }
+      if (!BASE_REVISION_QUESTIONS.length) {
+        BASE_REVISION_QUESTIONS = REVISION_QUESTIONS.map(q => JSON.parse(JSON.stringify(q)));
+      }
+    }
+
+    function rebuildPoolWithOverrides(basePool, targetPool, overrides) {
+      targetPool.length = 0;
+      basePool.forEach(orig => {
+        const ov = overrides && overrides[orig.id];
+        if (ov && ov.action === "delete") return;
+        const copy = JSON.parse(JSON.stringify(orig));
+        if (ov && ov.action === "replace" && ov.replacement) {
+          const rep = ov.replacement;
+          if (typeof rep.prompt === "string" && rep.prompt.trim()) copy.prompt = rep.prompt.trim();
+          if (Array.isArray(rep.options) && rep.options.length === 4 && copy.type === "mcq") {
+            copy.options = rep.options.map(s => String(s));
+            if (typeof rep.answer === "number" && rep.answer >= 0 && rep.answer < 4) copy.answer = rep.answer;
+          }
+          if (typeof rep.explanation === "string") copy.explanation = rep.explanation;
+          if (typeof rep.modelAnswer === "string" && rep.modelAnswer.trim()) copy.modelAnswer = rep.modelAnswer.trim();
+          if (Array.isArray(rep.accepted) && rep.accepted.length) copy.accepted = rep.accepted.slice();
+          if (typeof rep.slide === "string" && rep.slide.trim()) copy.slide = rep.slide.trim();
+        }
+        targetPool.push(copy);
+      });
+    }
+
+    window.applyAdminQuestionOverrides = function (overridesMap) {
+      activeOverridesMap = overridesMap || {};
+      if (!BASE_QUESTIONS.length) snapshotBaseQuestionBanks();
+      rebuildPoolWithOverrides(BASE_QUESTIONS, QUESTIONS, activeOverridesMap);
+      rebuildPoolWithOverrides(BASE_REVISION_QUESTIONS, REVISION_QUESTIONS, activeOverridesMap);
+      renderHomeScreen();
+      renderIBSHub();
+      renderDashboard();
+      renderRevisionFolder();
+      renderMockHub();
+      updateSidebarWidgets();
+    };
+
+    // =========================================================================
     // 6. SHELL, SIDEBAR, MOBILE DRAWER & NAVIGATION
     // =========================================================================
     const IBS_VIDEOS = [
@@ -248,13 +354,13 @@
         const nav = btn.getAttribute("data-nav");
         const active = nav === viewName;
         btn.classList.toggle("bg-dojo-50", active);
-        btn.classList.toggle("text-dojo-700", active);
-        btn.classList.toggle("dark:bg-dojo-500/20", active);
+        btn.classList.toggle("text-dojo-600", active);
+        btn.classList.toggle("dark:bg-dojo-500/15", active);
         btn.classList.toggle("dark:text-indigo-300", active);
         btn.classList.toggle("text-slate-600", !active);
-        btn.classList.toggle("dark:text-slate-300", !active);
-        btn.classList.toggle("hover:bg-slate-100", !active);
-        btn.classList.toggle("dark:hover:bg-slate-800/70", !active);
+        btn.classList.toggle("dark:text-slate-400", !active);
+        btn.classList.toggle("hover:bg-slate-100/80", !active);
+        btn.classList.toggle("dark:hover:bg-slate-800/60", !active);
       });
     }
 
@@ -269,7 +375,6 @@
       });
       toggleMobileSidebar(false);
 
-      // Hide desktop sidebar during focus Exam Mode for distraction-free solving
       const sidebar = document.getElementById("sidebar");
       const mobileTop = document.getElementById("mobile-topbar");
       if (sidebar) sidebar.classList.toggle("lg:hidden", name === "exam");
@@ -283,7 +388,7 @@
       if (activeView === "exam" && currentExam && !currentExam.submitted) {
         showConfirm(
           "Leave Active Session?",
-          "Your current exam progress will not be saved if you leave before submitting.",
+          "Your current session progress will not be saved if you leave before finishing.",
           () => {
             stopTimer();
             currentExam = null;
@@ -310,12 +415,15 @@
 
     function openIBSFolder(folder) {
       if (folder === "mocks") {
+        syncGlobalModeButtons();
         renderMockHub();
         switchView("ibs-mocks");
       } else if (folder === "ibs-revision") {
+        syncGlobalModeButtons();
         renderRevisionFolder();
         switchView("ibs-revision");
       } else if (folder === "ibs-lectures") {
+        syncGlobalModeButtons();
         renderDashboard();
         switchView("ibs-lectures");
       } else if (folder === "ibs-videos") {
@@ -331,6 +439,46 @@
       switchView("empty-folder");
     }
 
+    function setGlobalStudyMode(mode) {
+      globalStudyMode = mode === "exam" ? "exam" : "dojo";
+      selectedConfigMode = globalStudyMode;
+      selectedMockMode = globalStudyMode;
+      syncGlobalModeButtons();
+      renderRevisionFolder();
+      renderDashboard();
+      renderMockHub();
+    }
+
+    function syncGlobalModeButtons() {
+      const isDojo = globalStudyMode === "dojo";
+      document.querySelectorAll(".gmode-btn").forEach(btn => {
+        const act = btn.getAttribute("data-gmode") === globalStudyMode;
+        btn.classList.toggle("bg-white", act);
+        btn.classList.toggle("dark:bg-slate-800", act);
+        btn.classList.toggle("text-dojo-600", act);
+        btn.classList.toggle("dark:text-indigo-300", act);
+        btn.classList.toggle("shadow-sm", act);
+        btn.classList.toggle("text-slate-500", !act);
+        btn.classList.toggle("dark:text-slate-400", !act);
+      });
+      const mDojo = document.getElementById("mock-hub-mode-dojo");
+      const mExam = document.getElementById("mock-hub-mode-exam");
+      if (mDojo && mExam) {
+        [
+          [mDojo, isDojo],
+          [mExam, !isDojo]
+        ].forEach(([el, act]) => {
+          el.classList.toggle("bg-white", act);
+          el.classList.toggle("dark:bg-slate-800", act);
+          el.classList.toggle("text-dojo-600", act);
+          el.classList.toggle("dark:text-indigo-300", act);
+          el.classList.toggle("shadow-sm", act);
+          el.classList.toggle("text-slate-500", !act);
+          el.classList.toggle("dark:text-slate-400", !act);
+        });
+      }
+    }
+
     // =========================================================================
     // 7. IBS VIDEOS FOLDER & EMBEDDED PLAYER
     // =========================================================================
@@ -339,41 +487,41 @@
       if (!grid) return;
 
       const cards = IBS_VIDEOS.map(v => `
-        <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-[#141824] border-2 border-sky-400/40 hover:border-sky-500 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between gap-4">
+        <div class="p-5 sm:p-6 rounded-3xl rd-card rd-card-interactive flex flex-col justify-between gap-4">
           <div class="space-y-3">
             <div class="flex items-start justify-between gap-3">
               <div class="flex items-center gap-3 min-w-0">
-                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-500 via-indigo-500 to-rose-500 text-white flex items-center justify-center shadow-md shrink-0">
+                <div class="w-11 h-11 rounded-2xl bg-sky-50 dark:bg-sky-500/15 text-sky-600 dark:text-sky-300 flex items-center justify-center shrink-0">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" class="ml-0.5"><polygon points="6 4 20 12 6 20 6 4"/></svg>
                 </div>
                 <div class="min-w-0">
-                  <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-50 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300">${escapeHtml(v.code)}</span>
-                  <h3 class="text-base font-extrabold text-slate-900 dark:text-white mt-1 leading-snug">${escapeHtml(v.title)}</h3>
+                  <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300">${escapeHtml(v.code)}</span>
+                  <h3 class="font-display text-base font-extrabold text-slate-900 dark:text-white mt-1 leading-snug">${escapeHtml(v.title)}</h3>
                   <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${escapeHtml(v.prof)}</p>
                 </div>
               </div>
-              <span class="text-[11px] font-mono font-extrabold px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 shrink-0">${escapeHtml(v.duration)}</span>
+              <span class="text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">${escapeHtml(v.duration)}</span>
             </div>
             <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${escapeHtml(v.desc)}</p>
             <div class="flex flex-wrap gap-1.5">
-              ${v.tags.map(t => `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${escapeHtml(t)}</span>`).join("")}
+              ${v.tags.map(t => `<span class="text-[10.5px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${escapeHtml(t)}</span>`).join("")}
             </div>
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-slate-800/80">
-            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">${v.chapters} Animated Chapters • Studio Neural Voice</span>
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">${v.chapters} Animated Chapters · Studio Neural Voice</span>
             <div class="flex items-center gap-2">
-              <a href="${v.videoUrl}" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 transition-colors" title="Open video in new tab">↗ Full Tab</a>
-              <button onclick="openIBSVideo('${v.id}')" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-sm transition-colors">▶ Watch Video</button>
+              <a href="${v.videoUrl}" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 transition-colors">↗ Full Tab</a>
+              <button onclick="openIBSVideo('${v.id}')" class="px-4 py-2 rounded-xl bg-dojo-500 hover:bg-dojo-600 text-white text-xs font-bold shadow-sm transition-colors">▶ Watch Video</button>
             </div>
           </div>
         </div>
       `).join("");
 
       const comingSoonCard = `
-        <div class="p-6 rounded-3xl bg-slate-50/70 dark:bg-[#111420] border-2 border-dashed border-slate-300/80 dark:border-slate-800 flex flex-col justify-center items-center text-center gap-2.5 min-h-[220px]">
-          <div class="w-11 h-11 rounded-2xl bg-slate-200/70 dark:bg-slate-800 text-slate-500 dark:text-slate-400 flex items-center justify-center">🎬</div>
-          <div class="text-sm font-extrabold text-slate-800 dark:text-slate-200">More IBS 1 Lecture Videos</div>
-          <p class="text-xs text-slate-500 dark:text-slate-400 max-w-xs">Animated narrated walkthroughs for Lectures 1–7 and 9–12 are on the way and will appear right here in IBS Videos.</p>
+        <div class="p-6 rounded-3xl bg-slate-50/70 dark:bg-[#10141E] border border-dashed border-slate-300/90 dark:border-slate-800 flex flex-col justify-center items-center text-center gap-2 min-h-[210px]">
+          <div class="w-10 h-10 rounded-xl bg-slate-200/70 dark:bg-slate-800 text-slate-500 dark:text-slate-400 flex items-center justify-center">🎬</div>
+          <div class="font-display text-sm font-extrabold text-slate-800 dark:text-slate-200">More IBS 1 Videos Coming Soon</div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 max-w-xs">Animated narrated walkthroughs for Lectures 1–7 and 9–12 will appear right here.</p>
         </div>
       `;
 
@@ -391,19 +539,20 @@
       if (!iframe || !lib || !player) return;
 
       activeIBSVideoId = videoId;
-      document.getElementById("active-video-code").textContent = `${vid.code} • ${vid.chapters} Chapters`;
+      document.getElementById("active-video-code").textContent = `${vid.code} · ${vid.chapters} Chapters`;
       document.getElementById("active-video-title").textContent = vid.title;
       if (fullLink) fullLink.href = vid.videoUrl;
 
       lib.classList.add("hidden");
       player.classList.remove("hidden");
       if (mainContainer) {
-        mainContainer.classList.remove("max-w-[1160px]");
+        mainContainer.classList.remove("max-w-[1120px]");
         mainContainer.classList.add("max-w-[1440px]");
       }
 
       iframe.removeAttribute("srcdoc");
       iframe.src = vid.videoUrl;
+      window.PharmaCloud?.trackVideoPlay(videoId);
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -412,7 +561,7 @@
       const lib = document.getElementById("ibs-videos-library");
       const player = document.getElementById("ibs-videos-player");
       const mainContainer = document.getElementById("main-container");
-      if (iframe && (iframe.getAttribute("src") && iframe.getAttribute("src") !== "about:blank")) {
+      if (iframe && iframe.getAttribute("src") && iframe.getAttribute("src") !== "about:blank") {
         iframe.removeAttribute("srcdoc");
         iframe.src = "about:blank";
       }
@@ -421,7 +570,7 @@
       if (lib) lib.classList.remove("hidden");
       if (mainContainer) {
         mainContainer.classList.remove("max-w-[1440px]");
-        mainContainer.classList.add("max-w-[1160px]");
+        mainContainer.classList.add("max-w-[1120px]");
       }
       if (!silent) window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -501,9 +650,42 @@
       `).join("");
     }
 
+
     // =========================================================================
-    // 9. DASHBOARD, IBS HUB, MOCKS & REVISION RENDERERS
+    // 9. DASHBOARD, IBS HUB, MOCKS & EXAMMATE-INSPIRED REVISION/LECTURE RENDERERS
     // =========================================================================
+    const FILTER_TYPE_OPTIONS = [
+      ["all", "All Types"],
+      ["mcq", "MCQ"],
+      ["match", "Matching"],
+      ["quick", "1–2 Word"],
+      ["def", "Definitions"],
+      ["short", "Short"],
+      ["long", "Long"]
+    ];
+
+    function renderTypeFilterPills(containerId, activeType, onPickName) {
+      const box = document.getElementById(containerId);
+      if (!box) return;
+      box.innerHTML = FILTER_TYPE_OPTIONS.map(([val, lbl]) => {
+        const act = activeType === val;
+        const cls = act
+          ? "bg-dojo-500 text-white border-dojo-500"
+          : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-dojo-400";
+        return `<button type="button" onclick="${onPickName}('${val}')" class="filter-pill px-3 py-1.5 rounded-full border text-[11.5px] font-bold transition-colors ${cls}">${lbl}</button>`;
+      }).join("");
+    }
+
+    function setRevTypeFilter(val) {
+      revTypeFilter = val;
+      renderRevisionFolder();
+    }
+
+    function setLecTypeFilter(val) {
+      lecTypeFilter = val;
+      renderDashboard();
+    }
+
     function renderHomeScreen() {
       const kpiGrid = document.getElementById("home-kpi-grid");
       const folderGrid = document.getElementById("home-folder-grid");
@@ -520,88 +702,88 @@
       const avgPct = allGrades.length ? Math.round(allGrades.reduce((a, b) => a + b, 0) / allGrades.length) : null;
 
       kpiGrid.innerHTML = `
-        <div class="p-4 rounded-2xl bg-white dark:bg-[#141824] border border-slate-200/80 dark:border-slate-800">
-          <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Question Bank</div>
-          <div class="text-2xl font-black text-slate-900 dark:text-white mt-1 tabular-nums">${totalQBank}</div>
+        <div class="p-4 rounded-2xl rd-card">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Question Bank</div>
+          <div class="font-display text-2xl font-extrabold text-slate-900 dark:text-white mt-1 tabular-nums">${totalQBank}</div>
           <div class="text-xs text-slate-500 dark:text-slate-400">Across 22 study decks</div>
         </div>
-        <div class="p-4 rounded-2xl bg-white dark:bg-[#141824] border border-slate-200/80 dark:border-slate-800">
-          <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Questions Solved</div>
-          <div class="text-2xl font-black text-dojo-600 dark:text-indigo-400 mt-1 tabular-nums">${records.totalSolved}</div>
+        <div class="p-4 rounded-2xl rd-card">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Questions Solved</div>
+          <div class="font-display text-2xl font-extrabold text-dojo-600 dark:text-indigo-400 mt-1 tabular-nums">${records.totalSolved}</div>
           <div class="text-xs text-slate-500 dark:text-slate-400">${records.dailyLog[todayISO()] || 0} solved today</div>
         </div>
-        <div class="p-4 rounded-2xl bg-white dark:bg-[#141824] border border-slate-200/80 dark:border-slate-800">
-          <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Average Mastery</div>
-          <div class="text-2xl font-black text-emerald-600 dark:text-emerald-400 mt-1 tabular-nums">${avgPct !== null ? avgPct + "%" : "—"}</div>
-          <div class="text-xs text-slate-500 dark:text-slate-400">${avgPct !== null ? "Grade " + getLetterGrade(avgPct) : "Take a quiz to start"}</div>
+        <div class="p-4 rounded-2xl rd-card">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Average Mastery</div>
+          <div class="font-display text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1 tabular-nums">${avgPct !== null ? avgPct + "%" : "—"}</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400">${avgPct !== null ? "Grade " + getLetterGrade(avgPct) : "Start practicing"}</div>
         </div>
-        <div class="p-4 rounded-2xl bg-white dark:bg-[#141824] border border-slate-200/80 dark:border-slate-800">
-          <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Study Streak</div>
-          <div class="text-2xl font-black text-amber-600 dark:text-amber-400 mt-1 tabular-nums">${streak}d</div>
+        <div class="p-4 rounded-2xl rd-card">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Study Streak</div>
+          <div class="font-display text-2xl font-extrabold text-amber-600 dark:text-amber-400 mt-1 tabular-nums">${streak}d</div>
           <div class="text-xs text-slate-500 dark:text-slate-400">${records.mockHistory.length} mocks completed</div>
         </div>
       `;
 
       folderGrid.innerHTML = `
-        <button onclick="openIBS1()" class="group text-left p-6 rounded-3xl bg-white dark:bg-[#141824] border-2 border-dojo-500/35 hover:border-dojo-500 shadow-sm hover:-translate-y-0.5 transition-all flex flex-col justify-between gap-5">
+        <button onclick="openIBS1()" class="group text-left p-6 rounded-3xl rd-card rd-card-interactive flex flex-col justify-between gap-5">
           <div class="space-y-4">
             <div class="flex items-center justify-between gap-2">
-              <div class="w-12 h-12 rounded-2xl bg-dojo-50 dark:bg-dojo-500/20 text-dojo-600 dark:text-indigo-300 flex items-center justify-center">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              <div class="w-11 h-11 rounded-2xl bg-dojo-50 dark:bg-dojo-500/20 text-dojo-600 dark:text-indigo-300 flex items-center justify-center">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
               </div>
-              <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">Active Module</span>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">Active</span>
             </div>
             <div>
-              <h3 class="text-xl font-black text-slate-900 dark:text-white tracking-tight">IBS 1</h3>
-              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Integrated Body System 1 — Revision Mocks 1–7, IBS Revision 1–12, all 11 lecture units &amp; IBS Videos.</p>
+              <h3 class="font-display text-xl font-extrabold text-slate-900 dark:text-white">IBS 1</h3>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Integrated Body System 1 — Revision 1–12, all 11 lecture units, 7 Mock Exams &amp; IBS Videos.</p>
             </div>
           </div>
           <div class="space-y-3">
             <div class="space-y-1">
-              <div class="flex justify-between text-[11px] font-bold"><span class="text-slate-500 dark:text-slate-400">Progress</span><span class="text-dojo-600 dark:text-indigo-400 tabular-nums">${ibsProg}%</span></div>
-              <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-dojo-500 to-emerald-500" style="width:${ibsProg}%"></div></div>
+              <div class="flex justify-between text-[11px] font-semibold"><span class="text-slate-500 dark:text-slate-400">Progress</span><span class="text-dojo-600 dark:text-indigo-400 tabular-nums">${ibsProg}%</span></div>
+              <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div class="h-full rounded-full bg-dojo-500" style="width:${ibsProg}%"></div></div>
             </div>
-            <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800 text-xs font-extrabold text-dojo-600 dark:text-indigo-400">
-              <span>${totalQBank} Questions • ${IBS_VIDEOS.length} Video • 4 Folders</span>
+            <div class="flex items-center justify-between pt-2.5 border-t border-slate-100 dark:border-slate-800 text-xs font-bold text-dojo-600 dark:text-indigo-400">
+              <span>${totalQBank} Questions · ${IBS_VIDEOS.length} Video</span>
               <span class="group-hover:translate-x-1 transition-transform">→</span>
             </div>
           </div>
         </button>
 
-        <button onclick="openEmptyFolder('Organic Chemistry', 'This Organic Chemistry folder is empty for now. Share or upload Organic lectures when ready to build graded quizzes and mocks.')" class="group text-left p-6 rounded-3xl bg-white dark:bg-[#141824] border border-slate-200/90 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-600 shadow-sm hover:-translate-y-0.5 transition-all flex flex-col justify-between gap-5">
+        <button onclick="openEmptyFolder('Organic Chemistry', 'This Organic Chemistry folder is ready for upcoming lecture slides, Dojo practice decks, and mock exams.')" class="group text-left p-6 rounded-3xl rd-card rd-card-interactive flex flex-col justify-between gap-5 opacity-90">
           <div class="space-y-4">
             <div class="flex items-center justify-between gap-2">
-              <div class="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 flex items-center justify-center">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"/></svg>
+              <div class="w-11 h-11 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 flex items-center justify-center">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"/></svg>
               </div>
-              <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">Coming Soon</span>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">Coming Soon</span>
             </div>
             <div>
-              <h3 class="text-xl font-black text-slate-900 dark:text-white tracking-tight">Organic</h3>
-              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Organic Chemistry — Reserved module folder for reaction mechanisms and nomenclature quizzes.</p>
+              <h3 class="font-display text-xl font-extrabold text-slate-900 dark:text-white">Organic Chemistry</h3>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Reserved module folder for reaction mechanisms, stereochemistry, and nomenclature.</p>
             </div>
           </div>
-          <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800 text-xs font-bold text-slate-500 dark:text-slate-400">
-            <span>0 Lectures • Ready</span>
+          <div class="flex items-center justify-between pt-2.5 border-t border-slate-100 dark:border-slate-800 text-xs font-semibold text-slate-500 dark:text-slate-400">
+            <span>0 Lectures</span>
             <span class="group-hover:translate-x-1 transition-transform">→</span>
           </div>
         </button>
 
-        <button onclick="openEmptyFolder('Analytical Chemistry', 'This Analytical Chemistry folder is empty for now. Share or upload Analytical lectures when ready to build graded quizzes and mocks.')" class="group text-left p-6 rounded-3xl bg-white dark:bg-[#141824] border border-slate-200/90 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-600 shadow-sm hover:-translate-y-0.5 transition-all flex flex-col justify-between gap-5">
+        <button onclick="openEmptyFolder('Analytical Chemistry', 'This Analytical Chemistry folder is ready for upcoming lecture slides, Dojo practice decks, and mock exams.')" class="group text-left p-6 rounded-3xl rd-card rd-card-interactive flex flex-col justify-between gap-5 opacity-90">
           <div class="space-y-4">
             <div class="flex items-center justify-between gap-2">
-              <div class="w-12 h-12 rounded-2xl bg-amber-50 dark:bg-amber-500/15 text-amber-600 dark:text-amber-300 flex items-center justify-center">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6"/><path d="M10 3v7.4a2 2 0 0 1-.5 1.3L4 19a2 2 0 0 0 1.5 3.3h13A2 2 0 0 0 20 19l-5.5-7.3a2 2 0 0 1-.5-1.3V3"/></svg>
+              <div class="w-11 h-11 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 flex items-center justify-center">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6"/><path d="M10 3v7.4a2 2 0 0 1-.5 1.3L4 19a2 2 0 0 0 1.5 3.3h13A2 2 0 0 0 20 19l-5.5-7.3a2 2 0 0 1-.5-1.3V3"/></svg>
               </div>
-              <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">Coming Soon</span>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">Coming Soon</span>
             </div>
             <div>
-              <h3 class="text-xl font-black text-slate-900 dark:text-white tracking-tight">Analytical</h3>
-              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Analytical Chemistry — Reserved module folder for titrations, equilibria &amp; spectroscopy prep.</p>
+              <h3 class="font-display text-xl font-extrabold text-slate-900 dark:text-white">Analytical Chemistry</h3>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Reserved module folder for titrations, equilibria, and spectroscopy practice.</p>
             </div>
           </div>
-          <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800 text-xs font-bold text-slate-500 dark:text-slate-400">
-            <span>0 Lectures • Ready</span>
+          <div class="flex items-center justify-between pt-2.5 border-t border-slate-100 dark:border-slate-800 text-xs font-semibold text-slate-500 dark:text-slate-400">
+            <span>0 Lectures</span>
             <span class="group-hover:translate-x-1 transition-transform">→</span>
           </div>
         </button>
@@ -620,139 +802,144 @@
       const lecPct = Math.round((doneLecs / LECTURES.length) * 100);
 
       grid.innerHTML = `
-        <button onclick="openIBSFolder('mocks')" class="group text-left p-6 rounded-3xl bg-white dark:bg-[#141824] border-2 border-slate-200/90 dark:border-slate-800 hover:border-emerald-500 shadow-sm hover:-translate-y-0.5 transition-all flex flex-col justify-between gap-5">
-          <div class="space-y-4">
+        <button onclick="openIBSFolder('ibs-revision')" class="group text-left p-6 rounded-3xl rd-card rd-card-interactive flex flex-col justify-between gap-5">
+          <div class="space-y-3.5">
             <div class="flex items-center justify-between">
-              <div class="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 flex items-center justify-center">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <div class="w-11 h-11 rounded-2xl bg-dojo-50 dark:bg-dojo-500/20 text-dojo-600 dark:text-indigo-300 flex items-center justify-center">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
               </div>
-              <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">7 Full Mocks</span>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-dojo-50 dark:bg-dojo-500/15 text-dojo-600 dark:text-indigo-300">${REVISION_QUESTIONS.length} Qs · Recommended</span>
             </div>
             <div>
-              <h2 class="text-xl font-black text-slate-900 dark:text-white">Mocks</h2>
-              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Revision Mocks 1–6 (66 Qs each from IBS Revision 1–12) + custom Revision Mock 7 with progress chart.</p>
+              <h2 class="font-display text-lg font-extrabold text-slate-900 dark:text-white">IBS Revision 1–12</h2>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Slide-referenced revision banks covering all 12 lectures with instant Dojo feedback.</p>
             </div>
           </div>
-          <div class="space-y-3">
-            <div class="grid grid-cols-3 gap-2 p-2.5 rounded-2xl bg-slate-50 dark:bg-slate-900 text-center">
-              <div><div class="text-sm font-black text-slate-900 dark:text-white">7</div><div class="text-[10px] font-bold text-slate-400 uppercase">Sets</div></div>
-              <div><div class="text-sm font-black text-slate-900 dark:text-white">${mockRuns}</div><div class="text-[10px] font-bold text-slate-400 uppercase">Runs</div></div>
-              <div><div class="text-sm font-black text-emerald-600 dark:text-emerald-400">${bestMock}</div><div class="text-[10px] font-bold text-slate-400 uppercase">Best</div></div>
-            </div>
-            <div class="flex items-center justify-between text-xs font-extrabold text-emerald-600 dark:text-emerald-400"><span>Open Mocks</span><span class="group-hover:translate-x-1 transition-transform">→</span></div>
-          </div>
-        </button>
-
-        <button onclick="openIBSFolder('ibs-revision')" class="group text-left p-6 rounded-3xl bg-white dark:bg-[#141824] border-2 border-amber-400/40 hover:border-amber-500 shadow-sm hover:-translate-y-0.5 transition-all flex flex-col justify-between gap-5">
-          <div class="space-y-4">
-            <div class="flex items-center justify-between">
-              <div class="w-12 h-12 rounded-2xl bg-amber-50 dark:bg-amber-500/15 text-amber-600 dark:text-amber-300 flex items-center justify-center">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
-              </div>
-              <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300">${REVISION_QUESTIONS.length} Qs • All 12 Lecs</span>
-            </div>
-            <div>
-              <h2 class="text-xl font-black text-slate-900 dark:text-white">IBS Revision 1–12</h2>
-              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Slide-referenced revision banks covering ALL 12 lectures (MCQs, Match, 1–2 Word, Defs, Short &amp; Long).</p>
-            </div>
-          </div>
-          <div class="space-y-3">
+          <div class="space-y-2.5">
             <div class="space-y-1">
-              <div class="flex justify-between text-[11px] font-bold"><span class="text-slate-500 dark:text-slate-400">${doneRev}/${REVISION_LECTURES.length} Done</span><span class="text-amber-600 dark:text-amber-400">${revPct}%</span></div>
-              <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div class="h-full rounded-full bg-amber-500" style="width:${revPct}%"></div></div>
+              <div class="flex justify-between text-[11px] font-semibold"><span class="text-slate-500 dark:text-slate-400">${doneRev}/${REVISION_LECTURES.length} Done</span><span class="text-dojo-600 dark:text-indigo-400">${revPct}%</span></div>
+              <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div class="h-full rounded-full bg-dojo-500" style="width:${revPct}%"></div></div>
             </div>
-            <div class="flex items-center justify-between text-xs font-extrabold text-amber-600 dark:text-amber-400"><span>Open IBS Revision 1–12</span><span class="group-hover:translate-x-1 transition-transform">→</span></div>
+            <div class="flex items-center justify-between text-xs font-bold text-dojo-600 dark:text-indigo-400"><span>Open Revision Dojo</span><span class="group-hover:translate-x-1 transition-transform">→</span></div>
           </div>
         </button>
 
-        <button onclick="openIBSFolder('ibs-lectures')" class="group text-left p-6 rounded-3xl bg-white dark:bg-[#141824] border-2 border-slate-200/90 dark:border-slate-800 hover:border-dojo-500 shadow-sm hover:-translate-y-0.5 transition-all flex flex-col justify-between gap-5">
-          <div class="space-y-4">
+        <button onclick="openIBSFolder('ibs-lectures')" class="group text-left p-6 rounded-3xl rd-card rd-card-interactive flex flex-col justify-between gap-5">
+          <div class="space-y-3.5">
             <div class="flex items-center justify-between">
-              <div class="w-12 h-12 rounded-2xl bg-dojo-50 dark:bg-dojo-500/20 text-dojo-600 dark:text-indigo-300 flex items-center justify-center">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+              <div class="w-11 h-11 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
               </div>
-              <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-dojo-50 dark:bg-dojo-500/15 text-dojo-600 dark:text-indigo-300">${QUESTIONS.length} Qs • 11 Units</span>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${QUESTIONS.length} Qs · 11 Units</span>
             </div>
             <div>
-              <h2 class="text-xl font-black text-slate-900 dark:text-white">IBS 1–12</h2>
-              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Complete individual lecture question banks scaled proportionally to slide depth (43–59 Qs per unit).</p>
+              <h2 class="font-display text-lg font-extrabold text-slate-900 dark:text-white">IBS Lectures 1–12</h2>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Deep individual lecture banks with topic filtering and instant mark schemes.</p>
             </div>
           </div>
-          <div class="space-y-3">
+          <div class="space-y-2.5">
             <div class="space-y-1">
-              <div class="flex justify-between text-[11px] font-bold"><span class="text-slate-500 dark:text-slate-400">${doneLecs}/${LECTURES.length} Done</span><span class="text-dojo-600 dark:text-indigo-400">${lecPct}%</span></div>
-              <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div class="h-full rounded-full bg-dojo-500" style="width:${lecPct}%"></div></div>
+              <div class="flex justify-between text-[11px] font-semibold"><span class="text-slate-500 dark:text-slate-400">${doneLecs}/${LECTURES.length} Done</span><span class="text-slate-700 dark:text-slate-300">${lecPct}%</span></div>
+              <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div class="h-full rounded-full bg-slate-800 dark:bg-slate-300" style="width:${lecPct}%"></div></div>
             </div>
-            <div class="flex items-center justify-between text-xs font-extrabold text-dojo-600 dark:text-indigo-400"><span>Open IBS 1–12 Units</span><span class="group-hover:translate-x-1 transition-transform">→</span></div>
+            <div class="flex items-center justify-between text-xs font-bold text-slate-700 dark:text-slate-200"><span>Open Lecture Banks</span><span class="group-hover:translate-x-1 transition-transform">→</span></div>
           </div>
         </button>
 
-        <button onclick="openIBSFolder('ibs-videos')" class="group text-left p-6 rounded-3xl bg-white dark:bg-[#141824] border-2 border-sky-400/40 hover:border-sky-500 shadow-sm hover:-translate-y-0.5 transition-all flex flex-col justify-between gap-5">
-          <div class="space-y-4">
+        <button onclick="openIBSFolder('mocks')" class="group text-left p-6 rounded-3xl rd-card rd-card-interactive flex flex-col justify-between gap-5">
+          <div class="space-y-3.5">
             <div class="flex items-center justify-between">
-              <div class="w-12 h-12 rounded-2xl bg-sky-50 dark:bg-sky-500/15 text-sky-600 dark:text-sky-300 flex items-center justify-center">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="3"/><polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none"/></svg>
+              <div class="w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 flex items-center justify-center">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
               </div>
-              <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-sky-50 dark:bg-sky-500/15 text-sky-700 dark:text-sky-300">${IBS_VIDEOS.length} Video • AI Voice</span>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">7 Full Mocks</span>
             </div>
             <div>
-              <h2 class="text-xl font-black text-slate-900 dark:text-white">IBS Videos</h2>
-              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Animated full-lecture video players with Kokoro-82M neural narration, live captions, notes &amp; WebM export.</p>
+              <h2 class="font-display text-lg font-extrabold text-slate-900 dark:text-white">Mock Exams 1–7</h2>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Non-overlapping 66-question revision mocks in Dojo Mode or Timed Exam Mode.</p>
             </div>
           </div>
-          <div class="space-y-3">
-            <div class="p-2.5 rounded-2xl bg-slate-50 dark:bg-slate-900 text-xs font-semibold text-slate-600 dark:text-slate-300 flex items-center justify-between">
+          <div class="space-y-2.5">
+            <div class="grid grid-cols-3 gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 text-center">
+              <div><div class="text-sm font-extrabold text-slate-900 dark:text-white">7</div><div class="text-[10px] font-semibold text-slate-400 uppercase">Sets</div></div>
+              <div><div class="text-sm font-extrabold text-slate-900 dark:text-white">${mockRuns}</div><div class="text-[10px] font-semibold text-slate-400 uppercase">Runs</div></div>
+              <div><div class="text-sm font-extrabold text-emerald-600 dark:text-emerald-400">${bestMock}</div><div class="text-[10px] font-semibold text-slate-400 uppercase">Best</div></div>
+            </div>
+            <div class="flex items-center justify-between text-xs font-bold text-emerald-600 dark:text-emerald-400"><span>Open Mocks</span><span class="group-hover:translate-x-1 transition-transform">→</span></div>
+          </div>
+        </button>
+
+        <button onclick="openIBSFolder('ibs-videos')" class="group text-left p-6 rounded-3xl rd-card rd-card-interactive flex flex-col justify-between gap-5">
+          <div class="space-y-3.5">
+            <div class="flex items-center justify-between">
+              <div class="w-11 h-11 rounded-2xl bg-sky-50 dark:bg-sky-500/15 text-sky-600 dark:text-sky-300 flex items-center justify-center">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="3"/><polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none"/></svg>
+              </div>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-sky-50 dark:bg-sky-500/15 text-sky-700 dark:text-sky-300">${IBS_VIDEOS.length} Video · Instant Audio</span>
+            </div>
+            <div>
+              <h2 class="font-display text-lg font-extrabold text-slate-900 dark:text-white">IBS Videos</h2>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Animated 60fps walkthroughs with instant studio neural narration, captions, and chapter notes.</p>
+            </div>
+          </div>
+          <div class="space-y-2.5">
+            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 text-xs font-semibold text-slate-600 dark:text-slate-300 flex items-center justify-between">
               <span class="truncate">▶ Lecture 8: Muscle Physiology</span>
               <span class="text-[10px] font-mono text-sky-600 dark:text-sky-400 shrink-0 ml-2">9 Ch</span>
             </div>
-            <div class="flex items-center justify-between text-xs font-extrabold text-sky-600 dark:text-sky-400"><span>Open IBS Videos</span><span class="group-hover:translate-x-1 transition-transform">→</span></div>
+            <div class="flex items-center justify-between text-xs font-bold text-sky-600 dark:text-sky-400"><span>Open IBS Videos</span><span class="group-hover:translate-x-1 transition-transform">→</span></div>
           </div>
         </button>
       `;
     }
 
-    function buildDeckCardHTML(item, pool, isRev) {
-      const qs = pool.filter(q => q.lec === item.id);
+    function buildDeckCardHTML(item, pool, isRev, activeTypeFilter) {
+      const allUnitQs = pool.filter(q => q.lec === item.id);
+      const filteredQs = activeTypeFilter && activeTypeFilter !== "all"
+        ? allUnitQs.filter(q => q.type === activeTypeFilter)
+        : allUnitQs;
       const rec = records.lectures[item.id];
       const counts = {
-        mcq: qs.filter(q => q.type === "mcq").length,
-        match: qs.filter(q => q.type === "match").length,
-        quick: qs.filter(q => q.type === "quick").length,
-        def: qs.filter(q => q.type === "def").length,
-        short: qs.filter(q => q.type === "short").length,
-        long: qs.filter(q => q.type === "long").length
+        mcq: allUnitQs.filter(q => q.type === "mcq").length,
+        match: allUnitQs.filter(q => q.type === "match").length,
+        quick: allUnitQs.filter(q => q.type === "quick").length,
+        def: allUnitQs.filter(q => q.type === "def").length,
+        short: allUnitQs.filter(q => q.type === "short").length,
+        long: allUnitQs.filter(q => q.type === "long").length
       };
-      const badgeCls = isRev
-        ? "bg-amber-50 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300"
-        : "bg-dojo-50 text-dojo-600 dark:bg-dojo-500/20 dark:text-indigo-300";
+      const idArg = typeof item.id === "string" ? `'${item.id}'` : item.id;
+      const modeLbl = globalStudyMode === "dojo" ? "Start Dojo →" : "Start Exam →";
 
       return `
-        <div class="p-5 rounded-3xl bg-white dark:bg-[#141824] border border-slate-200/90 dark:border-slate-800 hover:border-dojo-500/60 shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-4">
+        <div class="p-5 rounded-3xl rd-card rd-card-interactive flex flex-col justify-between gap-4">
           <div class="space-y-2.5">
             <div class="flex items-start justify-between gap-2">
-              <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${badgeCls}">${escapeHtml(item.code)}</span>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-dojo-50 text-dojo-600 dark:bg-dojo-500/20 dark:text-indigo-300">${escapeHtml(item.code)}</span>
               ${rec
-                ? `<span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 tabular-nums">Best ${rec.bestPct}% (${getLetterGrade(rec.bestPct)})</span>`
-                : `<span class="text-[11px] font-semibold text-slate-400">Not attempted</span>`}
+                ? `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 tabular-nums">Best ${rec.bestPct}% (${getLetterGrade(rec.bestPct)})</span>`
+                : `<span class="text-[11px] font-medium text-slate-400">New</span>`}
             </div>
             <div>
-              <h3 class="text-base font-extrabold text-slate-900 dark:text-white leading-snug">${escapeHtml(item.title)}</h3>
+              <h3 class="font-display text-[15.5px] font-extrabold text-slate-900 dark:text-white leading-snug">${escapeHtml(item.title)}</h3>
               <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${escapeHtml(item.prof)}</p>
             </div>
-            <div class="flex flex-wrap gap-1.5 text-[10px] font-bold text-slate-500 dark:text-slate-400 pt-1">
-              <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800">${counts.mcq} MCQ</span>
-              <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800">${counts.match} Match</span>
-              <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800">${counts.quick} 1–2W</span>
-              <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800">${counts.def} Def</span>
-              <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800">${counts.short} Short</span>
-              <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800">${counts.long} Long</span>
+            <div class="flex flex-wrap gap-1 text-[10.5px] font-semibold text-slate-500 dark:text-slate-400 pt-0.5">
+              <span class="px-2 py-0.5 rounded-md bg-slate-100/90 dark:bg-slate-800/90">${counts.mcq} MCQ</span>
+              <span class="px-2 py-0.5 rounded-md bg-slate-100/90 dark:bg-slate-800/90">${counts.match} Match</span>
+              <span class="px-2 py-0.5 rounded-md bg-slate-100/90 dark:bg-slate-800/90">${counts.quick} 1–2W</span>
+              <span class="px-2 py-0.5 rounded-md bg-slate-100/90 dark:bg-slate-800/90">${counts.def} Def</span>
+              <span class="px-2 py-0.5 rounded-md bg-slate-100/90 dark:bg-slate-800/90">${counts.short} Short</span>
+              <span class="px-2 py-0.5 rounded-md bg-slate-100/90 dark:bg-slate-800/90">${counts.long} Long</span>
             </div>
           </div>
-          <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800/80">
-            <span class="text-xs font-bold text-slate-500 dark:text-slate-400">${qs.length} Questions</span>
-            <button onclick="openLectureConfig(${typeof item.id === "string" ? `'${item.id}'` : item.id}, ${isRev})" class="px-4 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-dojo-600 dark:hover:bg-indigo-100 text-xs font-bold transition-colors">
-              ${rec ? "Practice Again →" : "Start Quiz →"}
-            </button>
+          <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-slate-800/80">
+            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums">${filteredQs.length} Qs${activeTypeFilter && activeTypeFilter !== "all" ? " filtered" : ""}</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="openLectureConfig(${idArg}, ${isRev})" title="Customize question types, timer & shuffle" class="px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-bold text-slate-600 dark:text-slate-300 transition-colors">⚙</button>
+              <button type="button" onclick="quickStartDeck(${idArg}, ${isRev})" ${filteredQs.length === 0 ? "disabled" : ""} class="px-4 py-2 rounded-xl bg-dojo-500 hover:bg-dojo-600 disabled:opacity-40 text-white text-xs font-bold shadow-sm transition-colors">
+                ${modeLbl}
+              </button>
+            </div>
           </div>
         </div>
       `;
@@ -763,21 +950,23 @@
       const chip = document.getElementById("rev-total-chip");
       const q = (document.getElementById("rev-search-input")?.value || "").trim().toLowerCase();
       if (!grid) return;
-      if (chip) chip.textContent = `${REVISION_QUESTIONS.length} Revision Questions • ${REVISION_LECTURES.length} Units`;
+      renderTypeFilterPills("rev-type-pills", revTypeFilter, "setRevTypeFilter");
+      if (chip) chip.textContent = `${REVISION_QUESTIONS.length} Qs · ${REVISION_LECTURES.length} Units`;
 
       const list = q
         ? REVISION_LECTURES.filter(r => `${r.code} ${r.title} ${r.prof}`.toLowerCase().includes(q))
         : REVISION_LECTURES;
 
       grid.innerHTML = list.length
-        ? list.map(r => buildDeckCardHTML(r, REVISION_QUESTIONS, true)).join("")
-        : `<div class="col-span-full p-8 text-center text-sm text-slate-400 rounded-3xl bg-white dark:bg-[#141824] border border-slate-200 dark:border-slate-800">No revision lectures match "${escapeHtml(q)}".</div>`;
+        ? list.map(r => buildDeckCardHTML(r, REVISION_QUESTIONS, true, revTypeFilter)).join("")
+        : `<div class="col-span-full p-8 text-center text-sm text-slate-400 rounded-3xl rd-card">No revision units match "${escapeHtml(q)}".</div>`;
     }
 
     function renderDashboard() {
       const grid = document.getElementById("lecture-grid");
       const q = (document.getElementById("lec-search-input")?.value || "").trim().toLowerCase();
       if (!grid) return;
+      renderTypeFilterPills("lec-type-pills", lecTypeFilter, "setLecTypeFilter");
 
       const done = LECTURES.filter(l => records.lectures[l.id]);
       const avg = done.length ? Math.round(done.reduce((s, l) => s + records.lectures[l.id].bestPct, 0) / done.length) : null;
@@ -785,7 +974,7 @@
 
       document.getElementById("dash-completed").textContent = `${done.length} / ${LECTURES.length}`;
       document.getElementById("dash-avg").textContent = avg !== null ? `${avg}%` : "—";
-      document.getElementById("dash-avg-letter").textContent = avg !== null ? `Grade ${getLetterGrade(avg)}` : "No exams graded";
+      document.getElementById("dash-avg-letter").textContent = avg !== null ? `Grade ${getLetterGrade(avg)}` : "Start practicing";
       document.getElementById("dash-best").textContent = best !== null ? `${best}%` : "—";
       document.getElementById("dash-solved").textContent = String(records.totalSolved);
 
@@ -794,8 +983,8 @@
         : LECTURES;
 
       grid.innerHTML = list.length
-        ? list.map(l => buildDeckCardHTML(l, QUESTIONS, false)).join("")
-        : `<div class="col-span-full p-8 text-center text-sm text-slate-400 rounded-3xl bg-white dark:bg-[#141824] border border-slate-200 dark:border-slate-800">No lectures match "${escapeHtml(q)}".</div>`;
+        ? list.map(l => buildDeckCardHTML(l, QUESTIONS, false, lecTypeFilter)).join("")
+        : `<div class="col-span-full p-8 text-center text-sm text-slate-400 rounded-3xl rd-card">No lectures match "${escapeHtml(q)}".</div>`;
     }
 
     function renderMockProgressChart(compareElId, svgElId, cardElId) {
@@ -818,20 +1007,20 @@
 
       cmp.innerHTML = `
         <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-900">
-          <div class="text-[10px] font-extrabold uppercase text-slate-400">Latest</div>
-          <div class="text-xl font-black text-dojo-600 dark:text-indigo-400 tabular-nums">${latest.pct}%</div>
+          <div class="text-[10px] font-bold uppercase text-slate-400">Latest</div>
+          <div class="font-display text-xl font-extrabold text-dojo-600 dark:text-indigo-400 tabular-nums">${latest.pct}%</div>
         </div>
         <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-900">
-          <div class="text-[10px] font-extrabold uppercase text-slate-400">vs Previous</div>
-          <div class="text-xl font-black ${delta >= 0 ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400"} tabular-nums">${prev ? (delta >= 0 ? "+" : "") + delta + "%" : "First run"}</div>
+          <div class="text-[10px] font-bold uppercase text-slate-400">vs Previous</div>
+          <div class="font-display text-xl font-extrabold ${delta >= 0 ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400"} tabular-nums">${prev ? (delta >= 0 ? "+" : "") + delta + "%" : "First run"}</div>
         </div>
         <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-900">
-          <div class="text-[10px] font-extrabold uppercase text-slate-400">Best Mock</div>
-          <div class="text-xl font-black text-amber-600 dark:text-amber-400 tabular-nums">${best}%</div>
+          <div class="text-[10px] font-bold uppercase text-slate-400">Best Mock</div>
+          <div class="font-display text-xl font-extrabold text-amber-600 dark:text-amber-400 tabular-nums">${best}%</div>
         </div>
         <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-900">
-          <div class="text-[10px] font-extrabold uppercase text-slate-400">Average</div>
-          <div class="text-xl font-black text-slate-900 dark:text-white tabular-nums">${avg}%</div>
+          <div class="text-[10px] font-bold uppercase text-slate-400">Average</div>
+          <div class="font-display text-xl font-extrabold text-slate-900 dark:text-white tabular-nums">${avg}%</div>
         </div>
       `;
 
@@ -851,10 +1040,10 @@
             return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="currentColor" class="text-slate-200 dark:text-slate-800" stroke-dasharray="4 4"/>
                     <text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="10" fill="#94a3b8" font-weight="700">${v}%</text>`;
           }).join("")}
-          ${coords.length > 1 ? `<polyline fill="none" stroke="#635bff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${poly}"/>` : ""}
+          ${coords.length > 1 ? `<polyline fill="none" stroke="#4F46E5" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" points="${poly}"/>` : ""}
           ${coords.map(c => `
-            <circle cx="${c.x}" cy="${c.y}" r="5.5" fill="#635bff" stroke="#ffffff" stroke-width="2"/>
-            <text x="${c.x}" y="${c.y - 10}" text-anchor="middle" font-size="10.5" fill="#635bff" font-weight="800">${c.pct}%</text>
+            <circle cx="${c.x}" cy="${c.y}" r="5" fill="#4F46E5" stroke="#ffffff" stroke-width="2"/>
+            <text x="${c.x}" y="${c.y - 10}" text-anchor="middle" font-size="10.5" fill="#4F46E5" font-weight="800">${c.pct}%</text>
             <text x="${c.x}" y="${H - 6}" text-anchor="middle" font-size="10" fill="#94a3b8" font-weight="700">${c.lbl}</text>
           `).join("")}
         </svg>
@@ -865,39 +1054,41 @@
       const grid = document.getElementById("mock-grid");
       const clearBtn = document.getElementById("btn-clear-mock-history");
       if (!grid) return;
+      syncGlobalModeButtons();
       if (clearBtn) clearBtn.classList.toggle("hidden", !records.mockHistory.length);
       renderMockProgressChart("dash-mock-compare", "dash-mock-svg", "dash-mock-chart-card");
 
+      const modeText = globalStudyMode === "dojo" ? "Dojo Mode" : "Exam Mode";
       const fixedCards = [1, 2, 3, 4, 5, 6].map(num => {
         const key = `mock-${num}`;
         const runs = records.mockHistory.filter(h => h.id === key);
         const best = runs.length ? Math.max(...runs.map(r => r.pct)) : null;
         return `
-          <div class="p-5 rounded-3xl bg-white dark:bg-[#141824] border border-slate-200/90 dark:border-slate-800 hover:border-emerald-500 shadow-sm transition-all flex flex-col justify-between gap-4">
+          <div class="p-5 rounded-3xl rd-card rd-card-interactive flex flex-col justify-between gap-4">
             <div class="space-y-2">
               <div class="flex items-center justify-between">
-                <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">Revision Mock ${num}</span>
-                ${best !== null ? `<span class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">Best ${best}%</span>` : `<span class="text-[11px] text-slate-400">66 Questions</span>`}
+                <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">Revision Mock ${num}</span>
+                ${best !== null ? `<span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">Best ${best}%</span>` : `<span class="text-[11px] text-slate-400">66 Questions</span>`}
               </div>
-              <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Full IBS 1 Revision Mock Exam ${num}</h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Balanced 66-question set drawn strictly from IBS Revision 1–12 across all 11 revision units (3 MCQ, 1 Match, 1 1–2W, 1 Written per unit).</p>
+              <h3 class="font-display text-base font-extrabold text-slate-900 dark:text-white">Full IBS 1 Mock ${num}</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Balanced 66-question set across all 11 revision units (3 MCQ, 1 Match, 1 1–2W, 1 Written per unit).</p>
             </div>
             <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800">
-              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">${runs.length} attempt${runs.length === 1 ? "" : "s"}</span>
-              <button onclick="startFixedMock(${num})" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition-colors">Start Mock ${num} →</button>
+              <span class="text-xs font-medium text-slate-500 dark:text-slate-400">${runs.length} attempt${runs.length === 1 ? "" : "s"} · ${modeText}</span>
+              <button onclick="startFixedMock(${num})" class="px-4 py-2 rounded-xl bg-dojo-500 hover:bg-dojo-600 text-white text-xs font-bold shadow-sm transition-colors">Start Mock ${num} →</button>
             </div>
           </div>
         `;
       }).join("");
 
       const mock7Card = `
-        <div class="md:col-span-2 p-6 rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-emerald-900 text-white shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div class="space-y-1.5">
-            <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/15 text-emerald-200">Mock Exam 7 • Unlimited Shuffles</span>
-            <h3 class="text-xl font-black">Custom Random Revision Mock</h3>
-            <p class="text-xs sm:text-sm text-slate-200/90">Pick 20, 30, or 45 shuffled questions exclusively from IBS Revision 1–12, in Exam Mode or Dojo Practice Mode.</p>
+        <div class="md:col-span-2 p-6 rounded-3xl rd-card flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-dojo-200/80 dark:border-indigo-500/30 bg-dojo-50/40 dark:bg-dojo-500/[0.08]">
+          <div class="space-y-1">
+            <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-dojo-100 dark:bg-dojo-500/20 text-dojo-700 dark:text-indigo-300">Mock Exam 7 · Unlimited Shuffles</span>
+            <h3 class="font-display text-lg font-extrabold text-slate-900 dark:text-white">Custom Random Revision Mock</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Pick 20, 30, or 45 shuffled questions from IBS Revision 1–12 in Dojo Mode or Exam Mode.</p>
           </div>
-          <button onclick="openMockModal()" class="shrink-0 px-5 py-3 rounded-xl bg-white text-slate-900 hover:bg-emerald-50 font-extrabold text-sm shadow-sm transition-colors">Configure Mock 7 →</button>
+          <button onclick="openMockModal()" class="shrink-0 px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:opacity-90 font-bold text-sm transition-opacity">Configure Mock 7 →</button>
         </div>
       `;
 
@@ -905,7 +1096,7 @@
     }
 
     // =========================================================================
-    // 10. CONFIG MODALS & EXAM BUILDERS (WITH A/B/C/D OPTION SHUFFLING)
+    // 10. CONFIG MODALS & DOJO-FIRST EXAM BUILDERS
     // =========================================================================
     function cloneAndShuffleQuestion(q) {
       const copy = JSON.parse(JSON.stringify(q));
@@ -918,6 +1109,29 @@
         copy.shuffledOptions = shuffle(copy.shuffledOptions);
       }
       return copy;
+    }
+
+    // 1-Click ExamMate / RevisionDojo quick launch using active filter bar & Dojo Mode default!
+    function quickStartDeck(lecId, isRev) {
+      const pool = isRev ? REVISION_QUESTIONS : QUESTIONS;
+      const meta = (isRev ? REVISION_LECTURES : LECTURES).find(x => x.id === lecId);
+      if (!meta) return;
+      const typeFilter = isRev ? revTypeFilter : lecTypeFilter;
+      let selected = pool.filter(q => q.lec === lecId && (typeFilter === "all" || q.type === typeFilter));
+      if (!selected.length) {
+        showToast("No questions match the selected filter.");
+        return;
+      }
+      startExamSession({
+        id: meta.id,
+        title: `${meta.code}: ${meta.title}`,
+        isMock: false,
+        isRevision: !!isRev,
+        mode: globalStudyMode,
+        showTimer: globalStudyMode === "exam",
+        questions: selected.map(cloneAndShuffleQuestion),
+        relaunch: () => quickStartDeck(lecId, isRev)
+      });
     }
 
     function selectConfigMode(mode) {
@@ -963,7 +1177,7 @@
         if (cb) { cb.checked = cnt > 0; cb.disabled = cnt === 0; }
       });
 
-      selectConfigMode(selectedConfigMode || "exam");
+      selectConfigMode(selectedConfigMode || "dojo");
       openModal("modal-lecture-config");
     }
 
@@ -996,7 +1210,7 @@
         title: `${meta.code}: ${meta.title}`,
         isMock: false,
         isRevision: activeConfigIsRev,
-        mode: selectedConfigMode,
+        mode: selectedConfigMode || "dojo",
         showTimer: !!document.getElementById("cfg-timer")?.checked,
         questions: selected.map(cloneAndShuffleQuestion),
         relaunch: () => startConfiguredLecture()
@@ -1004,19 +1218,22 @@
     }
 
     function startAllRevisionExam() {
+      const list = revTypeFilter === "all"
+        ? REVISION_QUESTIONS
+        : REVISION_QUESTIONS.filter(q => q.type === revTypeFilter);
+      if (!list.length) { showToast("No questions match this filter."); return; }
       startExamSession({
         id: "rev-all",
-        title: "Full IBS Revision 1–12 Exam",
+        title: "Full IBS Revision 1–12 Practice",
         isMock: false,
         isRevision: true,
-        mode: "exam",
-        showTimer: true,
-        questions: shuffle(REVISION_QUESTIONS).map(cloneAndShuffleQuestion),
+        mode: globalStudyMode,
+        showTimer: globalStudyMode === "exam",
+        questions: shuffle(list).map(cloneAndShuffleQuestion),
         relaunch: () => startAllRevisionExam()
       });
     }
 
-    // Revision-only Mocks 1–6: 66 balanced Qs strictly from REVISION_QUESTIONS across all 11 units
     function startFixedMock(mockNum) {
       const chosen = [];
       const offset = mockNum - 1;
@@ -1038,17 +1255,17 @@
 
       startExamSession({
         id: `mock-${mockNum}`,
-        title: `Revision Mock Exam ${mockNum} (All 12 Lectures)`,
+        title: `Revision Mock ${mockNum} (All 12 Lectures)`,
         isMock: true,
         isRevision: true,
-        mode: "exam",
+        mode: globalStudyMode,
         showTimer: true,
         questions: shuffle(chosen).map(cloneAndShuffleQuestion),
         relaunch: () => startFixedMock(mockNum)
       });
     }
 
-    function selectMockLen(len, btn) {
+    function selectMockLen(len) {
       selectedMockLen = len;
       document.querySelectorAll(".mock-len-btn").forEach(b => {
         const act = Number(b.getAttribute("data-len")) === len;
@@ -1076,7 +1293,7 @@
 
     function openMockModal() {
       selectMockLen(selectedMockLen || 20);
-      selectMockMode(selectedMockMode || "exam");
+      selectMockMode(selectedMockMode || "dojo");
       openModal("modal-mock");
     }
 
@@ -1089,7 +1306,7 @@
         title: `Custom Revision Mock 7 (${count} Qs)`,
         isMock: true,
         isRevision: true,
-        mode: selectedMockMode,
+        mode: selectedMockMode || "dojo",
         showTimer: !!document.getElementById("mock-timer")?.checked,
         questions: picked,
         relaunch: () => startRandomMock()
@@ -1097,7 +1314,7 @@
     }
 
     // =========================================================================
-    // 11. EXAM & DOJO PRACTICE RUNNER
+    // 11. DOJO & EXAM RUNNER (REVISIONDOJO × EXAMMATE)
     // =========================================================================
     function stopTimer() {
       if (timerInterval) {
@@ -1113,7 +1330,7 @@
         title: cfg.title,
         isMock: !!cfg.isMock,
         isRevision: !!cfg.isRevision,
-        mode: cfg.mode || "exam",
+        mode: cfg.mode || "dojo",
         showTimer: cfg.showTimer !== false,
         questions: cfg.questions,
         answers: {},
@@ -1122,6 +1339,7 @@
         dojoPending: {},
         aiGrades: {},
         overrides: {},
+        trackedCloud: new Set(),
         idx: 0,
         elapsed: 0,
         submitted: false,
@@ -1132,10 +1350,10 @@
       document.getElementById("exam-header-title").textContent = currentExam.title;
       const badge = document.getElementById("exam-mode-badge");
       if (badge) {
-        badge.textContent = currentExam.mode === "dojo" ? "⚡ Dojo Practice" : "📝 Exam Mode";
+        badge.textContent = currentExam.mode === "dojo" ? "⚡ Dojo Mode" : "⏱ Exam Mode";
         badge.className = currentExam.mode === "dojo"
-          ? "text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300"
-          : "text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-dojo-50 text-dojo-600 dark:bg-dojo-500/20 dark:text-indigo-300";
+          ? "text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-dojo-50 text-dojo-600 dark:bg-dojo-500/20 dark:text-indigo-300"
+          : "text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300";
       }
 
       const timerPill = document.getElementById("exam-timer-pill");
@@ -1191,10 +1409,13 @@
       const total = currentExam.questions.length;
       const q = currentExam.questions[idx];
       const ans = currentExam.answers[idx];
+      const checkedDojo = currentExam.mode === "dojo" && !!currentExam.dojoChecked[idx];
 
       // Progress bar
       const answeredCnt = currentExam.questions.filter((_, i) => isQuestionAnswered(i)).length;
-      document.getElementById("exam-progress-fill").style.width = `${Math.round(((idx + 1) / total) * 100)}%`;
+      const pct = Math.round(((idx + 1) / total) * 100);
+      const fill = document.getElementById("exam-progress-fill");
+      if (fill) fill.style.width = `${pct}%`;
       document.getElementById("palette-answered-count").textContent = `${answeredCnt} / ${total}`;
 
       // Meta chips
@@ -1206,73 +1427,75 @@
       document.getElementById("q-pts-badge").textContent = `${q.pts} pt${q.pts === 1 ? "" : "s"}`;
       document.getElementById("q-lec-chip").textContent = getLecShortLabel(q.lec);
 
-      // Revise button only for MCQs
-      const revBtn = document.getElementById("q-revise-btn");
-      if (revBtn) revBtn.classList.toggle("hidden", q.type !== "mcq");
-
       // Flag button state
       const isFlagged = currentExam.flagged.has(idx);
       const flagBtn = document.getElementById("q-flag-btn");
-      const flagTxt = document.getElementById("q-flag-text");
       if (flagBtn) {
         flagBtn.className = isFlagged
-          ? "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-amber-400 bg-amber-50 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300 text-xs font-bold transition-all min-h-[36px]"
-          : "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-bold transition-all min-h-[36px]";
+          ? "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-amber-400 bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300 text-xs font-bold transition-all min-h-[34px]"
+          : "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-amber-400 text-xs font-semibold transition-all min-h-[34px]";
+        document.getElementById("q-flag-text").textContent = isFlagged ? "Flagged" : "Flag";
       }
-      if (flagTxt) flagTxt.textContent = isFlagged ? "Flagged" : "Flag";
 
-      // Prompt & Optional Visual-Only Diagram
+      // Report button subtle indicator if already reported
+      const repBtn = document.getElementById("q-report-btn");
+      if (repBtn) {
+        const isRep = reportedQuestionIds.has(q.id);
+        repBtn.querySelector("span").textContent = isRep ? "Reported" : "Report";
+      }
+
+      // Prompt
       document.getElementById("q-prompt").textContent = q.prompt;
-      const diagArea = document.getElementById("q-diagram-area");
+
+      // Visual-only Diagram
+      const diagBox = document.getElementById("q-diagram-area");
       const diag = getQuestionDiagram(q);
       if (diag) {
-        diagArea.classList.remove("hidden");
-        diagArea.innerHTML = `
-          <div class="mb-5 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800">
+        diagBox.classList.remove("hidden");
+        diagBox.innerHTML = `
+          <div class="mb-5 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 space-y-2">
             <div class="max-w-lg mx-auto">${diag.svg}</div>
-            <div class="text-center text-[11px] font-semibold text-slate-500 dark:text-slate-400 mt-2">${escapeHtml(diag.caption)}</div>
+            <div class="text-[11px] font-semibold text-center text-slate-500 dark:text-slate-400">${escapeHtml(diag.caption)}</div>
           </div>
         `;
       } else {
-        diagArea.classList.add("hidden");
-        diagArea.innerHTML = "";
+        diagBox.classList.add("hidden");
+        diagBox.innerHTML = "";
       }
 
       // Input Area
       const inputArea = document.getElementById("q-input-area");
-      const checkedDojo = currentExam.mode === "dojo" && !!currentExam.dojoChecked[idx];
-
       if (q.type === "mcq") {
         const letters = ["A", "B", "C", "D"];
         inputArea.innerHTML = `<div class="space-y-2.5">${q.options.map((opt, oi) => {
           const picked = ans === oi;
-          let cls = "border-slate-200 dark:border-slate-700/90 bg-white dark:bg-slate-900/60 hover:border-dojo-500/70";
-          let badgeCls = "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300";
+          let cls = "border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121621] hover:border-dojo-400/70 hover:bg-slate-50/70 dark:hover:bg-slate-800/40";
+          let badgeCls = "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300";
           if (checkedDojo) {
             if (oi === q.answer) {
-              cls = "border-emerald-500 bg-emerald-50/80 dark:bg-emerald-500/15";
+              cls = "border-emerald-500 bg-emerald-50/70 dark:bg-emerald-500/15";
               badgeCls = "bg-emerald-600 text-white";
             } else if (picked && oi !== q.answer) {
-              cls = "border-rose-500 bg-rose-50/80 dark:bg-rose-500/15";
+              cls = "border-rose-500 bg-rose-50/70 dark:bg-rose-500/15";
               badgeCls = "bg-rose-600 text-white";
             }
           } else if (picked) {
-            cls = "border-dojo-500 bg-dojo-50/70 dark:bg-dojo-500/20 ring-1 ring-dojo-500/40";
+            cls = "border-dojo-500 bg-dojo-50/60 dark:bg-dojo-500/15 ring-1 ring-dojo-500/30";
             badgeCls = "bg-dojo-500 text-white";
           }
           return `
-            <button type="button" onclick="selectMCQ(${oi})" class="w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 transition-all flex items-center gap-3.5 min-h-[54px] ${cls}">
+            <button type="button" onclick="selectMCQ(${oi})" class="w-full text-left p-3.5 sm:p-4 rounded-2xl border-[1.5px] transition-all flex items-center gap-3.5 min-h-[54px] ${cls}">
               <span class="w-8 h-8 rounded-xl text-xs font-extrabold flex items-center justify-center shrink-0 transition-colors ${badgeCls}">${letters[oi]}</span>
-              <span class="text-sm sm:text-[15px] font-semibold text-slate-800 dark:text-slate-100 leading-snug">${escapeHtml(opt)}</span>
+              <span class="text-sm sm:text-[15px] font-medium text-slate-800 dark:text-slate-100 leading-snug">${escapeHtml(opt)}</span>
             </button>
           `;
         }).join("")}</div>`;
       } else if (q.type === "match") {
         const map = (ans && typeof ans === "object") ? ans : {};
         inputArea.innerHTML = `<div class="space-y-3">${q.pairs.map((pair, pi) => `
-          <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-            <div class="text-sm font-extrabold text-slate-900 dark:text-white sm:w-[40%]">${pi + 1}. ${escapeHtml(pair.term)}</div>
-            <select onchange="updateMatchAnswer(${pi}, this.value)" class="flex-1 px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#141824] text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-dojo-500/30 focus:border-dojo-500">
+          <div class="p-3.5 rounded-2xl bg-slate-50/80 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="text-sm font-bold text-slate-900 dark:text-white sm:w-[40%]">${pi + 1}. ${escapeHtml(pair.term)}</div>
+            <select onchange="updateMatchAnswer(${pi}, this.value)" class="flex-1 px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#121621] text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-100 focus:outline-none focus:border-dojo-500">
               <option value="">— Select matching definition —</option>
               ${q.shuffledOptions.map(opt => `<option value="${escapeHtml(opt)}" ${map[pi] === opt ? "selected" : ""}>${escapeHtml(opt)}</option>`).join("")}
             </select>
@@ -1281,8 +1504,8 @@
       } else if (q.type === "quick") {
         inputArea.innerHTML = `
           <div class="space-y-2">
-            <input id="quick-answer-input" type="text" value="${escapeHtml(ans || "")}" oninput="updateTextAnswer(this.value)" placeholder="Type your 1–2 word answer and press Enter…" autocomplete="off" class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-900 text-base font-bold text-slate-900 dark:text-white focus:outline-none focus:border-dojo-500 focus:bg-white dark:focus:bg-[#141824] transition-all" />
-            <div class="text-[11px] text-slate-400">Case-insensitive • Accepted synonyms &amp; Gemini typo tolerance supported • Press <span class="kbd">Enter</span> to advance</div>
+            <input id="quick-answer-input" type="text" value="${escapeHtml(ans || "")}" oninput="updateTextAnswer(this.value)" placeholder="Type your 1–2 word answer…" autocomplete="off" class="w-full px-4 py-3.5 rounded-2xl border-[1.5px] border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-900 text-base font-bold text-slate-900 dark:text-white focus:outline-none focus:border-dojo-500 focus:bg-white dark:focus:bg-[#121621] transition-all" />
+            <div class="text-[11px] text-slate-400">Case-insensitive · Accepts synonyms &amp; minor typos · Press <span class="kbd">Enter</span> to ${currentExam.mode === "dojo" && !checkedDojo ? "check" : "advance"}</div>
           </div>
         `;
         setTimeout(() => document.getElementById("quick-answer-input")?.focus(), 20);
@@ -1291,20 +1514,23 @@
         const words = val.trim() ? val.trim().split(/\s+/).length : 0;
         const rows = q.type === "long" ? 6 : q.type === "short" ? 4 : 3;
         const tip = q.type === "def"
-          ? `<div class="mb-2 text-xs font-semibold text-purple-700 dark:text-purple-300 bg-purple-50 dark:bg-purple-500/15 px-3 py-2 rounded-xl border border-purple-200/70 dark:border-purple-500/25">Tip: Write 1–2 concise sentences covering every point requested in the prompt.</div>`
+          ? `<div class="mb-2.5 text-xs font-medium text-dojo-700 dark:text-indigo-300 bg-dojo-50/70 dark:bg-dojo-500/10 px-3 py-2 rounded-xl border border-dojo-200/60 dark:border-indigo-500/20">Write 1–2 concise sentences covering every point asked in the prompt.</div>`
           : "";
         inputArea.innerHTML = `
           ${tip}
-          <textarea id="written-answer-input" rows="${rows}" oninput="updateTextAnswer(this.value)" placeholder="Write your answer clearly…" class="w-full p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-900 text-sm sm:text-[15px] font-medium text-slate-900 dark:text-white leading-relaxed focus:outline-none focus:border-dojo-500 focus:bg-white dark:focus:bg-[#141824] transition-all">${escapeHtml(val)}</textarea>
+          <textarea id="written-answer-input" rows="${rows}" oninput="updateTextAnswer(this.value)" placeholder="Write your answer clearly…" class="w-full p-4 rounded-2xl border-[1.5px] border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-900 text-sm sm:text-[15px] font-medium text-slate-900 dark:text-white leading-relaxed focus:outline-none focus:border-dojo-500 focus:bg-white dark:focus:bg-[#121621] transition-all">${escapeHtml(val)}</textarea>
           <div class="mt-1.5 flex items-center justify-between text-[11px] text-slate-400">
-            <span>Press <span class="kbd">Enter</span> for next • <span class="kbd">Shift</span> + <span class="kbd">Enter</span> for new line</span>
+            <span><span class="kbd">Shift</span> + <span class="kbd">Enter</span> for new line</span>
             <span id="written-word-count" class="font-semibold tabular-nums">${words} word${words === 1 ? "" : "s"}</span>
           </div>
         `;
       }
 
-      // Slide Source Footer
-      document.getElementById("q-source-bar").innerHTML = `<span>📄</span><span>Source: ${escapeHtml(getQuestionSlideLabel(q))}</span>`;
+      // Slide Source Footer + subtle Out-of-syllabus report link
+      document.getElementById("q-source-bar").innerHTML = `
+        <span class="flex items-center gap-1.5"><span>📄</span><span>${escapeHtml(getQuestionSlideLabel(q))}</span></span>
+        <button type="button" onclick="openReportCurrentQuestion()" class="text-[11px] font-semibold text-slate-400 hover:text-rose-500 transition-colors">Not in syllabus? Report</button>
+      `;
 
       // Nav & Dojo buttons
       document.getElementById("btn-prev").disabled = idx === 0;
@@ -1313,13 +1539,22 @@
       document.getElementById("btn-submit-inline").classList.toggle("hidden", !isLast);
 
       const dojoCheckBtn = document.getElementById("btn-dojo-check");
-      if (dojoCheckBtn) {
-        const showCheck = currentExam.mode === "dojo" && !checkedDojo && !currentExam.dojoPending[idx];
-        dojoCheckBtn.classList.toggle("hidden", !showCheck);
-      }
+      const dojoPeekBtn = document.getElementById("btn-dojo-peek");
+      const showDojoCheck = currentExam.mode === "dojo" && !checkedDojo && !currentExam.dojoPending[idx] && q.type !== "mcq";
+      const showDojoPeek = currentExam.mode === "dojo" && !checkedDojo && !currentExam.dojoPending[idx];
+      if (dojoCheckBtn) dojoCheckBtn.classList.toggle("hidden", !showDojoCheck);
+      if (dojoPeekBtn) dojoPeekBtn.classList.toggle("hidden", !showDojoPeek);
 
       renderDojoFeedback();
       renderPalette();
+    }
+
+    function trackDojoAnswerOnce(idx) {
+      if (!currentExam || currentExam.trackedCloud.has(idx)) return;
+      const q = currentExam.questions[idx];
+      const ev = getEffectiveScore(idx);
+      currentExam.trackedCloud.add(idx);
+      window.PharmaCloud?.trackQuestionAnswered(q, ev.earned >= q.pts);
     }
 
     function selectMCQ(optIdx) {
@@ -1328,7 +1563,14 @@
       currentExam.answers[idx] = optIdx;
       if (currentExam.mode === "dojo") {
         currentExam.dojoChecked[idx] = true;
+        trackDojoAnswerOnce(idx);
       }
+      renderCurrentQuestion();
+    }
+
+    function peekMarkScheme() {
+      if (!currentExam || currentExam.mode !== "dojo") return;
+      currentExam.dojoChecked[currentExam.idx] = true;
       renderCurrentQuestion();
     }
 
@@ -1408,19 +1650,25 @@
       const grid = document.getElementById("palette-grid");
       if (!grid || !currentExam) return;
       const items = [];
-      currentExam.questions.forEach((_, i) => {
+      currentExam.questions.forEach((q, i) => {
         const done = isQuestionAnswered(i);
         const flagged = currentExam.flagged.has(i);
         if (paletteFilter === "unanswered" && done) return;
         if (paletteFilter === "flagged" && !flagged) return;
 
         const isCur = i === currentExam.idx;
-        let cls = done
-          ? "bg-dojo-500 text-white border-dojo-500"
-          : "bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700";
-        if (isCur) cls += " ring-2 ring-slate-900 dark:ring-white ring-offset-1 dark:ring-offset-[#141824]";
+        let cls = "bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700";
+        if (currentExam.mode === "dojo" && currentExam.dojoChecked[i] && done) {
+          const sc = getEffectiveScore(i);
+          if (sc.earned >= q.pts) cls = "bg-emerald-500 text-white border-emerald-500";
+          else if (sc.earned > 0) cls = "bg-amber-500 text-white border-amber-500";
+          else cls = "bg-rose-500 text-white border-rose-500";
+        } else if (done) {
+          cls = "bg-dojo-500 text-white border-dojo-500";
+        }
+        if (isCur) cls += " ring-2 ring-slate-900 dark:ring-white ring-offset-1 dark:ring-offset-[#121621]";
         items.push(`
-          <button type="button" onclick="jumpToQuestion(${i})" class="relative h-9 rounded-xl border text-xs font-extrabold transition-all tabular-nums ${cls} ${flagged ? "pal-flagged-dot" : ""}">${i + 1}</button>
+          <button type="button" onclick="jumpToQuestion(${i})" class="relative h-8 rounded-lg border text-xs font-bold transition-all tabular-nums ${cls} ${flagged ? "pal-flagged-dot" : ""}">${i + 1}</button>
         `);
       });
 
@@ -1434,27 +1682,34 @@
       const idx = currentExam.idx;
       const q = currentExam.questions[idx];
       if (!isQuestionAnswered(idx)) {
-        showToast("Enter or select an answer first.");
+        showToast("Enter or select an answer first, or tap Mark Scheme.");
         return;
       }
 
-      // Objective MCQs, Matching, and exact-match Quick answers grade instantaneously
       if (q.type === "mcq" || q.type === "match") {
         currentExam.dojoChecked[idx] = true;
+        trackDojoAnswerOnce(idx);
         renderCurrentQuestion();
         return;
       }
 
       if (q.type === "quick") {
         const ev = evaluateSingleQuestion(q, currentExam.answers[idx]);
-        if (ev.earned >= q.pts) {
+        if (ev.earned >= q.pts || !hasGeminiBackend()) {
           currentExam.dojoChecked[idx] = true;
+          trackDojoAnswerOnce(idx);
           renderCurrentQuestion();
           return;
         }
       }
 
-      // Written or unmatched 1-2 Word: show Gemini loading state instead of prematurely stamping green
+      if (!hasGeminiBackend()) {
+        currentExam.dojoChecked[idx] = true;
+        trackDojoAnswerOnce(idx);
+        renderCurrentQuestion();
+        return;
+      }
+
       currentExam.dojoPending[idx] = true;
       currentExam.dojoChecked[idx] = true;
       renderCurrentQuestion();
@@ -1464,6 +1719,7 @@
       } catch (e) {}
       if (currentExam) {
         currentExam.dojoPending[idx] = false;
+        trackDojoAnswerOnce(idx);
         renderCurrentQuestion();
       }
     }
@@ -1473,6 +1729,7 @@
       const idx = currentExam.idx;
       currentExam.overrides[idx] = score;
       renderDojoFeedback();
+      renderPalette();
     }
 
     function renderDojoFeedback() {
@@ -1492,31 +1749,58 @@
         box.innerHTML = `
           <div class="p-4 rounded-2xl bg-dojo-50 dark:bg-dojo-500/15 border border-dojo-200 dark:border-indigo-500/30 flex items-center gap-3 text-xs font-bold text-dojo-700 dark:text-indigo-200">
             <span class="animate-spin">✨</span>
-            <span>Gemini AI is checking your answer against the lecture rubric…</span>
+            <span>Checking your answer against the lecture mark scheme…</span>
           </div>
         `;
         return;
       }
 
+      const answered = isQuestionAnswered(idx);
       const ev = getEffectiveScore(idx);
       const isWritten = q.type === "def" || q.type === "short" || q.type === "long";
       const aiObj = currentExam.aiGrades[idx];
       const hasOverride = currentExam.overrides[idx] !== undefined;
 
-      // If written & Gemini didn't grade (offline/no key) and user hasn't manually overridden, show honest Local Keyword Estimate
-      if (isWritten && !aiObj && !hasOverride) {
+      // ExamMate-style Mark Scheme reveal (when peeking without answering yet OR written self-check)
+      if (!answered) {
+        let keyHtml = "";
+        if (q.type === "mcq") {
+          const letters = ["A", "B", "C", "D"];
+          keyHtml = `<div><strong>Answer:</strong> ${letters[q.answer]}. ${escapeHtml(q.options[q.answer])}</div>`;
+          if (q.explanation) keyHtml += `<div class="mt-1 opacity-90"><strong>Exam Pearl:</strong> ${escapeHtml(keepPearl(q.explanation))}</div>`;
+        } else if (q.type === "match") {
+          keyHtml = `<div><strong>Mark Scheme:</strong> ${escapeHtml(q.explanation)}</div>`;
+        } else {
+          keyHtml = `<div><strong>Model Answer:</strong> ${escapeHtml(q.modelAnswer)}</div>`;
+          if (Array.isArray(q.rubric) && q.rubric.length) {
+            keyHtml += `<div class="mt-2 space-y-1"><div class="text-[10.5px] font-bold uppercase tracking-wider text-slate-400">Key Points Required</div>${q.rubric.map(r => `<div class="flex items-start gap-1.5"><span>•</span><span>${escapeHtml(r.label)}</span></div>`).join("")}</div>`;
+          }
+        }
         box.innerHTML = `
-          <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-500/15 border border-amber-300 dark:border-amber-500/35 space-y-2.5 text-xs">
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 space-y-1.5 text-xs sm:text-[13px] text-slate-700 dark:text-slate-200">
+            <div class="font-extrabold text-dojo-600 dark:text-indigo-300">📘 Mark Scheme</div>
+            ${keyHtml}
+          </div>
+        `;
+        return;
+      }
+
+      if (isWritten && !aiObj && !hasOverride) {
+        const rubricList = Array.isArray(q.rubric) && q.rubric.length
+          ? `<div class="pt-1 space-y-0.5 text-slate-600 dark:text-slate-300">${q.rubric.map(r => `<div>• ${escapeHtml(r.label)}</div>`).join("")}</div>`
+          : "";
+        box.innerHTML = `
+          <div class="p-4 rounded-2xl bg-dojo-50/60 dark:bg-dojo-500/10 border border-dojo-200/80 dark:border-indigo-500/30 space-y-2.5 text-xs sm:text-[13px]">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="font-extrabold text-amber-900 dark:text-amber-200">⚠ Local Keyword Estimate (${ev.earned}/${q.pts}) — Compare with Model Answer</span>
-              <button type="button" onclick="checkCurrentDojoAnswer()" class="px-2.5 py-1 rounded-lg bg-dojo-500 text-white font-bold text-[11px]">↻ Retry Gemini</button>
+              <span class="font-extrabold text-dojo-700 dark:text-indigo-200">📘 Mark Scheme · Rubric Estimate: ${ev.earned} / ${q.pts}</span>
             </div>
-            <div class="text-slate-800 dark:text-slate-100"><strong>Model Answer:</strong> ${escapeHtml(q.modelAnswer)}</div>
-            <div class="flex flex-wrap items-center gap-1.5 pt-1">
-              <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400">Self-Grade:</span>
-              <button type="button" onclick="setDojoManualScore(0)" class="px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-500/20 text-rose-700 dark:text-rose-300 font-bold">0</button>
-              <button type="button" onclick="setDojoManualScore(${Number((q.pts / 2).toFixed(1))})" class="px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-200 font-bold">Partial (${Number((q.pts / 2).toFixed(1))})</button>
-              <button type="button" onclick="setDojoManualScore(${q.pts})" class="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-bold">Full (${q.pts})</button>
+            <div class="text-slate-800 dark:text-slate-100 leading-relaxed"><strong>Model Answer:</strong> ${escapeHtml(q.modelAnswer)}</div>
+            ${rubricList}
+            <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-dojo-200/60 dark:border-indigo-500/20">
+              <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 mr-1">Self-Check:</span>
+              <button type="button" onclick="setDojoManualScore(0)" class="px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-500/20 text-rose-700 dark:text-rose-300 font-bold text-[11px]">Missed (0)</button>
+              <button type="button" onclick="setDojoManualScore(${Number((q.pts / 2).toFixed(1))})" class="px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-200 font-bold text-[11px]">Partial (${Number((q.pts / 2).toFixed(1))})</button>
+              <button type="button" onclick="setDojoManualScore(${q.pts})" class="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-bold text-[11px]">Got It (${q.pts})</button>
             </div>
           </div>
         `;
@@ -1526,10 +1810,10 @@
       const ok = ev.earned >= q.pts;
       const partial = ev.earned > 0 && ev.earned < q.pts;
       const cls = ok
-        ? "bg-emerald-50 dark:bg-emerald-500/15 border-emerald-300 dark:border-emerald-500/35 text-emerald-900 dark:text-emerald-200"
+        ? "bg-emerald-50/80 dark:bg-emerald-500/15 border-emerald-300 dark:border-emerald-500/35 text-emerald-900 dark:text-emerald-200"
         : partial
-          ? "bg-amber-50 dark:bg-amber-500/15 border-amber-300 dark:border-amber-500/35 text-amber-900 dark:text-amber-200"
-          : "bg-rose-50 dark:bg-rose-500/15 border-rose-300 dark:border-rose-500/35 text-rose-900 dark:text-rose-200";
+          ? "bg-amber-50/80 dark:bg-amber-500/15 border-amber-300 dark:border-amber-500/35 text-amber-900 dark:text-amber-200"
+          : "bg-rose-50/80 dark:bg-rose-500/15 border-rose-300 dark:border-rose-500/35 text-rose-900 dark:text-rose-200";
       const header = ok ? `✓ Correct (${ev.earned}/${q.pts})` : partial ? `◐ Partial Credit (${ev.earned}/${q.pts})` : `✕ Incorrect (${ev.earned}/${q.pts})`;
 
       let detail = "";
@@ -1542,7 +1826,7 @@
       } else {
         detail = `<div><strong>Model Answer:</strong> ${escapeHtml(q.modelAnswer)}</div>`;
         if (aiObj && aiObj.feedback) {
-          detail += `<div class="font-semibold">✨ <strong>Gemini Feedback:</strong> ${escapeHtml(aiObj.feedback)}</div>`;
+          detail += `<div class="font-semibold">✨ <strong>AI Feedback:</strong> ${escapeHtml(aiObj.feedback)}</div>`;
         }
       }
 
@@ -1558,8 +1842,8 @@
       const unanswered = currentExam.questions.filter((_, i) => !isQuestionAnswered(i)).length;
       if (unanswered > 0) {
         showConfirm(
-          "Submit Exam?",
-          `You have ${unanswered} unanswered question${unanswered === 1 ? "" : "s"}. Submit and grade now?`,
+          "Finish & Grade Session?",
+          `You have ${unanswered} unanswered question${unanswered === 1 ? "" : "s"}. Finish and view your summary now?`,
           () => submitExam()
         );
       } else {
@@ -1903,8 +2187,9 @@
       }
     }
 
+
     // =========================================================================
-    // 13. SUBMIT, PERSIST, AND INCORRECT-FIRST RESULTS REPORT
+    // 13. SUBMIT, PERSIST, ANALYTICS & INCORRECT-FIRST RESULTS REPORT
     // =========================================================================
     function computeExamSummary() {
       let earned = 0, max = 0;
@@ -1957,6 +2242,23 @@
       records.totalSolved += Math.max(answeredCount, 0);
       recordDailySolved(answeredCount);
 
+      // Push anonymous session analytics for untracked questions (no double-counting with Dojo Mode!)
+      let untrackedAns = 0, untrackedCorrect = 0;
+      currentExam.questions.forEach((q, i) => {
+        if (isQuestionAnswered(i) && !currentExam.trackedCloud.has(i)) {
+          untrackedAns++;
+          const ok = getEffectiveScore(i).earned >= q.pts;
+          if (ok) untrackedCorrect++;
+          currentExam.trackedCloud.add(i);
+        }
+      });
+      window.PharmaCloud?.trackSessionCompleted({
+        isMock: currentExam.isMock,
+        pct: sum.pct,
+        batchAnswered: untrackedAns,
+        batchCorrect: untrackedCorrect
+      });
+
       if (currentExam.isMock) {
         records.mockHistory.push({
           id: currentExam.id,
@@ -1983,8 +2285,6 @@
       updateSidebarWidgets();
       switchView("results");
       renderResults();
-
-      // Automatically evaluate written & unmatched 1-2 Word answers with Gemini
       gradeExamWrittenWithAI(false);
     }
 
@@ -2010,7 +2310,7 @@
       document.getElementById("review-filters")?.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
-    function setReviewFilter(filter, btnEl) {
+    function setReviewFilter(filter) {
       reviewFilter = filter;
       document.querySelectorAll(".filter-tab").forEach(b => {
         const act = b.getAttribute("data-filter") === filter;
@@ -2018,7 +2318,7 @@
         b.classList.toggle("text-white", act);
         b.classList.toggle("border-dojo-500", act);
         b.classList.toggle("bg-white", !act);
-        b.classList.toggle("dark:bg-[#141824]", !act);
+        b.classList.toggle("dark:bg-[#121621]", !act);
         b.classList.toggle("text-slate-600", !act);
         b.classList.toggle("dark:text-slate-300", !act);
         b.classList.toggle("border-slate-200", !act);
@@ -2032,12 +2332,11 @@
       const sum = computeExamSummary();
       const letter = getLetterGrade(sum.pct);
 
-      // Ring SVG
       const circle = document.getElementById("res-ring-circle");
       const circ = 2 * Math.PI * 62;
       if (circle) {
         circle.style.strokeDashoffset = String(circ * (1 - sum.pct / 100));
-        circle.style.stroke = sum.pct >= 80 ? "#10b981" : sum.pct >= 60 ? "#635bff" : "#f43f5e";
+        circle.style.stroke = sum.pct >= 80 ? "#10b981" : sum.pct >= 60 ? "#4F46E5" : "#e11d48";
       }
       document.getElementById("res-pct").textContent = `${sum.pct}%`;
       document.getElementById("res-letter").textContent = letter;
@@ -2052,28 +2351,25 @@
         <span><strong>Missed / Partial:</strong> ${missedCnt}</span>
       `;
 
-      // Type Breakdown
       const bd = document.getElementById("res-breakdown");
       const order = ["mcq", "match", "quick", "def", "short", "long"];
       bd.innerHTML = order.filter(t => sum.byType[t]).map(t => {
         const d = sum.byType[t];
         const p = d.max > 0 ? Math.round((d.earned / d.max) * 100) : 0;
         return `
-          <div class="p-3.5 rounded-2xl bg-white dark:bg-[#141824] border border-slate-200/80 dark:border-slate-800">
-            <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">${TYPE_META[t].label}</div>
-            <div class="text-lg font-black text-slate-900 dark:text-white mt-0.5 tabular-nums">${p}%</div>
+          <div class="p-3.5 rounded-2xl rd-card">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">${TYPE_META[t].label}</div>
+            <div class="font-display text-lg font-extrabold text-slate-900 dark:text-white mt-0.5 tabular-nums">${p}%</div>
             <div class="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">${Number(d.earned.toFixed(1))} / ${d.max} pts</div>
           </div>
         `;
       }).join("");
 
-      // Update live counts on filter tabs
       const missedTab = document.getElementById("tab-missed-filter");
       const flagTab = document.getElementById("tab-flagged-filter");
       if (missedTab) missedTab.textContent = `Incorrect / Partial (${missedCnt})`;
-      if (flagTab) flagTab.textContent = `⚑ Flagged / Marked (${flaggedCnt})`;
+      if (flagTab) flagTab.textContent = `Flagged (${flaggedCnt})`;
 
-      // Show post-mock progress chart if mock
       if (currentExam.isMock) {
         renderMockProgressChart("res-mock-compare", "res-mock-svg", "res-mock-chart-card");
       } else {
@@ -2087,7 +2383,6 @@
       const box = document.getElementById("review-list");
       if (!box || !currentExam) return;
 
-      // Build sortable entries so INCORRECT appear first, then PARTIAL, then CORRECT
       const entries = currentExam.questions.map((q, idx) => {
         const sc = getEffectiveScore(idx);
         const rank = sc.earned === 0 ? 0 : sc.earned < q.pts ? 1 : 2;
@@ -2104,7 +2399,7 @@
       });
 
       if (!filtered.length) {
-        box.innerHTML = `<div class="p-8 text-center text-sm text-slate-400 rounded-3xl bg-white dark:bg-[#141824] border border-slate-200 dark:border-slate-800">No questions match this filter.</div>`;
+        box.innerHTML = `<div class="p-8 text-center text-sm text-slate-400 rounded-3xl rd-card">No questions match this filter.</div>`;
         return;
       }
 
@@ -2117,10 +2412,10 @@
             ? "border-amber-300 dark:border-amber-500/40"
             : "border-rose-300 dark:border-rose-500/40";
         const statusBadge = isCorrect
-          ? `<span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">✓ Correct (${sc.earned}/${q.pts})</span>`
+          ? `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">✓ Correct (${sc.earned}/${q.pts})</span>`
           : isPartial
-            ? `<span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300">◐ Partial (${sc.earned}/${q.pts})</span>`
-            : `<span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300">✕ Incorrect (${sc.earned}/${q.pts})</span>`;
+            ? `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300">◐ Partial (${sc.earned}/${q.pts})</span>`
+            : `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300">✕ Incorrect (${sc.earned}/${q.pts})</span>`;
 
         const ans = currentExam.answers[idx];
         const letters = ["A", "B", "C", "D"];
@@ -2159,414 +2454,138 @@
           bodyHtml = `
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-                <div class="text-[10px] font-extrabold uppercase text-slate-400 mb-1">Your Answer</div>
+                <div class="text-[10px] font-bold uppercase text-slate-400 mb-1">Your Answer</div>
                 <div class="text-slate-800 dark:text-slate-200 whitespace-pre-wrap">${escapeHtml(ans || "(No answer given)")}</div>
               </div>
               <div class="p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30">
-                <div class="text-[10px] font-extrabold uppercase text-emerald-700 dark:text-emerald-300 mb-1">Model Answer</div>
+                <div class="text-[10px] font-bold uppercase text-emerald-700 dark:text-emerald-300 mb-1">Model Answer</div>
                 <div class="text-slate-800 dark:text-slate-100">${escapeHtml(q.modelAnswer)}</div>
               </div>
             </div>
-            ${aiObj && aiObj.feedback ? `<div class="p-3 rounded-xl bg-dojo-50 dark:bg-dojo-500/15 border border-dojo-200 dark:border-indigo-500/30 text-xs text-dojo-800 dark:text-indigo-200">✨ <strong>Gemini Feedback:</strong> ${escapeHtml(aiObj.feedback)}</div>` : ""}
+            ${aiObj && aiObj.feedback ? `<div class="p-3 rounded-xl bg-dojo-50 dark:bg-dojo-500/15 border border-dojo-200 dark:border-indigo-500/30 text-xs text-dojo-800 dark:text-indigo-200">✨ <strong>AI Feedback:</strong> ${escapeHtml(aiObj.feedback)}</div>` : ""}
             <div class="flex flex-wrap items-center justify-between gap-2 pt-1 no-print">
               <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
-                <span class="font-bold text-slate-400">Self-Grade Override:</span>
+                <span class="font-bold text-slate-400">Self-Grade:</span>
                 ${steps.map(v => `<button type="button" onclick="overrideReviewScore(${idx}, ${v})" class="px-2 py-1 rounded-lg border font-bold ${sc.earned === v ? "bg-dojo-500 text-white border-dojo-500" : "border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"}">${v}</button>`).join("")}
               </div>
-              <button type="button" onclick="gradeSingleQuestionWithAI(${idx})" class="px-3 py-1.5 rounded-xl bg-dojo-50 dark:bg-dojo-500/20 text-dojo-700 dark:text-indigo-300 font-bold text-[11px] hover:bg-dojo-100">✨ Grade with Gemini</button>
+              ${hasGeminiBackend() ? `<button type="button" onclick="gradeSingleQuestionWithAI(${idx})" class="px-3 py-1.5 rounded-xl bg-dojo-50 dark:bg-dojo-500/20 text-dojo-700 dark:text-indigo-300 font-bold text-[11px] hover:bg-dojo-100">✨ Grade with AI</button>` : ""}
             </div>
           `;
         }
 
         const diag = getQuestionDiagram(q);
         return `
-          <div class="review-card p-5 rounded-3xl bg-white dark:bg-[#141824] border-2 ${borderCls} shadow-sm space-y-3.5">
+          <div class="review-card p-5 rounded-3xl bg-white dark:bg-[#121621] border ${borderCls} shadow-sm space-y-3.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex flex-wrap items-center gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
                 <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 tabular-nums">Q ${idx + 1}</span>
                 <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-lg ${TYPE_META[q.type].cls}">${TYPE_META[q.type].label}</span>
-                <span class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${escapeHtml(getLecShortLabel(q.lec))}</span>
-                ${flagged ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300">⚑ Flagged</span>` : ""}
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${escapeHtml(getLecShortLabel(q.lec))}</span>
+                ${flagged ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300">Flagged</span>` : ""}
               </div>
               <div class="flex items-center gap-2">
-                ${q.type === "mcq" ? `<button type="button" onclick="reviseSingleQuestionById('${q.id}')" class="no-print text-[11px] font-bold px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-dojo-500">🤖 Revise Q</button>` : ""}
+                <button type="button" onclick="openReportByIndex(${idx})" class="no-print text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:border-rose-300 hover:text-rose-600 transition-colors">⚑ Report</button>
                 ${statusBadge}
               </div>
             </div>
-            <div class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white leading-snug">${escapeHtml(q.prompt)}</div>
+            <div class="font-display text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-snug">${escapeHtml(q.prompt)}</div>
             ${diag ? `<div class="max-w-md mx-auto p-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">${diag.svg}</div>` : ""}
             ${bodyHtml}
-            <div class="text-[11px] font-semibold text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800">📄 Source: ${escapeHtml(getQuestionSlideLabel(q))}</div>
+            <div class="text-[11px] font-medium text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800">📄 ${escapeHtml(getQuestionSlideLabel(q))}</div>
           </div>
         `;
       }).join("");
     }
 
     // =========================================================================
-    // 14. AI QUESTION REVISER AGENT (AUTO-REVISES FLAGGED MCQS)
+    // 14. STUDENT QUESTION REPORTING (SENT LIVE TO ADMIN DASHBOARD)
     // =========================================================================
-    const AUTO_REVISE_KEY = "pharmadojo_auto_revise_v1";
-    let revisedQuestionsMap = {};
-    const originalMcqSnapshots = {};
-    let qaAgentRunning = false;
-    let qaAgentStopRequested = false;
+    let activeReportTarget = null;
+    let selectedReportReason = "Out of syllabus / Not required";
 
-    function loadSavedQuestionRevisions() {
-      [QUESTIONS, REVISION_QUESTIONS].forEach(bank => {
-        bank.forEach(q => {
-          if (q.type === "mcq" && !originalMcqSnapshots[q.id]) {
-            originalMcqSnapshots[q.id] = {
-              prompt: q.prompt,
-              options: q.options.slice(),
-              answer: q.answer,
-              explanation: q.explanation
-            };
-          }
-        });
-      });
-      try {
-        const raw = localStorage.getItem(REVISED_QS_STORAGE);
-        if (raw) revisedQuestionsMap = JSON.parse(raw) || {};
-      } catch (e) { revisedQuestionsMap = {}; }
-      applyRevisionsToBanks();
-    }
-
-    function applyRevisionsToBanks() {
-      [QUESTIONS, REVISION_QUESTIONS].forEach(bank => {
-        bank.forEach(q => {
-          const rev = revisedQuestionsMap[q.id];
-          if (rev && q.type === "mcq") {
-            q.prompt = rev.prompt;
-            q.options = rev.options.slice();
-            q.answer = rev.answer;
-            q.explanation = rev.explanation;
-            q._revised = true;
-          }
-        });
+    function selectReportReason(btn) {
+      selectedReportReason = btn.getAttribute("data-reason") || "Out of syllabus / Not required";
+      document.querySelectorAll(".report-reason-btn").forEach(b => {
+        const act = b === btn;
+        b.classList.toggle("border-rose-500", act);
+        b.classList.toggle("bg-rose-50", act);
+        b.classList.toggle("dark:bg-rose-500/15", act);
+        b.classList.toggle("text-rose-700", act);
+        b.classList.toggle("dark:text-rose-200", act);
+        b.classList.toggle("border-slate-200", !act);
+        b.classList.toggle("dark:border-slate-700", !act);
+        b.classList.toggle("text-slate-700", !act);
+        b.classList.toggle("dark:text-slate-300", !act);
       });
     }
 
-    function auditMCQQuality(q) {
-      if (!q || q.type !== "mcq" || !Array.isArray(q.options)) return [];
-      const issues = [];
-      const lens = q.options.map(o => String(o || "").length);
-      const ansLen = lens[q.answer] || 0;
-      const otherLens = lens.filter((_, i) => i !== q.answer);
-      const avgOther = otherLens.reduce((a, b) => a + b, 0) / Math.max(1, otherLens.length);
-
-      if (ansLen > 40 && ansLen > avgOther * 1.95) issues.push("Length giveaway (correct option much longer)");
-      const onlyCount = q.options.filter(o => /^\s*only\b/i.test(String(o))).length;
-      if (onlyCount >= 2) issues.push("Weak 'Only…' distractors");
-      if (q.options.some(o => /\b(none of the above|all of the above|both equal)\b/i.test(String(o)))) {
-        issues.push("Throwaway option wording");
+    function openReportModalForQuestion(q) {
+      if (!q) return;
+      activeReportTarget = q;
+      const prev = document.getElementById("report-q-preview");
+      if (prev) {
+        prev.textContent = `[${q.id} · ${getLecShortLabel(q.lec)}] ${q.prompt}`;
       }
-      return issues;
+      const noteEl = document.getElementById("report-note-input");
+      if (noteEl) noteEl.value = "";
+      const errEl = document.getElementById("report-error-msg");
+      if (errEl) { errEl.classList.add("hidden"); errEl.textContent = ""; }
+      const firstReasonBtn = document.querySelector(".report-reason-btn");
+      if (firstReasonBtn) selectReportReason(firstReasonBtn);
+      const submitBtn = document.getElementById("btn-submit-report");
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "Send Report"; }
+      openModal("modal-report");
     }
 
-    function getAllFlaggedMCQs() {
-      const flagged = [];
-      [...REVISION_QUESTIONS, ...QUESTIONS].forEach(q => {
-        if (q.type !== "mcq") return;
-        const issues = auditMCQQuality(q);
-        if (issues.length) flagged.push({ q, issues });
-      });
-      return flagged;
+    function openReportCurrentQuestion() {
+      if (!currentExam) return;
+      openReportModalForQuestion(currentExam.questions[currentExam.idx]);
     }
 
-    function updateQAAgentBadge(text) {
-      const b = document.getElementById("qa-agent-flag-badge");
-      if (!b) return;
-      if (text) { b.textContent = text; return; }
-      const cnt = getAllFlaggedMCQs().length;
-      b.textContent = cnt > 0 ? `${cnt} Flagged` : "Clean ✓";
+    function openReportByIndex(idx) {
+      if (!currentExam || !currentExam.questions[idx]) return;
+      openReportModalForQuestion(currentExam.questions[idx]);
     }
 
-    function toggleAutoRevise(checked) {
-      try { localStorage.setItem(AUTO_REVISE_KEY, checked ? "1" : "0"); } catch (e) {}
-    }
+    async function submitActiveReport() {
+      if (!activeReportTarget) return;
+      const btn = document.getElementById("btn-submit-report");
+      const note = (document.getElementById("report-note-input")?.value || "").trim();
+      if (btn) { btn.disabled = true; btn.textContent = "Sending…"; }
 
-    function openQAAgentModal() {
-      const cb = document.getElementById("qa-auto-revise-toggle");
-      if (cb) {
-        let autoOn = true;
-        try { autoOn = localStorage.getItem(AUTO_REVISE_KEY) !== "0"; } catch (e) {}
-        cb.checked = autoOn;
-      }
-      renderQAAgentList();
-      openModal("modal-qa-agent");
-    }
-
-    function renderQAAgentList() {
-      const statsEl = document.getElementById("qa-agent-stats");
-      const listEl = document.getElementById("qa-agent-list");
-      const scope = document.getElementById("qa-agent-scope")?.value || "all-flagged";
-      if (!statsEl || !listEl) return;
-
-      const allMcqs = [...REVISION_QUESTIONS, ...QUESTIONS].filter(q => q.type === "mcq");
-      const flaggedAll = getAllFlaggedMCQs();
-      const revisedCount = Object.keys(revisedQuestionsMap).length;
-
-      statsEl.innerHTML = `
-        <div class="p-2.5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-          <div class="text-base font-black text-slate-900 dark:text-white">${allMcqs.length}</div>
-          <div class="text-[10px] font-bold text-slate-400 uppercase">Total MCQs</div>
-        </div>
-        <div class="p-2.5 rounded-2xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30">
-          <div class="text-base font-black text-amber-700 dark:text-amber-300">${flaggedAll.length}</div>
-          <div class="text-[10px] font-bold text-amber-700/80 dark:text-amber-300/80 uppercase">Flagged</div>
-        </div>
-        <div class="p-2.5 rounded-2xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30">
-          <div class="text-base font-black text-emerald-700 dark:text-emerald-300">${revisedCount}</div>
-          <div class="text-[10px] font-bold text-emerald-700/80 dark:text-emerald-300/80 uppercase">Revised</div>
-        </div>
-      `;
-
-      let showList = flaggedAll;
-      if (scope === "rev-all") showList = REVISION_QUESTIONS.filter(q => q.type === "mcq").map(q => ({ q, issues: auditMCQQuality(q) }));
-      else if (scope === "ibs-all") showList = QUESTIONS.filter(q => q.type === "mcq").map(q => ({ q, issues: auditMCQQuality(q) }));
-
-      if (!showList.length) {
-        listEl.innerHTML = `<div class="p-6 text-center text-xs font-bold text-emerald-600 dark:text-emerald-400">✓ All MCQs passed quality audit — zero weak distractors detected!</div>`;
-        return;
-      }
-
-      listEl.innerHTML = showList.slice(0, 60).map(({ q, issues }) => `
-        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 flex items-start justify-between gap-3">
-          <div class="min-w-0 space-y-1">
-            <div class="flex flex-wrap items-center gap-1.5">
-              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${escapeHtml(q.id)}</span>
-              ${issues.map(iss => `<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300">${escapeHtml(iss)}</span>`).join("")}
-              ${q._revised ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300">Revised ✓</span>` : ""}
-            </div>
-            <div class="text-xs font-bold text-slate-900 dark:text-white">${escapeHtml(q.prompt)}</div>
-          </div>
-          <button type="button" onclick="reviseSingleQuestionById('${q.id}')" class="shrink-0 px-3 py-1.5 rounded-xl bg-dojo-500 hover:bg-dojo-600 text-white text-[11px] font-bold">Revise</button>
-        </div>
-      `).join("");
-    }
-
-    async function reviseMCQBatchWithGemini(qList) {
-      if (!qList.length) return 0;
-      const sys = "You are a Pharmacy exam editor. Rewrite each weak MCQ so all 4 options are medically plausible, balanced in length/format, contain zero 'Only…' or throwaway distractors, and preserve the exact same tested medical fact and correct answer concept. Keep explanation under 16 words.";
-      const schema = {
-        type: "OBJECT",
-        properties: {
-          rewrites: {
-            type: "ARRAY",
-            items: {
-              type: "OBJECT",
-              properties: {
-                id: { type: "STRING" },
-                prompt: { type: "STRING" },
-                options: { type: "ARRAY", items: { type: "STRING" } },
-                answer: { type: "INTEGER" },
-                explanation: { type: "STRING" }
-              },
-              required: ["id", "prompt", "options", "answer", "explanation"]
-            }
-          }
-        },
-        required: ["rewrites"]
+      const q = activeReportTarget;
+      const isRev = String(q.lec || "").startsWith("rev-");
+      const payload = {
+        questionId: q.id,
+        bank: isRev ? "revision" : "lectures",
+        lec: String(q.lec || ""),
+        lecLabel: getLecShortLabel(q.lec),
+        qType: q.type,
+        promptSnapshot: q.prompt,
+        slideSource: getQuestionSlideLabel(q),
+        reason: selectedReportReason,
+        note
       };
 
-      const payloadItems = qList.map(q => ({
-        id: q.id,
-        prompt: q.prompt,
-        options: q.options,
-        answerIndex: q.answer,
-        correctOption: q.options[q.answer],
-        explanation: q.explanation || ""
-      }));
+      const res = window.PharmaCloud
+        ? await window.PharmaCloud.submitQuestionReport(payload)
+        : { ok: true, mode: "local" };
 
-      const res = await callGeminiJSON(
-        sys,
-        `Rewrite these MCQs to high-yield pharmacy exam quality:\n${JSON.stringify(payloadItems)}`,
-        schema
-      );
-      const rewrites = Array.isArray(res?.rewrites) ? res.rewrites : [];
-      let applied = 0;
-
-      rewrites.forEach(rw => {
-        if (!rw || !rw.id || !Array.isArray(rw.options) || rw.options.length !== 4) return;
-        const ansIdx = Number(rw.answer);
-        if (!Number.isInteger(ansIdx) || ansIdx < 0 || ansIdx > 3) return;
-        const cleanOpts = rw.options.map(o => String(o || "").trim());
-        if (cleanOpts.some(o => !o)) return;
-
-        revisedQuestionsMap[rw.id] = {
-          prompt: String(rw.prompt || "").trim(),
-          options: cleanOpts,
-          answer: ansIdx,
-          explanation: String(rw.explanation || "").trim()
-        };
-        applied++;
-
-        // Safely sync unanswered active exam question if currently loaded
-        if (currentExam && !currentExam.submitted) {
-          currentExam.questions.forEach((eq, eIdx) => {
-            if (eq.id === rw.id && !isQuestionAnswered(eIdx)) {
-              const shuffled = cloneAndShuffleQuestion({ ...eq, ...revisedQuestionsMap[rw.id] });
-              currentExam.questions[eIdx] = shuffled;
-            }
-          });
+      if (res && res.ok) {
+        reportedQuestionIds.add(q.id);
+        saveReportedIds();
+        closeModal("modal-report");
+        if (activeView === "exam") renderCurrentQuestion();
+        showToast("✓ Report sent — thank you for helping improve PharmaDojo!");
+      } else {
+        if (btn) { btn.disabled = false; btn.textContent = "Send Report"; }
+        const errEl = document.getElementById("report-error-msg");
+        if (errEl) {
+          errEl.textContent = "Could not send report right now. Please check your connection and try again.";
+          errEl.classList.remove("hidden");
         }
-      });
-
-      if (applied > 0) {
-        try { localStorage.setItem(REVISED_QS_STORAGE, JSON.stringify(revisedQuestionsMap)); } catch (e) {}
-        applyRevisionsToBanks();
+        showToast("Could not send report right now. Please try again.");
       }
-      return applied;
-    }
-
-    function stopQAAgent() {
-      qaAgentStopRequested = true;
-      const st = document.getElementById("qa-agent-status-text");
-      if (st) st.textContent = "Stopping after current batch…";
-    }
-
-    async function runQAAgentBatch(isAuto = false) {
-      if (qaAgentRunning) return;
-      const scope = isAuto ? "all-flagged" : (document.getElementById("qa-agent-scope")?.value || "all-flagged");
-      let targets = [];
-      if (scope === "all-flagged") {
-        targets = getAllFlaggedMCQs().map(x => x.q);
-      } else if (scope === "rev-all") {
-        targets = REVISION_QUESTIONS.filter(q => q.type === "mcq" && !q._revised);
-      } else if (scope === "ibs-all") {
-        targets = QUESTIONS.filter(q => q.type === "mcq" && !q._revised);
-      }
-
-      if (!targets.length) {
-        updateQAAgentBadge();
-        if (!isAuto) showToast("All MCQs in this scope are already clean!");
-        return;
-      }
-
-      qaAgentRunning = true;
-      qaAgentStopRequested = false;
-
-      const runBtn = document.getElementById("btn-qa-run-batch");
-      const stopBtn = document.getElementById("btn-qa-stop");
-      const progWrap = document.getElementById("qa-agent-progress-wrap");
-      const progBar = document.getElementById("qa-agent-progress-bar");
-      const statusTxt = document.getElementById("qa-agent-status-text");
-
-      if (runBtn) runBtn.disabled = true;
-      if (stopBtn) stopBtn.classList.remove("hidden");
-      if (progWrap) progWrap.classList.remove("hidden");
-
-      const total = targets.length;
-      let done = 0;
-      let totalFixed = 0;
-
-      try {
-        for (let i = 0; i < total; i += 6) {
-          if (qaAgentStopRequested) break;
-          const batch = targets.slice(i, i + 6);
-          const label = `Fixing ${Math.min(i + batch.length, total)}/${total}…`;
-          updateQAAgentBadge(label);
-          if (statusTxt) statusTxt.textContent = `Revising batch ${Math.floor(i / 6) + 1} (${done}/${total} done)…`;
-          if (progBar) progBar.style.width = `${Math.round((done / total) * 100)}%`;
-
-          const fixed = await reviseMCQBatchWithGemini(batch);
-          totalFixed += fixed;
-          done += batch.length;
-          if (progBar) progBar.style.width = `${Math.round((done / total) * 100)}%`;
-          renderQAAgentList();
-        }
-        if (statusTxt) {
-          statusTxt.textContent = qaAgentStopRequested
-            ? `Stopped (${totalFixed} revised)`
-            : `Completed (${totalFixed} revised ✓)`;
-        }
-        if (!isAuto && totalFixed > 0) {
-          showToast(`🤖 Question Reviser updated ${totalFixed} MCQ${totalFixed === 1 ? "" : "s"}!`);
-        }
-      } catch (err) {
-        if (statusTxt) statusTxt.textContent = "Gemini unavailable right now — try again later.";
-        if (!isAuto) showToast("Could not reach Gemini Reviser right now.");
-      } finally {
-        qaAgentRunning = false;
-        qaAgentStopRequested = false;
-        if (runBtn) runBtn.disabled = false;
-        if (stopBtn) stopBtn.classList.add("hidden");
-        updateQAAgentBadge();
-        renderQAAgentList();
-        if (activeView === "exam" && currentExam && !currentExam.submitted) {
-          renderCurrentQuestion();
-        }
-      }
-    }
-
-    async function reviseSingleQuestionById(qId) {
-      const q = [...REVISION_QUESTIONS, ...QUESTIONS].find(x => x.id === qId);
-      if (!q || q.type !== "mcq") return;
-      showToast(`🤖 Revising ${qId} with Gemini…`);
-      try {
-        const n = await reviseMCQBatchWithGemini([q]);
-        if (n > 0) {
-          updateQAAgentBadge();
-          renderQAAgentList();
-          if (currentExam) {
-            currentExam.questions.forEach((eq, idx) => {
-              if (eq.id === qId && (!currentExam.submitted || activeView === "results")) {
-                const updated = revisedQuestionsMap[qId];
-                if (updated && !isQuestionAnswered(idx)) {
-                  currentExam.questions[idx] = cloneAndShuffleQuestion({ ...eq, ...updated });
-                } else if (updated && currentExam.submitted) {
-                  currentExam.questions[idx] = { ...eq, ...updated };
-                }
-              }
-            });
-            if (activeView === "exam") renderCurrentQuestion();
-            if (activeView === "results") renderResults();
-          }
-          showToast(`✓ Revised ${qId} and saved locally!`);
-        } else {
-          showToast("No rewrite returned for this question.");
-        }
-      } catch (err) {
-        showToast("Gemini Reviser unavailable right now.");
-      }
-    }
-
-    async function reviseCurrentQuestionWithAgent() {
-      if (!currentExam) return;
-      const q = currentExam.questions[currentExam.idx];
-      if (!q || q.type !== "mcq") return;
-      const btn = document.getElementById("q-revise-btn");
-      const txt = document.getElementById("q-revise-text");
-      if (btn) btn.disabled = true;
-      if (txt) txt.textContent = "Revising…";
-      try {
-        await reviseSingleQuestionById(q.id);
-      } finally {
-        if (btn) btn.disabled = false;
-        if (txt) txt.textContent = "Revise Q";
-      }
-    }
-
-    function resetQuestionRevisions() {
-      showConfirm("Reset Question Revisions?", "Restore all AI-revised MCQs back to their original versions?", () => {
-        revisedQuestionsMap = {};
-        try { localStorage.removeItem(REVISED_QS_STORAGE); } catch (e) {}
-        [QUESTIONS, REVISION_QUESTIONS].forEach(bank => {
-          bank.forEach(q => {
-            const orig = originalMcqSnapshots[q.id];
-            if (orig) {
-              q.prompt = orig.prompt;
-              q.options = orig.options.slice();
-              q.answer = orig.answer;
-              q.explanation = orig.explanation;
-              delete q._revised;
-            }
-          });
-        });
-        updateQAAgentBadge();
-        renderQAAgentList();
-        showToast("Restored original MCQs.");
-      });
     }
 
     // =========================================================================
@@ -2709,38 +2728,39 @@
       });
     }
 
+
     // =========================================================================
     // 16. KEYBOARD SHORTCUTS, TOUCH SWIPE & BOOTSTRAP
     // =========================================================================
     function handleGlobalKeydown(e) {
-      // Ctrl+K / Cmd+K global search
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         openSearchModal();
         return;
       }
 
-      // Escape closes any open modal
-      if (e.key === "Escape") {
-        ["modal-search", "modal-lecture-config", "modal-mock", "modal-publish", "modal-qa-agent", "modal-confirm"].forEach(closeModal);
-        return;
-      }
+      // Pause shortcuts when any native <dialog> is open
+      if (document.querySelector("dialog[open]")) return;
 
       if (activeView !== "exam" || !currentExam || currentExam.submitted) return;
 
       const tag = (e.target && e.target.tagName) || "";
       const inEditable = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
 
-      // Enter advances / submits (Shift+Enter adds newline in textarea)
       if (e.key === "Enter" && !e.shiftKey) {
         if (tag === "SELECT") return;
         e.preventDefault();
-        if (currentExam.idx < currentExam.questions.length - 1) navQuestion(1);
+        const idx = currentExam.idx;
+        const q = currentExam.questions[idx];
+        if (currentExam.mode === "dojo" && !currentExam.dojoChecked[idx] && isQuestionAnswered(idx) && q.type !== "mcq") {
+          checkCurrentDojoAnswer();
+          return;
+        }
+        if (idx < currentExam.questions.length - 1) navQuestion(1);
         else requestSubmitExam();
         return;
       }
 
-      // Pause navigation/MCQ shortcuts while typing inside an input/textarea/select
       if (inEditable) return;
 
       if (e.key === "ArrowLeft") {
@@ -2787,29 +2807,27 @@
     window.onload = function () {
       try {
         initTheme();
+        initDialogLightDismissFallback();
         convertTFToMatching(QUESTIONS);
         convertTFToMatching(REVISION_QUESTIONS);
-        loadSavedQuestionRevisions();
+        snapshotBaseQuestionBanks();
 
-        renderHomeScreen();
-        renderIBSHub();
-        renderDashboard();
-        renderRevisionFolder();
-        renderMockHub();
-        renderIBSVideosFolder();
-        updateSidebarWidgets();
-        updateQAAgentBadge();
+        if (Object.keys(activeOverridesMap).length) {
+          window.applyAdminQuestionOverrides(activeOverridesMap);
+        } else {
+          renderHomeScreen();
+          renderIBSHub();
+          renderDashboard();
+          renderRevisionFolder();
+          renderMockHub();
+          renderIBSVideosFolder();
+          updateSidebarWidgets();
+        }
+        syncGlobalModeButtons();
         attachTouchSwipe();
 
         document.addEventListener("keydown", handleGlobalKeydown);
         switchView("home");
-
-        // Auto-run Question Reviser Agent in background if enabled and flagged MCQs exist
-        let autoOn = true;
-        try { autoOn = localStorage.getItem(AUTO_REVISE_KEY) !== "0"; } catch (e) {}
-        if (autoOn && hasGeminiBackend() && getAllFlaggedMCQs().length > 0) {
-          setTimeout(() => runQAAgentBatch(true), 1200);
-        }
       } catch (err) {
         console.error("PharmaDojo boot error:", err);
       }
