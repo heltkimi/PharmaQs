@@ -353,14 +353,14 @@
       document.querySelectorAll(".sidebar-link").forEach(btn => {
         const nav = btn.getAttribute("data-nav");
         const active = nav === viewName;
-        btn.classList.toggle("bg-dojo-50", active);
-        btn.classList.toggle("text-dojo-600", active);
-        btn.classList.toggle("dark:bg-dojo-500/15", active);
-        btn.classList.toggle("dark:text-indigo-300", active);
-        btn.classList.toggle("text-slate-600", !active);
-        btn.classList.toggle("dark:text-slate-400", !active);
-        btn.classList.toggle("hover:bg-slate-100/80", !active);
-        btn.classList.toggle("dark:hover:bg-slate-800/60", !active);
+        btn.classList.toggle("bg-indigo-500/20", active);
+        btn.classList.toggle("text-white", active);
+        btn.classList.toggle("ring-1", active);
+        btn.classList.toggle("ring-inset", active);
+        btn.classList.toggle("ring-indigo-400/35", active);
+        btn.classList.toggle("text-slate-300", !active);
+        btn.classList.toggle("hover:bg-white/[0.06]", !active);
+        btn.classList.toggle("hover:text-white", !active);
       });
     }
 
@@ -702,87 +702,99 @@
       const avgPct = allGrades.length ? Math.round(allGrades.reduce((a, b) => a + b, 0) / allGrades.length) : null;
 
       kpiGrid.innerHTML = `
-        <div class="p-4 rounded-2xl rd-card">
-          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Question Bank</div>
-          <div class="font-display text-2xl font-extrabold text-slate-900 dark:text-white mt-1 tabular-nums">${totalQBank}</div>
+        <div class="p-4 rounded-2xl rd-card border-t-[3px] border-t-indigo-500">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Question Bank</span>
+            <span class="w-6 h-6 rounded-lg bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 flex items-center justify-center text-xs">📚</span>
+          </div>
+          <div class="font-display text-2xl font-extrabold text-slate-900 dark:text-white mt-1.5 tabular-nums">${totalQBank}</div>
           <div class="text-xs text-slate-500 dark:text-slate-400">Across 22 study decks</div>
         </div>
-        <div class="p-4 rounded-2xl rd-card">
-          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Questions Solved</div>
-          <div class="font-display text-2xl font-extrabold text-dojo-600 dark:text-indigo-400 mt-1 tabular-nums">${records.totalSolved}</div>
+        <div class="p-4 rounded-2xl rd-card border-t-[3px] border-t-sky-500">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Questions Solved</span>
+            <span class="w-6 h-6 rounded-lg bg-sky-50 dark:bg-sky-500/15 text-sky-600 dark:text-sky-300 flex items-center justify-center text-xs">⚡</span>
+          </div>
+          <div class="font-display text-2xl font-extrabold text-indigo-600 dark:text-indigo-400 mt-1.5 tabular-nums">${records.totalSolved}</div>
           <div class="text-xs text-slate-500 dark:text-slate-400">${records.dailyLog[todayISO()] || 0} solved today</div>
         </div>
-        <div class="p-4 rounded-2xl rd-card">
-          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Average Mastery</div>
-          <div class="font-display text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1 tabular-nums">${avgPct !== null ? avgPct + "%" : "—"}</div>
+        <div class="p-4 rounded-2xl rd-card border-t-[3px] border-t-emerald-500">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Average Mastery</span>
+            <span class="w-6 h-6 rounded-lg bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 flex items-center justify-center text-xs">🎯</span>
+          </div>
+          <div class="font-display text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1.5 tabular-nums">${avgPct !== null ? avgPct + "%" : "—"}</div>
           <div class="text-xs text-slate-500 dark:text-slate-400">${avgPct !== null ? "Grade " + getLetterGrade(avgPct) : "Start practicing"}</div>
         </div>
-        <div class="p-4 rounded-2xl rd-card">
-          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Study Streak</div>
-          <div class="font-display text-2xl font-extrabold text-amber-600 dark:text-amber-400 mt-1 tabular-nums">${streak}d</div>
+        <div class="p-4 rounded-2xl rd-card border-t-[3px] border-t-amber-500">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Study Streak</span>
+            <span class="w-6 h-6 rounded-lg bg-amber-50 dark:bg-amber-500/15 text-amber-600 dark:text-amber-300 flex items-center justify-center text-xs">🔥</span>
+          </div>
+          <div class="font-display text-2xl font-extrabold text-amber-600 dark:text-amber-400 mt-1.5 tabular-nums">${streak}d</div>
           <div class="text-xs text-slate-500 dark:text-slate-400">${records.mockHistory.length} mocks completed</div>
         </div>
       `;
 
       folderGrid.innerHTML = `
-        <button onclick="openIBS1()" class="group text-left p-6 rounded-3xl rd-card rd-card-interactive flex flex-col justify-between gap-5">
+        <button onclick="openIBS1()" class="group text-left p-6 rounded-3xl rd-card rd-card-interactive border-t-[4px] border-t-indigo-500 bg-gradient-to-br from-indigo-50/75 via-white to-white dark:from-indigo-950/40 dark:via-[#131926] dark:to-[#131926] flex flex-col justify-between gap-5">
           <div class="space-y-4">
             <div class="flex items-center justify-between gap-2">
-              <div class="w-11 h-11 rounded-2xl bg-dojo-50 dark:bg-dojo-500/20 text-dojo-600 dark:text-indigo-300 flex items-center justify-center">
+              <div class="w-11 h-11 rounded-2xl bg-indigo-600 text-white shadow-sm shadow-indigo-500/25 flex items-center justify-center">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
               </div>
-              <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">Active</span>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-100/90 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300">Active</span>
             </div>
             <div>
               <h3 class="font-display text-xl font-extrabold text-slate-900 dark:text-white">IBS 1</h3>
-              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Integrated Body System 1 — Revision 1–12, all 11 lecture units, 7 Mock Exams &amp; IBS Videos.</p>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">Integrated Body System 1 — Revision 1–12, all 11 lecture units &amp; 7 Mock Exams.</p>
             </div>
           </div>
           <div class="space-y-3">
             <div class="space-y-1">
               <div class="flex justify-between text-[11px] font-semibold"><span class="text-slate-500 dark:text-slate-400">Progress</span><span class="text-dojo-600 dark:text-indigo-400 tabular-nums">${ibsProg}%</span></div>
-              <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div class="h-full rounded-full bg-dojo-500" style="width:${ibsProg}%"></div></div>
+              <div class="w-full h-1.5 rounded-full bg-indigo-100 dark:bg-slate-800 overflow-hidden"><div class="h-full rounded-full bg-indigo-600" style="width:${ibsProg}%"></div></div>
             </div>
-            <div class="flex items-center justify-between pt-2.5 border-t border-slate-100 dark:border-slate-800 text-xs font-bold text-dojo-600 dark:text-indigo-400">
-              <span>${totalQBank} Questions · ${IBS_VIDEOS.length} Video</span>
+            <div class="flex items-center justify-between pt-2.5 border-t border-indigo-100/90 dark:border-slate-800 text-xs font-bold text-indigo-600 dark:text-indigo-400">
+              <span>${totalQBank} Questions · 7 Mocks</span>
               <span class="group-hover:translate-x-1 transition-transform">→</span>
             </div>
           </div>
         </button>
 
-        <button onclick="openEmptyFolder('Organic Chemistry', 'This Organic Chemistry folder is ready for upcoming lecture slides, Dojo practice decks, and mock exams.')" class="group text-left p-6 rounded-3xl rd-card rd-card-interactive flex flex-col justify-between gap-5 opacity-90">
+        <button onclick="openEmptyFolder('Organic Chemistry', 'This Organic Chemistry folder is ready for upcoming lecture slides, Dojo practice decks, and mock exams.')" class="group text-left p-6 rounded-3xl rd-card rd-card-interactive border-t-[4px] border-t-slate-300 dark:border-t-slate-700 bg-slate-50/90 dark:bg-[#111622] flex flex-col justify-between gap-5">
           <div class="space-y-4">
             <div class="flex items-center justify-between gap-2">
-              <div class="w-11 h-11 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 flex items-center justify-center">
+              <div class="w-11 h-11 rounded-2xl bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-400 flex items-center justify-center">
                 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"/></svg>
               </div>
-              <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">Coming Soon</span>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-400">Coming Soon</span>
             </div>
             <div>
               <h3 class="font-display text-xl font-extrabold text-slate-900 dark:text-white">Organic Chemistry</h3>
-              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Reserved module folder for reaction mechanisms, stereochemistry, and nomenclature.</p>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">Reserved module folder for reaction mechanisms, stereochemistry, and nomenclature.</p>
             </div>
           </div>
-          <div class="flex items-center justify-between pt-2.5 border-t border-slate-100 dark:border-slate-800 text-xs font-semibold text-slate-500 dark:text-slate-400">
+          <div class="flex items-center justify-between pt-2.5 border-t border-slate-200/80 dark:border-slate-800 text-xs font-semibold text-slate-500 dark:text-slate-400">
             <span>0 Lectures</span>
             <span class="group-hover:translate-x-1 transition-transform">→</span>
           </div>
         </button>
 
-        <button onclick="openEmptyFolder('Analytical Chemistry', 'This Analytical Chemistry folder is ready for upcoming lecture slides, Dojo practice decks, and mock exams.')" class="group text-left p-6 rounded-3xl rd-card rd-card-interactive flex flex-col justify-between gap-5 opacity-90">
+        <button onclick="openEmptyFolder('Analytical Chemistry', 'This Analytical Chemistry folder is ready for upcoming lecture slides, Dojo practice decks, and mock exams.')" class="group text-left p-6 rounded-3xl rd-card rd-card-interactive border-t-[4px] border-t-slate-300 dark:border-t-slate-700 bg-slate-50/90 dark:bg-[#111622] flex flex-col justify-between gap-5">
           <div class="space-y-4">
             <div class="flex items-center justify-between gap-2">
-              <div class="w-11 h-11 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 flex items-center justify-center">
+              <div class="w-11 h-11 rounded-2xl bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-400 flex items-center justify-center">
                 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6"/><path d="M10 3v7.4a2 2 0 0 1-.5 1.3L4 19a2 2 0 0 0 1.5 3.3h13A2 2 0 0 0 20 19l-5.5-7.3a2 2 0 0 1-.5-1.3V3"/></svg>
               </div>
-              <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">Coming Soon</span>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-400">Coming Soon</span>
             </div>
             <div>
               <h3 class="font-display text-xl font-extrabold text-slate-900 dark:text-white">Analytical Chemistry</h3>
-              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Reserved module folder for titrations, equilibria, and spectroscopy practice.</p>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">Reserved module folder for titrations, equilibria, and spectroscopy practice.</p>
             </div>
           </div>
-          <div class="flex items-center justify-between pt-2.5 border-t border-slate-100 dark:border-slate-800 text-xs font-semibold text-slate-500 dark:text-slate-400">
+          <div class="flex items-center justify-between pt-2.5 border-t border-slate-200/80 dark:border-slate-800 text-xs font-semibold text-slate-500 dark:text-slate-400">
             <span>0 Lectures</span>
             <span class="group-hover:translate-x-1 transition-transform">→</span>
           </div>
@@ -802,7 +814,7 @@
       const lecPct = Math.round((doneLecs / LECTURES.length) * 100);
 
       grid.innerHTML = `
-        <button onclick="openIBSFolder('ibs-revision')" class="group text-left p-6 rounded-3xl rd-card rd-card-interactive flex flex-col justify-between gap-5">
+        <button onclick="openIBSFolder('ibs-revision')" class="group text-left p-6 rounded-3xl rd-card rd-card-interactive border-t-[3px] border-t-indigo-500 flex flex-col justify-between gap-5">
           <div class="space-y-3.5">
             <div class="flex items-center justify-between">
               <div class="w-11 h-11 rounded-2xl bg-dojo-50 dark:bg-dojo-500/20 text-dojo-600 dark:text-indigo-300 flex items-center justify-center">
@@ -824,7 +836,7 @@
           </div>
         </button>
 
-        <button onclick="openIBSFolder('ibs-lectures')" class="group text-left p-6 rounded-3xl rd-card rd-card-interactive flex flex-col justify-between gap-5">
+        <button onclick="openIBSFolder('ibs-lectures')" class="group text-left p-6 rounded-3xl rd-card rd-card-interactive border-t-[3px] border-t-violet-500 flex flex-col justify-between gap-5">
           <div class="space-y-3.5">
             <div class="flex items-center justify-between">
               <div class="w-11 h-11 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center">
@@ -846,7 +858,7 @@
           </div>
         </button>
 
-        <button onclick="openIBSFolder('mocks')" class="group text-left p-6 rounded-3xl rd-card rd-card-interactive flex flex-col justify-between gap-5">
+        <button onclick="openIBSFolder('mocks')" class="group text-left p-6 rounded-3xl rd-card rd-card-interactive border-t-[3px] border-t-emerald-500 flex flex-col justify-between gap-5">
           <div class="space-y-3.5">
             <div class="flex items-center justify-between">
               <div class="w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 flex items-center justify-center">
@@ -869,7 +881,7 @@
           </div>
         </button>
 
-        <button onclick="openIBSFolder('ibs-videos')" class="group text-left p-6 rounded-3xl rd-card rd-card-interactive flex flex-col justify-between gap-5">
+        <button onclick="openIBSFolder('ibs-videos')" class="group text-left p-6 rounded-3xl rd-card rd-card-interactive border-t-[3px] border-t-sky-500 flex flex-col justify-between gap-5">
           <div class="space-y-3.5">
             <div class="flex items-center justify-between">
               <div class="w-11 h-11 rounded-2xl bg-sky-50 dark:bg-sky-500/15 text-sky-600 dark:text-sky-300 flex items-center justify-center">
