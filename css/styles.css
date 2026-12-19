@@ -20,13 +20,13 @@
   :root:has(> head > meta[name="color-scheme"][content="dark"]),
   html.dark {
     color-scheme: dark;
-    --bg-canvas: #0B0F1A;
-    --bg-surface: #131926;
-    --bg-subtle: #1A2234;
-    --border-hairline: #232D42;
-    --ink-primary: #F1F5F9;
+    --bg-canvas: #090A0F;
+    --bg-surface: #141721;
+    --bg-subtle: #1B1F2E;
+    --border-hairline: rgba(255, 255, 255, 0.085);
+    --ink-primary: #F8FAFC;
     --ink-secondary: #CBD5E1;
-    --ink-muted: #94A3B8;
+    --ink-muted: #94A0B8;
     --accent: #6366F1;
     --accent-hover: #818CF8;
     --accent-soft: rgba(99, 102, 241, 0.16);
@@ -41,14 +41,23 @@ html {
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   background-color: var(--bg-canvas);
-  background-image: radial-gradient(900px 420px at 78% -8%, rgba(79, 70, 229, 0.08), transparent 65%);
+  background-image:
+    radial-gradient(circle, rgba(79, 70, 229, 0.09) 1px, transparent 1px),
+    radial-gradient(960px 460px at 82% -6%, rgba(79, 70, 229, 0.10), transparent 64%),
+    radial-gradient(760px 440px at 14% 92%, rgba(14, 165, 233, 0.08), transparent 62%);
+  background-size: 24px 24px, 100% 100%, 100% 100%;
   background-attachment: fixed;
   color: var(--ink-primary);
   overflow-x: hidden;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 html.dark body {
-  background-image: radial-gradient(900px 420px at 78% -8%, rgba(99, 102, 241, 0.14), transparent 65%);
+  background-color: #090A0F;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    radial-gradient(880px 380px at 72% -10%, rgba(99, 102, 241, 0.11), transparent 62%),
+    radial-gradient(640px 340px at 18% 92%, rgba(56, 189, 248, 0.06), transparent 60%);
+  background-size: 24px 24px, 100% 100%, 100% 100%;
 }
 
 h1, h2, h3, .font-display {
@@ -57,22 +66,41 @@ h1, h2, h3, .font-display {
   word-spacing: 0.04em;
 }
 
-/* Deep midnight-indigo hero banner (rich contrast, calm & simple) */
+/* Deep midnight-indigo hero banner (Light) -> Sleek obsidian-indigo glass (Dark) */
 .hero-dojo-banner {
   background: linear-gradient(135deg, #101733 0%, #1B2452 52%, #292E74 100%);
   border: 1px solid rgba(148, 163, 184, 0.22);
   box-shadow: 0 18px 40px -18px rgba(15, 23, 42, 0.42);
 }
+html.dark .hero-dojo-banner {
+  background: linear-gradient(135deg, #121521 0%, #161A2C 56%, #1D203C 100%);
+  border: 1px solid rgba(129, 140, 248, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 22px 48px -20px rgba(0, 0, 0, 0.72);
+}
 
-/* Crisp elevated cards on cool mist canvas */
+/* Crisp elevated cards */
 .rd-card {
   background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
   box-shadow: 0 2px 10px -4px rgba(15, 23, 42, 0.07);
-  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+  transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
 }
 html.dark .rd-card {
-  box-shadow: 0 4px 16px -6px rgba(0, 0, 0, 0.35);
+  background: #141721;
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  border-top-width: 1px !important;
+  border-top-color: rgba(255, 255, 255, 0.11) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 24px -12px rgba(0, 0, 0, 0.55);
+}
+html.dark .rd-card-featured {
+  background: linear-gradient(160deg, rgba(99, 102, 241, 0.12) 0%, #141721 48%, #141721 100%) !important;
+  border-color: rgba(129, 140, 248, 0.28) !important;
+  border-top-color: rgba(129, 140, 248, 0.42) !important;
+}
+html.dark .rd-card-muted {
+  background: #10131C !important;
+  border-color: rgba(255, 255, 255, 0.06) !important;
+  border-top-color: rgba(255, 255, 255, 0.075) !important;
 }
 .rd-card-interactive:hover {
   border-color: rgba(79, 70, 229, 0.45);
@@ -80,8 +108,20 @@ html.dark .rd-card {
   transform: translateY(-2px);
 }
 html.dark .rd-card-interactive:hover {
-  border-color: rgba(129, 140, 248, 0.48);
-  box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.55);
+  background: #191D2B;
+  border-color: rgba(129, 140, 248, 0.42) !important;
+  border-top-color: rgba(129, 140, 248, 0.52) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 16px 34px -14px rgba(0, 0, 0, 0.72);
+}
+
+/* Dark sidebar obsidian matte surface */
+html.dark #sidebar {
+  background-color: #0D0F16;
+  border-right-color: rgba(255, 255, 255, 0.075);
+}
+html.dark #mobile-topbar {
+  background-color: rgba(13, 15, 22, 0.94);
+  border-bottom-color: rgba(255, 255, 255, 0.075);
 }
 
 /* Dark-surface keyboard keycaps (for navy sidebar & midnight hero) */

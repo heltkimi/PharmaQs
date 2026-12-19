@@ -737,7 +737,7 @@
       `;
 
       folderGrid.innerHTML = `
-        <button onclick="openIBS1()" class="group text-left p-6 rounded-3xl rd-card rd-card-interactive border-t-[4px] border-t-indigo-500 bg-gradient-to-br from-indigo-50/75 via-white to-white dark:from-indigo-950/40 dark:via-[#131926] dark:to-[#131926] flex flex-col justify-between gap-5">
+        <button onclick="openIBS1()" class="group text-left p-6 rounded-3xl rd-card rd-card-featured rd-card-interactive border-t-[4px] border-t-indigo-500 bg-gradient-to-br from-indigo-50/75 via-white to-white flex flex-col justify-between gap-5">
           <div class="space-y-4">
             <div class="flex items-center justify-between gap-2">
               <div class="w-11 h-11 rounded-2xl bg-indigo-600 text-white shadow-sm shadow-indigo-500/25 flex items-center justify-center">
@@ -762,7 +762,7 @@
           </div>
         </button>
 
-        <button onclick="openEmptyFolder('Organic Chemistry', 'This Organic Chemistry folder is ready for upcoming lecture slides, Dojo practice decks, and mock exams.')" class="group text-left p-6 rounded-3xl rd-card rd-card-interactive border-t-[4px] border-t-slate-300 dark:border-t-slate-700 bg-slate-50/90 dark:bg-[#111622] flex flex-col justify-between gap-5">
+        <button onclick="openEmptyFolder('Organic Chemistry', 'This Organic Chemistry folder is ready for upcoming lecture slides, Dojo practice decks, and mock exams.')" class="group text-left p-6 rounded-3xl rd-card rd-card-muted rd-card-interactive border-t-[4px] border-t-slate-300 bg-slate-50/90 flex flex-col justify-between gap-5">
           <div class="space-y-4">
             <div class="flex items-center justify-between gap-2">
               <div class="w-11 h-11 rounded-2xl bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-400 flex items-center justify-center">
@@ -781,7 +781,7 @@
           </div>
         </button>
 
-        <button onclick="openEmptyFolder('Analytical Chemistry', 'This Analytical Chemistry folder is ready for upcoming lecture slides, Dojo practice decks, and mock exams.')" class="group text-left p-6 rounded-3xl rd-card rd-card-interactive border-t-[4px] border-t-slate-300 dark:border-t-slate-700 bg-slate-50/90 dark:bg-[#111622] flex flex-col justify-between gap-5">
+        <button onclick="openEmptyFolder('Analytical Chemistry', 'This Analytical Chemistry folder is ready for upcoming lecture slides, Dojo practice decks, and mock exams.')" class="group text-left p-6 rounded-3xl rd-card rd-card-muted rd-card-interactive border-t-[4px] border-t-slate-300 bg-slate-50/90 flex flex-col justify-between gap-5">
           <div class="space-y-4">
             <div class="flex items-center justify-between gap-2">
               <div class="w-11 h-11 rounded-2xl bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-400 flex items-center justify-center">
