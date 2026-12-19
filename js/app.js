@@ -100,6 +100,10 @@
         renderDashboard();
         renderRevisionFolder();
         renderMockHub();
+        renderMathHub();
+        renderMathSheets();
+        renderMathRevision();
+        renderMathMocks();
         updateSidebarWidgets();
         if (activeView === "exam" && currentExam && !currentExam.submitted) {
           renderCurrentQuestion();
@@ -280,6 +284,31 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
+    }
+
+    function formatMathProse(str) {
+      const safe = escapeHtml(str ?? "");
+      return safe
+        .replace(/\*\*(.+?)\*\*/g, `<strong class="font-extrabold text-slate-900 dark:text-white">$1</strong>`)
+        .replace(/\r?\n/g, "<br/>");
+    }
+
+    function renderMathInto(el, retries = 8) {
+      if (!el) return;
+      if (typeof window.renderMathInElement === "function") {
+        try {
+          window.renderMathInElement(el, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            throwOnError: false,
+            strict: false
+          });
+        } catch (e) {}
+      } else if (retries > 0) {
+        setTimeout(() => renderMathInto(el, retries - 1), 120);
+      }
     }
 
     function keepPearl(text) {
@@ -615,7 +644,9 @@
 
     const ALL_VIEWS = [
       "home", "empty-folder", "ibs-hub", "ibs-mocks",
-      "ibs-revision", "ibs-lectures", "ibs-videos", "exam", "results"
+      "ibs-revision", "ibs-lectures", "ibs-videos",
+      "math-hub", "math-sheets", "math-revision", "math-mocks",
+      "exam", "results"
     ];
 
     function toggleMobileSidebar(open) {
@@ -640,6 +671,8 @@
       const badgeRev = document.getElementById("nav-badge-rev");
       const badgeIbs = document.getElementById("nav-badge-ibs");
       const badgeVideos = document.getElementById("nav-badge-videos");
+      const badgeMathSheets = document.getElementById("nav-badge-math-sheets");
+      const badgeMathRev = document.getElementById("nav-badge-math-rev");
       if (dailyTxt) dailyTxt.textContent = `${todaySolved} / ${DAILY_GOAL} Qs`;
       if (dailyBar) dailyBar.style.width = `${pct}%`;
       const st = computeStreak();
@@ -647,6 +680,12 @@
       if (badgeRev) badgeRev.textContent = String(REVISION_QUESTIONS.length);
       if (badgeIbs) badgeIbs.textContent = String(QUESTIONS.length);
       if (badgeVideos) badgeVideos.textContent = String(IBS_VIDEOS.length);
+      if (badgeMathSheets && typeof MATH_QUESTIONS !== "undefined") {
+        badgeMathSheets.textContent = String(MATH_QUESTIONS.filter(q => q.lec !== "math-rev").length);
+      }
+      if (badgeMathRev && typeof MATH_QUESTIONS !== "undefined") {
+        badgeMathRev.textContent = String(MATH_QUESTIONS.filter(q => q.lec === "math-rev").length);
+      }
     }
 
     function highlightNavLink(viewName) {
@@ -731,6 +770,318 @@
         renderIBSVideosFolder();
         switchView("ibs-videos");
       }
+    }
+
+    // =========================================================================
+    // MATHEMATICS (MTH101) — NAVIGATION, HUB, SHEETS, REVISION, MOCKS & FORMULA SHEET
+    // =========================================================================
+    let mathRevCategoryFilter = "all";
+
+    function openMathHub() {
+      renderMathHub();
+      updateSidebarWidgets();
+      switchView("math-hub");
+    }
+
+    function openMathFolder(folder) {
+      if (folder === "math-sheets") {
+        renderMathSheets();
+        switchView("math-sheets");
+      } else if (folder === "math-revision") {
+        renderMathRevision();
+        switchView("math-revision");
+      } else if (folder === "math-mocks") {
+        renderMathMocks();
+        switchView("math-mocks");
+      }
+    }
+
+    function renderMathHub() {
+      const grid = document.getElementById("math-hub-grid");
+      if (!grid || typeof MATH_UNITS === "undefined") return;
+      const sheetQs = MATH_QUESTIONS.filter(q => q.lec !== "math-rev");
+      const revQs = MATH_QUESTIONS.filter(q => q.lec === "math-rev");
+
+      const solvedSheetQs = sheetQs.filter(q => records.solvedQuestions && records.solvedQuestions[q.id]).length;
+      const solvedRevQs = revQs.filter(q => records.solvedQuestions && records.solvedQuestions[q.id]).length;
+      const sheetPct = sheetQs.length ? Math.round((solvedSheetQs / sheetQs.length) * 100) : 0;
+      const revPct = revQs.length ? Math.round((solvedRevQs / revQs.length) * 100) : 0;
+      const mathMockRuns = (records.mockHistory || []).filter(m => String(m.id || "").startsWith("math-")).length;
+      const bestMathMock = mathMockRuns
+        ? `${Math.max(...records.mockHistory.filter(m => String(m.id || "").startsWith("math-")).map(m => m.pct))}%`
+        : "—";
+
+      grid.innerHTML = `
+        <button onclick="openMathFolder('math-sheets')" class="group text-left p-6 rounded-3xl rd-card rd-card-interactive border-t-[3px] border-t-emerald-500 flex flex-col justify-between gap-5">
+          <div class="space-y-3.5">
+            <div class="flex items-center justify-between">
+              <div class="w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 flex items-center justify-center">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+              </div>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">${sheetQs.length} Problems · 10 Sheets</span>
+            </div>
+            <div>
+              <h2 class="font-display text-lg font-extrabold text-slate-900 dark:text-white">Official Sheets 1–10</h2>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Functions, Logs, Limits, Derivatives, Extrema, Integrals, Modeling, DEs, Matrices &amp; Cramer's Rule.</p>
+            </div>
+          </div>
+          <div class="space-y-2.5">
+            <div class="space-y-1">
+              <div class="flex justify-between text-[11px] font-semibold"><span class="text-slate-500 dark:text-slate-400">${solvedSheetQs}/${sheetQs.length} Solved</span><span class="text-emerald-600 dark:text-emerald-400 tabular-nums">${sheetPct}%</span></div>
+              <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div class="h-full rounded-full bg-emerald-500" style="width:${sheetPct}%"></div></div>
+            </div>
+            <div class="flex items-center justify-between text-xs font-bold text-emerald-600 dark:text-emerald-400"><span>Open Sheets 1–10</span><span class="group-hover:translate-x-1 transition-transform">→</span></div>
+          </div>
+        </button>
+
+        <button onclick="openMathFolder('math-revision')" class="group text-left p-6 rounded-3xl rd-card rd-card-interactive border-t-[3px] border-t-indigo-500 flex flex-col justify-between gap-5">
+          <div class="space-y-3.5">
+            <div class="flex items-center justify-between">
+              <div class="w-11 h-11 rounded-2xl bg-dojo-50 dark:bg-dojo-500/20 text-dojo-600 dark:text-indigo-300 flex items-center justify-center">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+              </div>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-dojo-50 dark:bg-dojo-500/15 text-dojo-600 dark:text-indigo-300">${revQs.length} Problems · Official</span>
+            </div>
+            <div>
+              <h2 class="font-display text-lg font-extrabold text-slate-900 dark:text-white">Revision Sheet</h2>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">All 25 official MTH101 Revision Sheet problems with hints and step-by-step worked answers.</p>
+            </div>
+          </div>
+          <div class="space-y-2.5">
+            <div class="space-y-1">
+              <div class="flex justify-between text-[11px] font-semibold"><span class="text-slate-500 dark:text-slate-400">${solvedRevQs}/${revQs.length} Solved</span><span class="text-dojo-600 dark:text-indigo-400 tabular-nums">${revPct}%</span></div>
+              <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div class="h-full rounded-full bg-dojo-500" style="width:${revPct}%"></div></div>
+            </div>
+            <div class="flex items-center justify-between text-xs font-bold text-dojo-600 dark:text-indigo-400"><span>Open Revision Sheet</span><span class="group-hover:translate-x-1 transition-transform">→</span></div>
+          </div>
+        </button>
+
+        <button onclick="openMathFolder('math-mocks')" class="group text-left p-6 rounded-3xl rd-card rd-card-interactive border-t-[3px] border-t-violet-500 flex flex-col justify-between gap-5">
+          <div class="space-y-3.5">
+            <div class="flex items-center justify-between">
+              <div class="w-11 h-11 rounded-2xl bg-violet-50 dark:bg-violet-500/15 text-violet-600 dark:text-violet-300 flex items-center justify-center">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-violet-50 dark:bg-violet-500/15 text-violet-700 dark:text-violet-300">${MATH_MOCKS.length} Exam Papers</span>
+            </div>
+            <div>
+              <h2 class="font-display text-lg font-extrabold text-slate-900 dark:text-white">Math Mock Papers</h2>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Midterm, Calculus &amp; Modeling, Linear Algebra &amp; Full Final notebook mock papers.</p>
+            </div>
+          </div>
+          <div class="space-y-2.5">
+            <div class="grid grid-cols-3 gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 text-center">
+              <div><div class="text-sm font-extrabold text-slate-900 dark:text-white">${MATH_MOCKS.length}</div><div class="text-[10px] font-semibold text-slate-400 uppercase">Papers</div></div>
+              <div><div class="text-sm font-extrabold text-slate-900 dark:text-white">${mathMockRuns}</div><div class="text-[10px] font-semibold text-slate-400 uppercase">Runs</div></div>
+              <div><div class="text-sm font-extrabold text-emerald-600 dark:text-emerald-400">${bestMathMock}</div><div class="text-[10px] font-semibold text-slate-400 uppercase">Best</div></div>
+            </div>
+            <div class="flex items-center justify-between text-xs font-bold text-violet-600 dark:text-violet-400"><span>Open Math Mocks</span><span class="group-hover:translate-x-1 transition-transform">→</span></div>
+          </div>
+        </button>
+      `;
+    }
+
+    function renderMathSheets() {
+      const grid = document.getElementById("math-sheets-grid");
+      if (!grid || typeof MATH_UNITS === "undefined") return;
+      const units = MATH_UNITS.filter(u => u.group === "sheets");
+      grid.innerHTML = units.map(u => {
+        const qs = MATH_QUESTIONS.filter(q => q.lec === u.id);
+        const solvedCnt = qs.filter(q => records.solvedQuestions && records.solvedQuestions[q.id]).length;
+        const rec = records.lectures[u.id];
+        const cats = [...new Set(qs.map(q => q.category))].slice(0, 4);
+        return `
+          <div class="p-5 rounded-3xl rd-card rd-card-interactive flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">${escapeHtml(u.code)}</span>
+                ${rec
+                  ? `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 tabular-nums">Best ${rec.bestPct}% (${getLetterGrade(rec.bestPct)})</span>`
+                  : solvedCnt > 0
+                    ? `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 tabular-nums">${solvedCnt}/${qs.length} solved</span>`
+                    : `<span class="text-[11px] font-medium text-slate-400">New</span>`}
+              </div>
+              <div>
+                <h3 class="font-display text-[15.5px] font-extrabold text-slate-900 dark:text-white leading-snug">${escapeHtml(u.title)}</h3>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${escapeHtml(u.prof)}</p>
+              </div>
+              <div class="flex flex-wrap gap-1 text-[10.5px] font-semibold text-slate-500 dark:text-slate-400 pt-0.5">
+                ${cats.map(c => `<span class="px-2 py-0.5 rounded-md bg-slate-100/90 dark:bg-slate-800/90">${escapeHtml(c)}</span>`).join("")}
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-slate-800/80">
+              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums">📓 ${qs.length} problems${solvedCnt > 0 && rec ? ` · ${solvedCnt} solved` : ""}</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="startMathSheet('${u.id}', { shuffle: true })" title="Shuffle problems" class="px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-bold text-slate-600 dark:text-slate-300 transition-colors">🔀</button>
+                <button type="button" onclick="startMathSheet('${u.id}')" class="px-4 py-2 rounded-xl bg-dojo-500 hover:bg-dojo-600 text-white text-xs font-bold shadow-sm transition-colors">Solve Sheet →</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function setMathRevFilter(cat) {
+      mathRevCategoryFilter = cat;
+      renderMathRevision();
+    }
+
+    function renderMathRevision() {
+      const box = document.getElementById("math-revision-container");
+      if (!box || typeof MATH_QUESTIONS === "undefined") return;
+      const revQs = MATH_QUESTIONS.filter(q => q.lec === "math-rev");
+      const cats = ["all", ...new Set(revQs.map(q => q.category))];
+      const filtered = mathRevCategoryFilter === "all"
+        ? revQs
+        : revQs.filter(q => q.category === mathRevCategoryFilter);
+      const solvedCnt = revQs.filter(q => records.solvedQuestions && records.solvedQuestions[q.id]).length;
+
+      box.innerHTML = `
+        <div class="p-5 rounded-3xl rd-card space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-1.5">
+              ${cats.map(c => `
+                <button type="button" onclick="setMathRevFilter('${escapeHtml(c)}')" class="px-3 py-1.5 rounded-xl border text-xs font-bold transition-colors ${mathRevCategoryFilter === c ? "bg-dojo-500 border-dojo-500 text-white" : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-dojo-400"}">${c === "all" ? `All (${revQs.length})` : escapeHtml(c)}</button>
+              `).join("")}
+            </div>
+            <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">${solvedCnt}/${revQs.length} solved</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <span class="text-xs text-slate-500 dark:text-slate-400">Showing <strong>${filtered.length}</strong> official Revision Sheet problem${filtered.length === 1 ? "" : "s"} in Notebook Mode.</span>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="startMathSheet('math-rev', { category: '${escapeHtml(mathRevCategoryFilter)}', shuffle: true })" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">🔀 Shuffle</button>
+              <button type="button" onclick="startMathSheet('math-rev', { category: '${escapeHtml(mathRevCategoryFilter)}' })" class="px-4 py-2 rounded-xl bg-dojo-500 hover:bg-dojo-600 text-white text-xs font-bold shadow-sm">Start Practice (${filtered.length}) →</button>
+            </div>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="math-rev-preview-list">
+          ${filtered.map((q, i) => {
+            const st = records.solvedQuestions && records.solvedQuestions[q.id];
+            return `
+              <button type="button" onclick="startMathSheet('math-rev', { category: '${escapeHtml(mathRevCategoryFilter)}', startIdx: ${i} })" class="text-left p-4 rounded-2xl rd-card rd-card-interactive space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-dojo-50 dark:bg-dojo-500/20 text-dojo-600 dark:text-indigo-300">${escapeHtml(q.category)}</span>
+                  ${st === "correct" ? `<span class="text-[10px] font-bold text-emerald-600 dark:text-emerald-400">✓ Solved</span>` : st === "wrong" ? `<span class="text-[10px] font-bold text-amber-600 dark:text-amber-300">↺ Practiced</span>` : `<span class="text-[10px] text-slate-400">${q.pts} pts</span>`}
+                </div>
+                <div class="text-xs sm:text-[13px] font-semibold text-slate-800 dark:text-slate-100 leading-relaxed math-prompt-box">${formatMathProse(q.prompt)}</div>
+              </button>
+            `;
+          }).join("")}
+        </div>
+      `;
+      renderMathInto(box);
+    }
+
+    function renderMathMocks() {
+      const grid = document.getElementById("math-mocks-grid");
+      if (!grid || typeof MATH_MOCKS === "undefined") return;
+      grid.innerHTML = MATH_MOCKS.map(m => {
+        const runs = (records.mockHistory || []).filter(h => h.id === m.id);
+        const best = runs.length ? Math.max(...runs.map(r => r.pct)) : null;
+        return `
+          <div class="p-5 rounded-3xl rd-card rd-card-interactive flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-violet-50 dark:bg-violet-500/20 text-violet-700 dark:text-violet-300">${escapeHtml(m.badge)}</span>
+                ${best !== null ? `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 tabular-nums">Best ${best}%</span>` : `<span class="text-[11px] text-slate-400">~${m.durationMins} min</span>`}
+              </div>
+              <div>
+                <h3 class="font-display text-base font-extrabold text-slate-900 dark:text-white">${escapeHtml(m.title)}</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">${escapeHtml(m.subtitle)}</p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-slate-800/80">
+              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums">📓 ${m.questionIds.length} sheet problems</span>
+              <button type="button" onclick="startMathMock('${m.id}')" class="px-4 py-2 rounded-xl bg-dojo-500 hover:bg-dojo-600 text-white text-xs font-bold shadow-sm transition-colors">Start Paper →</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function startMathSheet(unitId, opts = {}) {
+      if (typeof MATH_QUESTIONS === "undefined") return;
+      const unit = MATH_UNITS.find(u => u.id === unitId);
+      let qs = MATH_QUESTIONS.filter(q => q.lec === unitId);
+      if (opts.category && opts.category !== "all") {
+        qs = qs.filter(q => q.category === opts.category);
+      }
+      if (!qs.length) {
+        showToast("No problems found in this sheet.");
+        return;
+      }
+      const list = opts.shuffle ? shuffle(qs) : qs.slice();
+      startExamSession({
+        id: unitId,
+        title: unit ? `${unit.code} — ${unit.title}` : "Mathematics Sheet",
+        isMock: false,
+        isMath: true,
+        mode: "dojo",
+        showTimer: true,
+        questions: list,
+        startIdx: Number(opts.startIdx) || 0,
+        relaunch: () => startMathSheet(unitId, opts)
+      });
+    }
+
+    function startMathMock(mockId) {
+      if (typeof MATH_MOCKS === "undefined") return;
+      const m = MATH_MOCKS.find(x => x.id === mockId);
+      if (!m) return;
+      const qMap = new Map(MATH_QUESTIONS.map(q => [q.id, q]));
+      const qs = m.questionIds.map(id => qMap.get(id)).filter(Boolean);
+      if (!qs.length) return;
+      startExamSession({
+        id: m.id,
+        title: m.title,
+        isMock: true,
+        isMath: true,
+        mode: "dojo",
+        showTimer: true,
+        questions: qs,
+        relaunch: () => startMathMock(mockId)
+      });
+    }
+
+    function startAllMathSheetsMixed() {
+      if (typeof MATH_QUESTIONS === "undefined") return;
+      const pool = MATH_QUESTIONS.filter(q => q.lec !== "math-rev");
+      const picked = shuffle(pool).slice(0, 15);
+      startExamSession({
+        id: "math-mixed",
+        title: "Mixed Mathematics Practice (Sheets 1–10)",
+        isMock: true,
+        isMath: true,
+        mode: "dojo",
+        showTimer: true,
+        questions: picked,
+        relaunch: () => startAllMathSheetsMixed()
+      });
+    }
+
+    function openMathFormulaSheet() {
+      const body = document.getElementById("formula-sheet-body");
+      if (body && typeof MATH_FORMULA_SECTIONS !== "undefined" && !body.dataset.rendered) {
+        body.innerHTML = MATH_FORMULA_SECTIONS.map(sec => `
+          <div class="p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-display text-sm font-extrabold text-slate-900 dark:text-white">${escapeHtml(sec.title)}</h2>
+              <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-dojo-50 dark:bg-dojo-500/20 text-dojo-600 dark:text-indigo-300">${escapeHtml(sec.badge)}</span>
+            </div>
+            <div class="divide-y divide-slate-200/70 dark:divide-slate-800/80">
+              ${sec.items.map(it => `
+                <div class="py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+                  <span class="text-xs font-bold text-slate-600 dark:text-slate-300 shrink-0">${escapeHtml(it.label)}</span>
+                  <div class="text-xs sm:text-sm text-slate-900 dark:text-white overflow-x-auto">$$${it.tex}$$</div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `).join("");
+        body.dataset.rendered = "1";
+        renderMathInto(body);
+      }
+      openModal("modal-formula-sheet");
     }
 
     function openEmptyFolder(title, desc) {
@@ -935,6 +1286,24 @@
           title: "Custom Random Revision Mock",
           sub: "20, 30, or 45 shuffled questions from IBS Revision 1–12",
           action: () => { closeModal("modal-search"); openMockModal(); }
+        },
+        ...(typeof MATH_UNITS !== "undefined" ? MATH_UNITS.map(u => ({
+          tag: "Math",
+          title: `${u.code}: ${u.title}`,
+          sub: `MTH101 Notebook Practice · ${u.prof}`,
+          action: () => { closeModal("modal-search"); startMathSheet(u.id); }
+        })) : []),
+        ...(typeof MATH_MOCKS !== "undefined" ? MATH_MOCKS.map(m => ({
+          tag: "Math Mock",
+          title: m.title,
+          sub: `${m.badge} · ${m.questionIds.length} sheet problems`,
+          action: () => { closeModal("modal-search"); startMathMock(m.id); }
+        })) : []),
+        {
+          tag: "Math Ref",
+          title: "MTH101 Official Formula Sheet",
+          sub: "Domain, Logs, Limits, Derivatives, Integrals, DE & Cramer's Rule",
+          action: () => { closeModal("modal-search"); openMathFormulaSheet(); }
         }
       ];
 
@@ -1001,11 +1370,17 @@
       const folderGrid = document.getElementById("home-folder-grid");
       if (!kpiGrid || !folderGrid) return;
 
-      const totalQBank = QUESTIONS.length + REVISION_QUESTIONS.length;
+      const ibsQBank = QUESTIONS.length + REVISION_QUESTIONS.length;
+      const mathQBank = typeof MATH_QUESTIONS !== "undefined" ? MATH_QUESTIONS.length : 0;
+      const totalQBank = ibsQBank + mathQBank;
       const doneLecs = LECTURES.filter(l => records.lectures[l.id]).length;
       const doneRevs = REVISION_LECTURES.filter(r => records.lectures[r.id]).length;
       const totalUnits = LECTURES.length + REVISION_LECTURES.length;
       const ibsProg = Math.round(((doneLecs + doneRevs) / Math.max(1, totalUnits)) * 100);
+      const mathSolvedCnt = typeof MATH_QUESTIONS !== "undefined"
+        ? MATH_QUESTIONS.filter(q => records.solvedQuestions && records.solvedQuestions[q.id]).length
+        : 0;
+      const mathProg = mathQBank > 0 ? Math.round((mathSolvedCnt / mathQBank) * 100) : 0;
       const streak = computeStreak();
 
       const allGrades = Object.values(records.lectures).map(x => x.bestPct).filter(v => typeof v === "number");
@@ -1018,7 +1393,7 @@
             <span class="w-6 h-6 rounded-lg bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 flex items-center justify-center text-xs">📚</span>
           </div>
           <div class="font-display text-2xl font-extrabold text-slate-900 dark:text-white mt-1.5 tabular-nums">${totalQBank}</div>
-          <div class="text-xs text-slate-500 dark:text-slate-400">Across 22 study decks</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400">Across 33 study decks</div>
         </div>
         <div class="p-4 rounded-2xl rd-card border-t-[3px] border-t-sky-500">
           <div class="flex items-center justify-between">
@@ -1066,7 +1441,32 @@
               <div class="w-full h-1.5 rounded-full bg-indigo-100 dark:bg-slate-800 overflow-hidden"><div class="h-full rounded-full bg-indigo-600" style="width:${ibsProg}%"></div></div>
             </div>
             <div class="flex items-center justify-between pt-2.5 border-t border-indigo-100/90 dark:border-slate-800 text-xs font-bold text-indigo-600 dark:text-indigo-400">
-              <span>${totalQBank} Questions · 7 Mocks</span>
+              <span>${ibsQBank} Questions · 7 Mocks</span>
+              <span class="group-hover:translate-x-1 transition-transform">→</span>
+            </div>
+          </div>
+        </button>
+
+        <button onclick="openMathHub()" class="group text-left p-6 rounded-3xl rd-card rd-card-featured rd-card-interactive border-t-[4px] border-t-emerald-500 bg-gradient-to-br from-emerald-50/75 via-white to-white flex flex-col justify-between gap-5">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div class="w-11 h-11 rounded-2xl bg-emerald-600 text-white shadow-sm shadow-emerald-500/25 flex items-center justify-center font-display font-extrabold text-lg">
+                ∑
+              </div>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-100/90 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300">Active</span>
+            </div>
+            <div>
+              <h3 class="font-display text-xl font-extrabold text-slate-900 dark:text-white">Mathematics</h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">MTH101 — Official Sheets 1–10, Revision Sheet &amp; 4 Mock Papers with step-by-step math.</p>
+            </div>
+          </div>
+          <div class="space-y-3">
+            <div class="space-y-1">
+              <div class="flex justify-between text-[11px] font-semibold"><span class="text-slate-500 dark:text-slate-400">Progress</span><span class="text-emerald-600 dark:text-emerald-400 tabular-nums">${mathProg}%</span></div>
+              <div class="w-full h-1.5 rounded-full bg-emerald-100 dark:bg-slate-800 overflow-hidden"><div class="h-full rounded-full bg-emerald-600" style="width:${mathProg}%"></div></div>
+            </div>
+            <div class="flex items-center justify-between pt-2.5 border-t border-emerald-100/90 dark:border-slate-800 text-xs font-bold text-emerald-600 dark:text-emerald-400">
+              <span>${mathQBank} Sheet Problems · 4 Mocks</span>
               <span class="group-hover:translate-x-1 transition-transform">→</span>
             </div>
           </div>
@@ -1655,6 +2055,7 @@
         title: cfg.title,
         isMock: !!cfg.isMock,
         isRevision: !!cfg.isRevision,
+        isMath: !!cfg.isMath,
         mode: cfg.mode || "dojo",
         showTimer: cfg.showTimer !== false,
         questions: cfg.questions,
@@ -1662,6 +2063,7 @@
         flagged: new Set(),
         dojoChecked: {},
         dojoPending: {},
+        mathHintsOpen: {},
         explainOpen: {},
         explainChats: {},
         explainLoading: {},
@@ -1669,7 +2071,7 @@
         overrides: {},
         trackedCloud: new Set(),
         countedSolved: new Set(),
-        idx: 0,
+        idx: Math.max(0, Math.min((cfg.questions?.length || 1) - 1, Number(cfg.startIdx) || 0)),
         elapsed: 0,
         submitted: false,
         relaunch: cfg.relaunch
@@ -1709,6 +2111,7 @@
       const q = currentExam.questions[idx];
       const ans = currentExam.answers[idx];
       if (q.type === "mcq") return typeof ans === "number";
+      if (q.type === "math") return currentExam.overrides[idx] !== undefined || ans === "done";
       if (q.type === "match") {
         if (!ans || typeof ans !== "object") return false;
         return q.pairs.every((_, pi) => Boolean(ans[pi]));
@@ -1717,6 +2120,10 @@
     }
 
     function getLecShortLabel(lecId) {
+      if (typeof MATH_UNITS !== "undefined") {
+        const m = MATH_UNITS.find(x => x.id === lecId);
+        if (m) return m.code;
+      }
       const r = REVISION_LECTURES.find(x => x.id === lecId);
       if (r) return r.code;
       const l = LECTURES.find(x => x.id === lecId);
@@ -1729,7 +2136,8 @@
       quick: { label: "1–2 Word", cls: "bg-sky-50 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300" },
       def: { label: "Definition", cls: "bg-purple-50 text-purple-700 dark:bg-purple-500/20 dark:text-purple-300" },
       short: { label: "Short Answer", cls: "bg-amber-50 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300" },
-      long: { label: "Long Answer", cls: "bg-rose-50 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300" }
+      long: { label: "Long Answer", cls: "bg-rose-50 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300" },
+      math: { label: "Notebook Problem", cls: "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300" }
     };
 
     function renderCurrentQuestion() {
@@ -1788,12 +2196,26 @@
       }
 
       // Prompt
-      document.getElementById("q-prompt").textContent = q.prompt;
+      const promptEl = document.getElementById("q-prompt");
+      if (q.type === "math") {
+        promptEl.className = "math-prompt-box font-display text-[17px] sm:text-[19px] font-bold text-slate-900 dark:text-white leading-[1.6] mb-6";
+        promptEl.innerHTML = formatMathProse(q.prompt);
+      } else {
+        promptEl.className = "font-display text-[17px] sm:text-[20px] font-bold text-slate-900 dark:text-white leading-[1.45] mb-6";
+        promptEl.textContent = q.prompt;
+      }
 
-      // Visual-only Diagram
+      // Visual-only Diagram (IBS diagrams OR Math SVG graphs like Sheet 3 Problem 4)
       const diagBox = document.getElementById("q-diagram-area");
       const diag = getQuestionDiagram(q);
-      if (diag) {
+      if (q.customSvg) {
+        diagBox.classList.remove("hidden");
+        diagBox.innerHTML = `
+          <div class="mb-5 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 space-y-2">
+            ${q.customSvg}
+          </div>
+        `;
+      } else if (diag) {
         diagBox.classList.remove("hidden");
         diagBox.innerHTML = `
           <div class="mb-5 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 space-y-2">
@@ -1844,6 +2266,41 @@
             </select>
           </div>
         `).join("")}</div>`;
+      } else if (q.type === "math") {
+        const hintOpen = !!currentExam.mathHintsOpen[idx];
+        inputArea.innerHTML = `
+          <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/85 dark:bg-[#0E1322] border border-slate-200/80 dark:border-white/10 space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2.5">
+              <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 flex items-center justify-center text-base shrink-0">📓</span>
+                <div>
+                  <div class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white">Solve this problem in your notebook</div>
+                  <div class="text-[11px] text-slate-500 dark:text-slate-400">Work out the steps on paper first, then reveal the clear typeset solution below.</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                ${q.hint ? `<button type="button" onclick="toggleMathHint()" class="px-3 py-1.5 rounded-xl border ${hintOpen ? "border-amber-400 bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-200" : "border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.05] text-slate-600 dark:text-slate-300 hover:border-amber-400"} text-xs font-bold transition-colors">💡 ${hintOpen ? "Hide Hint" : "Hint"}</button>` : ""}
+                <button type="button" onclick="openMathFormulaSheet()" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.05] text-slate-600 dark:text-slate-300 hover:border-indigo-400 text-xs font-bold transition-colors">📐 Formula Sheet</button>
+              </div>
+            </div>
+
+            ${hintOpen && q.hint ? `
+              <div class="p-3 rounded-xl bg-amber-50/80 dark:bg-amber-500/10 border border-amber-200/80 dark:border-amber-500/25 text-xs sm:text-[13px] text-amber-900 dark:text-amber-200 leading-relaxed">
+                <strong>Hint:</strong> ${formatMathProse(q.hint)}
+              </div>
+            ` : ""}
+
+            ${!checkedDojo ? `
+              <div class="pt-1 flex flex-wrap items-center justify-between gap-2">
+                <button type="button" onclick="revealMathSolution()" class="px-5 py-2.5 rounded-xl bg-dojo-500 hover:bg-dojo-600 text-white text-xs sm:text-sm font-extrabold shadow-sm shadow-indigo-500/25 transition-all inline-flex items-center gap-2">
+                  <span>Reveal Step-by-Step Solution</span>
+                  <span>→</span>
+                </button>
+                <span class="text-[11px] text-slate-400 hidden sm:inline">or press <kbd class="kbd">Enter</kbd></span>
+              </div>
+            ` : ""}
+          </div>
+        `;
       } else if (q.type === "quick") {
         inputArea.innerHTML = `
           <div class="space-y-2">
@@ -1884,14 +2341,17 @@
       const dojoCheckBtn = document.getElementById("btn-dojo-check");
       const dojoPeekBtn = document.getElementById("btn-dojo-peek");
       const dojoExplainBtn = document.getElementById("btn-dojo-explain");
-      const showDojoCheck = currentExam.mode === "dojo" && !checkedDojo && !currentExam.dojoPending[idx] && q.type !== "mcq";
-      const showDojoPeek = currentExam.mode === "dojo" && !checkedDojo && !currentExam.dojoPending[idx];
+      const showDojoCheck = currentExam.mode === "dojo" && !checkedDojo && !currentExam.dojoPending[idx] && q.type !== "mcq" && q.type !== "math";
+      const showDojoPeek = currentExam.mode === "dojo" && !checkedDojo && !currentExam.dojoPending[idx] && q.type !== "math";
       if (dojoCheckBtn) dojoCheckBtn.classList.toggle("hidden", !showDojoCheck);
       if (dojoPeekBtn) dojoPeekBtn.classList.toggle("hidden", !showDojoPeek);
       if (dojoExplainBtn) dojoExplainBtn.classList.toggle("hidden", !showDojoPeek);
 
       renderDojoFeedback();
       renderPalette();
+      if (q.type === "math") {
+        renderMathInto(document.getElementById("question-card"));
+      }
     }
 
     function trackDojoAnswerOnce(idx) {
@@ -1932,6 +2392,49 @@
     function peekMarkScheme() {
       if (!currentExam || currentExam.mode !== "dojo") return;
       currentExam.dojoChecked[currentExam.idx] = true;
+      renderCurrentQuestion();
+    }
+
+    function toggleMathHint() {
+      if (!currentExam) return;
+      const idx = currentExam.idx;
+      currentExam.mathHintsOpen[idx] = !currentExam.mathHintsOpen[idx];
+      renderCurrentQuestion();
+    }
+
+    function revealMathSolution() {
+      if (!currentExam) return;
+      const idx = currentExam.idx;
+      currentExam.dojoChecked[idx] = true;
+      renderCurrentQuestion();
+    }
+
+    function setMathSelfScore(score) {
+      if (!currentExam) return;
+      const idx = currentExam.idx;
+      const q = currentExam.questions[idx];
+      currentExam.overrides[idx] = score;
+      currentExam.answers[idx] = "done";
+      currentExam.dojoChecked[idx] = true;
+
+      const isCorrect = score >= q.pts;
+      if (q && q.id) {
+        if (!records.solvedQuestions || typeof records.solvedQuestions !== "object") {
+          records.solvedQuestions = {};
+        }
+        records.solvedQuestions[q.id] = isCorrect ? "correct" : "wrong";
+      }
+      if (!currentExam.countedSolved.has(idx)) {
+        currentExam.countedSolved.add(idx);
+        records.totalSolved = (Number(records.totalSolved) || 0) + 1;
+        recordDailySolved(1);
+      }
+      if (!currentExam.trackedCloud.has(idx)) {
+        currentExam.trackedCloud.add(idx);
+        window.PharmaCloud?.trackQuestionAnswered(q, isCorrect);
+      }
+      saveRecords();
+      updateSidebarWidgets();
       renderCurrentQuestion();
     }
 
@@ -2006,6 +2509,23 @@
             </div>
           `);
         }
+      } else if (q.type === "math") {
+        const stepLines = (q.steps || []).map((st, si) => `
+          <div class="p-2.5 rounded-xl bg-white dark:bg-[#141827] border border-slate-200/70 dark:border-white/10">
+            <div class="text-[11px] font-bold text-indigo-600 dark:text-indigo-300">Step ${si + 1}: ${escapeHtml(st.title)}</div>
+            <div class="math-step-eq text-slate-900 dark:text-white overflow-x-auto">$$${st.math}$$</div>
+          </div>
+        `).join("");
+        blocks.push(`
+          <div class="space-y-2">
+            ${q.hint ? `<div class="text-xs text-slate-600 dark:text-slate-300"><strong>Key Strategy:</strong> ${formatMathProse(q.hint)}</div>` : ""}
+            ${stepLines}
+            <div class="p-3 rounded-xl bg-emerald-50/75 dark:bg-emerald-500/10 border border-emerald-200/80 dark:border-emerald-500/25 math-final-box">
+              <div class="text-[10.5px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 mb-0.5">Final Answer</div>
+              <div class="text-slate-900 dark:text-white overflow-x-auto">$$${q.finalAnswer}$$</div>
+            </div>
+          </div>
+        `);
       } else if (q.type === "match") {
         const pairLines = (q.pairs || []).map(p => `<li class="flex items-start gap-2"><span class="text-indigo-500 font-bold">→</span><span><strong class="text-slate-900 dark:text-white">${escapeHtml(p[0])}</strong>: ${escapeHtml(p[1])}</span></li>`).join("");
         blocks.push(`
@@ -2072,6 +2592,12 @@
         if (typeof currentExam.answers[idx] === "number") {
           lines.push(`Student Selected: ${letters[currentExam.answers[idx]]}. ${q.options[currentExam.answers[idx]]}`);
         }
+      } else if (q.type === "math") {
+        if (q.hint) lines.push(`Strategy Hint: ${q.hint}`);
+        if (Array.isArray(q.steps)) {
+          lines.push("Worked Steps:\n" + q.steps.map((s, i) => `${i + 1}. ${s.title}: ${s.math}`).join("\n"));
+        }
+        if (q.finalAnswer) lines.push(`Final Answer: ${q.finalAnswer}`);
       } else if (q.type === "match") {
         lines.push("Correct Pairs: " + (q.pairs || []).map(p => `${p[0]} = ${p[1]}`).join("; "));
         if (q.explanation) lines.push(`Explanation: ${q.explanation}`);
@@ -2451,6 +2977,54 @@
       const explainBtnHtml = `<button type="button" onclick="toggleDojoExplain()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border ${isExplainOpen ? "border-indigo-400 bg-indigo-600 text-white" : "border-indigo-300/80 dark:border-indigo-400/40 bg-indigo-50 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-200 hover:bg-indigo-100 dark:hover:bg-indigo-500/30"} text-[11px] font-bold transition-colors">${isExplainOpen ? "✕ Hide Explain" : "💡 Explain & Ask Gemini"}</button>`;
       const explainPanelHtml = renderExplainPanelHTML(q, idx);
 
+      // Dedicated Crystal-Clear Step-by-Step KaTeX Worked Solution for Notebook Math Problems
+      if (q.type === "math") {
+        const pickedScore = currentExam.overrides[idx];
+        const halfPts = Number((q.pts / 2).toFixed(1));
+        const stepsHtml = (q.steps || []).map((st, si) => `
+          <div class="p-3.5 rounded-2xl bg-white/90 dark:bg-[#141827] border border-slate-200/80 dark:border-white/[0.08] space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="w-5 h-5 rounded-md bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 text-[10.5px] font-extrabold inline-flex items-center justify-center shrink-0">${si + 1}</span>
+              <span class="text-xs font-bold text-slate-700 dark:text-slate-200">${escapeHtml(st.title)}</span>
+            </div>
+            <div class="math-step-eq text-slate-900 dark:text-white pl-1 overflow-x-auto">$$${st.math}$$</div>
+          </div>
+        `).join("");
+
+        box.innerHTML = `
+          <div class="p-4 sm:p-5 rounded-2xl bg-indigo-50/60 dark:bg-[#101528] border border-indigo-200/80 dark:border-indigo-500/30 space-y-3.5 text-xs sm:text-[13px]">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="font-display font-extrabold text-dojo-700 dark:text-indigo-200 text-sm">📘 Step-by-Step Worked Solution</span>
+                ${pickedScore !== undefined
+                  ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${pickedScore >= q.pts ? "bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300" : pickedScore > 0 ? "bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-200" : "bg-rose-100 dark:bg-rose-500/20 text-rose-700 dark:text-rose-300"}">${pickedScore} / ${q.pts} pts</span>`
+                  : ""}
+              </div>
+              ${explainBtnHtml}
+            </div>
+
+            <div class="space-y-2.5">${stepsHtml}</div>
+
+            <div class="math-final-box p-4 rounded-2xl bg-emerald-50/90 dark:bg-emerald-500/15 border-2 border-emerald-300/90 dark:border-emerald-500/40">
+              <div class="text-[10.5px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 mb-1">✓ Final Answer</div>
+              <div class="text-slate-900 dark:text-white overflow-x-auto">$$${q.finalAnswer}$$</div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-indigo-200/60 dark:border-indigo-500/20">
+              <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400">How did your notebook solution compare?</span>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" onclick="setMathSelfScore(0)" class="px-3 py-1.5 rounded-xl font-bold text-[11px] transition-all ${pickedScore === 0 ? "bg-rose-600 text-white shadow-sm" : "bg-rose-100 dark:bg-rose-500/20 text-rose-700 dark:text-rose-300 hover:bg-rose-200 dark:hover:bg-rose-500/30"}">Missed (0)</button>
+                <button type="button" onclick="setMathSelfScore(${halfPts})" class="px-3 py-1.5 rounded-xl font-bold text-[11px] transition-all ${pickedScore === halfPts ? "bg-amber-600 text-white shadow-sm" : "bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-200 hover:bg-amber-200 dark:hover:bg-amber-500/30"}">Partial (${halfPts})</button>
+                <button type="button" onclick="setMathSelfScore(${q.pts})" class="px-3 py-1.5 rounded-xl font-bold text-[11px] transition-all ${pickedScore === q.pts ? "bg-emerald-600 text-white shadow-sm" : "bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-200 dark:hover:bg-emerald-500/30"}">Got It (${q.pts}) ✓</button>
+              </div>
+            </div>
+          </div>
+          ${explainPanelHtml}
+        `;
+        renderMathInto(box);
+        return;
+      }
+
       // ExamMate-style Mark Scheme reveal (when peeking without answering yet OR written self-check)
       if (!answered) {
         let keyHtml = "";
@@ -2536,10 +3110,12 @@
         </div>
         ${explainPanelHtml}
       `;
+      if (isExplainOpen) renderMathInto(box);
     }
 
     function confirmExitExam() {
-      navigateWithGuard(() => openIBS1());
+      const goBack = currentExam && currentExam.isMath ? () => openMathHub() : () => openIBS1();
+      navigateWithGuard(goBack);
     }
 
     function requestSubmitExam() {
@@ -2582,6 +3158,9 @@
     }
 
     function evaluateSingleQuestion(q, ans) {
+      if (q.type === "math") {
+        return { earned: 0, max: q.pts };
+      }
       if (q.type === "mcq") {
         const ok = typeof ans === "number" && ans === q.answer;
         return { earned: ok ? q.pts : 0, max: q.pts };
@@ -2834,7 +3413,42 @@
         if (!isQuestionAnswered(idx)) return;
         if (q.type === "def" || q.type === "short" || q.type === "long") {
           targets.push(idx);
-        } else if (q.type === "quick") {
+        } else if (q.type === "math") {
+        const hintOpen = !!currentExam.mathHintsOpen[idx];
+        inputArea.innerHTML = `
+          <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/85 dark:bg-[#0E1322] border border-slate-200/80 dark:border-white/10 space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2.5">
+              <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 flex items-center justify-center text-base shrink-0">📓</span>
+                <div>
+                  <div class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white">Solve this problem in your notebook</div>
+                  <div class="text-[11px] text-slate-500 dark:text-slate-400">Work out the steps on paper first, then reveal the clear typeset solution below.</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                ${q.hint ? `<button type="button" onclick="toggleMathHint()" class="px-3 py-1.5 rounded-xl border ${hintOpen ? "border-amber-400 bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-200" : "border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.05] text-slate-600 dark:text-slate-300 hover:border-amber-400"} text-xs font-bold transition-colors">💡 ${hintOpen ? "Hide Hint" : "Hint"}</button>` : ""}
+                <button type="button" onclick="openMathFormulaSheet()" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.05] text-slate-600 dark:text-slate-300 hover:border-indigo-400 text-xs font-bold transition-colors">📐 Formula Sheet</button>
+              </div>
+            </div>
+
+            ${hintOpen && q.hint ? `
+              <div class="p-3 rounded-xl bg-amber-50/80 dark:bg-amber-500/10 border border-amber-200/80 dark:border-amber-500/25 text-xs sm:text-[13px] text-amber-900 dark:text-amber-200 leading-relaxed">
+                <strong>Hint:</strong> ${formatMathProse(q.hint)}
+              </div>
+            ` : ""}
+
+            ${!checkedDojo ? `
+              <div class="pt-1 flex flex-wrap items-center justify-between gap-2">
+                <button type="button" onclick="revealMathSolution()" class="px-5 py-2.5 rounded-xl bg-dojo-500 hover:bg-dojo-600 text-white text-xs sm:text-sm font-extrabold shadow-sm shadow-indigo-500/25 transition-all inline-flex items-center gap-2">
+                  <span>Reveal Step-by-Step Solution</span>
+                  <span>→</span>
+                </button>
+                <span class="text-[11px] text-slate-400 hidden sm:inline">or press <kbd class="kbd">Enter</kbd></span>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      } else if (q.type === "quick") {
           const ev = evaluateSingleQuestion(q, currentExam.answers[idx]);
           if (ev.earned < q.pts) targets.push(idx);
         }
@@ -3073,7 +3687,7 @@
       `;
 
       const bd = document.getElementById("res-breakdown");
-      const order = ["mcq", "match", "quick", "def", "short", "long"];
+      const order = ["mcq", "match", "quick", "def", "short", "long", "math"];
       bd.innerHTML = order.filter(t => sum.byType[t]).map(t => {
         const d = sum.byType[t];
         const p = d.max > 0 ? Math.round((d.earned / d.max) * 100) : 0;
@@ -3168,6 +3782,27 @@
               </div>
             `;
           }).join("")}</div>`;
+        } else if (q.type === "math") {
+          const stepsHtml = (q.steps || []).map((st, si) => `
+            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+              <div class="text-[11px] font-bold text-indigo-600 dark:text-indigo-300">Step ${si + 1}: ${escapeHtml(st.title)}</div>
+              <div class="math-step-eq text-slate-900 dark:text-white overflow-x-auto">$$${st.math}$$</div>
+            </div>
+          `).join("");
+          const halfPts = Number((q.pts / 2).toFixed(1));
+          bodyHtml = `
+            <div class="space-y-2 text-xs">
+              ${stepsHtml}
+              <div class="p-3 rounded-xl bg-emerald-50/80 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/35 math-final-box">
+                <div class="text-[10px] font-extrabold uppercase text-emerald-700 dark:text-emerald-300 mb-0.5">Final Answer</div>
+                <div class="text-slate-900 dark:text-white overflow-x-auto">$$${q.finalAnswer}$$</div>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5 text-[11px] pt-1 no-print">
+                <span class="font-bold text-slate-400">Self-Grade:</span>
+                ${[0, halfPts, q.pts].map(v => `<button type="button" onclick="overrideReviewScore(${idx}, ${v})" class="px-2.5 py-1 rounded-lg border font-bold ${sc.earned === v ? "bg-dojo-500 text-white border-dojo-500" : "border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"}">${v}</button>`).join("")}
+              </div>
+            </div>
+          `;
         } else {
           const aiObj = currentExam.aiGrades[idx];
           const steps = [];
@@ -3209,13 +3844,14 @@
                 ${statusBadge}
               </div>
             </div>
-            <div class="font-display text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-snug">${escapeHtml(q.prompt)}</div>
-            ${diag ? `<div class="max-w-md mx-auto p-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">${diag.svg}</div>` : ""}
+            <div class="font-display text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-snug ${q.type === "math" ? "math-prompt-box" : ""}">${q.type === "math" ? formatMathProse(q.prompt) : escapeHtml(q.prompt)}</div>
+            ${q.customSvg ? `<div class="max-w-md mx-auto p-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">${q.customSvg}</div>` : (diag ? `<div class="max-w-md mx-auto p-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">${diag.svg}</div>` : "")}
             ${bodyHtml}
             <div class="text-[11px] font-medium text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800">📄 ${escapeHtml(getQuestionSlideLabel(q))}</div>
           </div>
         `;
       }).join("");
+      if (currentExam.isMath) renderMathInto(box);
     }
 
     // =========================================================================
@@ -3276,9 +3912,10 @@
 
       const q = activeReportTarget;
       const isRev = String(q.lec || "").startsWith("rev-");
+      const isMathQ = String(q.lec || "").startsWith("math-");
       const payload = {
         questionId: q.id,
-        bank: isRev ? "revision" : "lectures",
+        bank: isMathQ ? "math" : (isRev ? "revision" : "lectures"),
         lec: String(q.lec || ""),
         lecLabel: getLecShortLabel(q.lec),
         qType: q.type,
@@ -3446,6 +4083,10 @@
         renderDashboard();
         renderRevisionFolder();
         renderMockHub();
+        renderMathHub();
+        renderMathSheets();
+        renderMathRevision();
+        renderMathMocks();
         updateSidebarWidgets();
         showToast("All grades reset.");
       });
@@ -3477,6 +4118,10 @@
         e.preventDefault();
         const idx = currentExam.idx;
         const q = currentExam.questions[idx];
+        if (q.type === "math" && currentExam.mode === "dojo" && !currentExam.dojoChecked[idx]) {
+          revealMathSolution();
+          return;
+        }
         if (currentExam.mode === "dojo" && !currentExam.dojoChecked[idx] && isQuestionAnswered(idx) && q.type !== "mcq") {
           checkCurrentDojoAnswer();
           return;

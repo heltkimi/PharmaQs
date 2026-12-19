@@ -25,7 +25,7 @@ if (typeof convertTFToMatching === "function") {
   convertTFToMatching(REVISION_QUESTIONS);
 }
 
-const ALL_BANK_QUESTIONS = [...REVISION_QUESTIONS, ...QUESTIONS];
+const ALL_BANK_QUESTIONS = [...REVISION_QUESTIONS, ...QUESTIONS, ...(typeof MATH_QUESTIONS !== "undefined" ? MATH_QUESTIONS : [])];
 const QUESTION_MAP = new Map(ALL_BANK_QUESTIONS.map(q => [q.id, q]));
 
 let app = null;
@@ -86,7 +86,7 @@ function formatDateRel(ts) {
 function populateLectureFilterDropdown() {
   const sel = document.getElementById("admin-q-lec-filter");
   if (!sel || sel.options.length > 1) return;
-  [...REVISION_LECTURES, ...LECTURES].forEach(l => {
+  [...REVISION_LECTURES, ...LECTURES, ...(typeof MATH_UNITS !== "undefined" ? MATH_UNITS : [])].forEach(l => {
     const opt = document.createElement("option");
     opt.value = String(l.id);
     opt.textContent = `${l.code} — ${l.title}`;

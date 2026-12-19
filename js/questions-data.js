@@ -2894,7 +2894,7 @@
 
     function getQuestionSlideLabel(q) {
       if (!q) return "";
-      if (q.slide) return /^(Rev|Final)/i.test(q.slide) ? q.slide : `Revision IBS-I • ${q.slide}`;
+      if (q.slide) return /^(Rev|Final|MTH101|Sheet)/i.test(q.slide) ? q.slide : `Revision IBS-I • ${q.slide}`;
       if (REV_SLIDE_RANGES[q.lec]) return REV_SLIDE_RANGES[q.lec];
       const lecObj = LECTURES.find(l => l.id === q.lec);
       return lecObj ? `${lecObj.code} • ${lecObj.title}` : `Lecture ${q.lec}`;

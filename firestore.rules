@@ -48,6 +48,8 @@ rules_version = '2';
 //     lec_1, lec_2, lec_3, lec_4, lec_5, lec_7, lec_8, lec_9, lec_10, lec_11, lec_12,
 //     lec_rev-1..lec_rev-5, lec_rev-7..lec_rev-12 (emitted when client keeps '-'),
 //     lec_rev_1..lec_rev_5, lec_rev_7..lec_rev_12 (emitted when client normalizes '-' to '_'),
+//     lec_math-1..lec_math-10, lec_math-rev (MTH101 hyphenated),
+//     lec_math_1..lec_math_10, lec_math_rev (MTH101 underscored),
 //     lec_unknown
 //
 // Collection: analytics_visitors
@@ -259,6 +261,10 @@ service cloud.firestore {
         'lec_rev-7', 'lec_rev-8', 'lec_rev-9', 'lec_rev-10', 'lec_rev-11', 'lec_rev-12',
         'lec_rev_1', 'lec_rev_2', 'lec_rev_3', 'lec_rev_4', 'lec_rev_5',
         'lec_rev_7', 'lec_rev_8', 'lec_rev_9', 'lec_rev_10', 'lec_rev_11', 'lec_rev_12',
+        'lec_math-1', 'lec_math-2', 'lec_math-3', 'lec_math-4', 'lec_math-5',
+        'lec_math-6', 'lec_math-7', 'lec_math-8', 'lec_math-9', 'lec_math-10', 'lec_math-rev',
+        'lec_math_1', 'lec_math_2', 'lec_math_3', 'lec_math_4', 'lec_math_5',
+        'lec_math_6', 'lec_math_7', 'lec_math_8', 'lec_math_9', 'lec_math_10', 'lec_math_rev',
         'lec_unknown'
       ];
     }
@@ -315,6 +321,31 @@ service cloud.firestore {
         isValidCounterCreate(data, 'lec_rev_12', 100);
     }
 
+    function areValidDailyMathCountersCreate(data) {
+      return isValidCounterCreate(data, 'lec_math-1', 100) &&
+        isValidCounterCreate(data, 'lec_math-2', 100) &&
+        isValidCounterCreate(data, 'lec_math-3', 100) &&
+        isValidCounterCreate(data, 'lec_math-4', 100) &&
+        isValidCounterCreate(data, 'lec_math-5', 100) &&
+        isValidCounterCreate(data, 'lec_math-6', 100) &&
+        isValidCounterCreate(data, 'lec_math-7', 100) &&
+        isValidCounterCreate(data, 'lec_math-8', 100) &&
+        isValidCounterCreate(data, 'lec_math-9', 100) &&
+        isValidCounterCreate(data, 'lec_math-10', 100) &&
+        isValidCounterCreate(data, 'lec_math-rev', 100) &&
+        isValidCounterCreate(data, 'lec_math_1', 100) &&
+        isValidCounterCreate(data, 'lec_math_2', 100) &&
+        isValidCounterCreate(data, 'lec_math_3', 100) &&
+        isValidCounterCreate(data, 'lec_math_4', 100) &&
+        isValidCounterCreate(data, 'lec_math_5', 100) &&
+        isValidCounterCreate(data, 'lec_math_6', 100) &&
+        isValidCounterCreate(data, 'lec_math_7', 100) &&
+        isValidCounterCreate(data, 'lec_math_8', 100) &&
+        isValidCounterCreate(data, 'lec_math_9', 100) &&
+        isValidCounterCreate(data, 'lec_math_10', 100) &&
+        isValidCounterCreate(data, 'lec_math_rev', 100);
+    }
+
     function areValidDailyCoreCountersUpdate(after, before, changed) {
       return isValidCounterUpdate(after, before, changed, 'visits', 100) &&
         isValidCounterUpdate(after, before, changed, 'uniqueVisitors', 100) &&
@@ -367,6 +398,31 @@ service cloud.firestore {
         isValidCounterUpdate(after, before, changed, 'lec_rev_12', 100);
     }
 
+    function areValidDailyMathCountersUpdate(after, before, changed) {
+      return isValidCounterUpdate(after, before, changed, 'lec_math-1', 100) &&
+        isValidCounterUpdate(after, before, changed, 'lec_math-2', 100) &&
+        isValidCounterUpdate(after, before, changed, 'lec_math-3', 100) &&
+        isValidCounterUpdate(after, before, changed, 'lec_math-4', 100) &&
+        isValidCounterUpdate(after, before, changed, 'lec_math-5', 100) &&
+        isValidCounterUpdate(after, before, changed, 'lec_math-6', 100) &&
+        isValidCounterUpdate(after, before, changed, 'lec_math-7', 100) &&
+        isValidCounterUpdate(after, before, changed, 'lec_math-8', 100) &&
+        isValidCounterUpdate(after, before, changed, 'lec_math-9', 100) &&
+        isValidCounterUpdate(after, before, changed, 'lec_math-10', 100) &&
+        isValidCounterUpdate(after, before, changed, 'lec_math-rev', 100) &&
+        isValidCounterUpdate(after, before, changed, 'lec_math_1', 100) &&
+        isValidCounterUpdate(after, before, changed, 'lec_math_2', 100) &&
+        isValidCounterUpdate(after, before, changed, 'lec_math_3', 100) &&
+        isValidCounterUpdate(after, before, changed, 'lec_math_4', 100) &&
+        isValidCounterUpdate(after, before, changed, 'lec_math_5', 100) &&
+        isValidCounterUpdate(after, before, changed, 'lec_math_6', 100) &&
+        isValidCounterUpdate(after, before, changed, 'lec_math_7', 100) &&
+        isValidCounterUpdate(after, before, changed, 'lec_math_8', 100) &&
+        isValidCounterUpdate(after, before, changed, 'lec_math_9', 100) &&
+        isValidCounterUpdate(after, before, changed, 'lec_math_10', 100) &&
+        isValidCounterUpdate(after, before, changed, 'lec_math_rev', 100);
+    }
+
     function isValidAnalyticsDailyCreate(dateId, data) {
       return isValidDateId(dateId) &&
         hasOnlyAllowedFields(data, allowedAnalyticsDailyKeys()) &&
@@ -375,7 +431,8 @@ service cloud.firestore {
         data.updatedAt == request.time &&
         areValidDailyCoreCountersCreate(data) &&
         areValidDailyLecCountersCreate(data) &&
-        areValidDailyRevCountersCreate(data);
+        areValidDailyRevCountersCreate(data) &&
+        areValidDailyMathCountersCreate(data);
     }
 
     function isValidAnalyticsDailyUpdate(dateId, after, before) {
@@ -390,7 +447,8 @@ service cloud.firestore {
         diff.removedKeys().size() == 0 &&
         areValidDailyCoreCountersUpdate(after, before, changed) &&
         areValidDailyLecCountersUpdate(after, before, changed) &&
-        areValidDailyRevCountersUpdate(after, before, changed);
+        areValidDailyRevCountersUpdate(after, before, changed) &&
+        areValidDailyMathCountersUpdate(after, before, changed);
     }
 
     // --- 4. analytics_visitors ---
