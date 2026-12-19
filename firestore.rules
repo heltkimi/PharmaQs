@@ -53,11 +53,12 @@ rules_version = '2';
 // Collection: analytics_visitors
 // Document ID: {visitorDocId} (must equal date + '_' + deviceId)
 // Access: Public create/update (daily unique visitor marker); Admin read/delete.
-// Fields (all required, strict schema):
+// Fields (strict schema):
 //   - date: string (required, valid YYYY-MM-DD, immutable on update)
 //   - deviceId: string (required, 4..40 chars, immutable on update)
 //   - deviceType: string (required, enum: 'mobile' | 'desktop')
 //   - ts: timestamp (required, == request.time)
+//   - loggedIn: bool (optional; if true, requires Firebase Auth and cannot be downgraded/erased on update)
 //
 // Collection: analytics_questions
 // Document ID: {questionId} (string, 1..60 chars)
@@ -384,17 +385,22 @@ service cloud.firestore {
 
     // --- 4. analytics_visitors ---
     function allowedAnalyticsVisitorKeys() {
+      return ['date', 'deviceId', 'deviceType', 'ts', 'loggedIn'];
+    }
+
+    function requiredAnalyticsVisitorKeys() {
       return ['date', 'deviceId', 'deviceType', 'ts'];
     }
 
     function isValidAnalyticsVisitorBase(visitorDocId, data) {
       return hasOnlyAllowedFields(data, allowedAnalyticsVisitorKeys()) &&
-        hasRequiredFields(data, allowedAnalyticsVisitorKeys()) &&
+        hasRequiredFields(data, requiredAnalyticsVisitorKeys()) &&
         isValidDateId(data.date) &&
         isValidString(data, 'deviceId', 4, 40) &&
         data.deviceType in ['mobile', 'desktop'] &&
         visitorDocId == data.date + '_' + data.deviceId &&
-        data.ts == request.time;
+        data.ts == request.time &&
+        (!('loggedIn' in data) || (data.loggedIn is bool && (data.loggedIn == false || isAuthenticated())));
     }
 
     function isValidAnalyticsVisitorCreate(visitorDocId, data) {
@@ -404,7 +410,8 @@ service cloud.firestore {
     function isValidAnalyticsVisitorUpdate(visitorDocId, after, before) {
       return isValidAnalyticsVisitorBase(visitorDocId, after) &&
         after.date == before.date &&
-        after.deviceId == before.deviceId;
+        after.deviceId == before.deviceId &&
+        (!('loggedIn' in before && before.loggedIn == true) || ('loggedIn' in after && after.loggedIn == true));
     }
 
     // --- 5. analytics_questions ---

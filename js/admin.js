@@ -351,16 +351,21 @@ function renderAnalytics() {
   const avgMock = totalMocks > 0 ? Math.round(mockSum / totalMocks) : null;
   const totalVideos = dailyAnalytics.reduce((s, d) => s + (Number(d.videoPlays) || 0), 0);
   const uniqueDevices = new Set(visitorsData.map(v => v.deviceId)).size;
-  const todayStr = new Date().toISOString().slice(0, 10);
+  const loggedInDevices = new Set(visitorsData.filter(v => v.loggedIn === true).map(v => v.deviceId)).size;
+  const loggedInPct = uniqueDevices > 0 ? Math.round((loggedInDevices / uniqueDevices) * 100) : 0;
+  const now = new Date();
+  const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
   const todayDevices = new Set(visitorsData.filter(v => v.date === todayStr).map(v => v.deviceId)).size;
+  const todayLoggedIn = new Set(visitorsData.filter(v => v.date === todayStr && v.loggedIn === true).map(v => v.deviceId)).size;
 
   kpiGrid.innerHTML = `
     <div class="p-4 rounded-2xl rd-card"><div class="text-[10px] font-bold uppercase text-slate-400">Total Visits</div><div class="font-display text-2xl font-extrabold text-slate-900 dark:text-white mt-1 tabular-nums">${totalVisits}</div><div class="text-[11px] text-slate-500">Page sessions</div></div>
     <div class="p-4 rounded-2xl rd-card"><div class="text-[10px] font-bold uppercase text-slate-400">Unique Students</div><div class="font-display text-2xl font-extrabold text-dojo-600 dark:text-indigo-400 mt-1 tabular-nums">${uniqueDevices}</div><div class="text-[11px] text-slate-500">${todayDevices} active today</div></div>
+    <div class="p-4 rounded-2xl rd-card"><div class="text-[10px] font-bold uppercase text-slate-400">Logged In (Google)</div><div class="font-display text-2xl font-extrabold text-violet-600 dark:text-violet-400 mt-1 tabular-nums flex items-baseline gap-1.5"><span>${loggedInDevices}</span><span class="text-sm font-bold px-1.5 py-0.5 rounded-md bg-violet-50 dark:bg-violet-500/15 text-violet-700 dark:text-violet-300">${uniqueDevices > 0 ? loggedInPct + "%" : "—"}</span></div><div class="text-[11px] text-slate-500">${todayLoggedIn} signed in today</div></div>
     <div class="p-4 rounded-2xl rd-card"><div class="text-[10px] font-bold uppercase text-slate-400">Qs Solved</div><div class="font-display text-2xl font-extrabold text-slate-900 dark:text-white mt-1 tabular-nums">${totalQAns}</div><div class="text-[11px] text-slate-500">Across class</div></div>
     <div class="p-4 rounded-2xl rd-card"><div class="text-[10px] font-bold uppercase text-slate-400">Class Accuracy</div><div class="font-display text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1 tabular-nums">${avgAcc !== null ? avgAcc + "%" : "—"}</div><div class="text-[11px] text-slate-500">All answered Qs</div></div>
     <div class="p-4 rounded-2xl rd-card"><div class="text-[10px] font-bold uppercase text-slate-400">Mocks Taken</div><div class="font-display text-2xl font-extrabold text-amber-600 dark:text-amber-400 mt-1 tabular-nums">${totalMocks}</div><div class="text-[11px] text-slate-500">${avgMock !== null ? "Avg " + avgMock + "%" : "No mocks yet"}</div></div>
-    <div class="p-4 rounded-2xl rd-card"><div class="text-[10px] font-bold uppercase text-slate-400">Video Plays</div><div class="font-display text-2xl font-extrabold text-sky-600 dark:text-sky-400 mt-1 tabular-nums">${totalVideos}</div><div class="text-[11px] text-slate-500">Lecture 8 views</div></div>
+    <div class="p-4 rounded-2xl rd-card"><div class="text-[10px] font-bold uppercase text-slate-400">Video Plays</div><div class="font-display text-2xl font-extrabold text-sky-600 dark:text-sky-400 mt-1 tabular-nums">${totalVideos}</div><div class="text-[11px] text-slate-500">IBS video views</div></div>
   `;
 
   // Daily SVG Chart (last 14 days)

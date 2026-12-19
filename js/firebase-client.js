@@ -24,6 +24,7 @@ import {
 
 const ANON_DEVICE_KEY = "pharmadojo_anon_device_v1";
 const VISIT_STAMP_KEY = "pharmadojo_visit_day_v1";
+const LOGGED_IN_STAMP_KEY = "pharmadojo_auth_visit_day_v1";
 const OVERRIDES_CACHE_KEY = "pharmadojo_overrides_cache_v1";
 const LAST_SYNC_UID_KEY = "pharmadojo_last_sync_uid_v1";
 
@@ -459,6 +460,7 @@ function setupOptionalAuthListener() {
       return;
     }
     await hydrateUserProgressOnLogin(user);
+    trackLoggedInVisitor(user);
   });
 
   // Flush any debounced progress sync if the student closes or switches tabs
@@ -625,6 +627,31 @@ async function trackDailyVisit() {
       }, { merge: true });
       localStorage.setItem(VISIT_STAMP_KEY, dateId);
     }
+  } catch (e) {}
+}
+
+async function trackLoggedInVisitor(user) {
+  if (!cloudReady || !db || !user) return;
+  const dateId = getTodayDateId();
+  const stamp = `${dateId}_${user.uid}`;
+  try {
+    if (localStorage.getItem(LOGGED_IN_STAMP_KEY) === stamp) return;
+  } catch (e) {}
+
+  const deviceId = getAnonDeviceId();
+  const visitorDocId = `${dateId}_${deviceId}`;
+  const isMobile = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent || "");
+  try {
+    await setDoc(doc(db, "analytics_visitors", visitorDocId), {
+      date: dateId,
+      deviceId,
+      deviceType: isMobile ? "mobile" : "desktop",
+      loggedIn: true,
+      ts: serverTimestamp()
+    }, { merge: true });
+    try {
+      localStorage.setItem(LOGGED_IN_STAMP_KEY, stamp);
+    } catch (e) {}
   } catch (e) {}
 }
 
