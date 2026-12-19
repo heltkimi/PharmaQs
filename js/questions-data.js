@@ -31,8 +31,8 @@
       { id: "rev-4", code: "Revision Lecture 4", title: "Chromatin, Histones, Epigenetics, Cell Cycle, Meiosis & Point Mutations", prof: "Assoc. Prof. Eman Ramadan (Slides 62–77)" },
       { id: "rev-5", code: "Revision Lectures 5 & 6", title: "Pathophysiology of Cancer, Regulatory Genes & Hallmarks", prof: "Assoc. Prof. Eman Ramadan (Slides 78–103)" },
       { id: "rev-7", code: "Revision Lecture 7", title: "Nerve Physiology, Membrane Potentials & Action Potentials", prof: "Dr. Ienass Mohamed Bahaa El-Dein (Final Rev ~Slides 2–22)" },
-      { id: "rev-8", code: "Revision Lecture 8", title: "Muscle Physiology, NMJ, Sarcomere & Cross-Bridge Cycle", prof: "Dr. Ienass Mohamed Bahaa El-Dein (Final Rev ~Slides 23–39)" },
-      { id: "rev-9", code: "Revision Lecture 9", title: "Central & Peripheral Nervous System, Pain, Reflexes & UMN/LMN", prof: "Dr. Ienass Mohamed Bahaa El-Dein (Final Rev ~Slides 40–69)" },
+      { id: "rev-8", code: "Revision Lecture 8", title: "Muscle Physiology, Neuromuscular Junction, Sarcomere & Cross-Bridge Cycle", prof: "Dr. Ienass Mohamed Bahaa El-Dein (Final Rev ~Slides 23–39)" },
+      { id: "rev-9", code: "Revision Lecture 9", title: "Central & Peripheral Nervous System, Pain, Reflexes & Motor Neurons", prof: "Dr. Ienass Mohamed Bahaa El-Dein (Final Rev ~Slides 40–69)" },
       { id: "rev-10", code: "Revision Lecture 10", title: "Autonomic Nervous System, Ganglia, Receptors & Drugs", prof: "Dr. Ienass Mohamed Bahaa El-Dein (Final Rev ~Slides 70–90)" },
       { id: "rev-11", code: "Revision Lecture 11", title: "Anatomy — Terminology, Body Plan, Bones, Muscles & Joints", prof: "Ass Prof. Eman Ramadan / Dr. Ienass Bahaa (Final Rev ~Slides 91–107)" },
       { id: "rev-12", code: "Revision Lecture 12", title: "Medical Terminology — Word Parts, Systems & Clinical Terms", prof: "Dr. Ienass Bahaa (Final Rev ~Slides 108–111)" }
@@ -59,8 +59,8 @@
       ["An organ is composed of:", ["Similar cells only", "Two or more tissues performing a common function", "Two or more organ systems", "Macromolecules only"], 1, "An organ combines two or more tissue types for a common function."],
       ["Which organisms contain prokaryotic cells?", ["Animals and fungi", "Plants and protists", "Bacteria and archaea", "Fungi and protists"], 2, "Prokaryotes include bacteria and archaea; eukaryotes include animals, plants, fungi, and protists."],
       ["The main structural components of the plasma membrane are:", ["DNA, RNA and proteins", "Lipids, proteins and carbohydrates", "Glycogen, proteins and DNA", "Cholesterol, DNA and RNA"], 1, "Plasma membrane: phospholipid bilayer (+ cholesterol), proteins, and carbohydrates."],
-      ["In a phospholipid bilayer, the hydrophilic heads are oriented:", ["Toward the interior hydrophobic core", "Away from polar water molecules", "Toward aqueous ECF and ICF environments", "Between the inner fatty acid tails"], 2, "Polar phosphate heads face aqueous ECF and ICF environments."],
-      ["The glycocalyx contributes mainly to:", ["ATP production", "Cell recognition and protection", "Protein synthesis in ribosomes", "DNA replication"], 1, "The glycocalyx mediates cell recognition (MHC, ABO), ECM attachment, and protection."],
+      ["In a phospholipid bilayer, the hydrophilic heads are oriented:", ["Toward the interior hydrophobic core", "Away from polar water molecules", "Toward aqueous extracellular fluid and intracellular fluid environments", "Between the inner fatty acid tails"], 2, "Polar phosphate heads face aqueous extracellular fluid and intracellular fluid environments."],
+      ["The glycocalyx contributes mainly to:", ["ATP production", "Cell recognition and protection", "Protein synthesis in ribosomes", "DNA replication"], 1, "The glycocalyx mediates cell recognition (major histocompatibility complex, ABO), extracellular matrix attachment, and protection."],
       ["Which process moves small uncharged molecules down their concentration gradient without cellular energy?", ["Active transport", "Simple diffusion", "Endocytosis", "Exocytosis"], 1, "Simple diffusion moves O2, CO2, H2O, and steroids down gradient without ATP."],
       ["Osmosis is specifically the diffusion of:", ["Proteins", "Lipids", "Water", "ATP"], 2, "Osmosis moves water passively from low solute to high solute concentration."],
       ["Facilitated diffusion requires:", ["ATP hydrolysis", "Protein channels or carriers", "Vesicle formation", "Lysosomal enzymes"], 1, "Channel and carrier proteins move polar/charged solutes down their gradient."],
@@ -69,14 +69,14 @@
       ["Which organelle is the powerhouse of the cell for ATP production?", ["Golgi complex", "Lysosome", "Mitochondrion", "Ribosome"], 2, "Mitochondria generate ATP and are abundant in hepatocytes."],
       ["Lysosomes contain:", ["Hydrolytic enzymes", "DNA polymerases", "Respiratory cytochromes", "Structural tubulins"], 0, "Lysosomes are Golgi-derived vesicles filled with hydrolytic enzymes."],
       ["Which cytoskeletal component consists of tubulin?", ["Microfilaments", "Intermediate filaments", "Microtubules", "Collagen fibers"], 2, "Microtubules (25 nm) are composed of alpha- and beta-tubulin."],
-      ["Rough endoplasmic reticulum is mainly associated with:", ["Secretory protein synthesis", "ATP synthesis", "DNA storage", "Phagocytosis"], 0, "rER is studded with polyribosomes for secretory protein synthesis and folding."],
+      ["Rough endoplasmic reticulum is mainly associated with:", ["Secretory protein synthesis", "ATP synthesis", "DNA storage", "Phagocytosis"], 0, "Rough endoplasmic reticulum is studded with polyribosomes for secretory protein synthesis and folding."],
       ["The Golgi apparatus mainly:", ["Generates cellular ATP via cristae", "Modifies, sorts and packages macromolecules", "Stores and releases ionic calcium", "Digests phagocytosed bacteria directly"], 1, "The Golgi complex modifies, sorts, and packages macromolecules."],
       ["Most homeostatic control systems act through:", ["Positive feedback", "Negative feedback", "Feed-forward anticipation", "Direct endocrine override"], 1, "Negative feedback opposes the initial change to maintain stability."],
       ["Which is an example of positive feedback?", ["Blood glucose regulation", "Blood pressure regulation", "Childbirth contractions", "Body temperature control"], 2, "Oxytocin intensifies uterine contractions during childbirth until delivery."],
-      ["The most abundant cations in ECF and ICF respectively are:", ["K+ in ECF; Na+ in ICF", "Na+ in ECF; K+ in ICF", "Ca2+ in ECF; Cl- in ICF", "Mg2+ in ECF; Na+ in ICF"], 1, "ECF is rich in Na+/Cl-; ICF is rich in K+, proteins, and phosphates."]
+      ["The most abundant cations in extracellular fluid and intracellular fluid respectively are:", ["K+ in extracellular fluid; Na+ in intracellular fluid", "Na+ in extracellular fluid; K+ in intracellular fluid", "Ca2+ in extracellular fluid; Cl- in intracellular fluid", "Mg2+ in extracellular fluid; Na+ in intracellular fluid"], 1, "Extracellular fluid is rich in Na+/Cl-; Intracellular fluid is rich in K+, proteins, and phosphates."]
     ], 7, [
       ["Distinguish Passive Transport from Active Transport, giving two examples of each.", "Passive transport moves substances down their concentration gradient without ATP (simple diffusion, osmosis, facilitated diffusion). Active transport requires ATP to move substances against their gradient or in bulk (Na+/K+ pump, endocytosis, exocytosis).", [["Passive: down gradient, no ATP", ["down", "no energy", "no atp", "diffusion", "osmosis", "facilitated"]], ["Active: against gradient/bulk, uses ATP", ["against", "atp", "energy", "pump", "endocytosis", "exocytosis"]]]],
-      ["Compare Intracellular Fluid (ICF) and Extracellular Fluid (ECF) in volume share and major ions.", "Body fluids are ~70% of body weight. ICF (55% of total body water, inside cells) has K+ as its major cation and proteins/phosphates as anions. ECF (45% of total body water: ~80% interstitial fluid, ~20% plasma) has Na+ as its major cation and Cl- as its major anion.", [["ICF 55%, K+, proteins/phosphates", ["55", "k+", "potassium", "protein", "phosphate"]], ["ECF 45%, Na+, Cl-", ["45", "na+", "sodium", "cl-", "chloride", "interstitial", "plasma"]]]],
+      ["Compare Intracellular Fluid and Extracellular Fluid in volume share and major ions.", "Body fluids are ~70% of body weight. Intracellular fluid (55% of total body water, inside cells) has K+ as its major cation and proteins/phosphates as anions. Extracellular fluid (45% of total body water: ~80% interstitial fluid, ~20% plasma) has Na+ as its major cation and Cl- as its major anion.", [["Intracellular fluid 55%, K+, proteins/phosphates", ["55", "k+", "potassium", "protein", "phosphate"]], ["Extracellular fluid 45%, Na+, Cl-", ["45", "na+", "sodium", "cl-", "chloride", "interstitial", "plasma"]]]],
       ["Explain the difference between Local (intrinsic) and Systemic (extrinsic) homeostatic controls with one example each.", "Local (intrinsic) controls are built into a specific organ (e.g., low O2 in skeletal muscle causes local vasodilation). Systemic (extrinsic) controls involve neural/endocrine regulation outside the organ (e.g., hypothalamus detecting temperature and controlling skin vessels and sweat glands).", [["Intrinsic: inside organ (e.g., muscle vasodilation)", ["intrinsic", "local", "vasodilation", "muscle"]], ["Extrinsic: neural/endocrine (e.g., hypothalamus/temp)", ["extrinsic", "systemic", "hypothalamus", "temperature", "neural", "endocrine"]]]]
     ], [
       ["Describe the structure of the Plasma Membrane (lipids, proteins, carbohydrates) and explain Endocytosis vs. Exocytosis.", "The plasma membrane has a phospholipid bilayer (polar hydrophilic heads, nonpolar hydrophobic tails) stabilized by cholesterol, integral proteins (channels/receptors) and peripheral proteins (signaling/cytoskeleton anchoring), plus carbohydrates forming the glycocalyx (recognition/protection). Endocytosis takes in bulk material via vesicles (phagocytosis for solids, pinocytosis for fluids, receptor-mediated for hormones); Exocytosis fuses secretory vesicles with the membrane to release enzymes, insulin, or neurotransmitters.", [["Lipid bilayer + cholesterol, integral/peripheral proteins, glycocalyx", ["phospholipid", "cholesterol", "integral", "peripheral", "glycocalyx"]], ["Endocytosis (3 types) & Exocytosis", ["phagocytosis", "pinocytosis", "receptor", "exocytosis"]]]]
@@ -91,7 +91,7 @@
       ["Loss of ATP promotes anaerobic metabolism, resulting in accumulation of:", ["Lactic acid and inorganic phosphates", "Glycogen and bicarbonate ions", "Molecular oxygen and potassium", "Pyruvate and alkaline buffers"], 0, "Anaerobic glycolysis lowers intracellular pH via lactic acid and inorganic phosphates."],
       ["Increased cytosolic calcium activates which combination of destructive enzymes?", ["Phospholipases, proteases, ATPases, and endonucleases", "Polymerases, ligases, helicases, and primases", "Catalases, dismutases, peroxidases, and transferases", "Kinases, synthases, carboxylases, and isomerases"], 0, "Cytosolic Ca2+ overload activates phospholipases, proteases, ATPases, and endonucleases."],
       ["Free radicals are chemically unstable species characterized by:", ["A single unpaired electron in an outer orbital", "A completely filled outer valence shell", "Two paired protons in the atomic nucleus", "An excess covalent phosphate backbone"], 0, "An unpaired outer electron makes free radicals highly reactive."],
-      ["Which system neutralizes free radicals?", ["SOD, GSH, Catalase, and Vitamins E, A, C", "Phospholipase, Protease, ATPase, and Endonuclease", "Actin, Tubulin, Keratin, and Desmin", "Myosin, Troponin, Tropomyosin, and Dystrophin"], 0, "Antioxidant enzymes (SOD, GSH, catalase) and vitamins E, A, C neutralize ROS."],
+      ["Which system neutralizes free radicals?", ["Superoxide dismutase, glutathione, Catalase, and Vitamins E, A, C", "Phospholipase, Protease, ATPase, and Endonuclease", "Actin, Tubulin, Keratin, and Desmin", "Myosin, Troponin, Tropomyosin, and Dystrophin"], 0, "Antioxidant enzymes (superoxide dismutase, glutathione, catalase) and vitamins E, A, C neutralize reactive oxygen species."],
       ["Which adaptation is characterized by an increase in cell SIZE?", ["Atrophy", "Hypertrophy", "Hyperplasia", "Metaplasia"], 1, "Hypertrophy increases cell size in response to higher workload."],
       ["Which adaptation involves an increase in the NUMBER of cells through increased mitosis?", ["Atrophy", "Hypertrophy", "Hyperplasia", "Dysplasia"], 2, "Hyperplasia increases cell number via mitosis."],
       ["Why is hypertrophy particularly important in cardiac and skeletal muscle cells?", ["They cannot adapt by increasing cell numbers through mitosis", "They always undergo metaplasia", "They have no mitochondria", "They cannot change protein content"], 0, "Cardiac and skeletal muscle cells are non-mitotic and adapt by enlarging."],
@@ -107,7 +107,7 @@
       ["Define the three nuclear changes of dead cells: Pyknosis, Karyorrhexis, and Karyolysis.", "Pyknosis: nucleus shrinks into a dense basophilic mass with an irregular outline. Karyorrhexis: pyknotic nucleus ruptures and breaks into scattered fragments. Karyolysis: hydrolytic enzymes (DNAases/RNAases from lysosomes) dissolve the chromatin causing nuclear fading.", [["Pyknosis = shrinkage/dense mass", ["pyknosis", "shrink", "dense"]], ["Karyorrhexis = fragmentation", ["karyorrhexis", "fragment", "break"]], ["Karyolysis = dissolution/fading", ["karyolysis", "dissolv", "fad"]]]],
       ["Explain why Pathologic Metaplasia in the respiratory tract is harmful and how it relates to Dysplasia.", "Stratified squamous cells replace ciliated columnar cells in chronic smokers; they lack cilia and mucus secretion, losing airway clearance of dirt, microbes, and toxins. Continued irritation can progress to dysplasia (abnormal size/shape/appearance) and eventually cancer.", [["Squamous replaces ciliated columnar; loses mucus & cilia", ["squamous", "columnar", "mucus", "cilia"]], ["Continued irritation → dysplasia → cancer", ["dysplasia", "cancer", "irritation"]]]]
     ], [
-      ["Explain the major biochemical mechanisms of Cell Injury (ATP depletion, MPT, Ca2+ overload, ROS).", "ATP depletion halts Na+/K+ pump (swelling, blebs), switches to anaerobic glycolysis (lactic acid, ↓pH), and detaches ribosomes. Mitochondrial permeability transition drops ATP and releases cytochrome c (apoptosis). Increased cytosolic Ca2+ activates ATPases, phospholipases, proteases, and endonucleases. ROS damage lipids, proteins, and DNA. Severe irreversible injury causes necrosis or apoptosis.", [["ATP depletion (pump, lactic acid/pH, ribosomes)", ["atp", "pump", "lactic", "ribosom"]], ["MPT/cytochrome c & Ca2+ enzymes", ["cytochrome", "phospholipase", "protease", "endonuclease"]], ["ROS & Necrosis/Apoptosis", ["ros", "necrosis", "apoptosis"]]]]
+      ["Explain the major biochemical mechanisms of Cell Injury (ATP depletion, mitochondrial permeability transition, Ca2+ overload, reactive oxygen species).", "ATP depletion halts Na+/K+ pump (swelling, blebs), switches to anaerobic glycolysis (lactic acid, ↓pH), and detaches ribosomes. Mitochondrial permeability transition drops ATP and releases cytochrome c (apoptosis). Increased cytosolic Ca2+ activates ATPases, phospholipases, proteases, and endonucleases. Reactive oxygen species damage lipids, proteins, and DNA. Severe irreversible injury causes necrosis or apoptosis.", [["ATP depletion (pump, lactic acid/pH, ribosomes)", ["atp", "pump", "lactic", "ribosom"]], ["Mitochondrial permeability transition/cytochrome c & Ca2+ enzymes", ["cytochrome", "phospholipase", "protease", "endonuclease"]], ["Reactive oxygen species & Necrosis/Apoptosis", ["ros", "necrosis", "apoptosis"]]]]
     ]);
 
     // --- LECTURE 3 ---
@@ -133,9 +133,9 @@
     ], 6, [
       ["Compare DNA and RNA on three chemical/structural differences.", "1. Sugar: DNA has 2-deoxyribose (no 2'-OH); RNA has ribose (has 2'-OH). 2. Bases: DNA uses Thymine (T); RNA uses Uracil (U). 3. Strands: DNA is double-stranded antiparallel helix; RNA is typically single-stranded.", [["Deoxyribose vs Ribose (2'-OH)", ["deoxyribose", "ribose", "2'"]], ["Thymine vs Uracil", ["thymine", "uracil"]], ["Double-stranded vs Single-stranded", ["double", "single"]]]],
       ["Describe the roles of the A, P, and E sites of the ribosome during translation elongation.", "Initiator Met-tRNA begins in the P (peptidyl) site. The next charged tRNA enters the A (aminoacyl) site. A peptide bond links Met to the new amino acid in the A site. Then the P-site tRNA shifts to the E (exit) site and is released, while the A-site tRNA with the growing peptide shifts to the P site.", [["P site (initiator Met-tRNA)", ["p site", "peptidyl", "met"]], ["A site (incoming tRNA + peptide bond)", ["a site", "aminoacyl", "peptide bond"]], ["E site (exit/release)", ["e site", "exit", "release"]]]],
-      ["Explain the functions of the 5' UTR, 3' UTR, and Alternative Splicing.", "The 5' UTR contains a sequence recognized by the ribosome to bind and initiate translation. The 3' UTR plays a critical role in translation termination. Alternative splicing removes introns and joins different exon combinations so one gene can code for multiple distinct proteins.", [["5' UTR = ribosome binding/initiation", ["5' utr", "ribosome", "initiat"]], ["3' UTR = translation termination", ["3' utr", "terminat"]], ["Alternative splicing = 1 gene → multiple proteins", ["splicing", "exon", "multiple"]]]]
+      ["Explain the functions of the 5' untranslated region, 3' untranslated region, and Alternative Splicing.", "The 5' untranslated region contains a sequence recognized by the ribosome to bind and initiate translation. The 3' untranslated region plays a critical role in translation termination. Alternative splicing removes introns and joins different exon combinations so one gene can code for multiple distinct proteins.", [["5' untranslated region = ribosome binding/initiation", ["5' utr", "ribosome", "initiat"]], ["3' untranslated region = translation termination", ["3' utr", "terminat"]], ["Alternative splicing = 1 gene → multiple proteins", ["splicing", "exon", "multiple"]]]]
     ], [
-      ["Outline the Central Dogma including promoter/terminator, mRNA processing, and codon directionality.", "Replication copies DNA→DNA. Transcription (nucleus) uses RNA polymerase binding the promoter on the unwound template strand to synthesize 5'→3' pre-mRNA until the terminator. Processing adds a 5' cap, 3' poly-A tail, UTRs, and splices out introns (alternative splicing). Translation (cytoplasmic ribosomes) reads mRNA 5'→3' from AUG (Met, N-terminus) to stop codons (UAA/UAG/UGA, C-terminus) using tRNA and rRNA.", [["Replication & Transcription (nucleus, promoter, terminator)", ["replication", "promoter", "terminator", "rna polymerase"]], ["mRNA processing (cap, poly-A, splicing)", ["cap", "poly", "splicing", "intron"]], ["Translation (ribosome, 5'→3', AUG, stop, tRNA)", ["ribosome", "aug", "stop", "trna"]]]]
+      ["Outline the Central Dogma including promoter/terminator, mRNA processing, and codon directionality.", "Replication copies DNA→DNA. Transcription (nucleus) uses RNA polymerase binding the promoter on the unwound template strand to synthesize 5'→3' pre-mRNA until the terminator. Processing adds a 5' cap, 3' poly-A tail, untranslated regions, and splices out introns (alternative splicing). Translation (cytoplasmic ribosomes) reads mRNA 5'→3' from AUG (Met, N-terminus) to stop codons (UAA/UAG/UGA, C-terminus) using tRNA and rRNA.", [["Replication & Transcription (nucleus, promoter, terminator)", ["replication", "promoter", "terminator", "rna polymerase"]], ["mRNA processing (cap, poly-A, splicing)", ["cap", "poly", "splicing", "intron"]], ["Translation (ribosome, 5'→3', AUG, stop, tRNA)", ["ribosome", "aug", "stop", "trna"]]]]
     ]);
 
     // --- LECTURE 4 ---
@@ -153,7 +153,7 @@
       ["On a chromosome, the short arm, constricted point, and long arm are called:", ["q arm, telomere, p arm", "p arm, centromere, q arm", "5' end, intron, 3' end", "Exon, locus, allele"], 1, "p arm = short, centromere = constriction, q arm = long."],
       ["A typical human somatic cell vs. gamete contains how many chromosomes?", ["23 vs. 46", "46 vs. 23", "22 vs. 44", "92 vs. 46"], 1, "Somatic cells are diploid (2n = 46); gametes are haploid (n = 23)."],
       ["During which cell-cycle phase is DNA replicated?", ["G1 phase", "S phase", "G2 phase", "M phase"], 1, "DNA replication happens in S phase of Interphase."],
-      ["Which genes drive progression at G1 vs. STOP cell-cycle progression at G2?", ["TSGs at G1; Proto-oncogenes at G2", "Proto-oncogenes at G1; TSGs at G2", "Histones at G1; Cohesins at G2", "DNA repair genes at G1; Telomerases at G2"], 1, "Proto-oncogenes stimulate G1; tumor suppressor genes halt G2."],
+      ["Which genes drive progression at G1 vs. STOP cell-cycle progression at G2?", ["Tumor suppressor genes at G1; Proto-oncogenes at G2", "Proto-oncogenes at G1; Tumor suppressor genes at G2", "Histones at G1; Cohesins at G2", "DNA repair genes at G1; Telomerases at G2"], 1, "Proto-oncogenes stimulate G1; tumor suppressor genes halt G2."],
       ["Meiosis typically produces:", ["Two diploid daughter cells", "Four haploid daughter cells", "Four diploid daughter cells", "One haploid cell"], 1, "Meiosis undergoes 2 divisions to yield 4 haploid gametes (23 chromosomes each)."],
       ["Which two processes generate genetic diversity during meiosis?", ["Crossing over and independent assortment", "Transcription and translation", "DNA repair and apoptosis", "Mitosis and cytokinesis"], 0, "Crossing over (Meiosis I) and independent assortment (Metaphase I) shuffle alleles."],
       ["A base substitution that does NOT change the encoded amino acid is a:", ["Missense mutation", "Nonsense mutation", "Silent mutation", "Frameshift mutation"], 2, "Code degeneracy lets silent mutations leave the amino acid unchanged."],
@@ -163,7 +163,7 @@
       ["Summarize the key findings of the Human Genome Project (HGP) and define SNPs.", "Launched 1990, completed 2003. Mapped ~3 billion bp across 23 chromosome pairs with ~20,000–25,000 genes. Only ~3% encodes proteins; individuals differ by <0.2%. Single Nucleotide Polymorphisms (SNPs) occur every ~1,000 bp and account for ~85% of human DNA variation.", [["1990–2003, 3 billion bp, 20k–25k genes, ~3% coding", ["1990", "2003", "3 billion", "20,000", "3%"]], ["SNPs: 1 per 1,000 bp, ~85% of variation", ["snp", "1,000", "1000", "85%"]]]],
       ["Compare Mitosis and Meiosis in cell types, divisions, daughter cells, and genetic diversity.", "Mitosis occurs in somatic cells: 1 division yielding 2 identical diploid (46) daughter cells (P, M, A, T). Meiosis occurs in germ cells (oocytes/spermatocytes): 2 divisions yielding 4 genetically diverse haploid (23) gametes via crossing over and independent assortment.", [["Mitosis: somatic, 1 div, 2 diploid (46)", ["mitosis", "somatic", "2", "diploid", "46"]], ["Meiosis: germ, 2 div, 4 haploid (23), diversity", ["meiosis", "4", "haploid", "23", "crossing over", "independent assortment"]]]]
     ], [
-      ["Describe Chromatin packaging, the Cell Cycle, and the three types of Point Mutations.", "DNA (~2 m) is packaged by positively charged histones (lysine/arginine) into nucleosomes (146 bp wrapped around H2A/H2B/H3/H4 octamer). The cell cycle comprises Interphase (G0, G1, S DNA replication, G2) and Mitosis (P, M, A, T). Unrepaired DNA mistakes that escape apoptosis become mutations: Silent (same AA), Missense (different AA), or Nonsense (premature STOP codon).", [["Chromatin/Nucleosome/Histones", ["chromatin", "histone", "octamer", "146"]], ["Cell cycle (G0, G1, S, G2, Mitosis)", ["interphase", "g0", "g1", "s", "g2", "mitosis"]], ["Silent, Missense, Nonsense", ["silent", "missense", "nonsense", "stop"]]]]
+      ["Describe Chromatin packaging, the Cell Cycle, and the three types of Point Mutations.", "DNA (~2 m) is packaged by positively charged histones (lysine/arginine) into nucleosomes (146 bp wrapped around H2A/H2B/H3/H4 octamer). The cell cycle comprises Interphase (G0, G1, S DNA replication, G2) and Mitosis (P, M, A, T). Unrepaired DNA mistakes that escape apoptosis become mutations: Silent (same amino acid), Missense (different amino acid), or Nonsense (premature STOP codon).", [["Chromatin/Nucleosome/Histones", ["chromatin", "histone", "octamer", "146"]], ["Cell cycle (G0, G1, S, G2, Mitosis)", ["interphase", "g0", "g1", "s", "g2", "mitosis"]], ["Silent, Missense, Nonsense", ["silent", "missense", "nonsense", "stop"]]]]
     ]);
 
     // --- LECTURES 5 & 6 ---
@@ -173,7 +173,7 @@
       ["What percentage of human cancers are Sporadic vs. Familial vs. Hereditary?", ["70–85%; 10–20%; 5–10%", "5–10%; 70–85%; 10–20%", "10–20%; 5–10%; 70–85%", "50–60%; 25–30%; 15–20%"], 0, "70–85% sporadic, 10–20% familial, 5–10% hereditary."],
       ["Tumors are described as clonal expansions because they:", ["Arise from one ancestral mutated cell", "Always contain only one cell", "Develop without genetic changes", "Consist only of immune cells"], 0, "One transformed cell proliferates and accumulates more mutations."],
       ["What is the correct multistep sequence of carcinogenesis?", ["Normal → CIS → Hyperplasia → Metastasis → Invasive", "Normal → Hyperplasia → CIS → Invasive → Metastasis", "Normal → Invasive → Hyperplasia → CIS → Metastasis", "Normal → Hyperplasia → Invasive → CIS → Metastasis"], 1, "Normal → Hyperplasia → Carcinoma in situ (CIS) → Invasive → Metastasis."],
-      ["Which four classes of regulatory genes are principal targets of cancer mutations?", ["Proto-oncogenes, TSGs, apoptosis, and DNA repair genes", "Histone, ribosomal, cytoskeletal, and membrane-channel genes", "Glycolytic, lipolytic, secretory, and structural-lipid genes", "Telomere, spliceosome, mitochondrial, and rRNA-processing genes"], 0, "Growth-promoting, growth-inhibiting, apoptosis, and DNA repair genes."],
+      ["Which four classes of regulatory genes are principal targets of cancer mutations?", ["Proto-oncogenes, tumor suppressor genes, apoptosis, and DNA repair genes", "Histone, ribosomal, cytoskeletal, and membrane-channel genes", "Glycolytic, lipolytic, secretory, and structural-lipid genes", "Telomere, spliceosome, mitochondrial, and rRNA-processing genes"], 0, "Growth-promoting, growth-inhibiting, apoptosis, and DNA repair genes."],
       ["In the cell-growth analogy, Tumor Suppressor Genes are ___ and DNA repair genes are ___.", ["Oncogenes; Caretakers", "Gatekeepers; Caretakers", "Caretakers; Gatekeepers", "Cyclins; Telomerases"], 1, "Gatekeepers stop abnormal cycling; caretakers repair DNA damage."],
       ["The normal Ras protein functions as a:", ["Cytoplasmic 2nd messenger relaying growth signals", "Nuclear DNA-repair enzyme fixing base mismatches", "Extracellular growth-factor ligand secreted by stroma", "Structural telomere cap preventing chromosome fusion"], 0, "Ras relays signals from bound growth-factor receptors to downstream kinases."],
       ["Where was mutated Ras discovered, and in what fraction of human tumors is it hyperactive?", ["Breast cancer; 5%", "Bladder cancer; ~1/4 of tumors", "Osteosarcoma; 70%", "Colorectal cancer; 75%"], 1, "First human oncogene found in bladder cancer; hyperactive in ~25% of tumors."],
@@ -185,126 +185,126 @@
       ["When normal cells detach from neighboring cells or tissue matrix, they normally initiate:", ["Metastasis", "Apoptosis", "Hyperplasia", "Telomerase secretion"], 1, "Loss of adhesion triggers apoptosis in normal cells."],
       ["Contact inhibition refers to normal cells:", ["Stopping division when crowded by neighbors", "Dividing faster when crowded", "Detaching from tissues", "Activating telomerase"], 0, "Gap junctions and local cues halt proliferation upon crowding."],
       ["Cancer-cell autonomy means cancer cells:", ["Are independent of normal growth controls", "Always stop dividing", "Require contact inhibition", "Cannot produce growth factors"], 0, "Autonomous tumors ignore contact inhibition and growth-stop cues."],
-      ["Anaplasia refers to:", ["Loss of differentiation and original function", "Normal specialization", "Telomere shortening", "DNA repair"], 0, "Anaplastic cells look embryonic and may secrete ectopic hormones (ADH/PTH)."],
+      ["Anaplasia refers to:", ["Loss of differentiation and original function", "Normal specialization", "Telomere shortening", "DNA repair"], 0, "Anaplastic cells look embryonic and may secrete ectopic hormones (antidiuretic hormone/parathyroid hormone)."],
       ["Telomerase helps cancer cells achieve immortality by:", ["Replacing shortened telomere ends", "Blocking DNA replication", "Removing oncogenes", "Creating adhesion molecules"], 0, "Telomerase destroys the telomere-based cell counting clock."]
     ], 6, [
       ["Compare Proto-oncogenes (Ras, Myc) and Tumor Suppressor Genes (Rb, p53) in cancer development.", "Proto-oncogenes become oncogenes when overactivated: Ras (2nd messenger, bladder cancer, ~1/4 tumors) and Myc (transcription factors, excess cyclins). Tumor suppressor genes act as brakes and must be inactivated: Rb (master brake, retinoblastoma & 70% osteosarcoma) and p53 (pause/apoptosis, 75% colorectal & 50% all tumors).", [["Ras & Myc (oncogenes, 1/4 tumors, transcription factors)", ["ras", "myc", "1/4", "transcription", "oncogene"]], ["Rb (master brake, 70%) & p53 (apoptosis, 50%)", ["rb", "master brake", "70", "p53", "apoptosis", "50"]]]],
       ["Explain how Cancer Cells achieve Autonomy (4 mechanisms) and why they are often in S and M stages.", "Cancer cells achieve Autonomy by: (1) losing inhibitory receptors, (2) failing to activate inhibitory 2nd messengers, (3) overproducing growth-stimulatory receptors, or (4) producing their own growth factors. They spend little time in G stages and are frequently in S and M stages, guiding treatment selection.", [["Autonomy mechanisms", ["autonomy", "receptor", "growth factor", "contact inhibition"]], ["Frequently in S & M stages (treatment)", ["s stage", "m stage", "treatment"]]]],
-      ["Explain Anaplasia and Loss of the Cell Clock (Telomerase) in malignant tumors.", "Anaplasia is structural change with loss of differentiation/function; embryonic-like cells evade immune responses and may secrete ectopic hormones (lung cancer: ADH or PTH). Telomerase replaces shortened telomeres, granting immortality and time to accumulate more mutations.", [["Anaplasia: loss of diff, ectopic ADH/PTH", ["anaplasia", "differentiation", "ectopic", "adh", "parathormone"]], ["Telomerase replaces telomeres → immortality", ["telomerase", "telomere", "immortal"]]]]
+      ["Explain Anaplasia and Loss of the Cell Clock (Telomerase) in malignant tumors.", "Anaplasia is structural change with loss of differentiation/function; embryonic-like cells evade immune responses and may secrete ectopic hormones (lung cancer: Antidiuretic hormone or parathyroid hormone). Telomerase replaces shortened telomeres, granting immortality and time to accumulate more mutations.", [["Anaplasia: loss of diff, ectopic antidiuretic hormone/parathyroid hormone", ["anaplasia", "differentiation", "ectopic", "adh", "parathormone"]], ["Telomerase replaces telomeres → immortality", ["telomerase", "telomere", "immortal"]]]]
     ], [
-      ["Discuss the Genetic Basis of Cancer: Hereditary vs. Familial vs. Sporadic, Multistep Carcinogenesis, and the four gene targets.", "70–85% sporadic (somatic/chance), 10–20% familial (genes/shared lifestyle), 5–10% hereditary (germline). Carcinogenesis is multistep (Normal → Hyperplasia → CIS → Invasive → Metastasis) via clonal expansion. Targets: proto-oncogenes (Ras, Myc), TSGs (Rb, p53), apoptosis genes, and DNA repair (caretaker) genes.", [["Sporadic 70-85%, Familial 10-20%, Hereditary 5-10%", ["sporadic", "familial", "hereditary", "germline", "somatic"]], ["Multistep carcinogenesis & clonal expansion", ["hyperplasia", "cis", "metastasis", "clonal"]], ["4 gene targets", ["proto-oncogene", "suppressor", "apoptosis", "dna repair"]]]]
+      ["Discuss the Genetic Basis of Cancer: Hereditary vs. Familial vs. Sporadic, Multistep Carcinogenesis, and the four gene targets.", "70–85% sporadic (somatic/chance), 10–20% familial (genes/shared lifestyle), 5–10% hereditary (germline). Carcinogenesis is multistep (Normal → Hyperplasia → CIS → Invasive → Metastasis) via clonal expansion. Targets: proto-oncogenes (Ras, Myc), tumor suppressor genes (Rb, p53), apoptosis genes, and DNA repair (caretaker) genes.", [["Sporadic 70-85%, Familial 10-20%, Hereditary 5-10%", ["sporadic", "familial", "hereditary", "germline", "somatic"]], ["Multistep carcinogenesis & clonal expansion", ["hyperplasia", "cis", "metastasis", "clonal"]], ["4 gene targets", ["proto-oncogene", "suppressor", "apoptosis", "dna repair"]]]]
     ]);
 
     // --- LECTURE 7 ---
     addLecBatch(7, [
       ["Which two tissues in the human body are classified as excitable tissues?", ["Epithelial and connective", "Nerve and muscle", "Bone and cartilage", "Blood and lymph"], 1, "Nerve and muscle alter membrane electrical properties upon stimulation."],
-      ["What are the four functional regions of a typical neuron?", ["Nucleus, ribosome, Golgi, lysosome", "Cell body, axon hillock, axon, axon terminal", "Myelin, sarcolemma, triad, sarcomere", "Dura, arachnoid, pia, CSF"], 1, "Soma, axon hillock (trigger zone), axon, and axon terminal."],
+      ["What are the four functional regions of a typical neuron?", ["Nucleus, ribosome, Golgi, lysosome", "Cell body, axon hillock, axon, axon terminal", "Myelin, sarcolemma, triad, sarcomere", "Dura, arachnoid, pia, cerebrospinal fluid"], 1, "Soma, axon hillock (trigger zone), axon, and axon terminal."],
       ["The ability of a nerve to respond to an adequate stimulus is called:", ["Conductivity", "Excitability", "Infatiguability", "Refractoriness"], 1, "Excitability = respond; Conductivity = propagate impulse."],
-      ["Under the All-or-None Law, what happens when a suprathreshold stimulus is applied?", ["No action potential occurs", "A taller action potential occurs", "An identical full action potential occurs", "The nerve immediately fatigues"], 2, "Threshold and suprathreshold stimuli yield identical APs."],
+      ["Under the All-or-None Law, what happens when a suprathreshold stimulus is applied?", ["No action potential occurs", "A taller action potential occurs", "An identical full action potential occurs", "The nerve immediately fatigues"], 2, "Threshold and suprathreshold stimuli yield identical action potentials."],
       ["The minimal threshold strength needed to excite a nerve is the:", ["Chronaxie", "Utilization time", "Rheobase current", "Resting potential"], 2, "Rheobase = minimal strength; Chronaxie = time for 2× rheobase."],
       ["Chronaxie is the time needed by a stimulus of ___ strength to excite the nerve.", ["Half rheobase", "Equal to rheobase", "Double rheobase", "Ten times rheobase"], 2, "Chronaxie uses double (2×) rheobase current."],
-      ["What is the normal Resting Membrane Potential (RMP) of a nerve fiber?", ["+30 mV", "-55 mV", "-70 mV", "-100 mV"], 2, "Resting nerve axons are -70 mV inside negative."],
-      ["What percentage of RMP comes from passive permeability vs. the active Na+/K+ pump?", ["50% passive; 50% active", "93% passive; 7% active", "7% passive; 93% active", "80% passive; 20% active"], 1, "93% passive K+ permeability/anions; 7% active Na+/K+ pump."],
+      ["What is the normal Resting Membrane Potential of a nerve fiber?", ["+30 mV", "-55 mV", "-70 mV", "-100 mV"], 2, "Resting nerve axons are -70 mV inside negative."],
+      ["What percentage of resting membrane potential comes from passive permeability vs. the active Na+/K+ pump?", ["50% passive; 50% active", "93% passive; 7% active", "7% passive; 93% active", "80% passive; 20% active"], 1, "93% passive K+ permeability/anions; 7% active Na+/K+ pump."],
       ["A reduction in membrane potential negativity (from -70 mV toward +30 mV) is:", ["Polarization", "Depolarization", "Hyperpolarization", "Infatiguability"], 1, "Depolarization makes inside less negative; hyperpolarization makes it more negative."],
       ["Which ionic event drives Depolarization up to +30 mV?", ["Opening of voltage-gated Na+ channels", "Efflux of K+", "Influx of Cl-", "Opening of Ca2+ pumps"], 0, "Positive-feedback Na+ influx drives depolarization to +30 mV."],
       ["During Repolarization, K+ permeability increases approximately:", ["3 times", "30 times", "300 times", "3,000 times"], 2, "Voltage-gated K+ channels raise K+ permeability ~300×."],
       ["Why does the After-hyperpolarization phase occur?", ["Na+ channels stay open", "Voltage-gated K+ channels open & close slowly", "The Na+/K+ pump reverses", "Cl- leaves the cell"], 1, "Slow K+ channel closure prolongs K+ efflux."],
-      ["During which period is a neuron COMPLETELY resistant to any stimulus?", ["Relative refractory period", "Absolute refractory period", "After-hyperpolarization", "Depolarization"], 1, "No stimulus can trigger an AP during the absolute refractory period."],
+      ["During which period is a neuron COMPLETELY resistant to any stimulus?", ["Relative refractory period", "Absolute refractory period", "After-hyperpolarization", "Depolarization"], 1, "No stimulus can trigger an action potential during the absolute refractory period."],
       ["Saltatory conduction in myelinated fibers is approximately how much faster?", ["2 times", "10 times", "50 times", "500 times"], 2, "Saltatory jumping between Nodes of Ranvier is ~50× faster & conserves ATP."],
       ["Which of the following DECREASES nerve conduction velocity?", ["Warming and increased axon diameter", "Cooling, pressure, hypoxia, and local anesthetics", "Thick myelination and saltatory jumping", "Raising temperature and fiber diameter"], 1, "Cooling, pressure, hypoxia, and local anesthetics slow conduction."],
       ["How do local anesthetics (lidocaine, mepivacaine, prilocaine) prevent pain?", ["Opening K+ channels permanently", "Blocking voltage-gated Na+ channels (Nav)", "Destroying myelin", "Blocking acetylcholinesterase"], 1, "Reversible blockade of Nav channels stops impulse transmission."],
-      ["Graded (local) potentials occur at:", ["Axon hillock and initial segment", "Sensory receptors, synapses, and NMJ", "Nodes of Ranvier along myelinated axons", "Myelin internodes along motor nerves"], 1, "Receptor, synaptic, and end-plate potentials are graded."],
-      ["Which feature distinguishes an Action Potential from a Graded Potential?", ["APs decrease in amplitude with distance", "APs are long-distance, all-or-none signals from the axon hillock", "Graded potentials are all-or-none signals from the axon hillock", "APs rely strictly on non-voltage-gated ligand channels"], 1, "APs are non-decremental, all-or-none, and depolarizing only."]
+      ["Graded (local) potentials occur at:", ["Axon hillock and initial segment", "Sensory receptors, synapses, and neuromuscular junction", "Nodes of Ranvier along myelinated axons", "Myelin internodes along motor nerves"], 1, "Receptor, synaptic, and end-plate potentials are graded."],
+      ["Which feature distinguishes an Action Potential from a Graded Potential?", ["Action potentials decrease in amplitude with distance", "Action potentials are long-distance, all-or-none signals from the axon hillock", "Graded potentials are all-or-none signals from the axon hillock", "Action potentials rely strictly on non-voltage-gated ligand channels"], 1, "Action potentials are non-decremental, all-or-none, and depolarizing only."]
     ], 6, [
       ["Explain the two forces that create and maintain the Resting Membrane Potential (-70 mV) in nerves.", "1. Passive forces (93%): high resting permeability to K+ and impermeable intracellular negative anions (proteins, phosphates, sulfates). 2. Active force (7%): ATP-dependent Na+/K+ pump exporting 3 Na+ and importing 2 K+.", [["Passive (93%): K+ permeability & anions", ["93", "k+", "potassium", "protein", "anion", "impermeable"]], ["Active (7%): Na+/K+ pump (3 Na+ / 2 K+)", ["7", "pump", "3 na", "2 k", "atp"]]]],
-      ["Compare the Absolute Refractory Period and Relative Refractory Period.", "Absolute refractory period: completely resistant to any stimulus regardless of strength. Relative refractory period: can fire a new AP, but requires a stronger-than-normal stimulus to reach threshold.", [["Absolute: completely resistant", ["absolute", "completely", "resistant", "no"]], ["Relative: stronger-than-normal stimulus", ["relative", "stronger", "threshold"]]]],
+      ["Compare the Absolute Refractory Period and Relative Refractory Period.", "Absolute refractory period: completely resistant to any stimulus regardless of strength. Relative refractory period: can fire a new action potential, but requires a stronger-than-normal stimulus to reach threshold.", [["Absolute: completely resistant", ["absolute", "completely", "resistant", "no"]], ["Relative: stronger-than-normal stimulus", ["relative", "stronger", "threshold"]]]],
       ["State two advantages of Saltatory Conduction and four factors affecting conduction velocity.", "Advantages: (1) ~50× faster; (2) Economic (conserves ATP for Na+/K+ pump). Factors: fiber thickness/myelin, temperature (warm↑/cool↓), pressure (↓), hypoxia & local anesthetics (↓).", [["50× faster & economic (ATP)", ["50", "faster", "economic", "node", "energy", "atp"]], ["Factors: myelin/thickness, temp, pressure, hypoxia/anesthetics", ["thick", "myelin", "cooling", "warming", "pressure", "hypoxia", "anesthetic"]]]]
     ], [
-      ["Describe the three phases of an Action Potential and compare Action Potentials vs. Graded Potentials.", "Depolarization: Na+ influx (+30 mV, positive feedback). Repolarization: Na+ close, K+ open 300× → efflux. Hyperpolarization: slow K+ closure. APs are long-distance, all-or-none, constant magnitude, axon hillock, depolarization only; Graded potentials are short-distance, decremental, stimulus-dependent, at receptors/synapses/NMJ.", [["Depolarization, Repolarization, Hyperpolarization", ["depolarization", "na+", "30", "repolarization", "k+", "hyperpolarization"]], ["AP vs Graded properties", ["long-distance", "short-distance", "all-or-none", "axon hillock", "synapse", "receptor"]]]]
+      ["Describe the three phases of an Action Potential and compare Action Potentials vs. Graded Potentials.", "Depolarization: Na+ influx (+30 mV, positive feedback). Repolarization: Na+ close, K+ open 300× → efflux. Hyperpolarization: slow K+ closure. Action potentials are long-distance, all-or-none, constant magnitude, axon hillock, depolarization only; Graded potentials are short-distance, decremental, stimulus-dependent, at receptors/synapses/neuromuscular junction.", [["Depolarization, Repolarization, Hyperpolarization", ["depolarization", "na+", "30", "repolarization", "k+", "hyperpolarization"]], ["Action potential vs Graded properties", ["long-distance", "short-distance", "all-or-none", "axon hillock", "synapse", "receptor"]]]]
     ]);
 
     // --- LECTURE 8 ---
     addLecBatch(8, [
       ["What is the Neuromuscular Junction (Motor End Plate)?", ["Junction between two sensory neurons", "Junction between motor neuron axon terminal and muscle membrane", "A type of smooth muscle", "The center of a sarcomere"], 1, "Unmyelinated motor axon terminals meet the skeletal muscle fiber."],
-      ["Which neurotransmitter and receptor type mediate neuromuscular transmission?", ["Norepinephrine & β1", "Acetylcholine & nicotinic", "GABA & Cl- channels", "Dopamine & muscarinic"], 1, "ACh binds nicotinic receptors, raising Na+ and K+ permeability."],
-      ["Local depolarization of the motor end plate caused by ACh binding is the:", ["Resting potential", "End Plate Potential", "Hyperpolarization", "Refractory potential"], 1, "EPP is a local potential that triggers a propagated sarcolemma AP."],
-      ["Which enzyme rapidly destroys ACh at the post-junctional membrane?", ["ATPase", "Acetylcholinesterase", "Phospholipase", "Telomerase"], 1, "Prevents prolonged re-excitation of the muscle fiber."],
-      ["Which property is true of neuromuscular transmission?", ["Bidirectional, immediate, non-fatigable, and drug-resistant", "Unidirectional, delayed, fatigable, and drug-sensitive", "Bidirectional, delayed, non-fatigable, and drug-sensitive", "Unidirectional, instantaneous, non-fatigable, and drug-resistant"], 1, "NT exhaustion causes fatigue; passage is strictly one-way."],
+      ["Which neurotransmitter and receptor type mediate neuromuscular transmission?", ["Norepinephrine & β1", "Acetylcholine & nicotinic", "GABA & Cl- channels", "Dopamine & muscarinic"], 1, "Acetylcholine binds nicotinic receptors, raising Na+ and K+ permeability."],
+      ["Local depolarization of the motor end plate caused by acetylcholine binding is the:", ["Resting potential", "End Plate Potential", "Hyperpolarization", "Refractory potential"], 1, "End-plate potential is a local potential that triggers a propagated sarcolemma action potential."],
+      ["Which enzyme rapidly destroys acetylcholine at the post-junctional membrane?", ["ATPase", "Acetylcholinesterase", "Phospholipase", "Telomerase"], 1, "Prevents prolonged re-excitation of the muscle fiber."],
+      ["Which property is true of neuromuscular transmission?", ["Bidirectional, immediate, non-fatigable, and drug-resistant", "Unidirectional, delayed, fatigable, and drug-sensitive", "Bidirectional, delayed, non-fatigable, and drug-sensitive", "Unidirectional, instantaneous, non-fatigable, and drug-resistant"], 1, "Neurotransmitter exhaustion causes fatigue; passage is strictly one-way."],
       ["Which muscle type is striated, voluntary, attached to bones/skin, and non-mitotic?", ["Cardiac muscle", "Smooth muscle", "Skeletal muscle", "Visceral muscle"], 2, "Multinucleated skeletal muscle fibers cannot divide by mitosis."],
       ["Which muscle type is non-striated, involuntary, and produces peristalsis?", ["Skeletal muscle", "Cardiac muscle", "Smooth muscle", "Myocardium"], 2, "Smooth muscle lines hollow visceral organs and blood vessels."],
       ["The smallest functional contractile unit of skeletal muscle (between two Z lines) is the:", ["Myofibril", "Sarcomere", "Triad", "Sarcolemma"], 1, "Sarcomeres contain overlapping thick and thin filaments."],
-      ["Which three proteins compose the Thin Filaments of skeletal muscle?", ["Myosin, keratin, actin", "Actin, Tropomyosin, Troponin", "DHP, RyR, ATPase", "Collagen, elastin, myosin"], 1, "Thick = Myosin; Thin = Actin, Tropomyosin, Troponin."],
+      ["Which three proteins compose the Thin Filaments of skeletal muscle?", ["Myosin, keratin, actin", "Actin, Tropomyosin, Troponin", "Dihydropyridine, ryanodine receptor, ATPase", "Collagen, elastin, myosin"], 1, "Thick = Myosin; Thin = Actin, Tropomyosin, Troponin."],
       ["Which structures carry the action potential deep into a skeletal muscle fiber?", ["Gap junctions", "T tubules", "Z lines", "Mitochondria"], 1, "Transverse tubules are invaginations of the sarcolemma."],
-      ["A Triad in skeletal muscle consists of:", ["Three myosin heads", "One T tubule + two SR terminal cisternae", "Three Z lines", "Actin, troponin, and myosin"], 1, "T tubule flanked on both sides by SR segments."],
-      ["What is the ONLY source of Ca2+ for skeletal muscle contraction?", ["Extracellular fluid", "Sarcoplasmic Reticulum (SR)", "Mitochondria", "Nucleus"], 1, "Skeletal muscle relies exclusively on SR calcium stores."],
-      ["Which receptors sit in the T-tubule wall vs. the SR wall?", ["RyR in T tubules; DHP in SR", "DHP in T tubules; RyR in SR", "Nicotinic in T tubules; Muscarinic in SR", "α1 in T tubules; β2 in SR"], 1, "DHP voltage sensors trigger SR Ryanodine (RyR) Ca2+ channels."],
-      ["Ca2+ binds to ___, which shifts ___ aside to expose myosin-binding sites on ___.", ["Actin; myosin; troponin", "Troponin; tropomyosin; actin", "Tropomyosin; troponin; myosin", "Myosin; actin; SR"], 1, "Troponin binds Ca2+, pulling tropomyosin off actin sites."],
+      ["A Triad in skeletal muscle consists of:", ["Three myosin heads", "One T tubule + two sarcoplasmic reticulum terminal cisternae", "Three Z lines", "Actin, troponin, and myosin"], 1, "T tubule flanked on both sides by sarcoplasmic reticulum segments."],
+      ["What is the ONLY source of Ca2+ for skeletal muscle contraction?", ["Extracellular fluid", "Sarcoplasmic Reticulum", "Mitochondria", "Nucleus"], 1, "Skeletal muscle relies exclusively on sarcoplasmic reticulum calcium stores."],
+      ["Which receptors sit in the T-tubule wall vs. the sarcoplasmic reticulum wall?", ["Ryanodine receptor in T tubules; Dihydropyridine in sarcoplasmic reticulum", "Dihydropyridine in T tubules; Ryanodine receptor in sarcoplasmic reticulum", "Nicotinic in T tubules; Muscarinic in sarcoplasmic reticulum", "α1 in T tubules; β2 in sarcoplasmic reticulum"], 1, "Dihydropyridine voltage sensors trigger sarcoplasmic reticulum Ryanodine (ryanodine receptor) Ca2+ channels."],
+      ["Ca2+ binds to ___, which shifts ___ aside to expose myosin-binding sites on ___.", ["Actin; myosin; troponin", "Troponin; tropomyosin; actin", "Tropomyosin; troponin; myosin", "Myosin; actin; Sarcoplasmic reticulum"], 1, "Troponin binds Ca2+, pulling tropomyosin off actin sites."],
       ["What is required to DETACH the myosin cross-bridge from actin after the power stroke?", ["New ATP binding to myosin", "Release of Ca2+", "Breaking of Z lines", "Acetylcholine binding"], 0, "New ATP detaches myosin; ATP hydrolysis cocks it for the next cycle."],
-      ["Why is skeletal muscle relaxation considered an ACTIVE process?", ["Ca2+ is actively pumped back into SR using ATP", "Myosin pulls harder", "It generates an action potential", "It uses osmosis"], 0, "Active SR Ca2+ reuptake lets tropomyosin re-cover actin sites."],
-      ["Myasthenia gravis is an autoimmune disorder caused by:", ["Excess ACh release", "Antibody loss of NMJ ACh receptors", "Destruction of myosin", "Excess calcium in SR"], 1, "3× more common in women (peak 20–30 yrs); causes progressive weakness."],
-      ["How does Botulinum toxin (Botox) cause flaccid paralysis?", ["Blocks voltage-gated K+ channels", "Prevents presynaptic ACh release", "Activates troponin", "Destroys the SR"], 1, "Clostridium botulinum toxin halts ACh exocytosis at the NMJ."]
+      ["Why is skeletal muscle relaxation considered an ACTIVE process?", ["Ca2+ is actively pumped back into sarcoplasmic reticulum using ATP", "Myosin pulls harder", "It generates an action potential", "It uses osmosis"], 0, "Active sarcoplasmic reticulum Ca2+ reuptake lets tropomyosin re-cover actin sites."],
+      ["Myasthenia gravis is an autoimmune disorder caused by:", ["Excess acetylcholine release", "Antibody loss of neuromuscular junction acetylcholine receptors", "Destruction of myosin", "Excess calcium in sarcoplasmic reticulum"], 1, "3× more common in women (peak 20–30 yrs); causes progressive weakness."],
+      ["How does Botulinum toxin (Botox) cause flaccid paralysis?", ["Blocks voltage-gated K+ channels", "Prevents presynaptic acetylcholine release", "Activates troponin", "Destroys the sarcoplasmic reticulum"], 1, "Clostridium botulinum toxin halts acetylcholine exocytosis at the neuromuscular junction."]
     ], 6, [
-      ["Outline Neuromuscular Transmission from motor neuron AP to muscle AP and termination.", "1. Motor neuron AP opens presynaptic Ca2+ channels → ACh release. 2. ACh binds nicotinic receptors → ↑Na+/K+ permeability → local EPP. 3. EPP triggers propagated muscle AP → contraction. 4. Acetylcholinesterase rapidly destroys ACh.", [["AP → ACh → nicotinic → EPP", ["ach", "acetylcholine", "nicotinic", "end plate", "epp"]], ["Propagated AP & acetylcholinesterase", ["propagated", "acetylcholinesterase", "esterase", "re-excitation"]]]],
+      ["Outline Neuromuscular Transmission from motor neuron action potential to muscle action potential and termination.", "1. Motor neuron action potential opens presynaptic Ca2+ channels → acetylcholine release. 2. Acetylcholine binds nicotinic receptors → ↑Na+/K+ permeability → local end-plate potential. 3. End-plate potential triggers propagated muscle action potential → contraction. 4. Acetylcholinesterase rapidly destroys acetylcholine.", [["Action potential → acetylcholine → nicotinic → end-plate potential", ["ach", "acetylcholine", "nicotinic", "end plate", "epp"]], ["Propagated action potential & acetylcholinesterase", ["propagated", "acetylcholinesterase", "esterase", "re-excitation"]]]],
       ["Compare Skeletal, Cardiac, and Smooth muscle across location, striation, control, and function.", "Skeletal: bones/skin, striated, voluntary, joint movement. Cardiac: heart wall, striated, involuntary, pumping. Smooth: hollow viscera/vessels, non-striated, involuntary, peristalsis & tonic contraction.", [["Skeletal: striated, voluntary, movement", ["skeletal", "striated", "voluntary", "joint"]], ["Cardiac: heart, striated, involuntary", ["cardiac", "heart", "involuntary", "pump"]], ["Smooth: viscera, non-striated, peristalsis", ["smooth", "non-striated", "peristal", "viscer"]]]],
-      ["Contrast Myasthenia Gravis and Botulinum Toxin at the NMJ.", "Myasthenia gravis: autoimmune antibody loss of postsynaptic ACh receptors → weakness. Botulinum toxin (Clostridium botulinum): blocks presynaptic ACh release → flaccid paralysis.", [["Myasthenia gravis: autoimmune receptor loss", ["autoimmune", "antibody", "receptor", "weakness"]], ["Botulinum toxin: blocks ACh release", ["botulinum", "release", "flaccid", "paralysis"]]]]
+      ["Contrast Myasthenia Gravis and Botulinum Toxin at the neuromuscular junction.", "Myasthenia gravis: autoimmune antibody loss of postsynaptic acetylcholine receptors → weakness. Botulinum toxin (Clostridium botulinum): blocks presynaptic acetylcholine release → flaccid paralysis.", [["Myasthenia gravis: autoimmune receptor loss", ["autoimmune", "antibody", "receptor", "weakness"]], ["Botulinum toxin: blocks acetylcholine release", ["botulinum", "release", "flaccid", "paralysis"]]]]
     ], [
-      ["Explain the Sliding Filament Theory and Cross-Bridge Cycling through active relaxation.", "AP travels down T tubules → DHP voltage sensors → opens SR RyR channels → Ca2+ binds troponin → tropomyosin shifts off actin. Myosin binds actin → Power Stroke releases ADP+Pi pulling actin inward. New ATP detaches myosin; hydrolysis re-cocks it. Relaxation actively pumps Ca2+ back into the SR.", [["T-tubule/DHP → SR/RyR → Ca2+ → troponin/tropomyosin", ["t tubule", "dhp", "ryanodine", "ryr", "ca2+", "calcium", "troponin", "tropomyosin"]], ["Power stroke & new ATP detachment", ["power stroke", "adp", "atp", "detach", "cock"]], ["Active Ca2+ reuptake into SR", ["relax", "pump", "sr", "sarcoplasmic"]]]]
+      ["Explain the Sliding Filament Theory and Cross-Bridge Cycling through active relaxation.", "Action potential travels down T tubules → dihydropyridine voltage sensors → opens sarcoplasmic reticulum ryanodine receptor channels → Ca2+ binds troponin → tropomyosin shifts off actin. Myosin binds actin → Power Stroke releases ADP+Pi pulling actin inward. New ATP detaches myosin; hydrolysis re-cocks it. Relaxation actively pumps Ca2+ back into the sarcoplasmic reticulum.", [["T-tubule/dihydropyridine → sarcoplasmic reticulum/ryanodine receptor → Ca2+ → troponin/tropomyosin", ["t tubule", "dhp", "ryanodine", "ryr", "ca2+", "calcium", "troponin", "tropomyosin"]], ["Power stroke & new ATP detachment", ["power stroke", "adp", "atp", "detach", "cock"]], ["Active Ca2+ reuptake into sarcoplasmic reticulum", ["relax", "pump", "sr", "sarcoplasmic"]]]]
     ]);
 
     // --- LECTURE 9 ---
     addLecBatch(9, [
-      ["Anatomically, the Peripheral Nervous System (PNS) consists of:", ["Brain and spinal cord inside bone", "12 cranial and 31 spinal nerve pairs", "10 cranial and 24 spinal nerve pairs", "Cerebral cortex and brainstem nuclei"], 1, "12 cranial pairs + 31 spinal pairs (8C, 12T, 5L, 5S, 1Co)."],
-      ["The outer cerebral cortex is ___ (cell bodies) while the central core is ___ (myelinated axons).", ["White matter; grey matter", "Grey matter; white matter", "CSF; dura mater", "Dendrites; pia mater"], 1, "Cortex (2–4 mm) = grey matter; deep core = white matter."],
+      ["Anatomically, the Peripheral Nervous System consists of:", ["Brain and spinal cord inside bone", "12 cranial and 31 spinal nerve pairs", "10 cranial and 24 spinal nerve pairs", "Cerebral cortex and brainstem nuclei"], 1, "12 cranial pairs + 31 spinal pairs (8C, 12T, 5L, 5S, 1Co)."],
+      ["The outer cerebral cortex is ___ (cell bodies) while the central core is ___ (myelinated axons).", ["White matter; grey matter", "Grey matter; white matter", "Cerebrospinal fluid; dura mater", "Dendrites; pia mater"], 1, "Cortex (2–4 mm) = grey matter; deep core = white matter."],
       ["Which bundle connects the right and left cerebral hemispheres?", ["Medulla oblongata", "Corpus callosum", "Pons", "Thalamus"], 1, "The corpus callosum bridges the two hemispheres."],
-      ["What are the Meninges from outermost to innermost?", ["Pia, Arachnoid, Dura", "Dura, Arachnoid, Pia", "Arachnoid, Dura, Pia", "Cortex, White matter, CSF"], 1, "Dura mater (outer), Arachnoid (middle), Pia mater (inner vascular)."],
-      ["Where does CSF (~150 ml) flow, and where is lumbar puncture performed?", ["Dura-skull; C1–C2", "Subarachnoid space; L3–L4", "White matter; T1–T2", "Ventricles only; S1–S5"], 1, "Subarachnoid space between arachnoid & pia; needle at L3–L4."],
-      ["Normal Intracranial Pressure (ICP) is:", ["0–2 mm Hg", "5–15 mm Hg", "80–120 mm Hg", "40–60 mm Hg"], 1, "Above 15 mm Hg indicates increased ICP."],
+      ["What are the Meninges from outermost to innermost?", ["Pia, Arachnoid, Dura", "Dura, Arachnoid, Pia", "Arachnoid, Dura, Pia", "Cortex, White matter, cerebrospinal fluid"], 1, "Dura mater (outer), Arachnoid (middle), Pia mater (inner vascular)."],
+      ["Where does cerebrospinal fluid (~150 ml) flow, and where is lumbar puncture performed?", ["Dura-skull; C1–C2", "Subarachnoid space; L3–L4", "White matter; T1–T2", "Ventricles only; S1–S5"], 1, "Subarachnoid space between arachnoid & pia; needle at L3–L4."],
+      ["Normal Intracranial Pressure is:", ["0–2 mm Hg", "5–15 mm Hg", "80–120 mm Hg", "40–60 mm Hg"], 1, "Above 15 mm Hg indicates increased intracranial pressure."],
       ["What percentage of cardiac output does the brain receive?", ["1–2%", "15–20%", "50–60%", "80%"], 1, "Interruption causes rapid unconsciousness and irreversible injury."],
-      ["Which components form the Blood-Brain Barrier (BBB)?", ["Fenestrated capillaries, macrophages, and collagen", "Endothelial tight junctions, pericytes, and astrocytes", "Dura mater, arachnoid villi, and cranial sutures", "Schwann cells, myelin sheaths, and Ranvier nodes"], 1, "Selective capillary barrier essential in CNS drug design."],
+      ["Which components form the Blood-Brain Barrier?", ["Fenestrated capillaries, macrophages, and collagen", "Endothelial tight junctions, pericytes, and astrocytes", "Dura mater, arachnoid villi, and cranial sutures", "Schwann cells, myelin sheaths, and Ranvier nodes"], 1, "Selective capillary barrier essential in central nervous system drug design."],
       ["Which neuron region receives inputs and conducts current toward the soma only?", ["Axon", "Dendrites", "Axon terminal", "Myelin"], 1, "Dendrites carry signals toward the cell body."],
-      ["At an excitatory synapse, neurotransmitters cause an EPSP via:", ["Influx of Cl-", "Influx of Na+", "Efflux of Na+", "Blocking all channels"], 1, "Local depolarization moving membrane closer to threshold."],
-      ["Which neurotransmitters are INHIBITORY (causing IPSP)?", ["ACh, norepinephrine, epinephrine, and glutamate", "GABA, glycine, serotonin, and endorphins", "Acetylcholine, adrenaline, dopamine, and histamine", "Epinephrine, noradrenaline, acetylcholine, and ATP"], 1, "Inhibitory transmitters open Cl- or K+ channels (hyperpolarization)."],
-      ["Which CNS region holds CN III–XII nuclei and vital autonomic centers?", ["Cerebral cortex", "Brainstem", "Spinal cord", "Cerebellum"], 1, "Brainstem regulates respiration, circulation, and digestion."],
-      ["Afferent fibers carry info ___ the CNS; Efferent fibers transmit orders ___ the CNS.", ["From; to", "To; from", "Within; between", "Away from; toward"], 1, "Afferent = sensory TO CNS; Efferent = motor FROM CNS."],
+      ["At an excitatory synapse, neurotransmitters cause an excitatory postsynaptic potential via:", ["Influx of Cl-", "Influx of Na+", "Efflux of Na+", "Blocking all channels"], 1, "Local depolarization moving membrane closer to threshold."],
+      ["Which neurotransmitters are INHIBITORY (causing inhibitory postsynaptic potential)?", ["Acetylcholine, norepinephrine, epinephrine, and glutamate", "GABA, glycine, serotonin, and endorphins", "Acetylcholine, adrenaline, dopamine, and histamine", "Epinephrine, noradrenaline, acetylcholine, and ATP"], 1, "Inhibitory transmitters open Cl- or K+ channels (hyperpolarization)."],
+      ["Which central nervous system region holds cranial nerve III–XII nuclei and vital autonomic centers?", ["Cerebral cortex", "Brainstem", "Spinal cord", "Cerebellum"], 1, "Brainstem regulates respiration, circulation, and digestion."],
+      ["Afferent fibers carry info ___ the central nervous system; Efferent fibers transmit orders ___ the central nervous system.", ["From; to", "To; from", "Within; between", "Away from; toward"], 1, "Afferent = sensory TO central nervous system; Efferent = motor FROM central nervous system."],
       ["Nociceptors are ABSENT in which of the following?", ["Skin, superficial fascia, and mucous membranes", "Skeletal muscles, tendons, and joint capsules", "Brain tissue, bone, liver parenchyma, and alveoli", "Periosteum, arterial walls, and joint surfaces"], 2, "Also absent in visceral serous membranes."],
       ["Thermosensitive pain receptors respond to heat above:", ["37°C", "45°C", "60°C", "100°C"], 1, "Also respond to noxious cold."],
       ["What percentage of headaches are Extra-cranial vs. Intra-cranial?", ["5–10% vs. 90–95%", "90–95% vs. 5–10%", "60–70% vs. 30–40%", "30–40% vs. 60–70%"], 1, "90–95% extra-cranial (tension, sinusitis); 5–10% intra-cranial (tumor, migraine)."],
       ["Drawing/painting are ___ movements, whereas standing/walking are ___ movements.", ["Gross; fine", "Fine; gross", "Skilled; reflex", "Autonomic; sensory"], 1, "Fine = distal; Gross = axial/proximal; Skilled = mixed."],
-      ["A lesion in either UMN or LMN causes:", ["Hyperesthesia", "Paralysis", "Increased reflexes only", "Headache"], 1, "Both upper and lower motor neuron lesions cause paralysis."]
+      ["A lesion in either upper motor neuron or lower motor neuron causes:", ["Hyperesthesia", "Paralysis", "Increased reflexes only", "Headache"], 1, "Both upper and lower motor neuron lesions cause paralysis."]
     ], 6, [
-      ["Compare EPSP and IPSP with two neurotransmitter examples each.", "EPSP: local depolarization (Na+ influx) closer to threshold (ACh, NE, epinephrine). IPSP: local hyperpolarization (Cl- influx or K+ efflux) away from threshold (GABA, glycine, serotonin, endorphins).", [["EPSP: depol, Na+ (ACh/NE/Epi)", ["epsp", "depolariz", "na+", "acetylcholine", "norepinephrine", "epinephrine"]], ["IPSP: hyperpol, Cl-/K+ (GABA/glycine/serotonin)", ["ipsp", "hyperpolariz", "cl-", "gaba", "glycine", "serotonin", "endorphin"]]]],
+      ["Compare excitatory postsynaptic potential and inhibitory postsynaptic potential with two neurotransmitter examples each.", "Excitatory postsynaptic potential: local depolarization (Na+ influx) closer to threshold (acetylcholine, norepinephrine, epinephrine). Inhibitory postsynaptic potential: local hyperpolarization (Cl- influx or K+ efflux) away from threshold (GABA, glycine, serotonin, endorphins).", [["Excitatory postsynaptic potential: depol, Na+ (acetylcholine/norepinephrine/Epi)", ["epsp", "depolariz", "na+", "acetylcholine", "norepinephrine", "epinephrine"]], ["Inhibitory postsynaptic potential: hyperpol, Cl-/K+ (GABA/glycine/serotonin)", ["ipsp", "hyperpolariz", "cl-", "gaba", "glycine", "serotonin", "endorphin"]]]],
       ["List the five components of a Reflex Arc in order and define a Reflex.", "Rapid, involuntary, predictable response to a stimulus. Pathway: Receptor → Afferent neuron → Integration center → Efferent neuron → Effector organ.", [["Rapid, involuntary, predictable", ["rapid", "involuntary", "predictable"]], ["5 parts in order", ["receptor", "afferent", "integration", "efferent", "effector"]]]],
       ["Classify the four major categories of Sensations with one example each.", "1. General (somatic, visceral). 2. Special (vision, hearing, taste, smell). 3. Organic (thirst, hunger). 4. Emotional (fear, sadness).", [["General & Special", ["general", "somatic", "visceral", "special", "vision", "hearing", "taste", "smell"]], ["Organic & Emotional", ["organic", "thirst", "hunger", "emotional", "fear", "sadness"]]]]
     ], [
-      ["Describe CNS protective coverings (Meninges, CSF, BBB) and distinguish UMN vs. LMN.", "Protected by skull/spine, 3 Meninges (Dura, Arachnoid, Pia), 150 ml CSF in subarachnoid space (sampled at L3–L4), and BBB (endothelial tight junctions, pericytes, astrocytes). UMN = cortex/brainstem descending tracts; LMN = AHCs/cranial motor nuclei → muscle. Either lesion causes paralysis.", [["Meninges, CSF (150 ml, L3-L4), BBB", ["dura", "arachnoid", "pia", "csf", "150", "blood-brain", "bbb"]], ["UMN vs LMN → paralysis", ["upper", "umn", "lower", "lmn", "anterior horn", "paralysis"]]]]
+      ["Describe central nervous system protective coverings (Meninges, cerebrospinal fluid, blood-brain barrier) and distinguish upper motor neuron vs. Lower motor neuron.", "Protected by skull/spine, 3 Meninges (Dura, Arachnoid, Pia), 150 ml cerebrospinal fluid in subarachnoid space (sampled at L3–L4), and blood-brain barrier (endothelial tight junctions, pericytes, astrocytes). Upper motor neuron = cortex/brainstem descending tracts; Lower motor neuron = anterior horn cells/cranial motor nuclei → muscle. Either lesion causes paralysis.", [["Meninges, cerebrospinal fluid (150 ml, L3-L4), blood-brain barrier", ["dura", "arachnoid", "pia", "csf", "150", "blood-brain", "bbb"]], ["Upper motor neuron vs lower motor neuron → paralysis", ["upper", "umn", "lower", "lmn", "anterior horn", "paralysis"]]]]
     ]);
 
     // --- LECTURE 10 ---
     addLecBatch(10, [
-      ["Which effector organs are controlled by the Autonomic Nervous System (ANS)?", ["Voluntary skeletal muscles and tendons", "Cardiac muscle, smooth muscle, and exocrine glands", "Sensory cutaneous receptors and bone marrow", "Somatic motor end plates and joint capsules"], 1, "ANS governs involuntary effectors."],
-      ["How does the Somatic system differ from ANS in efferent neurons and origin?", ["Somatic: 2 neurons (LHCs); ANS: 1 neuron (AHCs)", "Somatic: 1 neuron (AHCs); ANS: 2 neurons (LHCs)", "Somatic: 1 neuron (LHCs); ANS: 2 neurons (AHCs)", "Somatic: 2 neurons (AHCs); ANS: 1 neuron (LHCs)"], 1, "Somatic = 1 ACh neuron from AHCs; ANS = 2 neurons from LHCs."],
-      ["What are the four types of Autonomic Ganglia?", ["Cervical, thoracic, lumbar, sacral", "Lateral, Collateral, Terminal & Adrenal gland", "Dura, arachnoid, pia, CSF", "Nicotinic, muscarinic, alpha, beta"], 1, "Adrenal medulla acts as a modified sympathetic ganglion."],
+      ["Which effector organs are controlled by the Autonomic Nervous System?", ["Voluntary skeletal muscles and tendons", "Cardiac muscle, smooth muscle, and exocrine glands", "Sensory cutaneous receptors and bone marrow", "Somatic motor end plates and joint capsules"], 1, "Autonomic nervous system governs involuntary effectors."],
+      ["How does the Somatic system differ from autonomic nervous system in efferent neurons and origin?", ["Somatic: 2 neurons (LHCs); Autonomic nervous system: 1 neuron (anterior horn cells)", "Somatic: 1 neuron (anterior horn cells); Autonomic nervous system: 2 neurons (LHCs)", "Somatic: 1 neuron (LHCs); Autonomic nervous system: 2 neurons (anterior horn cells)", "Somatic: 2 neurons (anterior horn cells); Autonomic nervous system: 1 neuron (LHCs)"], 1, "Somatic = 1 acetylcholine neuron from anterior horn cells; Autonomic nervous system = 2 neurons from LHCs."],
+      ["What are the four types of Autonomic Ganglia?", ["Cervical, thoracic, lumbar, sacral", "Lateral, Collateral, Terminal & Adrenal gland", "Dura, arachnoid, pia, cerebrospinal fluid", "Nicotinic, muscarinic, alpha, beta"], 1, "Adrenal medulla acts as a modified sympathetic ganglion."],
       ["Which five organs ('5S') are supplied by SYMPATHETIC ONLY?", ["Stomach, Salivary, Spleen, Skin, Spine", "Skin, Sweat glands, Spleen, Skeletal vessels, Supra-renal", "Heart, Lungs, Liver, Kidneys, Bladder", "Eyes, Salivary, Heart, Gut, Bladder"], 1, "5S = Skin, Sweat glands, Spleen, Skeletal muscle blood vessels, Supra-renal."],
       ["On which two organs are sympathetic & parasympathetic effects NOT simply antagonistic?", ["Heart and lungs", "Salivary glands and genital organs", "Stomach and bladder", "Pupil and bronchi"], 1, "Both secrete saliva (viscous vs watery); cooperate in genitals (erection/ejaculation)."],
-      ["What is the anatomical origin of Sympathetic vs. Parasympathetic divisions?", ["Cranio-sacral vs. Thoraco-lumbar (T1–L2)", "Thoraco-lumbar (T1–L2) vs. Cranio-sacral", "Cervico-thoracic (C1–T6) vs. Lumbo-sacral (L1–S5)", "Thoraco-sacral (T1–S4) vs. Cervico-lumbar (C1–L2)"], 1, "Parasympathetic = CN III, VII, IX, X & S2–S4."],
-      ["How do pre- and post-ganglionic fiber lengths compare?", ["Sym: short pre, long post; Para: long pre, short post", "Sym: long pre, short post; Para: short pre, long post", "Sym: short pre, short post; Para: long pre, long post", "Sym: long pre, long post; Para: short pre, short post"], 0, "Sympathetic ganglia lie near spine; parasympathetic lie in/near organs."],
-      ["Parasympathetic vagal tone lowers resting SAN rate from ___ to ___ bpm.", ["200 to 120", "120 to 70–90", "70 to 30", "90 to 60"], 1, "Vagal tone conserves cardiac energy at rest."],
+      ["What is the anatomical origin of Sympathetic vs. Parasympathetic divisions?", ["Cranio-sacral vs. Thoraco-lumbar (T1–L2)", "Thoraco-lumbar (T1–L2) vs. Cranio-sacral", "Cervico-thoracic (C1–T6) vs. Lumbo-sacral (L1–S5)", "Thoraco-sacral (T1–S4) vs. Cervico-lumbar (C1–L2)"], 1, "Parasympathetic = cranial nerve III, VII, IX, X & S2–S4."],
+      ["How do pre- and post-ganglionic fiber lengths compare?", ["Sympathetic: short pre, long post; Parasympathetic: long pre, short post", "Sympathetic: long pre, short post; Parasympathetic: short pre, long post", "Sympathetic: short pre, short post; Parasympathetic: long pre, long post", "Sympathetic: long pre, long post; Parasympathetic: short pre, short post"], 0, "Sympathetic ganglia lie near spine; parasympathetic lie in/near organs."],
+      ["Parasympathetic vagal tone lowers resting sinoatrial node rate from ___ to ___ bpm.", ["200 to 120", "120 to 70–90", "70 to 30", "90 to 60"], 1, "Vagal tone conserves cardiac energy at rest."],
       ["Sympathetic eye stimulation causes ___; parasympathetic causes ___.", ["Miosis; Mydriasis", "Mydriasis; Miosis", "Ptosis; Mydriasis", "Accommodation; Miosis"], 1, "Mydriasis = pupil dilation (radial); Miosis = constriction (circular)."],
-      ["What are sympathetic vs. parasympathetic effects on the Urinary Bladder?", ["Sym contracts wall & relaxes IUS; Para relaxes wall & contracts IUS", "Sym relaxes wall & contracts IUS; Para contracts wall & relaxes IUS", "Sym contracts wall & contracts IUS; Para relaxes wall & relaxes IUS", "Sym relaxes wall & relaxes IUS; Para contracts wall & contracts IUS"], 1, "Sympathetic retains urine; parasympathetic drives voiding."],
+      ["What are sympathetic vs. parasympathetic effects on the Urinary Bladder?", ["Sympathetic contracts wall & relaxes internal urethral sphincter; Parasympathetic relaxes wall & contracts internal urethral sphincter", "Sympathetic relaxes wall & contracts internal urethral sphincter; Parasympathetic contracts wall & relaxes internal urethral sphincter", "Sympathetic contracts wall & contracts internal urethral sphincter; Parasympathetic relaxes wall & relaxes internal urethral sphincter", "Sympathetic relaxes wall & relaxes internal urethral sphincter; Parasympathetic contracts wall & contracts internal urethral sphincter"], 1, "Sympathetic retains urine; parasympathetic drives voiding."],
       ["Which neurotransmitter is released by ALL preganglionic autonomic neurons?", ["Norepinephrine", "Acetylcholine", "Epinephrine", "GABA"], 1, "Every preganglionic autonomic fiber is cholinergic."],
-      ["Which receptor is blocked by Curare vs. Atropine?", ["Muscarinic vs. Nicotinic", "Nicotinic (Nm) vs. Muscarinic", "α1 vs. β1", "β2 vs. α2"], 1, "Curare blocks Nm at NMJ; Atropine blocks M1–M5 at effectors."],
+      ["Which receptor is blocked by Curare vs. Atropine?", ["Muscarinic vs. Nicotinic", "Nicotinic (Nm) vs. Muscarinic", "α1 vs. β1", "β2 vs. α2"], 1, "Curare blocks Nm at neuromuscular junction; Atropine blocks M1–M5 at effectors."],
       ["What are two clinical uses of Atropine?", ["Bradycardia and bronchoconstriction", "Fundus exam and colic relief", "Treating asthma only", "Blocking skeletal muscle"], 1, "Produces mydriasis for eye exam and antispasmodic relief of colic."],
       ["Where is Adrenaline (epinephrine) exclusively released from?", ["Sympathetic postganglionic nerve endings", "Adrenal medulla chromaffin cells", "Parasympathetic terminal ganglia", "Somatic neuromuscular motor end plates"], 1, "Chromaffin cells in the adrenal medulla release epinephrine."],
-      ["Which receptor excites the heart and which blocker treats hypertension/arrhythmia?", ["α2; Phentolamine", "β1; Propranolol", "β2; Atropine", "α1; Curare"], 1, "β1 blockers like propranolol reduce heart rate and BP."],
-      ["Why is a β2 adrenergic AGONIST used in bronchial asthma?", ["Causes bronchoconstriction", "Causes bronchodilation", "Blocks ACh at NMJ", "Constricts blood vessels"], 1, "β2 receptors inhibit/relax bronchial smooth muscle."],
+      ["Which receptor excites the heart and which blocker treats hypertension/arrhythmia?", ["α2; Phentolamine", "β1; Propranolol", "β2; Atropine", "α1; Curare"], 1, "β1 blockers like propranolol reduce heart rate and blood pressure."],
+      ["Why is a β2 adrenergic AGONIST used in bronchial asthma?", ["Causes bronchoconstriction", "Causes bronchodilation", "Blocks acetylcholine at neuromuscular junction", "Constricts blood vessels"], 1, "β2 receptors inhibit/relax bronchial smooth muscle."],
       ["Which adrenergic receptor sits on preganglionic neurons for inhibitory autoregulation?", ["α1", "α2", "β1", "β2"], 1, "α2 acts as a negative feedback autoreceptor."],
       ["Which drug blocks Alpha (α) adrenergic receptors?", ["Atropine", "Phentolamine", "Curare", "Nicotine"], 1, "Phentolamine blocks α receptors; propranolol blocks β receptors."]
     ], 6, [
-      ["Compare Sympathetic and Parasympathetic across function, origin, ganglia, fiber length, and NT.", "Sympathetic: catabolic, generalized, T1–L2, lateral/collateral ganglia, short pre/long post, NE (except ACh at sweat/skeletal vessels). Parasympathetic: anabolic, localized, CN III, VII, IX, X & S2–S4, terminal ganglia, long pre/short post, ACh.", [["Sympathetic details", ["catabolic", "thoraco", "t1", "lateral", "collateral", "short", "norepinephrine"]], ["Parasympathetic details", ["anabolic", "cranio", "terminal", "long", "acetylcholine", "ach"]]]],
-      ["List all four Cholinergic sites and contrast Nicotinic vs. Muscarinic receptors.", "Sites: all preganglionic, all para postganglionic, sym to sweat/skeletal vessels, NMJ. Nicotinic (Nn/Nm): ganglia & NMJ, excitatory, blocked by curare/large-dose nicotine. Muscarinic (M1–M5): para effectors & sweat glands, blocked by atropine.", [["4 cholinergic sites", ["preganglionic", "parasympathetic", "sweat", "neuromuscular", "nmj"]], ["Nicotinic vs Muscarinic", ["nicotinic", "curare", "muscarinic", "atropine"]]]],
-      ["Summarize α1, α2, β1, and β2 adrenergic receptors with sites, effects, and drugs.", "α1: vessels/sphincters/dilator pupillae, excitatory (Phentolamine). α2: preganglionic inhibitory autoreceptors. β1: heart, excitatory (Propranolol for HTN/arrhythmia). β2: bronchi/viscera, inhibitory (β2 agonists for asthma).", [["α1 & α2", ["a1", "α1", "alpha 1", "a2", "α2", "alpha 2", "phentolamine"]], ["β1 & β2", ["b1", "β1", "beta 1", "b2", "β2", "beta 2", "asthma", "propranolol"]]]]
+      ["Compare Sympathetic and Parasympathetic across function, origin, ganglia, fiber length, and neurotransmitter.", "Sympathetic: catabolic, generalized, T1–L2, lateral/collateral ganglia, short pre/long post, norepinephrine (except acetylcholine at sweat/skeletal vessels). Parasympathetic: anabolic, localized, cranial nerve III, VII, IX, X & S2–S4, terminal ganglia, long pre/short post, acetylcholine.", [["Sympathetic details", ["catabolic", "thoraco", "t1", "lateral", "collateral", "short", "norepinephrine"]], ["Parasympathetic details", ["anabolic", "cranio", "terminal", "long", "acetylcholine", "ach"]]]],
+      ["List all four Cholinergic sites and contrast Nicotinic vs. Muscarinic receptors.", "Sites: all preganglionic, all para postganglionic, sym to sweat/skeletal vessels, neuromuscular junction. Nicotinic (Nn/Nm): ganglia & neuromuscular junction, excitatory, blocked by curare/large-dose nicotine. Muscarinic (M1–M5): para effectors & sweat glands, blocked by atropine.", [["4 cholinergic sites", ["preganglionic", "parasympathetic", "sweat", "neuromuscular", "nmj"]], ["Nicotinic vs Muscarinic", ["nicotinic", "curare", "muscarinic", "atropine"]]]],
+      ["Summarize α1, α2, β1, and β2 adrenergic receptors with sites, effects, and drugs.", "α1: vessels/sphincters/dilator pupillae, excitatory (Phentolamine). α2: preganglionic inhibitory autoreceptors. β1: heart, excitatory (Propranolol for hypertension/arrhythmia). β2: bronchi/viscera, inhibitory (β2 agonists for asthma).", [["α1 & α2", ["a1", "α1", "alpha 1", "a2", "α2", "alpha 2", "phentolamine"]], ["β1 & β2", ["b1", "β1", "beta 1", "b2", "β2", "beta 2", "asthma", "propranolol"]]]]
     ], [
-      ["Compare Somatic vs. ANS and summarize Sympathetic vs. Parasympathetic effects on Eye, Heart, Lungs, GIT, and Bladder.", "Somatic: 1 neuron (AHC), skeletal, excitatory, ACh, no ganglia. ANS: 2 neurons (LHC), smooth/cardiac/glands, regulatory, ACh/NE, ganglia. Sym dilates pupil/bronchi, ↑HR, relaxes GIT/bladder; Para constricts pupil/bronchi, ↓HR, contracts GIT/bladder.", [["Somatic vs ANS", ["somatic", "autonomic", "ahc", "lhc", "ganglia", "skeletal"]], ["Organ effects", ["mydriasis", "miosis", "heart", "broncho", "git", "bladder", "sphincter"]]]]
+      ["Compare Somatic vs. Autonomic nervous system and summarize Sympathetic vs. Parasympathetic effects on Eye, Heart, Lungs, gastrointestinal tract, and Bladder.", "Somatic: 1 neuron (anterior horn cell), skeletal, excitatory, acetylcholine, no ganglia. Autonomic nervous system: 2 neurons (LHC), smooth/cardiac/glands, regulatory, acetylcholine/norepinephrine, ganglia. Sympathetic dilates pupil/bronchi, ↑heart rate, relaxes gastrointestinal tract/bladder; Parasympathetic constricts pupil/bronchi, ↓heart rate, contracts gastrointestinal tract/bladder.", [["Somatic vs autonomic nervous system", ["somatic", "autonomic", "ahc", "lhc", "ganglia", "skeletal"]], ["Organ effects", ["mydriasis", "miosis", "heart", "broncho", "git", "bladder", "sphincter"]]]]
     ]);
 
     // --- LECTURE 11 ---
@@ -321,14 +321,14 @@
       ["Which structure separates thoracic & abdominopelvic cavities, and what is the Mediastinum?", ["Peritoneum; lung cavity", "Diaphragm; central thorax excluding lungs", "Sternum; pelvic cavity", "Pleura; abdominal cavity"], 1, "Mediastinum holds heart, trachea, esophagus, thymus & great vessels."],
       ["Match serous membranes: Pericardium, Pleura, Peritoneum.", ["Lungs; heart; abdomen", "Heart; lungs; abdomen", "Abdomen; lungs; heart", "Brain; heart; lungs"], 1, "Pericardium = heart; Pleura = lungs; Peritoneum = abdominopelvic."],
       ["Which bones belong to the AXIAL skeleton?", ["Clavicle, scapula, humerus, femur", "Skull, hyoid, spine & rib cage", "Pelvic girdle & lower limbs", "Carpals & tarsals"], 1, "Appendicular = girdles + limbs."],
-      ["What is the function of the Epiphyseal Plate of cartilage?", ["Produces RBCs", "Growth in bone length", "Diminishes tendon friction", "Voice resonance"], 1, "The epiphyseal plate drives longitudinal bone growth."],
+      ["What is the function of the Epiphyseal Plate of cartilage?", ["Produces red blood cells", "Growth in bone length", "Diminishes tendon friction", "Voice resonance"], 1, "The epiphyseal plate drives longitudinal bone growth."],
       ["Carpal and tarsal bones are examples of:", ["Long bones", "Short bones", "Flat bones", "Pneumatic bones"], 1, "Carpals (hand) and tarsals (foot) are short bones."],
       ["Air-filled skull bones (paranasal sinuses) that reduce skull weight are:", ["Sesamoid bones", "Pneumatic bones", "Irregular bones", "Short bones"], 1, "Also aid voice resonance."],
       ["The Patella is an example of a(n):", ["Flat bone", "Sesamoid bone", "Pneumatic bone", "Long bone"], 1, "Embedded in tendon to diminish friction."],
       ["How many Cervical, Thoracic, and Lumbar vertebrae exist?", ["5, 12, 7", "7, 12, 5", "12, 7, 5", "7, 10, 5"], 1, "7C, 12T, 5L + 1 fused sacrum + 1 fused coccyx."],
       ["Joint types from immovable to freely movable are:", ["Synovial, cartilaginous, fibrous", "Fibrous, cartilaginous, synovial", "Flat, short, long", "Origin, belly, insertion"], 1, "Fibrous (skull) → Cartilaginous (spine/ribs) → Synovial (knee/shoulder)."]
     ], 6, [
-      ["Define the six functions of the Skeleton and list its four components.", "Functions: framework, levers, organ protection, mineral storage, hemopoiesis (RBC synthesis), energy storage. Components: bones, cartilage, ligaments, tendons.", [["6 functions", ["framework", "lever", "protect", "mineral", "hemopoiesis", "energy"]], ["4 components", ["bone", "cartilage", "ligament", "tendon"]]]],
+      ["Define the six functions of the Skeleton and list its four components.", "Functions: framework, levers, organ protection, mineral storage, hemopoiesis (red blood cell synthesis), energy storage. Components: bones, cartilage, ligaments, tendons.", [["6 functions", ["framework", "lever", "protect", "mineral", "hemopoiesis", "energy"]], ["4 components", ["bone", "cartilage", "ligament", "tendon"]]]],
       ["Classify Bones by Shape (all 6 types) with one example each.", "Long (femur/humerus), Short (carpals/tarsals), Flat (skull roof/scapula/ribs), Pneumatic (maxilla/frontal sinus), Irregular (vertebrae), Sesamoid (patella).", [["Long, Short, Flat + examples", ["long", "short", "carpal", "flat", "scapula", "rib"]], ["Pneumatic, Irregular, Sesamoid + examples", ["pneumatic", "sinus", "irregular", "vertebra", "sesamoid", "patella"]]]],
       ["Define Origin vs. Insertion and compare the three types of Joints.", "Origin = most fixed muscle attachment; Insertion = most mobile. Joints: Fibrous (fixed, skull), Cartilaginous (partly movable, spine/ribs), Synovial (wide motion, knee/shoulder).", [["Origin vs Insertion", ["origin", "fixed", "insertion", "mobile"]], ["Fibrous, Cartilaginous, Synovial", ["fibrous", "skull", "cartilaginous", "vertebra", "synovial", "knee", "shoulder"]]]]
     ], [
@@ -352,15 +352,15 @@
       ["What does 'Cholecystectomy' mean?", ["Colon examination", "Gallbladder removal", "Stomach inflammation", "Liver inflammation"], 1, "Surgical removal of the gallbladder."],
       ["What does '-crine' mean and what is 'Adrenalectomy'?", ["Study; thyroid inflammation", "Secrete; adrenal removal", "Pain; pancreas inflammation", "Repair; hormone study"], 1, "adren/o + -ectomy = adrenal gland removal."],
       ["Drugs acting together with increased effect are ___; opposing actions are ___.", ["Acute; chronic", "Synergistic; antagonistic", "Signs; symptoms", "Diagnosis; prognosis"], 1, "Synergistic amplifies effect; antagonistic opposes."],
-      ["Which distinction between Sign and Symptom is correct?", ["Sign = internal; Symptom = external", "Sign = objective/external; Symptom = subjective/internal", "Both are subjective", "Both are lab tests"], 1, "Rash/HR = sign; pain/nausea/fatigue = symptom."],
+      ["Which distinction between Sign and Symptom is correct?", ["Sign = internal; Symptom = external", "Sign = objective/external; Symptom = subjective/internal", "Both are subjective", "Both are lab tests"], 1, "Rash/heart rate = sign; pain/nausea/fatigue = symptom."],
       ["Disease identification is ___, while predicted course/outcome is ___.", ["Prognosis; diagnosis", "Diagnosis; prognosis", "Prescription; treatment", "Acute; chronic"], 1, "Diagnosis = what you have; Prognosis = expected outcome."],
       ["Correct ascending order of Structural Units of the Body:", ["Organ → Tissue → Cell → System → Organism", "Cell → Tissue → Organ → System → Organism", "System → Organ → Tissue → Cell → Organism", "Tissue → Cell → System → Organ → Organism"], 1, "Cell → Tissue → Organ → Organ system → Organism."]
     ], 6, [
       ["Decode: Hyperthyroidism, Osteoporosis, Cardiopulmonary, Electroencephalogram.", "1. Hyperthyroidism: hyper- + thyroid + -ism (overactive thyroid). 2. Osteoporosis: oste/o + por + -osis (brittle porous bones). 3. Cardiopulmonary: cardi/o + pulmon + -ary (heart & lung). 4. Electroencephalogram: electr/o + encephal/o + -gram (brain electrical recording).", [["Hyperthyroidism & Osteoporosis", ["hyper", "thyroid", "osteo", "por", "osis", "brittle"]], ["Cardiopulmonary & EEG", ["cardi", "pulmon", "electr", "brain", "gram", "recording"]]]],
-      ["Distinguish: (1) Sign vs. Symptom, (2) Diagnosis vs. Prognosis, (3) Acute vs. Chronic.", "Sign (objective/external: rash, temp, HR) vs Symptom (subjective/internal: pain, fatigue, dizziness, nausea). Diagnosis (disease identification) vs Prognosis (predicted outcome). Acute (sudden/severe/short) vs Chronic (long-lasting/recurring).", [["Sign vs Symptom", ["sign", "external", "rash", "symptom", "subjective", "pain", "fatigue"]], ["Diagnosis vs Prognosis", ["diagnosis", "identif", "prognosis", "predict", "outcome"]], ["Acute vs Chronic", ["acute", "sudden", "chronic", "long", "recurring"]]]],
+      ["Distinguish: (1) Sign vs. Symptom, (2) Diagnosis vs. Prognosis, (3) Acute vs. Chronic.", "Sign (objective/external: rash, temp, heart rate) vs Symptom (subjective/internal: pain, fatigue, dizziness, nausea). Diagnosis (disease identification) vs Prognosis (predicted outcome). Acute (sudden/severe/short) vs Chronic (long-lasting/recurring).", [["Sign vs Symptom", ["sign", "external", "rash", "symptom", "subjective", "pain", "fatigue"]], ["Diagnosis vs Prognosis", ["diagnosis", "identif", "prognosis", "predict", "outcome"]], ["Acute vs Chronic", ["acute", "sudden", "chronic", "long", "recurring"]]]],
       ["Define Prescription vs. Treatment and list the four Structural Units of the Body.", "Prescription: written medication order (dosage, route, frequency). Treatment: care to cure condition (meds, surgery, lifestyle). Units: Cell → Tissue → Organ → System.", [["Prescription vs Treatment", ["prescription", "written", "dosage", "treatment", "cure", "surgery", "lifestyle"]], ["Cell → Tissue → Organ → System", ["cell", "tissue", "organ", "system"]]]]
     ], [
-      ["Provide two combining forms and examples for Cardiovascular, Pulmonary, Nervous, Musculoskeletal, and Digestive systems.", "CV: Cardi/o, Angi/o. Pulmonary: Pulmon/o, Bronch/o. Nervous: Neur/o, Cerebr/o. Musculoskeletal: Oste/o, Arthr/o, Chondr/o. Digestive: Gastr/o, Hepat/o, Enter/o, Col/o.", [["Cardiovascular & Pulmonary", ["cardi", "angi", "pulmon", "bronch", "pnea", "thorac"]], ["Nervous & Musculoskeletal", ["neur", "cerebr", "synap", "osteo", "arthr", "chondr"]], ["Digestive", ["gastr", "hepat", "col", "enter", "cholecystectomy"]]]]
+      ["Provide two combining forms and examples for Cardiovascular, Pulmonary, Nervous, Musculoskeletal, and Digestive systems.", "Cardiovascular: Cardi/o, Angi/o. Pulmonary: Pulmon/o, Bronch/o. Nervous: Neur/o, Cerebr/o. Musculoskeletal: Oste/o, Arthr/o, Chondr/o. Digestive: Gastr/o, Hepat/o, Enter/o, Col/o.", [["Cardiovascular & Pulmonary", ["cardi", "angi", "pulmon", "bronch", "pnea", "thorac"]], ["Nervous & Musculoskeletal", ["neur", "cerebr", "synap", "osteo", "arthr", "chondr"]], ["Digestive", ["gastr", "hepat", "col", "enter", "cholecystectomy"]]]]
     ]);
 
     // Scaled expansions helper
@@ -379,14 +379,14 @@
       ["Which tissue type is specialized for surface lining and exchange?", ["Muscle", "Nervous", "Connective", "Epithelial"], 3, "Epithelial tissue lines surfaces and mediates exchange."],
       ["Which organisms are classified as Eukaryotic?", ["Bacteria and archaea", "Animals, plants, fungi, and protists", "Cyanobacteria, viruses, and prions", "Archaea, bacteriophages, and viroids"], 1, "Eukaryotes are 10–100 µm with membrane-bound nuclei."],
       ["Peripheral membrane proteins function primarily in:", ["Forming lipid bilayers", "Anchoring cytoskeleton & cell signaling", "Storing glycogen", "Synthesizing rRNA"], 1, "They attach to the inner surface to anchor cytoskeleton and relay signals."],
-      ["Which blood group system is formed by RBC surface glycoproteins?", ["Complement C3 system", "ABO blood group system", "Hemoglobin S chain", "HLA class II system"], 1, "ABO surface carbohydrates act as cellular identity markers."],
+      ["Which blood group system is formed by red blood cell surface glycoproteins?", ["Complement C3 system", "ABO blood group system", "Hemoglobin S chain", "HLA class II system"], 1, "ABO surface carbohydrates act as cellular identity markers."],
       ["What are the two classes of proteins in Facilitated Diffusion?", ["Histones and cohesins", "Channel and Carrier proteins", "Myosin and actin", "Keratin and desmin"], 1, "Channels form pores; carriers undergo conformational changes."],
       ["Which mitochondrial structure houses folded inner membrane projections and ATP synthase?", ["Cisternae", "Cristae", "Nucleolus", "Phagosome"], 1, "Cristae maximize surface area for oxidative phosphorylation."],
       ["What are Residual Bodies in the lysosomal pathway?", ["Primary lysosomes", "Remnants of digested materials", "Incoming Golgi vesicles", "Glycogen granules"], 1, "Indigestible remnants ejected via exocytosis."],
       ["Which intermediate filament protects epithelium vs. maintains muscle architecture?", ["Desmin; Keratin", "Keratin; Desmin", "Vimentin; Tubulin", "Actin; Myosin"], 1, "Keratin = epithelium; Desmin = muscle."],
-      ["Which two barriers separate ICF, interstitial fluid, and plasma?", ["Nuclear envelope & Golgi", "Plasma membrane & blood vessel wall", "Mitochondrial membrane & ER", "Cell wall & glycocalyx"], 1, "Plasma membrane separates ICF/IF; capillary wall separates IF/plasma."],
+      ["Which two barriers separate intracellular fluid, interstitial fluid, and plasma?", ["Nuclear envelope & Golgi", "Plasma membrane & blood vessel wall", "Mitochondrial membrane & endoplasmic reticulum", "Cell wall & glycocalyx"], 1, "Plasma membrane separates intracellular fluid/IF; capillary wall separates IF/plasma."],
       ["Average lean adult body fluid percentage in females vs. males:", ["55% vs. 60%", "60% vs. 55%", "80% vs. 80%", "30% vs. 30%"], 0, "Tortora figure: ~55% females, ~60% males."],
-      ["During hemorrhage, falling BP triggers vasoconstriction and fluid conservation. This is:", ["Positive feedback", "Negative feedback", "Feed-forward control", "Passive diffusion"], 1, "Opposes the drop in BP to restore homeostasis."]
+      ["During hemorrhage, falling blood pressure triggers vasoconstriction and fluid conservation. This is:", ["Positive feedback", "Negative feedback", "Feed-forward control", "Passive diffusion"], 1, "Opposes the drop in blood pressure to restore homeostasis."]
     ], 3, [
       ["Define Anatomy, Physiology, and Pathophysiology, and list the six Levels of Organization.", "Anatomy = structure; Physiology = function; Pathophysiology = functional changes in disease/injury. Levels: Chemical → Cellular → Tissue → Organ → Organ system → Organismal.", [["Anatomy, Physiology, Pathophysiology", ["structure", "function", "disease", "injury"]], ["6 levels in order", ["chemical", "cellular", "tissue", "organ", "system", "organism"]]]],
       ["List the four major tissue types and the primary function of each.", "Muscle (contraction/tension), Nervous (impulses), Connective (connect/support), Epithelial (surface lining/exchange).", [["Muscle & Nervous", ["muscle", "contract", "nervous", "impulse"]], ["Connective & Epithelial", ["connective", "support", "epithelial", "lining", "exchange"]]]]
@@ -396,13 +396,13 @@
       ["Which statement about cell injury timing is TRUE?", ["Morphology changes before function", "Function is lost before biochemical/morphological changes", "Biochemical changes never occur", "All cells tolerate ischemia equally"], 1, "Functional loss precedes visible microscopic damage."],
       ["How does Cyanide show secondary effects from a single local injury?", ["Breaks plasma membrane directly", "Blocks ATP, shutting down Na+/K+-ATPase", "Mutates p53", "Activates telomerase"], 1, "ATP depletion impairs osmotic balance secondarily."],
       ["Phenylketonuria belongs under which cause of cell injury?", ["Nutritional defects", "Genetic defects", "Chemical agents", "Infections"], 1, "Inborn error of metabolism."],
-      ["Cytosolic free Ca2+ is normally how much LOWER than ECF/store Ca2+?", ["10× lower", "100× lower", "10,000× lower", "Equal"], 2, "Maintained ~10,000-fold lower than ECF/ER stores."],
+      ["Cytosolic free Ca2+ is normally how much LOWER than extracellular fluid/store Ca2+?", ["10× lower", "100× lower", "10,000× lower", "Equal"], 2, "Maintained ~10,000-fold lower than extracellular fluid/endoplasmic reticulum stores."],
       ["Which structural change is seen in atrophic cells?", ["More mitochondria", "Fewer organelles & contractile proteins", "Ruptured lysosomes", "Chromatin dissolution"], 1, "Cells reduce organelles to match lower demand."],
-      ["Which pathologic hyperplasia is driven by excess estrogen?", ["BPH", "Endometrial hyperplasia", "Acromegaly", "LV hypertrophy"], 1, "Estrogen → endometrial; androgen → BPH; GH → acromegaly."],
+      ["Which pathologic hyperplasia is driven by excess estrogen?", ["Benign prostatic hyperplasia", "Endometrial hyperplasia", "Acromegaly", "Left ventricular hypertrophy"], 1, "Estrogen → endometrial; androgen → benign prostatic hyperplasia; GH → acromegaly."],
       ["Which virus makes proteins that deactivate host apoptosis?", ["Influenza", "Epstein-Barr virus", "Rhinovirus", "Hepatitis A"], 1, "EBV keeps infected host cells alive by blocking apoptosis."],
       ["Antigen-stimulated apoptosis of T and B cells is vital for:", ["Causing necrosis", "Immune self-tolerance", "Triggering metaplasia", "Cell swelling"], 1, "Removes self-reactive lymphocytes."]
     ], 2, [
-      ["List three examples of Pathologic Hyperplasia and the hormone driving each.", "Endometrial hyperplasia (estrogen), BPH (androgen), Acromegaly (growth hormone).", [["Endometrial (estrogen)", ["endometrial", "estrogen"]], ["BPH (androgen) & Acromegaly (GH)", ["prostatic", "bph", "androgen", "acromegaly", "growth hormone"]]]]
+      ["List three examples of Pathologic Hyperplasia and the hormone driving each.", "Endometrial hyperplasia (estrogen), benign prostatic hyperplasia (androgen), Acromegaly (growth hormone).", [["Endometrial (estrogen)", ["endometrial", "estrogen"]], ["Benign prostatic hyperplasia (androgen) & Acromegaly (GH)", ["prostatic", "bph", "androgen", "acromegaly", "growth hormone"]]]]
     ], []);
 
     appendScaledQuestions(QUESTIONS, 3, "L3", [
@@ -457,7 +457,7 @@
 
     appendScaledQuestions(QUESTIONS, 7, "L7", [
       ["Which four environmental changes can act as a nerve stimulus?", ["Electrical, osmotic, gravitational, and magnetic", "Electrical, thermal, chemical, and mechanical", "Thermal, photonic, hormonal, and enzymatic", "Mechanical, acoustic, metabolic, and magnetic"], 1, "All four modalities can depolarize excitable membranes."],
-      ["In a resting axon, which ion distribution is present OUTSIDE vs. INSIDE?", ["High K+ outside; High Na+ inside", "High Na+ outside; High K+ and negative organic anions inside", "High Cl- inside; High organic anions outside", "High Ca2+ inside; High K+ and Na+ outside"], 1, "High ECF Na+ vs high ICF K+ and negative organic ions."],
+      ["In a resting axon, which ion distribution is present OUTSIDE vs. INSIDE?", ["High K+ outside; High Na+ inside", "High Na+ outside; High K+ and negative organic anions inside", "High Cl- inside; High organic anions outside", "High Ca2+ inside; High K+ and Na+ outside"], 1, "High extracellular fluid Na+ vs high intracellular fluid K+ and negative organic ions."],
       ["Action potential propagation along an UNMYELINATED axon:", ["Saltatory conduction", "Point-to-point conduction", "Active transport only", "Via myelin sheaths"], 1, "Local currents spread sequentially along the membrane."],
       ["Thick myelinated fibers have ___ conduction velocity than thin unmyelinated fibers.", ["Significantly lower", "Significantly higher", "Approximately equal", "Variable depending on length"], 1, "Larger diameter + myelin maximize speed."]
     ], 1, [
@@ -465,38 +465,38 @@
     ], []);
 
     appendScaledQuestions(QUESTIONS, 8, "L8", [
-      ["When an AP reaches the presynaptic motor terminal:", ["K+ channels open first", "Ca2+ channels open → ACh release", "Myelin thickens", "AChE is destroyed"], 1, "Ca2+ influx drives synaptic vesicle exocytosis."],
-      ["Why does NMJ transmission fatigue after repeated stimulation?", ["Loss of myelin", "Exhaustion of ACh", "Broken Z lines", "Lack of ECF Na+"], 1, "Neurotransmitter vesicles become depleted."],
+      ["When an action potential reaches the presynaptic motor terminal:", ["K+ channels open first", "Ca2+ channels open → acetylcholine release", "Myelin thickens", "Acetylcholinesterase is destroyed"], 1, "Ca2+ influx drives synaptic vesicle exocytosis."],
+      ["Why does neuromuscular junction transmission fatigue after repeated stimulation?", ["Loss of myelin", "Exhaustion of acetylcholine", "Broken Z lines", "Lack of extracellular fluid Na+"], 1, "Neurotransmitter vesicles become depleted."],
       ["Why are skeletal muscle fibers multinucleated?", ["Rapid mitosis", "Fusion of embryonic myoblasts", "Absorb other organs", "No plasma membrane"], 1, "Fusion creates long fibers unable to divide by mitosis."],
       ["In an ISOTONIC contraction, muscle tension:", ["Increases sharply", "Remains constant while length changes", "Drops to zero", "Occurs only in rigor mortis"], 1, "Iso-tonic = same tension."]
     ], 1, [
-      ["List five reasons transmission is delayed at the NMJ.", "1. ACh release, 2. cleft diffusion, 3. receptor binding, 4. ↑Na+ permeability, 5. Na+ influx to firing level.", [["ACh release, diffusion, binding", ["release", "cleft", "receptor"]], ["↑Na+ permeability & influx", ["na+", "permeability", "influx", "firing"]]]]
+      ["List five reasons transmission is delayed at the neuromuscular junction.", "1. Acetylcholine release, 2. cleft diffusion, 3. receptor binding, 4. ↑Na+ permeability, 5. Na+ influx to firing level.", [["Acetylcholine release, diffusion, binding", ["release", "cleft", "receptor"]], ["↑Na+ permeability & influx", ["na+", "permeability", "influx", "firing"]]]]
     ], []);
 
     appendScaledQuestions(QUESTIONS, 9, "L9", [
       ["Distribution of the 31 spinal nerve pairs:", ["7C, 12T, 5L, 5S, 2Co", "8C, 12T, 5L, 5S, 1Co", "12C, 8T, 5L, 5S, 1Co", "8C, 10T, 7L, 5S, 1Co"], 1, "Note: 7 cervical vertebrae, 8 cervical nerves."],
       ["Four cerebral lobes and two main grooves:", ["Frontal, parietal, occipital, temporal; Central & Lateral", "Anterior, posterior, medial, lateral; Dura & Pia", "Cerebellum, pons, medulla, thalamus; Sulci only", "Cervical, thoracic, lumbar, sacral"], 0, "Separated by central and lateral sulci."],
       ["Three general categories of cerebral cortex activity:", ["Excitation, inhibition, fatigue", "Motor, Sensory & Associative", "Sympathetic, parasympathetic, somatic", "Fine, gross, skilled"], 1, "Associative areas integrate info into coordinated output."],
-      ["Classic signs of Increased Intracranial Pressure (IICP):", ["Low BP & fast breathing", "Headache, confusion, shallow breathing, ↑BP, nausea", "Muscle hypertrophy", "Miosis only"], 1, "ICP > 15 mm Hg compresses vital centers."],
+      ["Classic signs of Increased Intracranial Pressure:", ["Low blood pressure & fast breathing", "Headache, confusion, shallow breathing, ↑blood pressure, nausea", "Muscle hypertrophy", "Miosis only"], 1, "Intracranial pressure > 15 mm Hg compresses vital centers."],
       ["Trigger zone where neuronal action potentials originate:", ["Dendrites", "Axon hillock", "Synaptic cleft", "Nucleus"], 1, "Initial segment has highest Nav density."],
       ["Typical width of a Synaptic Cleft:", ["2–3 micrometers", "200–300 angstroms", "1–2 millimeters", "50–100 micrometers"], 1, "Narrow gap for rapid neurotransmitter diffusion."],
-      ["Common causes of Peripheral Neuropathy include:", ["High CSF pressure, sinusitis, myopia, and stress", "Diabetes, vitamin deficiency, trauma, alcohol, and immune disease", "Migraine, tension headache, anemia, and hypotension", "Muscle hypertrophy, vagal tone, sleep, and exercise"], 1, "Causes numbness, burning pain, foot ulcers, and falls."]
+      ["Common causes of Peripheral Neuropathy include:", ["High cerebrospinal fluid pressure, sinusitis, myopia, and stress", "Diabetes, vitamin deficiency, trauma, alcohol, and immune disease", "Migraine, tension headache, anemia, and hypotension", "Muscle hypertrophy, vagal tone, sleep, and exercise"], 1, "Causes numbness, burning pain, foot ulcers, and falls."]
     ], 2, [
       ["Describe Peripheral Neuropathy with four causes and four symptoms.", "Disease of peripheral nerves. Causes: diabetes, leprosy, vitamin deficiency, trauma, ischemia, radiation, alcohol, immune disease. Symptoms: numbness/tingling, burning pain, ulcers, difficulty walking/falls.", [["4 causes", ["diabetes", "vitamin", "alcohol", "trauma", "ischemia", "immune"]], ["4 symptoms", ["numb", "tingl", "burning", "ulcer", "fall", "walking"]]]]
     ], []);
 
     appendScaledQuestions(QUESTIONS, 10, "L10", [
       ["Three main functions of an Autonomic Ganglion:", ["ATP, mitosis, osmosis", "Relay, distributing center, drug action site", "Filtration, hormones, digestion", "Pain detection only"], 1, "Key site for ganglionic blockers."],
-      ["What is 'Tonic Activity' in the ANS?", ["Complete autonomic silence during rest", "Continuous mild baseline autonomic activity", "Periodic firing occurring strictly during sleep", "Voluntary motor tone in skeletal muscles"], 1, "Arteriolar tone maintains BP; vagal tone slows SAN."],
-      ["Sympathetic vs. Parasympathetic effect on Salivary Glands:", ["Watery/VD vs. Viscous/VC", "Viscous/VC vs. Watery/VD", "Stops secretion vs. dilates pupil", "Both watery"], 1, "Both stimulate saliva, differing in viscosity & blood flow."],
-      ["Sympathetic vs. Parasympathetic effect on GIT & Gallbladder:", ["Sym contracts & Para relaxes", "Sym relaxes wall/contracts sphincters; Para opposite", "Both increase peristalsis", "Both inhibit digestion"], 1, "Parasympathetic drives rest-and-digest."],
+      ["What is 'Tonic Activity' in the autonomic nervous system?", ["Complete autonomic silence during rest", "Continuous mild baseline autonomic activity", "Periodic firing occurring strictly during sleep", "Voluntary motor tone in skeletal muscles"], 1, "Arteriolar tone maintains blood pressure; vagal tone slows sinoatrial node."],
+      ["Sympathetic vs. Parasympathetic effect on Salivary Glands:", ["Watery/vasodilation vs. Viscous/vasoconstriction", "Viscous/vasoconstriction vs. Watery/vasodilation", "Stops secretion vs. dilates pupil", "Both watery"], 1, "Both stimulate saliva, differing in viscosity & blood flow."],
+      ["Sympathetic vs. Parasympathetic effect on gastrointestinal tract & Gallbladder:", ["Sympathetic contracts & Parasympathetic relaxes", "Sympathetic relaxes wall/contracts sphincters; Parasympathetic opposite", "Both increase peristalsis", "Both inhibit digestion"], 1, "Parasympathetic drives rest-and-digest."],
       ["Sympathetic metabolic actions in the Liver:", ["Glycogenesis and bile secretion", "Glycogenolysis and lipolysis", "Protein synthesis and lipid storage", "Glucose uptake and glycogen storage"], 1, "Mobilizes energy during fight-or-flight."],
-      ["Sympathetic vs. Parasympathetic on Genital Organs:", ["Sym: erection (VD); Para: ejaculation (VC)", "Sym: ejaculation (VC); Para: erection (VD)", "Sym: vasodilation; Para: vasodilation", "Sym: vasoconstriction; Para: vasoconstriction"], 1, "Cooperative rather than antagonistic."],
+      ["Sympathetic vs. Parasympathetic on Genital Organs:", ["Sympathetic: erection (vasodilation); Parasympathetic: ejaculation (vasoconstriction)", "Sympathetic: ejaculation (vasoconstriction); Parasympathetic: erection (vasodilation)", "Sympathetic: vasodilation; Parasympathetic: vasodilation", "Sympathetic: vasoconstriction; Parasympathetic: vasoconstriction"], 1, "Cooperative rather than antagonistic."],
       ["Sympathetic exception in skeletal muscle blood vessels:", ["Cholinergic sympathetic fibers cause vasodilation", "Adrenergic fibers cause complete arterial occlusion", "Parasympathetic vagal fibers cause vasoconstriction", "Skeletal muscle vessels lack autonomic innervation"], 0, "Cholinergic sympathetic fibers dilate skeletal vessels."],
       ["Ganglionic blocker acting at Nicotinic (Nn) receptors:", ["Atropine", "Nicotine (large dose)", "Propranolol", "Phentolamine"], 1, "Small dose stimulates; large dose blocks."],
-      ["Drugs acting similar vs. opposite to ACh:", ["Sympathomimetics vs. lytics", "Parasympathomimetics vs. lytics", "β- vs. α-blockers", "Local anesthetics"], 1, "Atropine is the classic parasympatholytic."]
+      ["Drugs acting similar vs. opposite to acetylcholine:", ["Sympathomimetics vs. lytics", "Parasympathomimetics vs. lytics", "β- vs. α-blockers", "Local anesthetics"], 1, "Atropine is the classic parasympatholytic."]
     ], 2, [
-      ["Explain Sympathetic Tone and Parasympathetic Tone.", "Sympathetic tone: continuous partial arteriolar VC maintaining BP & blood glucose. Parasympathetic tone: vagal tone on SAN lowering intrinsic HR from 120 to 70–90 bpm plus GIT tone.", [["Sympathetic tone (BP/glucose)", ["arteriole", "vasoconstriction", "blood pressure", "glucose"]], ["Vagal tone (120→70–90 bpm)", ["vagal", "san", "120", "70", "90", "git"]]]]
+      ["Explain Sympathetic Tone and Parasympathetic Tone.", "Sympathetic tone: continuous partial arteriolar vasoconstriction maintaining blood pressure & blood glucose. Parasympathetic tone: vagal tone on sinoatrial node lowering intrinsic heart rate from 120 to 70–90 bpm plus gastrointestinal tract tone.", [["Sympathetic tone (blood pressure/glucose)", ["arteriole", "vasoconstriction", "blood pressure", "glucose"]], ["Vagal tone (120→70–90 bpm)", ["vagal", "san", "120", "70", "90", "git"]]]]
     ], []);
 
     appendScaledQuestions(QUESTIONS, 11, "L11", [
@@ -522,9 +522,9 @@
       ["What does 'Thoracotomy' mean?", ["Chest pain", "Incision into the chest", "Removal of lung", "Viewing airway"], 1, "thorac/o + -tomy (surgical incision)."],
       ["Difference between 'Myopathy' and 'Myositis':", ["Both bone fracture", "Muscle disease vs. inflammation", "Repair vs. removal", "Both heart enlargement"], 1, "-pathy = disease; -itis = inflammation."],
       ["What does 'Nasoplasty' mean?", ["Nose inflammation", "Surgical repair of nose", "Nose removal", "Study of nose"], 1, "-plasty = surgical repair."],
-      ["Meaning of 'Tension' in Hypertension / Hypotension:", ["Slow heartbeat", "Increased stretch / pressure", "Vessel rupture", "Electrical recording"], 1, "Hyper- = high BP; Hypo- = low BP."]
+      ["Meaning of 'Tension' in Hypertension / Hypotension:", ["Slow heartbeat", "Increased stretch / pressure", "Vessel rupture", "Electrical recording"], 1, "Hyper- = high blood pressure; Hypo- = low blood pressure."]
     ], 1, [
-      ["Distinguish Synergistic vs. Antagonistic drugs and give two Signs vs. two Symptoms.", "Synergistic = increased combined effect; Antagonistic = opposing. Signs (rash, HR, temp); Symptoms (pain, fatigue, dizziness, nausea).", [["Synergistic vs Antagonistic", ["synergistic", "together", "increased", "antagonistic", "opposing"]], ["Signs vs Symptoms", ["rash", "thermometer", "heart rate", "pain", "fatigue", "dizziness", "nausea"]]]]
+      ["Distinguish Synergistic vs. Antagonistic drugs and give two Signs vs. two Symptoms.", "Synergistic = increased combined effect; Antagonistic = opposing. Signs (rash, heart rate, temp); Symptoms (pain, fatigue, dizziness, nausea).", [["Synergistic vs Antagonistic", ["synergistic", "together", "increased", "antagonistic", "opposing"]], ["Signs vs Symptoms", ["rash", "thermometer", "heart rate", "pain", "fatigue", "dizziness", "nausea"]]]]
     ], []);
 
     // =========================================================================
@@ -541,10 +541,10 @@
 
     // --- REV 1 (Slides 2–31) ---
     addRevisionBatch("rev-1", [
-      ["Which group lists ONLY non-membranous organelles?", ["Mitochondria, Golgi, Lysosomes, ER", "Ribosomes, Microtubules, Centrioles, Cilia", "Endosomes, Lysosomes, Plasma membrane", "Nucleus, Mitochondria, Smooth ER"], 1, "Rev Slide 2: Non-membranous include ribosomes, microtubules, filaments, centrioles, cilia, flagella."],
-      ["Which group lists ONLY membranous organelles?", ["Ribosomes, centrioles, cilia, flagella", "Mitochondria, ER, Golgi, Lysosomes", "Microfilaments, microtubules, glycogen", "Chromatin, nucleolus, centrioles"], 1, "Rev Slide 2: Also plasma membrane and endosomes."],
+      ["Which group lists ONLY non-membranous organelles?", ["Mitochondria, Golgi, Lysosomes, endoplasmic reticulum", "Ribosomes, Microtubules, Centrioles, Cilia", "Endosomes, Lysosomes, Plasma membrane", "Nucleus, Mitochondria, Smooth endoplasmic reticulum"], 1, "Rev Slide 2: Non-membranous include ribosomes, microtubules, filaments, centrioles, cilia, flagella."],
+      ["Which group lists ONLY membranous organelles?", ["Ribosomes, centrioles, cilia, flagella", "Mitochondria, endoplasmic reticulum, Golgi, Lysosomes", "Microfilaments, microtubules, glycogen", "Chromatin, nucleolus, centrioles"], 1, "Rev Slide 2: Also plasma membrane and endosomes."],
       ["What are the three major chemical components of the plasma membrane?", ["DNA, RNA, phospholipids", "Lipids, Proteins & Carbohydrates", "Collagen, keratin, cholesterol", "Actin, tubulin, glycogen"], 1, "Rev Slide 3: Phospholipid bilayer, integral/peripheral proteins, glycolipids/glycoproteins."],
-      ["The fuzzy sugar coat seen on the outer plasma membrane under EM is the:", ["Phospholipid core", "Glycocalyx", "Cytoskeleton", "Nuclear pore"], 1, "Rev Slide 4: Oligosaccharides linked to membrane lipids/proteins; aids recognition & protection."],
+      ["The fuzzy sugar coat seen on the outer plasma membrane under electron microscopy is the:", ["Phospholipid core", "Glycocalyx", "Cytoskeleton", "Nuclear pore"], 1, "Rev Slide 4: Oligosaccharides linked to membrane lipids/proteins; aids recognition & protection."],
       ["Each phospholipid molecule in the bilayer consists of:", ["Two polar heads and one nonpolar tail", "One polar head and two nonpolar tails", "Three hydrophobic cholesterol rings", "One carbohydrate head and one protein tail"], 1, "Rev Slide 5: Hydrophilic head faces water; hydrophobic tails face inward."],
       ["Which molecules cross the membrane by Simple Diffusion?", ["Large proteins & polysaccharides", "H2O, O2, CO2 & steroids", "Charged Na+ and K+ ions", "Entire bacteria"], 1, "Rev Slide 7: Small uncharged or lipid-soluble molecules move down gradient."],
       ["Which process moves polar/charged solutes down gradient using channel or carrier proteins?", ["Simple diffusion", "Facilitated diffusion", "Active pump transport", "Exocytosis"], 1, "Rev Slide 9: Passive carrier/channel transport without ATP."],
@@ -553,26 +553,26 @@
       ["Which endocytosis type is 'cell eating' forming a phagosome?", ["Pinocytosis", "Phagocytosis", "Receptor-mediated", "Facilitated diffusion"], 1, "Rev Slides 12–13: Occurs in specialized cells like macrophages & neutrophils."],
       ["Which endocytosis uses coated pits for selective hormone uptake?", ["Phagocytosis", "Pinocytosis", "Receptor-mediated endocytosis", "Osmosis"], 2, "Rev Slide 15: Ligands bind specific receptors inside coated pits."],
       ["Which is an example of Exocytosis from Revision Lecture 1?", ["Engulfing pneumococci", "Pancreatic enzymes, insulin & dopamine release", "Water diffusion", "Coated-pit hormone uptake"], 1, "Rev Slide 16: Secretory vesicles fuse with the plasma membrane."],
-      ["Mitochondria are abundant in ___ and mainly perform ___.", ["RBCs; phagocytosis", "Hepatocytes; ATP production", "Bacteria; osmosis", "Fat droplets; pigment storage"], 1, "Rev Slide 17: Membranous powerhouse with cristae, matrix, DNA & ATP synthase."],
+      ["Mitochondria are abundant in ___ and mainly perform ___.", ["Red blood cells; phagocytosis", "Hepatocytes; ATP production", "Bacteria; osmosis", "Fat droplets; pigment storage"], 1, "Rev Slide 17: Membranous powerhouse with cristae, matrix, DNA & ATP synthase."],
       ["Secondary lysosome fusing with an ENDOCYTOSED phagosome:", ["Autophagosome", "Heterophagosome", "Residual body", "Golgi cisterna"], 1, "Rev Slide 19: Autophagosome digests worn-out internal organelles."],
       ["Proteins making up Microtubules and Microfilaments respectively:", ["Actin and Keratin", "Tubulin and Actin", "Myosin and Collagen", "Histones and Ribosomes"], 1, "Rev Slide 20: Third component is intermediate filaments."],
-      ["Organelle lacking ribosomes for lipid/steroid synthesis & drug detox:", ["Rough ER", "Smooth ER", "Golgi complex", "Lysosome"], 1, "Rev Slide 23: Also glycogenesis, Ca2+ storage & HCl formation."],
+      ["Organelle lacking ribosomes for lipid/steroid synthesis & drug detox:", ["Rough endoplasmic reticulum", "Smooth endoplasmic reticulum", "Golgi complex", "Lysosome"], 1, "Rev Slide 23: Also glycogenesis, Ca2+ storage & HCl formation."],
       ["Golgi cisternae incoming face vs. outgoing face:", ["Trans; Cis", "Cis; Trans", "Apical; Basal", "Rough; Smooth"], 1, "Rev Slide 24: Transport vesicles enter cis and exit trans."],
       ["Normal homeostasis values cited in Revision Slide 25:", ["35°C; pH 6.8", "37°C; pH 7.3–7.4", "39°C; pH 8.0", "36°C; pH 7.0"], 1, "Rev Slide 25: Reproductive system is the main non-homeostatic exception."],
       ["When plasma glucose falls, which pancreatic cells respond?", ["Beta cells secrete insulin", "Alpha cells secrete glucagon", "Macrophages secrete dopamine", "Hepatocytes secrete HCl"], 1, "Rev Slide 27: Glucagon raises glucose via gluconeogenesis, glycogenolysis & lipolysis."],
-      ["Human body fluid ICF vs. ECF percentages and major cations:", ["ICF 55% (K+) | ECF 45% (Na+)", "ICF 45% (Na+) | ECF 55% (K+)", "ICF 80% (Cl-) | ECF 20% (Ca2+)", "ICF 70% (Na+) | ECF 30% (K+)"], 0, "Rev Slides 30–31: Total fluids ≈ 70% of body weight."]
+      ["Human body fluid intracellular fluid vs. Extracellular fluid percentages and major cations:", ["Intracellular fluid 55% (K+) | extracellular fluid 45% (Na+)", "Intracellular fluid 45% (Na+) | extracellular fluid 55% (K+)", "Intracellular fluid 80% (Cl-) | extracellular fluid 20% (Ca2+)", "Intracellular fluid 70% (Na+) | extracellular fluid 30% (K+)"], 0, "Rev Slides 30–31: Total fluids ≈ 70% of body weight."]
     ], [
       ["Osmosis", true, "Rev Slide 8"], ["Pinocytosis", false, "Rev Slides 13–14"], ["Pigments", true, "Rev Slide 21"], ["Reproductive", true, "Rev Slide 25"],
-      ["Lysosomes", true, "Rev Slide 18"], ["rER", true, "Rev Slide 23"], ["Feedback", false, "Rev Slides 26 & 28"], ["ECF anions", true, "Rev Slide 31"]
+      ["Lysosomes", true, "Rev Slide 18"], ["Rough endoplasmic reticulum", true, "Rev Slide 23"], ["Feedback", false, "Rev Slides 26 & 28"], ["Extracellular fluid anions", true, "Rev Slide 31"]
     ], [
-      ["List the four functions of the Glycocalyx (Rev Slide 4).", "1. Attachment to ECM. 2. Binding antigens/enzymes. 3. Cell-cell recognition. 4. Protection from injury.", [["Attachment to ECM", ["attachment", "extracellular matrix", "ecm"]], ["Binding antigens & enzymes", ["antigen", "enzyme"]], ["Recognition & protection", ["recognition", "protect", "injury"]]]],
+      ["List the four functions of the Glycocalyx (Rev Slide 4).", "1. Attachment to extracellular matrix. 2. Binding antigens/enzymes. 3. Cell-cell recognition. 4. Protection from injury.", [["Attachment to extracellular matrix", ["attachment", "extracellular matrix", "ecm"]], ["Binding antigens & enzymes", ["antigen", "enzyme"]], ["Recognition & protection", ["recognition", "protect", "injury"]]]],
       ["Compare Negative Feedback, Positive Feedback, and Feed-Forward with one example each.", "Negative opposes change (insulin/glucagon). Positive enhances stimulus (oxytocin in labor). Feed-forward anticipates change (salivation at smell of food; exercise respiratory rise).", [["Negative (glucose)", ["oppos", "negative", "insulin", "glucagon", "glucose"]], ["Positive (oxytocin)", ["enhance", "strengthen", "positive", "oxytocin", "childbirth", "labor"]], ["Feed-forward (salivation/exercise)", ["anticipate", "before", "salivation", "exercise"]]]],
-      ["State major functions of Rough ER, Smooth ER, and Lysosomes.", "rER: secretory proteins & folding/glycosylation. sER: lipid/steroid synthesis, drug detox, Ca2+ storage, HCl. Lysosomes: hydrolytic enzymes (auto-/heterophagosomes).", [["rER", ["secretory", "ribosom", "folding", "glycosylation", "sulfation"]], ["sER", ["lipid", "steroid", "detox", "calcium", "hcl"]], ["Lysosomes", ["hydrolytic", "autophagosome", "heterophagosome", "macrophage"]]]],
+      ["State major functions of Rough endoplasmic reticulum, Smooth endoplasmic reticulum, and Lysosomes.", "Rough endoplasmic reticulum: secretory proteins & folding/glycosylation. Smooth endoplasmic reticulum: lipid/steroid synthesis, drug detox, Ca2+ storage, HCl. Lysosomes: hydrolytic enzymes (auto-/heterophagosomes).", [["Rough endoplasmic reticulum", ["secretory", "ribosom", "folding", "glycosylation", "sulfation"]], ["Smooth endoplasmic reticulum", ["lipid", "steroid", "detox", "calcium", "hcl"]], ["Lysosomes", ["hydrolytic", "autophagosome", "heterophagosome", "macrophage"]]]],
       ["Distinguish Cytoplasmic Inclusions from the Cytoskeleton with examples.", "Inclusions: non-living stored food (glycogen, lipid) & pigments (Hb, melanin, dust, tattoo). Cytoskeleton: living network — microtubules (tubulin), microfilaments (actin), intermediate filaments.", [["Inclusions", ["non-living", "glycogen", "lipid", "hemoglobin", "melanin", "carotene", "tattoo"]], ["Cytoskeleton", ["tubulin", "actin", "intermediate", "morphology", "motion"]]]],
       ["List the 4 Homeostatic Control components and explain pancreas response to HIGH glucose.", "Variable → Sensor/Receptor → Control Center → Effector. High glucose → Beta cells secrete insulin → ↑uptake, ↑glycogen synthesis, ↓gluconeogenesis.", [["4 components", ["variable", "sensor", "receptor", "control center", "integrating", "effector"]], ["Beta cells → insulin", ["beta", "insulin", "uptake", "glycogen", "gluconeogenesis"]]]]
     ], [
       ["Explain Passive (3 types), Active, and Bulk Transport across the plasma membrane.", "Passive: simple diffusion, osmosis, facilitated diffusion. Active: ATP against gradient (Na+/K+ pump). Bulk: Endocytosis (phagocytosis, pinocytosis, receptor-mediated) & Exocytosis (enzymes, insulin, dopamine).", [["Passive (3)", ["simple diffusion", "osmosis", "facilitated", "channel", "carrier"]], ["Active & pump", ["active", "against", "atp", "pump"]], ["Endo/Exocytosis", ["phagocytosis", "pinocytosis", "receptor", "exocytosis", "insulin", "dopamine"]]]],
-      ["Compare Membranous vs. Non-membranous organelles and roles of Mitochondria, ER, Golgi, Lysosomes.", "Non-membranous: ribosomes, microtubules, filaments, centrioles, cilia, flagella. Membranous: membrane, mitochondria (ATP), rER, sER, Golgi (cis/trans), lysosomes.", [["Membranous vs non-membranous", ["membranous", "non-membranous", "ribosom", "centriole", "mitochondria"]], ["Mitochondria & Lysosomes", ["atp", "hepatocyte", "hydrolytic", "autophagosome", "heterophagosome"]], ["rER, sER, Golgi", ["rer", "ser", "detox", "golgi", "cis", "trans"]]]]
+      ["Compare Membranous vs. Non-membranous organelles and roles of Mitochondria, endoplasmic reticulum, Golgi, Lysosomes.", "Non-membranous: ribosomes, microtubules, filaments, centrioles, cilia, flagella. Membranous: membrane, mitochondria (ATP), rough endoplasmic reticulum, smooth endoplasmic reticulum, Golgi (cis/trans), lysosomes.", [["Membranous vs non-membranous", ["membranous", "non-membranous", "ribosom", "centriole", "mitochondria"]], ["Mitochondria & Lysosomes", ["atp", "hepatocyte", "hydrolytic", "autophagosome", "heterophagosome"]], ["Rough endoplasmic reticulum, smooth endoplasmic reticulum, Golgi", ["rer", "ser", "detox", "golgi", "cis", "trans"]]]]
     ]);
 
     // --- REV 2 (Slides 32–45) ---
@@ -581,18 +581,18 @@
       ["Anaphylaxis and autoimmune disease fall under which injury cause?", ["Infections", "Immunological reactions", "Physical agents", "Aging"], 1, "Rev Slide 33: Loss of immune tolerance causes autoimmune disease."],
       ["HbS (sickle cell) and inborn errors of metabolism fall under:", ["Chemical agents", "Genetic defects", "Nutritional defects", "Physical agents"], 1, "Rev Slide 33: Inherited genetic abnormalities."],
       ["Obesity → T2DM and fat → atherosclerosis fall under:", ["Chemical agents", "Nutritional defects", "Immunological reactions", "Physical agents"], 1, "Rev Slide 33: Also includes vitamin deficiencies."],
-      ["Direct result of Na+ pump failure during ATP depletion:", ["Na+/Ca2+ out; K+ in", "Na+/Ca2+/H2O in; K+ out & swelling", "Increased protein synthesis", "Decreased lactic acid"], 1, "Rev Slides 34–35: Causes ER/cell swelling, loss of microvilli, blebs."],
+      ["Direct result of Na+ pump failure during ATP depletion:", ["Na+/Ca2+ out; K+ in", "Na+/Ca2+/H2O in; K+ out & swelling", "Increased protein synthesis", "Decreased lactic acid"], 1, "Rev Slides 34–35: Causes endoplasmic reticulum/cell swelling, loss of microvilli, blebs."],
       ["Anaerobic glycolysis during ischemic ATP depletion causes:", ["↑Glycogen & ↑pH", "↓Glycogen, ↑lactic acid & ↓pH", "↑Protein synthesis", "Na+/Ca2+ efflux"], 1, "Rev Slides 34–35: Lower pH clumps nuclear chromatin."],
       ["How does ATP depletion impair protein synthesis?", ["↑Ribosome binding", "Detachment of ribosomes", "Doubles mRNA", "Activates telomerase"], 1, "Rev Slides 34–35: Detached ribosomes drop protein output."],
-      ["Mitochondrial Permeability Transition (MPT) leads to:", ["↑ATP production", "Cytochrome c release → apoptosis", "Immediate hyperplasia", "Ribosome attachment"], 1, "Rev Slide 36: Triggered by ↑Ca2+, oxidative stress, lipid peroxidation."],
-      ["TWO intracellular stores releasing Ca2+ during injury:", ["Lysosomes and Golgi", "Mitochondria and ER", "Ribosomes and nucleolus", "Peroxisomes and cilia"], 1, "Rev Slide 37: Plus Ca2+ influx from ECF."],
+      ["Mitochondrial Permeability Transition leads to:", ["↑ATP production", "Cytochrome c release → apoptosis", "Immediate hyperplasia", "Ribosome attachment"], 1, "Rev Slide 36: Triggered by ↑Ca2+, oxidative stress, lipid peroxidation."],
+      ["TWO intracellular stores releasing Ca2+ during injury:", ["Lysosomes and Golgi", "Mitochondria and endoplasmic reticulum", "Ribosomes and nucleolus", "Peroxisomes and cilia"], 1, "Rev Slide 37: Plus Ca2+ influx from extracellular fluid."],
       ["Ca2+-activated enzyme degrading membrane phospholipids:", ["ATPase", "Phospholipase", "Protease", "Endonuclease"], 1, "Rev Slide 37: Reduces membrane phospholipid content."],
       ["Ca2+-activated enzyme disrupting membrane & cytoskeletal proteins:", ["ATPase", "Phospholipase", "Protease", "Endonuclease"], 2, "Rev Slide 37: Breaks structural proteins."],
       ["Ca2+-activated enzyme causing nuclear chromatin damage:", ["ATPase", "Phospholipase", "Protease", "Endonuclease"], 3, "Rev Slide 37: ATPase lowers ATP; Endonuclease damages DNA."],
-      ["Three Toxic ROS named in Revision Lecture 2:", ["O2, CO2, H2O", "Superoxide, hydroxyl, H2O2", "Lactic acid, phosphate, sulfate", "Na+, K+, Ca2+"], 1, "Rev Slide 38: Often generated by radiation and chemicals."],
+      ["Three Toxic reactive oxygen species named in Revision Lecture 2:", ["O2, CO2, H2O", "Superoxide, hydroxyl, H2O2", "Lactic acid, phosphate, sulfate", "Na+, K+, Ca2+"], 1, "Rev Slide 38: Often generated by radiation and chemicals."],
       ["Cause of Altered Cell Membrane Permeability (Mechanism 4):", ["Excess intracellular ATP accumulation", "Decreased energy and membrane distortion", "Increased glycogen synthesis and storage", "Compensatory mitotic hyperplasia"], 1, "Rev Slide 38: Worsens ionic leaks."],
       ["Decrease in cell size/function (bed rest, menopause, starvation):", ["Hypertrophy", "Atrophy", "Hyperplasia", "Metaplasia"], 1, "Rev Slides 39 & 41: Adaptive shrinkage."],
-      ["Exercise muscle, single kidney enlargement & LV in hypertension:", ["Atrophy", "Hypertrophy", "Metaplasia", "Dysplasia"], 1, "Rev Slide 41: Physiologic, compensatory, and pathologic hypertrophy."],
+      ["Exercise muscle, single kidney enlargement & left ventricular in hypertension:", ["Atrophy", "Hypertrophy", "Metaplasia", "Dysplasia"], 1, "Rev Slide 41: Physiologic, compensatory, and pathologic hypertrophy."],
       ["Hyperplasia is vital in which physiological processes?", ["Denervation & starvation", "Wound healing & vessel proliferation", "Programmed cell death", "Neuron replication"], 1, "Rev Slide 42: Only occurs in mitotic cells."],
       ["Monocytes migrating into inflamed tissue becoming macrophages:", ["Pathologic metaplasia", "Physiologic metaplasia", "Dysplasia", "Necrosis"], 1, "Rev Slide 44: Normal, transient switch."],
       ["Airway ciliated columnar replaced by stratified squamous:", ["Physiologic hypertrophy", "Pathologic metaplasia", "Atrophy", "Apoptosis"], 1, "Rev Slide 44: Response to extrinsic toxin/stressor."],
@@ -601,14 +601,14 @@
       ["Mild injury", true, "Rev Slide 39"], ["Necrosis", false, "Rev Slide 40"], ["Hyperplasia", false, "Rev Slide 42"], ["Metaplasia", true, "Rev Slide 44"],
       ["Aging", true, "Rev Slide 33"], ["Irreversible", true, "Rev Slide 40"], ["Cancer", false, "Rev Slide 43"], ["Dysplasia", true, "Rev Slide 45"]
     ], [
-      ["Name all four enzymes activated by increased cytosolic Ca2+ and their effects (Rev Slide 37).", "ATPases (↓ATP), Phospholipases (↓phospholipids), Proteases (membrane/cytoskeleton disruption), Endonucleases (nuclear chromatin damage). Sources: ECF influx, mitochondria, ER.", [["Ca2+ sources", ["mitochondria", "endoplasmic", "er", "influx"]], ["ATPase & Phospholipase", ["atpase", "phospholipase", "phospholipid"]], ["Protease & Endonuclease", ["protease", "cytoskelet", "endonuclease", "chromatin", "dna"]]]],
+      ["Name all four enzymes activated by increased cytosolic Ca2+ and their effects (Rev Slide 37).", "ATPases (↓ATP), Phospholipases (↓phospholipids), Proteases (membrane/cytoskeleton disruption), Endonucleases (nuclear chromatin damage). Sources: Extracellular fluid influx, mitochondria, endoplasmic reticulum.", [["Ca2+ sources", ["mitochondria", "endoplasmic", "er", "influx"]], ["ATPase & Phospholipase", ["atpase", "phospholipase", "phospholipid"]], ["Protease & Endonuclease", ["protease", "cytoskelet", "endonuclease", "chromatin", "dna"]]]],
       ["Trace the 3 branches of Ischemic ATP Depletion (Rev Slides 34–35).", "1. ↓Na+ pump → swelling, blebs, loss of microvilli. 2. ↑Anaerobic glycolysis → ↓glycogen, ↑lactic acid, ↓pH, chromatin clumping. 3. Ribosome detachment → ↓protein synthesis.", [["Na+ pump branch", ["na+", "swelling", "microvilli", "bleb"]], ["Anaerobic branch", ["anaerobic", "lactic", "ph", "chromatin"]], ["Ribosome branch", ["ribosom", "protein synthesis"]]]],
       ["List 3 Atrophy examples and contrast Physiologic vs. Pathologic Metaplasia.", "Atrophy: bed rest/denervation, menopause breasts, starvation. Physiologic metaplasia: monocytes→macrophages. Pathologic: airway columnar→squamous.", [["Atrophy examples", ["bed rest", "denervation", "menopause", "malnourish", "starv"]], ["Physiologic metaplasia", ["monocyte", "macrophage", "transient"]], ["Pathologic metaplasia", ["squamous", "columnar", "respiratory", "toxin"]]]],
-      ["Compare Hypertrophy and Hyperplasia.", "Hypertrophy = ↑size (exercise, single kidney, LV). Hyperplasia = ↑number via mitosis in mitotic cells (liver, kidney, wound healing).", [["Hypertrophy", ["size", "exercise", "kidney", "ventricular"]], ["Hyperplasia", ["number", "mitosis", "liver", "connective", "wound"]]]],
+      ["Compare Hypertrophy and Hyperplasia.", "Hypertrophy = ↑size (exercise, single kidney, left ventricular). Hyperplasia = ↑number via mitosis in mitotic cells (liver, kidney, wound healing).", [["Hypertrophy", ["size", "exercise", "kidney", "ventricular"]], ["Hyperplasia", ["number", "mitosis", "liver", "connective", "wound"]]]],
       ["Define Dysplasia and its relationship to cancer (Rev Slide 45).", "Abnormal size, shape & appearance due to chronic irritation; not yet cancerous, possibly reversible, can progress to cancer (respiratory tract, HPV cervix).", [["Abnormal cells / irritation", ["abnormal", "size", "shape", "chronic", "irritation"]], ["Reversible / pre-cancerous", ["not cancer", "reversible", "cancerous", "malignant"]], ["Common sites", ["respiratory", "cervix", "hpv"]]]]
     ], [
-      ["Outline cell injury causes, common mechanisms, and Reversible vs. Irreversible outcomes.", "Causes: hypoxia/ischemia, chemical, physical, immune, infections, genetic, nutritional, aging. Mechanisms: ATP depletion, MPT, Ca2+ overload, permeability, ROS. Reversible → adaptation; Irreversible → Necrosis/Apoptosis.", [["Causes", ["hypoxia", "ischemia", "chemical", "physical", "immun", "genetic", "nutritional", "aging"]], ["Mechanisms", ["atp", "lactic", "mpt", "cytochrome", "phospholipase", "protease", "endonuclease", "ros"]], ["Reversible vs Irreversible", ["reversible", "irreversible", "necrosis", "apoptosis"]]]],
-      ["Compare Atrophy, Hypertrophy, Hyperplasia, Metaplasia, and Dysplasia with one example each.", "Atrophy (bed rest), Hypertrophy (LV/exercise), Hyperplasia (wound healing/BPH), Metaplasia (airway squamous), Dysplasia (HPV cervix).", [["Atrophy & Hypertrophy", ["atrophy", "hypertrophy", "bed rest", "exercise", "ventricular"]], ["Hyperplasia & Metaplasia", ["hyperplasia", "mitosis", "metaplasia", "squamous", "macrophage"]], ["Dysplasia", ["dysplasia", "abnormal", "respiratory", "cervix", "hpv"]]]]
+      ["Outline cell injury causes, common mechanisms, and Reversible vs. Irreversible outcomes.", "Causes: hypoxia/ischemia, chemical, physical, immune, infections, genetic, nutritional, aging. Mechanisms: ATP depletion, mitochondrial permeability transition, Ca2+ overload, permeability, reactive oxygen species. Reversible → adaptation; Irreversible → Necrosis/Apoptosis.", [["Causes", ["hypoxia", "ischemia", "chemical", "physical", "immun", "genetic", "nutritional", "aging"]], ["Mechanisms", ["atp", "lactic", "mpt", "cytochrome", "phospholipase", "protease", "endonuclease", "ros"]], ["Reversible vs Irreversible", ["reversible", "irreversible", "necrosis", "apoptosis"]]]],
+      ["Compare Atrophy, Hypertrophy, Hyperplasia, Metaplasia, and Dysplasia with one example each.", "Atrophy (bed rest), Hypertrophy (left ventricular/exercise), Hyperplasia (wound healing/benign prostatic hyperplasia), Metaplasia (airway squamous), Dysplasia (HPV cervix).", [["Atrophy & Hypertrophy", ["atrophy", "hypertrophy", "bed rest", "exercise", "ventricular"]], ["Hyperplasia & Metaplasia", ["hyperplasia", "mitosis", "metaplasia", "squamous", "macrophage"]], ["Dysplasia", ["dysplasia", "abnormal", "respiratory", "cervix", "hpv"]]]]
     ]);
 
     // --- REV 3 (Slides 46–61) ---
@@ -624,10 +624,10 @@
       ["Hydrogen bonds holding C–G vs. A–T together:", ["C–G: 2; A–T: 3", "C–G: 3; A–T: 2", "C–G: 4; A–T: 2", "C–G: 3; A–T: 1"], 1, "Rev Slide 51."],
       ["Locally unwound DNA region where transcription occurs:", ["Replication fork", "Transcription bubble", "Nucleosome core", "Poly-A tail"], 1, "Rev Slide 53."],
       ["Enzyme copying DNA into pre-mRNA/mRNA:", ["DNA ligase", "RNA polymerase", "Telomerase", "Phospholipase"], 1, "Rev Slides 52 & 55."],
-      ["Newly synthesized RNA is complementary to ___ and matches ___ (U for T):", ["Coding; Template", "Template; Coding", "5' UTR; 3' UTR", "Antiparallel; Poly-A"], 1, "Rev Slide 54."],
+      ["Newly synthesized RNA is complementary to ___ and matches ___ (U for T):", ["Coding; Template", "Template; Coding", "5' untranslated region; 3' untranslated region", "Antiparallel; Poly-A"], 1, "Rev Slide 54."],
       ["For Coding strand 5'-ATGATCTCGTAA-3', what is the mRNA and Start/Stop?", ["5'-AUGAUCUCGUAA-3' (AUG, UAA)", "5'-TACTAGAGCATT-3' (TAC, ATT)", "5'-UACUAGAGCAUU-3' (UAC, AUU)", "5'-AUGAUCUCGUAG-3' (AUC, UAG)"], 0, "Rev Slides 53–54 & 60: Replace T→U on coding strand; Start = AUG, Stop = UAA."],
-      ["DNA region where RNA polymerase binds to start transcription:", ["Terminator", "Promoter", "3' UTR", "Intron"], 1, "Rev Slide 55."],
-      ["Mature mRNA region recognized by ribosome to initiate translation:", ["3' UTR", "5' UTR", "Poly-A tail", "Intron"], 1, "Rev Slide 57: 3' UTR is critical for termination."],
+      ["DNA region where RNA polymerase binds to start transcription:", ["Terminator", "Promoter", "3' untranslated region", "Intron"], 1, "Rev Slide 55."],
+      ["Mature mRNA region recognized by ribosome to initiate translation:", ["3' untranslated region", "5' untranslated region", "Poly-A tail", "Intron"], 1, "Rev Slide 57: 3' untranslated region is critical for termination."],
       ["Primary outcome of Alternative Splicing:", ["Destroys mRNA", "One gene codes for multiple proteins", "Replicates DNA twice", "Prevents ribosome binding"], 1, "Rev Slide 58: Produces Protein A, B, C."],
       ["Codon totals: amino acid codons, STOP codons, START codon:", ["64; 0; UAA", "61; 3; AUG", "20; 3; UGA", "61; 1; AUG"], 1, "Rev Slide 60: Stops are UAA, UAG, UGA; AUG = Met."],
       ["RNA type made by the nucleolus that assembles amino acids:", ["mRNA", "rRNA", "tRNA", "miRNA"], 1, "Rev Slide 61."],
@@ -635,13 +635,13 @@
       ["Small RNAs regulating which genes get expressed:", ["mRNA & rRNA", "siRNA & miRNA", "tRNA & rRNA", "mRNA & tRNA"], 1, "Rev Slide 61."]
     ], [
       ["DNA helix", true, "Rev Slide 51"], ["Promoter/Term", true, "Rev Slides 55–56"], ["Alt splicing", true, "Rev Slide 58"], ["Read dir", false, "Rev Slide 60"],
-      ["Translation irrev", true, "Rev Slide 47"], ["H-bond", false, "Rev Slide 51"], ["UTRs", false, "Rev Slide 57"], ["Stop codons", true, "Rev Slide 60"]
+      ["Translation irrev", true, "Rev Slide 47"], ["H-bond", false, "Rev Slide 51"], ["Untranslated regions", false, "Rev Slide 57"], ["Stop codons", true, "Rev Slide 60"]
     ], [
       ["From Coding 5'-TACGCTGCCCAAGCA-3' (Rev Slide 56), write the RNA sequence and explain.", "5'-UACGCUGCCCAAGCA-3'. Matches coding strand with U replacing T; complementary to template.", [["5'-UACGCUGCCCAAGCA-3'", ["uacgcugcccaagca"]], ["Template/coding + U for T", ["template", "coding", "uracil", "u", "t"]]]],
       ["List the 4 steps of Transcription and roles of Promoter, Bubble, and Terminator.", "Initiation, Elongation, Termination, Post-transcriptional mod. Bubble = unwound DNA; Promoter = start; Terminator = stop.", [["4 steps", ["initiation", "elongation", "termination", "modification"]], ["Bubble", ["bubble", "unwind"]], ["Promoter & Terminator", ["promoter", "terminator"]]]],
-      ["Explain the 5 parts of mature mRNA and roles of 5' and 3' UTRs (Rev Slide 57).", "5' Cap, 5' UTR (ribosome binding/initiation), CDS, 3' UTR (termination), 3' Poly-A tail.", [["5 parts", ["cap", "5' utr", "cds", "coding", "3' utr", "poly"]], ["5' & 3' UTR roles", ["ribosome", "initiation", "termination"]]]],
+      ["Explain the 5 parts of mature mRNA and roles of 5' and 3' untranslated regions (Rev Slide 57).", "5' Cap, 5' untranslated region (ribosome binding/initiation), CDS, 3' untranslated region (termination), 3' Poly-A tail.", [["5 parts", ["cap", "5' utr", "cds", "coding", "3' utr", "poly"]], ["5' & 3' untranslated region roles", ["ribosome", "initiation", "termination"]]]],
       ["Describe DNA vs. RNA nucleotide differences and the two stabilizing bonds.", "2-deoxyribose + T vs Ribose + U. Covalent 3'-5' phosphodiester backbone & H-bonds (A-T 2, G-C 3).", [["Sugar & bases", ["deoxyribose", "ribose", "2'", "uracil", "thymine"]], ["Bonds", ["phosphodiester", "hydrogen", "3", "2"]]]],
-      ["Distinguish mRNA, rRNA, tRNA, siRNA, and miRNA (Rev Slide 61).", "mRNA carries code; rRNA (nucleolus) assembles AAs; tRNA transports AAs; siRNA & miRNA regulate gene expression.", [["mRNA, rRNA, tRNA", ["mrna", "rrna", "nucleolus", "trna", "amino acid"]], ["siRNA & miRNA", ["sirna", "mirna", "regulat", "expression"]]]]
+      ["Distinguish mRNA, rRNA, tRNA, siRNA, and miRNA (Rev Slide 61).", "mRNA carries code; rRNA (nucleolus) assembles amino acids; tRNA transports amino acids; siRNA & miRNA regulate gene expression.", [["mRNA, rRNA, tRNA", ["mrna", "rrna", "nucleolus", "trna", "amino acid"]], ["siRNA & miRNA", ["sirna", "mirna", "regulat", "expression"]]]]
     ], [
       ["Explain the Central Dogma and outline key steps of Transcription and Translation.", "Replication (DNA→DNA), Transcription (DNA→RNA, promoter→terminator, splicing/cap/poly-A), Translation (ribosomes, 5'→3', AUG start, UAA/UAG/UGA stop, tRNA).", [["Central Dogma", ["replication", "transcription", "translation"]], ["Transcription", ["promoter", "rna polymerase", "template", "terminator"]], ["Translation", ["ribosome", "aug", "stop", "trna"]]]],
       ["Compare Transcription and Translation (location, machinery, signals, products).", "Transcription: nucleus, RNA pol, promoter/terminator, mRNA. Translation: cytoplasm/ribosome, AUG/stop codons, tRNA, polypeptide.", [["Transcription", ["nucleus", "rna polymerase", "promoter", "terminator", "mrna"]], ["Translation", ["cytoplasm", "ribosome", "aug", "stop", "trna", "polypeptide"]]]]
@@ -677,7 +677,7 @@
       ["Describe Nucleosome structure and Histone–DNA binding (Rev Slide 63).", "Positive lysine/arginine histones bind negative DNA phosphates. Nucleosome (~200 bp w/ linker) wraps 146 bp around H2A, H2B, H3, H4 octamer.", [["Charge & binding", ["positive", "lysine", "arginine", "ionic", "phosphate"]], ["Octamer + 146 bp", ["octamer", "h2a", "h2b", "h3", "h4", "146", "200"]]]],
       ["Define Homologous Chromosomes, Diploid, Haploid, Genotype, and Phenotype.", "Homologs carry alleles at same locus. Diploid (2n) = 2 sets; Haploid (n) = 1 set. Genotype = DNA info; Phenotype = outlook.", [["Homologs/alleles", ["homologous", "allele", "locus"]], ["Diploid vs Haploid", ["diploid", "haploid", "two", "one"]], ["Genotype vs Phenotype", ["genotype", "phenotype", "outlook", "dna"]]]],
       ["Contrast Meiosis I vs. Meiosis II and explain genetic diversity.", "Meiosis I separates homologous pairs; Meiosis II separates sister chromatids → 4 haploid (23). Diversity: crossing over & independent assortment.", [["Meiosis I vs II", ["meiosis i", "homologous", "meiosis ii", "chromatid", "haploid"]], ["Diversity", ["crossing over", "recombination", "independent assortment", "metaphase i"]]]],
-      ["Compare Silent, Missense, and Nonsense point mutations with examples.", "Silent (CAA→CAT, Val — no change), Missense (TGG→TGT, Trp→Cys — changes AA), Nonsense (GAA→TAA — premature STOP).", [["Silent", ["silent", "degenerate", "same", "val"]], ["Missense", ["missense", "amino acid", "change"]], ["Nonsense", ["nonsense", "stop", "non-functional", "nonfunctional"]]]]
+      ["Compare Silent, Missense, and Nonsense point mutations with examples.", "Silent (CAA→CAT, Val — no change), Missense (TGG→TGT, Trp→Cys — changes amino acid), Nonsense (GAA→TAA — premature STOP).", [["Silent", ["silent", "degenerate", "same", "val"]], ["Missense", ["missense", "amino acid", "change"]], ["Nonsense", ["nonsense", "stop", "non-functional", "nonfunctional"]]]]
     ], [
       ["Describe Chromatin packaging, the Cell Cycle, and Meiosis.", "Chromatin (histone octamer H2A-H4, 146 bp). Cell cycle: Interphase (G0, G1, S, G2) & Mitosis (P, M, A, T). Meiosis: 4 haploid gametes via crossing over & independent assortment.", [["Chromatin", ["chromatin", "histone", "octamer", "146", "lysine"]], ["Cell cycle", ["interphase", "g0", "g1", "s", "g2", "mitosis"]], ["Meiosis", ["meiosis", "haploid", "23", "crossing over", "independent assortment"]]]],
       ["Define Epigenetics (3 mechanisms) and contrast with Point Mutations.", "Epigenetics changes expression without altering DNA sequence (methylation, histone mods, RNAi). Point mutations alter base sequence (silent, missense, nonsense).", [["Epigenetics def", ["epigenetic", "independent", "sequence"]], ["3 mechanisms", ["methylation", "histone", "acetylation", "rnai", "mirna"]], ["Point mutations", ["silent", "missense", "nonsense", "stop"]]]]
@@ -688,34 +688,34 @@
       ["Distinction between Germline and Somatic mutations:", ["Germline only in breast; nonheritable", "Germline in gametes; heritable", "Somatic passed to all offspring", "Somatic only in gametes"], 1, "Rev Slide 79: Germline affects all offspring cells."],
       ["Percentages of Sporadic, Familial & Hereditary cancer:", ["5–10%; 10–20%; 70–85%", "70–85%; 10–20%; 5–10%", "10–20%; 70–85%; 5–10%", "50–60%; 25–30%; 15–20%"], 1, "Rev Slide 80."],
       ["Familial cancer (10–20%) clustering is caused by:", ["Germline mutations only", "Genes or shared environment/diet/lifestyle", "Purely viral infections", "Telomerase deficiency"], 1, "Rev Slide 80."],
-      ["FOUR principal regulatory gene classes targeted in cancer:", ["Histones, ribosomes, lysosomes, and gap junctions", "Proto-oncogenes, TSGs, apoptosis, and DNA repair", "Ras, Myc, cyclins, and telomerases", "mRNA, tRNA, rRNA, and miRNA genes"], 1, "Rev Slide 82."],
-      ["TWO broad gene categories controlling the cell cycle:", ["Histones & Endonucleases", "TSGs & Proto-Oncogenes", "rRNA & tRNA", "Keratins & Desmin"], 1, "Rev Slide 84."],
+      ["FOUR principal regulatory gene classes targeted in cancer:", ["Histones, ribosomes, lysosomes, and gap junctions", "Proto-oncogenes, tumor suppressor genes, apoptosis, and DNA repair", "Ras, Myc, cyclins, and telomerases", "mRNA, tRNA, rRNA, and miRNA genes"], 1, "Rev Slide 82."],
+      ["TWO broad gene categories controlling the cell cycle:", ["Histones & Endonucleases", "Tumor suppressor genes & Proto-Oncogenes", "rRNA & tRNA", "Keratins & Desmin"], 1, "Rev Slide 84."],
       ["How do physical cues help neighboring normal cells?", ["Mutate p53", "Local chemicals & Gap Junctions", "Secrete telomerase", "Destroy receptors"], 1, "Rev Slide 86."],
       ["Normal function of cytoplasmic Ras protein:", ["Digests organelles", "Relays growth-factor receptor signals", "Acts as master brake", "Shortens telomeres"], 1, "Rev Slide 87: 2nd messenger signaling to nuclear transcription."],
       ["First human oncogene Ras discovery & tumor fraction:", ["Colorectal; 75%", "Bladder cancer; ~1/4 of tumors", "Osteosarcoma; 70%", "Lung; 50%"], 1, "Rev Slide 88."],
-      ["How do Tumor Suppressor Genes oppose 2nd messengers?", ["Produce excess cyclins", "Slow/stop Ras & signal cascade", "Activate Myc constantly", "Secrete ectopic ADH"], 1, "Rev Slide 89."],
+      ["How do Tumor Suppressor Genes oppose 2nd messengers?", ["Produce excess cyclins", "Slow/stop Ras & signal cascade", "Activate Myc constantly", "Secrete ectopic antidiuretic hormone"], 1, "Rev Slide 89."],
       ["Rb locus mutations occur in up to 70% of:", ["Colorectal cancer", "Osteosarcoma", "Melanoma", "Leukemia"], 1, "Rev Slide 90: Also retinoblastoma, bladder, breast, SCLC, pancreas."],
       ["p53 mutations occur in ___ colorectal & ___ all tumor types:", ["10%; 5%", "75%; 50%", "50%; 75%", "100%; 90%"], 1, "Rev Slide 91: Most common genetic cause of human cancer."],
       ["What proteins do Myc proto-oncogenes encode?", ["Cell adhesion molecules", "Transcription factors", "Hydrolytic enzymes", "Membrane phospholipids"], 1, "Rev Slide 93: Active only with growth factors normally."],
       ["Identified oncogenes count & when they become problematic:", ["5; foreign viral genes", "~70; normal genes damaged by carcinogens", "500; gametes only", "10; neurons only"], 1, "Rev Slide 94."],
       ["MORE likely vs. UNLIKELY cells to turn cancerous:", ["Neurons vs. skin and mucosal cells", "Skin and mucosal cells vs. neurons", "Cardiac myocytes vs. intestinal epithelium", "Skeletal myocytes vs. bone marrow"], 1, "Rev Slide 97."],
       ["Surface proteins anchoring like cells together:", ["Gap junctions", "Cell Adhesion Molecules", "Cyclins", "Telomerases"], 1, "Rev Slide 98."],
-      ["Two TSG proteins halting division after telomere shortening:", ["Ras & Myc", "Rb & p53", "Insulin & Glucagon", "Actin & Myosin"], 1, "Rev Slide 99."],
+      ["Two tumor suppressor gene proteins halting division after telomere shortening:", ["Ras & Myc", "Rb & p53", "Insulin & Glucagon", "Actin & Myosin"], 1, "Rev Slide 99."],
       ["Why is cancer cells occupying S & M stages important?", ["Prevents metastasis", "Vital when selecting treatment", "Restores gap junctions", "Stops telomerase"], 1, "Rev Slide 101."],
       ["Term for cancer cells becoming independent of growth controls:", ["Atrophy", "Autonomy", "Homeostasis", "Differentiation"], 1, "Rev Slide 101."],
-      ["Ectopic hormones frequently secreted by anaplastic lung cancer:", ["Insulin & glucagon", "ADH or parathormone", "Estrogen & testosterone", "Oxytocin"], 1, "Rev Slide 102."],
+      ["Ectopic hormones frequently secreted by anaplastic lung cancer:", ["Insulin & glucagon", "Antidiuretic hormone or parathormone", "Estrogen & testosterone", "Oxytocin"], 1, "Rev Slide 102."],
       ["How does Telomerase contribute to immortality?", ["Degrades cyclins", "Replaces shortened telomeres", "Activates Rb & p53", "Restores differentiation"], 1, "Rev Slide 103."]
     ], [
       ["Germline", true, "Rev Slide 79"], ["Cyclins", true, "Rev Slide 94"], ["Neurons", false, "Rev Slide 97"], ["Telomere", true, "Rev Slide 99"],
       ["Rb brake", true, "Rev Slide 90"], ["Myc normal", false, "Rev Slide 93"], ["Anaplasia", true, "Rev Slide 102"], ["Derangement", true, "Rev Slide 100"]
     ], [
       ["Compare Hereditary, Familial, and Sporadic cancer percentages and causes (Rev Slides 79–80).", "Hereditary 5–10% (germline). Familial 10–20% (genes/shared diet/lifestyle). Sporadic 70–85% (chance/somatic mutations).", [["Hereditary 5–10%", ["5", "10", "hereditary", "germline", "inherited"]], ["Familial 10–20%", ["10", "20", "familial", "diet", "lifestyle", "environment"]], ["Sporadic 70–85%", ["70", "85", "sporadic", "somatic", "chance"]]]],
-      ["List 5 normal controls of Cellular Reproduction and explain Ras & Myc.", "Hormones/GF, gap junctions, 2nd messengers (Ras), TSGs (Rb/p53), proto-oncogenes (Myc).", [["5 controls", ["hormone", "gap junction", "second messenger", "suppressor", "proto-oncogene"]], ["Ras (bladder, 1/4)", ["ras", "bladder", "1/4", "25%"]], ["Myc (TF)", ["myc", "transcription factor", "growth factor"]]]],
+      ["List 5 normal controls of Cellular Reproduction and explain Ras & Myc.", "Hormones/GF, gap junctions, 2nd messengers (Ras), tumor suppressor genes (Rb/p53), proto-oncogenes (Myc).", [["5 controls", ["hormone", "gap junction", "second messenger", "suppressor", "proto-oncogene"]], ["Ras (bladder, 1/4)", ["ras", "bladder", "1/4", "25%"]], ["Myc (TF)", ["myc", "transcription factor", "growth factor"]]]],
       ["Compare Rb and p53 Tumor Suppressor Genes (Rev Slides 90–91).", "Rb = master brake (retinoblastoma, 70% osteosarcoma). p53 = pause/apoptosis (75% colorectal, 50% all cancers).", [["Rb details", ["rb", "master brake", "retinoblastoma", "osteosarcoma", "70"]], ["p53 mechanism", ["p53", "pause", "apoptosis"]], ["p53 %", ["75", "50", "colorectal"]]]],
-      ["Explain how Carcinogens turn Proto-Oncogenes into Oncogenes (Rev Slide 94).", "DNA damage overstimulates (~70) normal genes → excess cyclins interfere with TSGs → lost balance.", [["~70 normal genes", ["70", "normal", "embryonic"]], ["Carcinogen → cyclins", ["carcinogen", "cyclin", "overstimulat"]], ["Disrupts TSG balance", ["suppressor", "balance"]]]],
-      ["Explain the four Pathophysiological Concepts of Cancer (Rev Slides 100–103).", "Autonomy (S & M stages), Anaplasia (ectopic ADH/PTH), Loss of Cell Clock (Telomerase → immortality), Nuclear/Cytoplasmic derangement.", [["Autonomy", ["autonomy", "independent", "s stage", "m stage"]], ["Anaplasia", ["anaplasia", "differentiation", "ectopic", "adh", "parathormone"]], ["Telomerase + derangement", ["telomerase", "telomere", "immortal", "nuclear", "cytoplasmic"]]]]
+      ["Explain how Carcinogens turn Proto-Oncogenes into Oncogenes (Rev Slide 94).", "DNA damage overstimulates (~70) normal genes → excess cyclins interfere with tumor suppressor genes → lost balance.", [["~70 normal genes", ["70", "normal", "embryonic"]], ["Carcinogen → cyclins", ["carcinogen", "cyclin", "overstimulat"]], ["Disrupts tumor suppressor gene balance", ["suppressor", "balance"]]]],
+      ["Explain the four Pathophysiological Concepts of Cancer (Rev Slides 100–103).", "Autonomy (S & M stages), Anaplasia (ectopic antidiuretic hormone/parathyroid hormone), Loss of Cell Clock (Telomerase → immortality), Nuclear/Cytoplasmic derangement.", [["Autonomy", ["autonomy", "independent", "s stage", "m stage"]], ["Anaplasia", ["anaplasia", "differentiation", "ectopic", "adh", "parathormone"]], ["Telomerase + derangement", ["telomerase", "telomere", "immortal", "nuclear", "cytoplasmic"]]]]
     ], [
-      ["Contrast normal regulation (Differentiation, Adhesion, Clock) with Autonomy, Anaplasia & Telomerase.", "Normal: specialized, anchored via CAMs, Rb/p53 halt at short telomeres. Cancer: autonomous (S/M), anaplastic (ectopic ADH/PTH), telomerase-immortal.", [["Normal controls", ["differentiation", "adhesion", "telomere", "rb", "p53"]], ["Autonomy & Anaplasia", ["autonomy", "anaplasia", "ectopic", "adh"]], ["Telomerase", ["telomerase", "immortal"]]]],
+      ["Contrast normal regulation (Differentiation, Adhesion, Clock) with Autonomy, Anaplasia & Telomerase.", "Normal: specialized, anchored via CAMs, Rb/p53 halt at short telomeres. Cancer: autonomous (S/M), anaplastic (ectopic antidiuretic hormone/parathyroid hormone), telomerase-immortal.", [["Normal controls", ["differentiation", "adhesion", "telomere", "rb", "p53"]], ["Autonomy & Anaplasia", ["autonomy", "anaplasia", "ectopic", "adh"]], ["Telomerase", ["telomerase", "immortal"]]]],
       ["Explain roles and mutation frequencies of Ras, Myc, Rb, and p53.", "Ras (bladder, 1/4 tumors), Myc (TF, excess cyclins), Rb (70% osteosarcoma), p53 (75% colorectal, 50% all).", [["Ras & Myc", ["ras", "bladder", "1/4", "myc", "cyclin"]], ["Rb", ["rb", "master brake", "70", "osteosarcoma", "retinoblastoma"]], ["p53", ["p53", "apoptosis", "75", "50", "colorectal"]]]]
     ]);
 
@@ -727,12 +727,12 @@
       ["In Osmosis, net water movement goes toward:", ["Higher water / lower solute", "Lower water / higher solute", "Zero solute", "Higher lipid"], 1, "Rev Slide 8."],
       ["Cell extending a pseudopod to engulf pneumococci (Rev Slide 13):", ["Hepatocyte", "Neutrophil", "Neuron", "Erythrocyte"], 1, "Rev Slide 13 Fig B."],
       ["Structure formed during Pinocytosis:", ["Phagosome", "Pinocytotic vesicle", "Residual body", "Autophagosome"], 1, "Rev Slide 14."],
-      ["Organelle with own DNA, ribosomes, cristae & ATP synthase:", ["Golgi complex", "Lysosome", "Mitochondrion", "Smooth ER"], 2, "Rev Slide 17."],
+      ["Organelle with own DNA, ribosomes, cristae & ATP synthase:", ["Golgi complex", "Lysosome", "Mitochondrion", "Smooth endoplasmic reticulum"], 2, "Rev Slide 17."],
       ["Secondary lysosome digesting worn-out organelles:", ["Heterophagosome", "Autophagosome", "Pinocytotic vesicle", "Coated pit"], 1, "Rev Slide 19."],
       ["Inclusion category for Glycogen and Lipid droplets:", ["Endogenous pigments", "Exogenous pigments", "Stored food", "Non-membranous organelles"], 2, "Rev Slide 21."],
       ["Insulin's action in liver & muscle (Rev Slide 27):", ["↑Gluconeogenesis & glycogenolysis", "↑Glycogen synthesis & ↓gluconeogenesis", "Stimulates adipose lipolysis", "↑Plasma glucose"], 1, "Rev Slide 27."]
     ], 3, [
-      ["Explain how the Na+/K+ pump maintains ICF vs. ECF ions (Rev Slides 10 & 31).", "ATP pumps 3 Na+ out (ECF) & 2 K+ in (ICF) against gradients.", [["3 Na+ out, 2 K+ in, ATP", ["3 na", "2 k", "atp", "against"]], ["High ECF Na+, high ICF K+", ["na+", "ecf", "k+", "icf"]]]],
+      ["Explain how the Na+/K+ pump maintains intracellular fluid vs. Extracellular fluid ions (Rev Slides 10 & 31).", "ATP pumps 3 Na+ out (extracellular fluid) & 2 K+ in (intracellular fluid) against gradients.", [["3 Na+ out, 2 K+ in, ATP", ["3 na", "2 k", "atp", "against"]], ["High extracellular fluid Na+, high intracellular fluid K+", ["na+", "ecf", "k+", "icf"]]]],
       ["Describe primary lysosome pathway through Autophagy, Heterophagy & Residual body.", "Golgi → primary → autophagosome (organelle) / heterophagosome (endocytosed) → residual body → exocytosis.", [["Auto/heterophagosome", ["golgi", "primary", "autophagosome", "heterophagosome"]], ["Residual body exocytosis", ["residual", "exocytosis"]]]]
     ], []);
 
@@ -742,7 +742,7 @@
 
     appendScaledQuestions(REVISION_QUESTIONS, "rev-3", "rev-3", [
       ["Central Dogma terms for DNA, RNA, and Proteins (Rev Slide 47):", ["Proteome, Genome, Transcriptome", "Genome, Transcriptome, Proteome", "Exon, Intron, Codon", "Nucleoside, Nucleotide, Polypeptide"], 1, "Rev Slide 47."],
-      ["Flanking immediately before 5' UTR and after 3' UTR (Rev Slide 57):", ["Start & Stop codons", "5' Cap & 3' Poly-A tail", "Promoter & Terminator", "Exon 1 & Exon 5"], 1, "Rev Slide 57."]
+      ["Flanking immediately before 5' untranslated region and after 3' untranslated region (Rev Slide 57):", ["Start & Stop codons", "5' Cap & 3' Poly-A tail", "Promoter & Terminator", "Exon 1 & Exon 5"], 1, "Rev Slide 57."]
     ], 1, [], []);
 
     appendScaledQuestions(REVISION_QUESTIONS, "rev-4", "rev-4", [
@@ -758,7 +758,7 @@
     appendScaledQuestions(REVISION_QUESTIONS, "rev-5", "rev-5", [
       ["When do most cancer mutations occur (Rev Slide 81)?", ["During resting G0 phase", "During mitosis and DNA replication", "During cytoplasmic exocytosis", "During mature erythrocyte circulation"], 1, "Rev Slide 81."],
       ["Four Physiological Concepts (Rev Slides 83 & 95):", ["Atrophy, hypertrophy, hyperplasia, metaplasia", "Reproduction, Differentiation, Adhesion, Cell Clock", "Diffusion, osmosis, endo, exo", "Rep, trans, splice, transl"], 1, "Rev Slides 83 & 95."],
-      ["Where activated Ras relays its growth signal:", ["Lysosomes", "Nuclear transcription proteins", "ECF", "Gap junctions"], 1, "Rev Slide 87."],
+      ["Where activated Ras relays its growth signal:", ["Lysosomes", "Nuclear transcription proteins", "Extracellular fluid", "Gap junctions"], 1, "Rev Slide 87."],
       ["Cancers listed with Rb mutations (Rev Slide 90):", ["Melanoma, basal cell, thyroid, and pituitary", "Retinoblastoma, bone, bladder, pancreas, SCLC, and breast", "Colorectal, gastric, hepatic, renal, and prostate", "Leukemia, lymphoma, myeloma, and glioma"], 1, "Rev Slide 90."],
       ["TRUE statement about p53 (Rev Slide 91):", ["Oncogene in bladder", "Pauses cell or triggers apoptosis", "Mutated in 5%", "Replaces telomeres"], 1, "Rev Slide 91."],
       ["Normal state of Proto-Oncogenes after embryonic life:", ["Constantly hyperactive", "Off or tightly controlled", "Deleted", "Turned into histones"], 1, "Rev Slide 94."],
@@ -766,12 +766,12 @@
       ["Why normal cells stop after predictable divisions:", ["Out of phospholipids", "Short telomeres activate Rb & p53", "No ribosomes", "Secrete telomerase"], 1, "Rev Slide 99."],
       ["Two cell-cycle stages where Cancer Cells spend most time:", ["G0 and G1 stages", "S and M stages", "G1 and G2 stages", "G0 and G2 stages"], 1, "Rev Slide 101."],
       ["Second advantage of Telomerase besides immortality:", ["Restores contact inhibition", "Time to accumulate more mutations", "Activates Rb & p53", "Forms neurons"], 1, "Rev Slide 103."],
-      ["Tumor making hormones from a different organ (e.g., lung → ADH):", ["Homeostasis", "Ectopic hormone production", "Contact inhibition", "Physiologic metaplasia"], 1, "Rev Slide 102."]
+      ["Tumor making hormones from a different organ (e.g., lung → antidiuretic hormone):", ["Homeostasis", "Ectopic hormone production", "Contact inhibition", "Physiologic metaplasia"], 1, "Rev Slide 102."]
     ], 3, [
       ["Why are Somatic mutations nonheritable vs. Germline causing syndromes?", "Germline in gametes → all offspring cells. Somatic in body tissues (e.g., breast) → not inherited.", [["Germline", ["germline", "egg", "sperm", "heritable", "all cells", "syndrome"]], ["Somatic", ["somatic", "non-germline", "nongermline", "nonheritable", "breast"]]]],
       ["Why are skin/mucosal cells more cancer-prone than neurons?", "Higher differentiation = fewer divisions (neurons stop); skin/mucosa proliferate frequently.", [["Neurons", ["differentiated", "neuron", "reproduce", "rarely"]], ["Skin/mucosa", ["skin", "mucosal", "proliferat", "frequently"]]]]
     ], [
-      ["Trace 5 normal controls and how failed DNA repair / TSGs / oncogenes drive tumors.", "Hormones/GF, gap junctions, Ras, TSGs (Rb/p53), proto-oncogenes (Myc) → failures yield autonomy, anaplasia & telomerase immortality.", [["5 normal controls", ["hormone", "gap junction", "ras", "suppressor", "proto-oncogene"]], ["4 targets & repair failure", ["dna repair", "apoptosis", "rb", "p53", "myc", "cyclin"]], ["Outcomes", ["autonomy", "anaplasia", "telomerase"]]]]
+      ["Trace 5 normal controls and how failed DNA repair / tumor suppressor genes / oncogenes drive tumors.", "Hormones/GF, gap junctions, Ras, tumor suppressor genes (Rb/p53), proto-oncogenes (Myc) → failures yield autonomy, anaplasia & telomerase immortality.", [["5 normal controls", ["hormone", "gap junction", "ras", "suppressor", "proto-oncogene"]], ["4 targets & repair failure", ["dna repair", "apoptosis", "rb", "p53", "myc", "cyclin"]], ["Outcomes", ["autonomy", "anaplasia", "telomerase"]]]]
     ]);
 
     // =========================================================================
@@ -794,7 +794,7 @@
     ]);
     addQuickQuestions(REVISION_QUESTIONS, "rev-2", "rev-2", [
       ["Term meaning blood flow deficiency causing cell injury (1 word).", "Ischemia", ["ischemia", "ischaemia"], "Rev Slide 33."],
-      ["Pro-apoptotic protein leaking during MPT (2 words).", "Cytochrome c", ["cytochrome c", "cytochromec"], "Rev Slide 36."],
+      ["Pro-apoptotic protein leaking during mitochondrial permeability transition (2 words).", "Cytochrome c", ["cytochrome c", "cytochromec"], "Rev Slide 36."],
       ["Ca2+-activated enzyme causing nuclear chromatin damage (1 word).", "Endonuclease", ["endonuclease", "endonucleases"], "Rev Slide 37."],
       ["Adaptation increasing cell SIZE due to workload (1 word).", "Hypertrophy", ["hypertrophy"], "Rev Slides 39 & 41."],
       ["Adaptation increasing cell NUMBER via mitosis (1 word).", "Hyperplasia", ["hyperplasia"], "Rev Slides 39 & 42."],
@@ -818,8 +818,8 @@
     ]);
     addQuickQuestions(REVISION_QUESTIONS, "rev-5", "rev-5", [
       ["Heritable mutation occurring in egg or sperm (1–2 words).", "Germline mutation", ["germline", "germline mutation", "germ line", "germ-line"], "Rev Slide 79."],
-      ["TSG protein nicknamed the 'Master Brake' (1–2 words).", "Rb protein", ["rb", "rb protein", "rb gene", "retinoblastoma"], "Rev Slide 90."],
-      ["TSG mutated in 50% of all human tumor types (1–2 words).", "p53", ["p53", "p53 gene", "p53 protein", "tp53"], "Rev Slide 91."],
+      ["Tumor suppressor gene protein nicknamed the 'Master Brake' (1–2 words).", "Rb protein", ["rb", "rb protein", "rb gene", "retinoblastoma"], "Rev Slide 90."],
+      ["Tumor suppressor gene mutated in 50% of all human tumor types (1–2 words).", "p53", ["p53", "p53 gene", "p53 protein", "tp53"], "Rev Slide 91."],
       ["Cancer cells becoming independent of growth signals (1 word).", "Autonomy", ["autonomy"], "Rev Slide 101."],
       ["Structural change with loss of differentiation (1 word).", "Anaplasia", ["anaplasia"], "Rev Slide 102."],
       ["Enzyme replacing shortened telomeres in cancer (1 word).", "Telomerase", ["telomerase"], "Rev Slide 103."]
@@ -827,8 +827,8 @@
 
     addQuickQuestions(QUESTIONS, 1, "L1", [
       ["Basic structural and functional unit of life (1 word).", "Cell", ["cell", "the cell"], "Lecture 1."],
-      ["Most abundant cation in ECF (1–2 words).", "Sodium (Na+)", ["na+", "na", "sodium", "sodium ion"], "Lecture 1."],
-      ["Most abundant cation in ICF (1–2 words).", "Potassium (K+)", ["k+", "k", "potassium", "potassium ion"], "Lecture 1."],
+      ["Most abundant cation in extracellular fluid (1–2 words).", "Sodium (Na+)", ["na+", "na", "sodium", "sodium ion"], "Lecture 1."],
+      ["Most abundant cation in intracellular fluid (1–2 words).", "Potassium (K+)", ["k+", "k", "potassium", "potassium ion"], "Lecture 1."],
       ["Organelle sorting & packaging macromolecules (1–2 words).", "Golgi apparatus", ["golgi", "golgi apparatus", "golgi complex", "golgi body"], "Lecture 1."],
       ["Maintaining a stable internal environment (1 word).", "Homeostasis", ["homeostasis"], "Lecture 1."]
     ]);
@@ -868,8 +868,8 @@
       ["Ion entering axon to depolarize to +30 mV (1–2 words).", "Sodium (Na+)", ["na+", "na", "sodium", "sodium ion", "sodium ions"], "Lecture 7."]
     ]);
     addQuickQuestions(QUESTIONS, 8, "L8", [
-      ["Neurotransmitter released at the NMJ (1–2 words).", "Acetylcholine (ACh)", ["ach", "acetylcholine"], "Lecture 8."],
-      ["Enzyme destroying ACh at motor end plate (1 word).", "Acetylcholinesterase", ["acetylcholinesterase", "ache", "cholinesterase"], "Lecture 8."],
+      ["Neurotransmitter released at the neuromuscular junction (1–2 words).", "Acetylcholine", ["ach", "acetylcholine"], "Lecture 8."],
+      ["Enzyme destroying acetylcholine at motor end plate (1 word).", "Acetylcholinesterase", ["acetylcholinesterase", "ache", "cholinesterase"], "Lecture 8."],
       ["Contractile unit between two Z lines (1 word).", "Sarcomere", ["sarcomere"], "Lecture 8."],
       ["Thin-filament protein binding Ca2+ (1 word).", "Troponin", ["troponin"], "Lecture 8."],
       ["Thick-filament protein forming cross-bridges (1 word).", "Myosin", ["myosin"], "Lecture 8."]
@@ -878,14 +878,14 @@
       ["Bundle connecting left & right cerebral hemispheres (2 words).", "Corpus callosum", ["corpus callosum"], "Lecture 9."],
       ["Outermost toughest meningeal layer (2 words).", "Dura mater", ["dura", "dura mater"], "Lecture 9."],
       ["Pain-sensitive free nerve endings (1 word).", "Nociceptors", ["nociceptor", "nociceptors"], "Lecture 9."],
-      ["Abbreviation for Excitatory Postsynaptic Potential (1 word).", "EPSP", ["epsp"], "Lecture 9."],
-      ["Result of either UMN or LMN lesion (1 word).", "Paralysis", ["paralysis"], "Lecture 9."]
+      ["Abbreviation for Excitatory Postsynaptic Potential (1 word).", "Excitatory postsynaptic potential", ["epsp"], "Lecture 9."],
+      ["Result of either upper motor neuron or lower motor neuron lesion (1 word).", "Paralysis", ["paralysis"], "Lecture 9."]
     ]);
     addQuickQuestions(QUESTIONS, 10, "L10", [
       ["Term for sympathetic pupil dilation (1 word).", "Mydriasis", ["mydriasis"], "Lecture 10."],
       ["Term for parasympathetic pupil constriction (1 word).", "Miosis", ["miosis"], "Lecture 10."],
       ["Classic muscarinic blocker for eye exam & colic (1 word).", "Atropine", ["atropine"], "Lecture 10."],
-      ["Classic nicotinic (Nm) NMJ blocker (1 word).", "Curare", ["curare"], "Lecture 10."],
+      ["Classic nicotinic (Nm) neuromuscular junction blocker (1 word).", "Curare", ["curare"], "Lecture 10."],
       ["Adrenergic receptor exciting the heart (1–2 words).", "Beta 1 (β1)", ["b1", "β1", "beta 1", "beta1", "beta-1"], "Lecture 10."]
     ]);
     addQuickQuestions(QUESTIONS, 11, "L11", [
@@ -929,7 +929,7 @@
       ["Define Transcription, naming the enzyme involved and its cellular location in eukaryotes.", "First step of gene expression copying a DNA template strand into mRNA via RNA polymerase.", [["DNA → RNA/mRNA", ["dna", "rna", "mrna", "copied", "gene expression"]], ["RNA polymerase", ["rna polymerase", "template", "nucleus"]]], "Slide 52"],
       ["Define Alternative Splicing and explain what it enables a single gene to produce.", "Regulated post-transcriptional exon joining letting one gene encode multiple different proteins.", [["Exon splicing", ["regulated", "post-transcriptional", "exon", "splicing"]], ["One gene → multiple proteins", ["single gene", "one gene", "multiple", "different protein"]]], "Slide 58"],
       ["Define Translation, stating where it takes place and what molecules are decoded.", "Irreversible decoding of mRNA codons by ribosomes into a specific amino acid sequence.", [["mRNA → amino acids", ["decode", "mrna", "amino acid", "protein", "polypeptide"]], ["At ribosomes", ["ribosome", "codon", "trna"]]], "Slide 59"],
-      ["Define Untranslated Regions (UTRs) on mature mRNA and state the role of both the 5' UTR and 3' UTR.", "Two untranslated flanks around mRNA CDS: 5' UTR (ribosome binding/initiation) and 3' UTR (termination).", [["5' & 3' untranslated flanks", ["untranslated", "flank", "5'", "3'", "coding"]], ["Initiation & termination", ["ribosome", "initiat", "terminat"]]], "Slide 57"]
+      ["Define Untranslated Regions on mature mRNA and state the role of both the 5' untranslated region and 3' untranslated region.", "Two untranslated flanks around mRNA CDS: 5' untranslated region (ribosome binding/initiation) and 3' untranslated region (termination).", [["5' & 3' untranslated flanks", ["untranslated", "flank", "5'", "3'", "coding"]], ["Initiation & termination", ["ribosome", "initiat", "terminat"]]], "Slide 57"]
     ]);
     addDefQuestions(REVISION_QUESTIONS, "rev-4", "rev-4", [
       ["Define Chromatin, stating what it is composed of and its main structural purpose.", "Complex of DNA and proteins packaging long DNA compactly to prevent tangling.", [["DNA + protein complex", ["dna", "protein", "histone"]], ["Compact packaging", ["package", "compact", "dense", "tangl"]]], "Slide 62"],
@@ -953,11 +953,11 @@
       ["Which components make up a Motor Unit?", ["A sensory neuron and skin receptors", "A motor neuron, its branches, and the muscle fibers it supplies", "Two interneurons and the brain stem", "A tendon and bone attachment"], 1, "A motor unit pairs a motor neuron and all skeletal muscle fibers its axon branches innervate."],
       ["Which pair of tissues are classified as excitable tissues?", ["Epithelial and connective", "Nerve and muscle", "Bone and cartilage", "Adipose and blood"], 1, "Nerve and muscle respond to stimuli by changing the electrical properties of their cell membranes."],
       ["In a spinal cord cross-section, sensory fibers enter through the ___ root and motor fibers leave through the ___ root.", ["Ventral; dorsal", "Dorsal; ventral", "Lateral; dorsal", "Ventral; lateral"], 1, "Sensory nerves enter via the dorsal root; motor nerves exit via the ventral root to skeletal muscle."],
-      ["Which four functional regions make up a typical neuron?", ["Dendrite, myelin, node, capillary", "Cell body, axon hillock, axon, axon terminal", "Soma, sarcomere, Z-line, T-tubule", "Dura, arachnoid, pia, CSF"], 1, "Typical neuron regions: cell body, axon hillock, axon, and axon terminal."],
+      ["Which four functional regions make up a typical neuron?", ["Dendrite, myelin, node, capillary", "Cell body, axon hillock, axon, axon terminal", "Soma, sarcomere, Z-line, T-tubule", "Dura, arachnoid, pia, cerebrospinal fluid"], 1, "Typical neuron regions: cell body, axon hillock, axon, and axon terminal."],
       ["Which nerve property states that nerve fibers are not readily fatigued by repeated stimulation?", ["Excitability", "Conductivity", "Infatiguability", "Refractoriness"], 2, "Excitability = respond to stimulus; Conductivity = propagate impulse; Infatiguability = resist fatigue."],
       ["Under the All-or-None Law, what occurs when a suprathreshold stimulus excites a nerve?", ["No action potential is generated", "A taller action potential is generated", "An action potential with the same amplitude, duration, and form results", "A decremental graded potential results"], 2, "Any threshold or suprathreshold stimulus triggers an identical full action potential."],
       ["Which term describes the time needed by a stimulus of DOUBLE rheobase strength to excite a nerve?", ["Utilization time", "Chronaxie", "Latency period", "Absolute refractory period"], 1, "Utilization time uses 1× rheobase; Chronaxie uses 2× rheobase."],
-      ["What is the Resting Membrane Potential (RMP) of a nerve fiber?", ["+30 mV inside positive", "-55 mV inside negative", "-70 mV inside negative", "-90 mV inside positive"], 2, "Under resting conditions, the inside of a nerve membrane is -70 mV relative to the outside."],
+      ["What is the Resting Membrane Potential of a nerve fiber?", ["+30 mV inside positive", "-55 mV inside negative", "-70 mV inside negative", "-90 mV inside positive"], 2, "Under resting conditions, the inside of a nerve membrane is -70 mV relative to the outside."],
       ["What accounts for 93% vs. 7% of the Resting Membrane Potential?", ["93% Na+/K+ pump; 7% diffusion", "93% passive selective permeability & anions; 7% active Na+/K+ pump", "93% voltage-gated Na+ channels; 7% Cl- leak", "93% Ca2+ stores; 7% K+ leak"], 1, "High resting K+ permeability and impermeable intracellular proteins/phosphates/sulfates provide 93%; Na+/K+ pump provides 7%."],
       ["A decrease in membrane potential negativity (moving toward zero and positive) is called:", ["Polarization", "Depolarization", "Hyperpolarization", "Repolarization"], 1, "Depolarization reduces membrane negativity; hyperpolarization increases negativity."],
       ["Which ionic event drives the depolarization phase of an action potential?", ["K+ efflux through voltage-gated K+ channels", "Na+ entry through voltage-gated Na+ channels", "Delayed closure of K+ channels", "Active extrusion of Na+ by ATP"], 1, "Opening of voltage-gated Na+ activation gates drives rapid Na+ influx toward +30 mV."],
@@ -967,19 +967,19 @@
       ["Which combination of factors DECREASES nerve conduction velocity?", ["Warming and thick myelin", "Cooling, pressure, hypoxia, and local anesthetics", "Increasing fiber diameter and warming", "Myelination and saltatory jumping"], 1, "Thick myelin and warming increase speed; cooling, pressure, hypoxia, and local anesthetics slow it."],
       ["Which drugs reversibly block voltage-gated sodium channels (Nav) to inhibit nerve transmission?", ["Atropine, curare, nicotine", "Lidocaine, mepivacaine, prilocaine", "Propranolol, phentolamine, epinephrine", "Acetylcholine, GABA, glycine"], 1, "Common local anesthetics (lidocaine, mepivacaine, prilocaine) reversibly bind Nav channels."]
     ], [
-      ["Excitable / RMP", true, "Final Rev • Nerve"],
+      ["Excitable / resting membrane potential", true, "Final Rev • Nerve"],
       ["Action Potential Phases", true, "Final Rev • Nerve"],
       ["Refractory Periods", true, "Final Rev • Nerve"],
       ["Saltatory / Conduction", true, "Final Rev • Nerve"],
       ["Graded vs Action Potential", true, "Final Rev • Nerve"]
     ], [
-      ["Compare the four properties of nerves, focusing on the All-or-None Law.", "Excitability: respond to adequate stimulus. Conductivity: conduct impulse. Infatiguability: not readily fatigued. All-or-None: subthreshold → no AP; threshold or suprathreshold → AP with identical amplitude, duration, and form.", [["Excitability, conductivity, infatiguability", ["excitability", "conductivity", "infatiguability", "fatigue"]], ["All-or-None (sub/threshold/supra)", ["subthreshold", "threshold", "suprathreshold", "same", "amplitude"]]]],
-      ["Explain how passive (93%) and active (7%) forces establish the -70 mV nerve RMP.", "Passive (93%): membrane is more permeable to K+ than Na+ at rest and impermeable to intracellular negatively charged proteins, organic phosphates, and sulfates. Active (7%): energy-requiring Na+/K+ pump.", [["Passive 93%: K+ > Na+ & impermeable anions", ["93", "k+", "potassium", "protein", "phosphate", "sulfate"]], ["Active 7%: Na+/K+ pump", ["7", "pump", "energy", "atp"]]]],
-      ["Distinguish Absolute Refractory Period from Relative Refractory Period.", "Absolute: neuron is completely resistant to any stimulus with no change in membrane potential. Relative: neuron can generate a new AP during late repolarization, but requires a stronger stimulus to reach threshold.", [["Absolute: completely resistant", ["absolute", "completely", "resistant", "no"]], ["Relative: stronger stimulus needed", ["relative", "stronger", "threshold"]]]],
+      ["Compare the four properties of nerves, focusing on the All-or-None Law.", "Excitability: respond to adequate stimulus. Conductivity: conduct impulse. Infatiguability: not readily fatigued. All-or-None: subthreshold → no action potential; threshold or suprathreshold → action potential with identical amplitude, duration, and form.", [["Excitability, conductivity, infatiguability", ["excitability", "conductivity", "infatiguability", "fatigue"]], ["All-or-None (sub/threshold/supra)", ["subthreshold", "threshold", "suprathreshold", "same", "amplitude"]]]],
+      ["Explain how passive (93%) and active (7%) forces establish the -70 mV nerve resting membrane potential.", "Passive (93%): membrane is more permeable to K+ than Na+ at rest and impermeable to intracellular negatively charged proteins, organic phosphates, and sulfates. Active (7%): energy-requiring Na+/K+ pump.", [["Passive 93%: K+ > Na+ & impermeable anions", ["93", "k+", "potassium", "protein", "phosphate", "sulfate"]], ["Active 7%: Na+/K+ pump", ["7", "pump", "energy", "atp"]]]],
+      ["Distinguish Absolute Refractory Period from Relative Refractory Period.", "Absolute: neuron is completely resistant to any stimulus with no change in membrane potential. Relative: neuron can generate a new action potential during late repolarization, but requires a stronger stimulus to reach threshold.", [["Absolute: completely resistant", ["absolute", "completely", "resistant", "no"]], ["Relative: stronger stimulus needed", ["relative", "stronger", "threshold"]]]],
       ["List the four factors affecting nerve conduction velocity and state how each acts.", "1. Nerve type: thick myelinated faster than thin unmyelinated. 2. Physical: cooling decreases, warming increases. 3. Mechanical: pressure decreases. 4. Chemical: hypoxia and local anesthetics decrease.", [["Type/myelin & physical (temp)", ["myelin", "thick", "cool", "warm"]], ["Pressure & chemical (hypoxia/LAs)", ["pressure", "hypoxia", "anesthetic"]]]]
     ], [
       ["Describe the ionic bases and phases of an Action Potential, including Na+ channel gates and refractory periods.", "Resting (-70 mV) → threshold (-55 to -60 mV) → Depolarization: Na+ activation gates open causing rapid Na+ influx to peak (+30 mV), then inactivation gate closes. Repolarization: voltage-gated K+ channels open causing K+ efflux. Hyperpolarization: delayed closure of K+ channels. Absolute refractory period = completely unexcitable; Relative = needs stronger stimulus.", [["Depolarization & Na+ gates", ["depolarization", "activation", "inactivation", "na+", "30", "threshold"]], ["Repolarization & Hyperpolarization (K+)", ["repolarization", "hyperpolarization", "delayed", "k+"]], ["Refractory periods", ["absolute", "relative", "stronger"]]]],
-      ["Compare Graded (Local) Potentials and Action Potentials across distance, magnitude, initiation site, and direction of change.", "Graded: short-distance, stimulus-dependent, decremental, non-voltage-gated channels, point-to-point, at synapses/NMJ/receptors, depolarization OR hyperpolarization. AP: long-distance, constant (all-or-none), non-decremental, saltatory or local current flow, at axon hillock, depolarization only.", [["Distance & magnitude", ["short-distance", "long-distance", "stimulus dependent", "all-or-none", "constant", "decrease"]], ["Sites & polarity", ["synapse", "neuromuscular", "receptor", "axon hillock", "hyperpolarization", "depolarization"]]]]
+      ["Compare Graded (Local) Potentials and Action Potentials across distance, magnitude, initiation site, and direction of change.", "Graded: short-distance, stimulus-dependent, decremental, non-voltage-gated channels, point-to-point, at synapses/neuromuscular junction/receptors, depolarization OR hyperpolarization. Action potential: long-distance, constant (all-or-none), non-decremental, saltatory or local current flow, at axon hillock, depolarization only.", [["Distance & magnitude", ["short-distance", "long-distance", "stimulus dependent", "all-or-none", "constant", "decrease"]], ["Sites & polarity", ["synapse", "neuromuscular", "receptor", "axon hillock", "hyperpolarization", "depolarization"]]]]
     ]);
 
     addQuickQuestions(REVISION_QUESTIONS, "rev-7", "rev-7", [
@@ -1000,100 +1000,100 @@
 
     // --- REV 8: Muscle Physiology (Final Rev ~Slides 23–39) — 33 Qs ---
     addRevisionBatch("rev-8", [
-      ["Which two structures sit directly on the post-junctional muscle membrane of the Neuromuscular Junction?", ["Myosin heads and Z-lines", "Acetylcholine receptors and acetylcholinesterase", "T-tubules and DHP receptors", "Ryanodine receptors and mitochondria"], 1, "Presynaptic terminals hold ACh vesicles and mitochondria; postsynaptically sit nicotinic ACh receptors and high AChE."],
-      ["Which presynaptic ion entry triggers acetylcholine vesicle release during NMJ transmission?", ["K+ efflux", "Ca2+ influx via voltage-gated channels", "Cl- influx", "Na+ efflux"], 1, "Motor neuron AP opens presynaptic voltage-gated Ca2+ channels, causing ACh release."],
-      ["Binding of ACh to nicotinic receptors at the motor end plate produces which local potential?", ["Resting potential", "End Plate Potential", "After-hyperpolarization", "Inhibitory postsynaptic potential"], 1, "Increased Na+ and K+ permeability produces the local End Plate Potential (EPP)."],
-      ["Why is acetylcholine rapidly destroyed by acetylcholinesterase?", ["To increase calcium storage", "To prevent re-excitation of the muscle fiber", "To detach myosin from actin", "To synthesize more tropomyosin"], 1, "Rapid ACh breakdown returns the membrane to rest and stops prolonged firing."],
-      ["Why does neuromuscular transmission fatigue after repeated stimulation?", ["Breakdown of myelin", "Exhaustion of neurotransmitters", "Loss of Z lines", "Closure of T-tubules"], 1, "Repeated firing exhausts presynaptic ACh vesicles."],
+      ["Which two structures sit directly on the post-junctional muscle membrane of the Neuromuscular Junction?", ["Myosin heads and Z-lines", "Acetylcholine receptors and acetylcholinesterase", "T-tubules and dihydropyridine receptors", "Ryanodine receptors and mitochondria"], 1, "Presynaptic terminals hold acetylcholine vesicles and mitochondria; postsynaptically sit nicotinic acetylcholine receptors and high acetylcholinesterase."],
+      ["Which presynaptic ion entry triggers acetylcholine vesicle release during neuromuscular junction transmission?", ["K+ efflux", "Ca2+ influx via voltage-gated channels", "Cl- influx", "Na+ efflux"], 1, "Motor neuron action potential opens presynaptic voltage-gated Ca2+ channels, causing acetylcholine release."],
+      ["Binding of acetylcholine to nicotinic receptors at the motor end plate produces which local potential?", ["Resting potential", "End Plate Potential", "After-hyperpolarization", "Inhibitory postsynaptic potential"], 1, "Increased Na+ and K+ permeability produces the local End Plate Potential (end-plate potential)."],
+      ["Why is acetylcholine rapidly destroyed by acetylcholinesterase?", ["To increase calcium storage", "To prevent re-excitation of the muscle fiber", "To detach myosin from actin", "To synthesize more tropomyosin"], 1, "Rapid acetylcholine breakdown returns the membrane to rest and stops prolonged firing."],
+      ["Why does neuromuscular transmission fatigue after repeated stimulation?", ["Breakdown of myelin", "Exhaustion of neurotransmitters", "Loss of Z lines", "Closure of T-tubules"], 1, "Repeated firing exhausts presynaptic acetylcholine vesicles."],
       ["Which muscle type is non-striated, involuntary, and located in hollow visceral organs and blood vessels?", ["Skeletal muscle", "Cardiac muscle", "Smooth muscle", "Myocardial muscle"], 2, "Smooth muscle produces peristaltic movement and tonic contraction."],
       ["Which hierarchy correctly orders skeletal muscle structural components from largest to smallest?", ["Myofibril → Muscle fiber → Muscle → Myofilament", "Muscle → Muscle fiber → Myofibril → Thick & Thin filaments", "Sarcomere → Muscle → Actin → Fiber", "Thick filament → Z-line → Muscle fiber → Muscle"], 1, "Muscle → Muscle Fiber → Myofibril → Thick (myosin) and Thin (actin, troponin, tropomyosin) filaments."],
       ["The smallest functional contractile unit of skeletal muscle lies between two:", ["M lines", "Z lines", "H zones", "T tubules"], 1, "A sarcomere spans the region from one Z line to the next."],
-      ["Which three proteins compose the thin filaments of skeletal muscle?", ["Myosin, keratin, desmin", "Actin, tropomyosin, troponin", "Tubulin, dynein, actin", "DHP, RyR, ATPase"], 1, "Thick filaments = myosin; thin filaments = actin, tropomyosin, and troponin (C, I, T)."],
+      ["Which three proteins compose the thin filaments of skeletal muscle?", ["Myosin, keratin, desmin", "Actin, tropomyosin, troponin", "Tubulin, dynein, actin", "Dihydropyridine, ryanodine receptor, ATPase"], 1, "Thick filaments = myosin; thin filaments = actin, tropomyosin, and troponin (C, I, T)."],
       ["How does sarcoplasmic Ca2+ concentration change from rest to muscle contraction in the revision diagram?", ["Stays constant at 1×10⁻⁷ M", "Rises from 1×10⁻⁷ M to 1×10⁻⁵ M", "Drops from 1×10⁻⁵ M to 1×10⁻⁷ M", "Rises from 1 M to 10 M"], 1, "At 1×10⁻⁷ M tropomyosin blocks binding; at 1×10⁻⁵ M Ca2+ binds troponin to uncover actin sites."],
-      ["Where are DHP receptors vs. ryanodine receptors (RyRs) located in skeletal muscle?", ["RyRs in T-tubule; DHP in SR", "DHP in T-tubule; RyRs in SR", "Both in sarcolemma", "Both inside mitochondria"], 1, "DHP voltage sensors in T-tubules trigger ligand-gated RyR Ca2+ release channels in the SR."],
-      ["During the cross-bridge cycle, what directly releases energy to pull the thin filament during the power stroke?", ["New ATP binding", "Release of ADP and Pi", "Breakdown of ACh", "Closing of RyR channels"], 1, "Releasing ADP and inorganic phosphate (Pi) triggers the power stroke; new ATP causes detachment."],
+      ["Where are dihydropyridine receptors vs. ryanodine receptors located in skeletal muscle?", ["Ryanodine receptors in T-tubule; Dihydropyridine in sarcoplasmic reticulum", "Dihydropyridine in T-tubule; Ryanodine receptors in sarcoplasmic reticulum", "Both in sarcolemma", "Both inside mitochondria"], 1, "Dihydropyridine voltage sensors in T-tubules trigger ligand-gated ryanodine receptor Ca2+ release channels in the sarcoplasmic reticulum."],
+      ["During the cross-bridge cycle, what directly releases energy to pull the thin filament during the power stroke?", ["New ATP binding", "Release of ADP and Pi", "Breakdown of acetylcholine", "Closing of ryanodine receptor channels"], 1, "Releasing ADP and inorganic phosphate (Pi) triggers the power stroke; new ATP causes detachment."],
       ["Which event is required to detach the myosin cross-bridge from actin?", ["Calcium release", "Attachment of a new ATP molecule to myosin", "Hydrolysis of ADP", "Tropomyosin breakdown"], 1, "New ATP puts myosin in a low-energy state so it releases actin; hydrolysis then repositions it."],
-      ["Which clinical condition is characterized by flaccid paralysis due to blocked presynaptic ACh release?", ["Myasthenia gravis", "Botulinum toxin poisoning", "Osteoporosis", "Peripheral neuropathy"], 1, "Botulinum toxin (Botox) blocks ACh release; myasthenia gravis destroys postsynaptic ACh receptors."]
+      ["Which clinical condition is characterized by flaccid paralysis due to blocked presynaptic acetylcholine release?", ["Myasthenia gravis", "Botulinum toxin poisoning", "Osteoporosis", "Peripheral neuropathy"], 1, "Botulinum toxin (Botox) blocks acetylcholine release; myasthenia gravis destroys postsynaptic acetylcholine receptors."]
     ], [
-      ["NMJ & Transmission", true, "Final Rev • Muscle"],
+      ["Neuromuscular junction & Transmission", true, "Final Rev • Muscle"],
       ["Muscle Tissue Types", true, "Final Rev • Muscle"],
       ["Sarcomere & Triad", true, "Final Rev • Muscle"],
       ["Cross-Bridge Cycle", true, "Final Rev • Muscle"],
       ["Relaxation & Clinical", true, "Final Rev • Muscle"]
     ], [
-      ["List the five reasons transmission is delayed at the Neuromuscular Junction.", "1. Release of ACh. 2. Passage across synaptic cleft. 3. Combination with receptors. 4. Increased muscle membrane permeability to Na+. 5. Na+ influx until firing level is reached.", [["Release, cleft diffusion, receptor binding", ["release", "cleft", "receptor"]], ["↑Na+ permeability & influx to threshold", ["na+", "permeability", "influx", "firing"]]]],
+      ["List the five reasons transmission is delayed at the Neuromuscular Junction.", "1. Release of acetylcholine. 2. Passage across synaptic cleft. 3. Combination with receptors. 4. Increased muscle membrane permeability to Na+. 5. Na+ influx until firing level is reached.", [["Release, cleft diffusion, receptor binding", ["release", "cleft", "receptor"]], ["↑Na+ permeability & influx to threshold", ["na+", "permeability", "influx", "firing"]]]],
       ["Compare Skeletal, Cardiac, and Smooth muscle across location, striations, control, and function.", "Skeletal: bones/skin, striated, voluntary, joint movement. Cardiac: heart walls, striated, involuntary, pumping heart. Smooth: hollow viscera/vessels, non-striated, involuntary, peristalsis & tonic contraction.", [["Skeletal", ["skeletal", "striated", "voluntary", "joint"]], ["Cardiac", ["cardiac", "heart", "involuntary", "pump"]], ["Smooth", ["smooth", "non-striated", "viscer", "peristal", "tonic"]]]],
-      ["Explain how DHP receptors, Ryanodine receptors, and a Triad coordinate Ca2+ release.", "A triad consists of one T-tubule flanked by two SR terminal cisternae. AP travels down the T-tubule activating voltage-sensing DHP receptors, which open ligand-gated RyR Ca2+ release channels in the SR wall to flood sarcoplasm with Ca2+.", [["Triad structure", ["t-tubule", "t tubule", "sarcoplasmic", "sr", "cisternae"]], ["DHP → RyR → Ca2+ outpouring", ["dhp", "voltage", "ryanodine", "ryr", "ca"]]]]
+      ["Explain how dihydropyridine receptors, Ryanodine receptors, and a Triad coordinate Ca2+ release.", "A triad consists of one T-tubule flanked by two sarcoplasmic reticulum terminal cisternae. Action potential travels down the T-tubule activating voltage-sensing dihydropyridine receptors, which open ligand-gated ryanodine receptor Ca2+ release channels in the sarcoplasmic reticulum wall to flood sarcoplasm with Ca2+.", [["Triad structure", ["t-tubule", "t tubule", "sarcoplasmic", "sr", "cisternae"]], ["Dihydropyridine → ryanodine receptor → Ca2+ outpouring", ["dhp", "voltage", "ryanodine", "ryr", "ca"]]]]
     ], [
-      ["Trace Neuromuscular Transmission through Cross-Bridge Cycling and Active Relaxation.", "Motor AP triggers ACh release → binds nicotinic receptors → ↑Na+/K+ → EPP → propagated muscle AP → T-tubule DHP opens SR RyRs → Ca2+ binds troponin, shifting tropomyosin off actin. Cross-bridge cycle: (1) attach (ADP+Pi), (2) power stroke (release ADP+Pi), (3) detach (new ATP), (4) reposition (ATP hydrolysis). Relaxation actively pumps Ca2+ back into SR so tropomyosin re-covers actin.", [["NMJ to Ca2+ release", ["ach", "nicotinic", "epp", "dhp", "ryr", "troponin", "tropomyosin"]], ["4 cross-bridge steps", ["attach", "power stroke", "adp", "new atp", "detach", "hydrolysis"]], ["Active relaxation", ["pump", "sr", "cover", "passive"]]]],
-      ["Contrast Myasthenia Gravis and Botulinum Toxin (Botox) at the NMJ, including mechanism and effects.", "Myasthenia gravis: autoimmune disorder causing antibody-mediated loss of postsynaptic ACh receptors in the NMJ → progressive muscle weakness. Botulinum toxin (Botox): blocks presynaptic release of ACh from axon endings → flaccid paralysis (botulism) or localized muscle relaxation (forehead smoothing, eyebrow/mouth droop).", [["Myasthenia gravis", ["autoimmune", "antibody", "receptor", "weakness"]], ["Botulinum toxin / Botox", ["botulinum", "release", "flaccid", "paralysis", "botox"]]]]
+      ["Trace Neuromuscular Transmission through Cross-Bridge Cycling and Active Relaxation.", "Motor action potential triggers acetylcholine release → binds nicotinic receptors → ↑Na+/K+ → end-plate potential → propagated muscle action potential → T-tubule dihydropyridine opens sarcoplasmic reticulum ryanodine receptors → Ca2+ binds troponin, shifting tropomyosin off actin. Cross-bridge cycle: (1) attach (ADP+Pi), (2) power stroke (release ADP+Pi), (3) detach (new ATP), (4) reposition (ATP hydrolysis). Relaxation actively pumps Ca2+ back into sarcoplasmic reticulum so tropomyosin re-covers actin.", [["Neuromuscular junction to Ca2+ release", ["ach", "nicotinic", "epp", "dhp", "ryr", "troponin", "tropomyosin"]], ["4 cross-bridge steps", ["attach", "power stroke", "adp", "new atp", "detach", "hydrolysis"]], ["Active relaxation", ["pump", "sr", "cover", "passive"]]]],
+      ["Contrast Myasthenia Gravis and Botulinum Toxin (Botox) at the neuromuscular junction, including mechanism and effects.", "Myasthenia gravis: autoimmune disorder causing antibody-mediated loss of postsynaptic acetylcholine receptors in the neuromuscular junction → progressive muscle weakness. Botulinum toxin (Botox): blocks presynaptic release of acetylcholine from axon endings → flaccid paralysis (botulism) or localized muscle relaxation (forehead smoothing, eyebrow/mouth droop).", [["Myasthenia gravis", ["autoimmune", "antibody", "receptor", "weakness"]], ["Botulinum toxin / Botox", ["botulinum", "release", "flaccid", "paralysis", "botox"]]]]
     ]);
 
     addQuickQuestions(REVISION_QUESTIONS, "rev-8", "rev-8", [
       ["Alternative name for the Neuromuscular Junction (3 words max — write 2–3).", "Motor end plate", ["motor end plate", "end plate", "nmj"], "Final Rev • Muscle: Motor neuron meets skeletal muscle."],
       ["Protein making up thick filaments (1 word).", "Myosin", ["myosin"], "Final Rev • Muscle: Thin filaments = actin, troponin, tropomyosin."],
-      ["Voltage-sensor receptor in T-tubule walls (1–2 words).", "DHP receptor", ["dhp", "dhp receptor", "dihydropyridine", "dihydropyridine receptor"], "Final Rev • Muscle: Coupled to SR RyR channels."],
-      ["Ca2+ release channel in SR wall (1–2 words).", "Ryanodine receptor", ["ryr", "ryanodine", "ryanodine receptor", "ryrs"], "Final Rev • Muscle: Permits Ca2+ outpouring into sarcoplasm."],
-      ["Autoimmune NMJ disease destroying ACh receptors (2 words).", "Myasthenia gravis", ["myasthenia gravis", "myasthenia"], "Final Rev • Muscle: Causes progressive muscle weakness."]
+      ["Voltage-sensor receptor in T-tubule walls (1–2 words).", "Dihydropyridine receptor", ["dhp", "dhp receptor", "dihydropyridine", "dihydropyridine receptor"], "Final Rev • Muscle: Coupled to sarcoplasmic reticulum ryanodine receptor channels."],
+      ["Ca2+ release channel in sarcoplasmic reticulum wall (1–2 words).", "Ryanodine receptor", ["ryr", "ryanodine", "ryanodine receptor", "ryrs"], "Final Rev • Muscle: Permits Ca2+ outpouring into sarcoplasm."],
+      ["Autoimmune neuromuscular junction disease destroying acetylcholine receptors (2 words).", "Myasthenia gravis", ["myasthenia gravis", "myasthenia"], "Final Rev • Muscle: Causes progressive muscle weakness."]
     ]);
 
     addDefQuestions(REVISION_QUESTIONS, "rev-8", "rev-8", [
-      ["Define Neuromuscular Junction and name the key neurotransmitter and enzyme found there.", "Place where terminal portions of a motor neuron axon meet a muscle cell membrane (vesicles/mitochondria presynaptically; ACh receptors & AChE postsynaptically).", [["Motor axon meets muscle membrane", ["motor", "axon", "muscle", "membrane"]], ["ACh / AChE components", ["acetylcholine", "ach", "esterase", "receptor"]]], "Final Rev 6–12 • Muscle Physiology"],
+      ["Define Neuromuscular Junction and name the key neurotransmitter and enzyme found there.", "Place where terminal portions of a motor neuron axon meet a muscle cell membrane (vesicles/mitochondria presynaptically; Acetylcholine receptors & acetylcholinesterase postsynaptically).", [["Motor axon meets muscle membrane", ["motor", "axon", "muscle", "membrane"]], ["Acetylcholine / acetylcholinesterase components", ["acetylcholine", "ach", "esterase", "receptor"]]], "Final Rev 6–12 • Muscle Physiology"],
       ["Define Sarcomere and state the two anatomical boundaries that mark its ends.", "Smallest functional contractile unit within skeletal muscle, spanning the area between two Z lines.", [["Smallest contractile unit", ["smallest", "contractile", "functional"]], ["Between two Z lines", ["z line", "two z"]]], "Final Rev 6–12 • Muscle Physiology"],
-      ["Define a Triad in skeletal muscle by naming the exact structures that compose it.", "One T-tubule with a segment (terminal cisterna) of sarcoplasmic reticulum on either side of it.", [["T-tubule", ["t-tubule", "t tubule"]], ["Two SR segments", ["sarcoplasmic", "sr", "two", "either side", "cisternae"]]], "Final Rev 6–12 • Muscle Physiology"],
-      ["Define End Plate Potential (EPP), stating what triggers it and which ions change permeability.", "Local depolarization of the motor end plate caused by ACh binding nicotinic receptors (↑Na+ and K+ permeability).", [["Local depolarization", ["local", "depolarization", "end plate"]], ["ACh / Na+ / K+", ["ach", "nicotinic", "na+", "k+"]]], "Final Rev 6–12 • Muscle Physiology"]
+      ["Define a Triad in skeletal muscle by naming the exact structures that compose it.", "One T-tubule with a segment (terminal cisterna) of sarcoplasmic reticulum on either side of it.", [["T-tubule", ["t-tubule", "t tubule"]], ["Two sarcoplasmic reticulum segments", ["sarcoplasmic", "sr", "two", "either side", "cisternae"]]], "Final Rev 6–12 • Muscle Physiology"],
+      ["Define End Plate Potential (end-plate potential), stating what triggers it and which ions change permeability.", "Local depolarization of the motor end plate caused by acetylcholine binding nicotinic receptors (↑Na+ and K+ permeability).", [["Local depolarization", ["local", "depolarization", "end plate"]], ["Acetylcholine / Na+ / K+", ["ach", "nicotinic", "na+", "k+"]]], "Final Rev 6–12 • Muscle Physiology"]
     ]);
 
     // --- REV 9: Central & Peripheral Nervous System (Final Rev ~Slides 40–69) — 42 Qs ---
     addRevisionBatch("rev-9", [
-      ["Anatomically, how many cranial and spinal nerve pairs compose the PNS?", ["10 cranial; 30 spinal", "12 cranial; 31 spinal", "12 cranial; 24 spinal", "8 cranial; 31 spinal"], 1, "PNS has 12 cranial pairs and 31 spinal pairs (8C, 12T, 5L, 5S, 1Co)."],
+      ["Anatomically, how many cranial and spinal nerve pairs compose the peripheral nervous system?", ["10 cranial; 30 spinal", "12 cranial; 31 spinal", "12 cranial; 24 spinal", "8 cranial; 31 spinal"], 1, "Peripheral nervous system has 12 cranial pairs and 31 spinal pairs (8C, 12T, 5L, 5S, 1Co)."],
       ["How thick is the cerebral cortex grey matter layer, and what is its approximate surface area?", ["10 mm; 1.2 m²", "2–4 mm; ~0.12 m²", "0.5 mm; 0.01 m²", "2 cm; 2 m²"], 1, "Outer grey matter cortex is 2–4 mm thick (~0.12 m² surface area) containing neuron cell bodies."],
       ["Which two main grooves divide each cerebral hemisphere, and how many lobes are formed?", ["Central & lateral sulcus; 4 lobes", "Coronal & sagittal; 3 lobes", "Dorsal & ventral; 5 lobes", "Midbrain & pons; 2 lobes"], 0, "Central and lateral sulci divide each hemisphere into frontal, parietal, occipital, and temporal lobes."],
       ["Which three general categories classify cerebral cortex activities?", ["Sympathetic, parasympathetic, somatic", "Motor, sensory, and associative", "Fine, gross, and skilled", "Organic, emotional, and special"], 1, "Associative areas integrate info to initiate coordinated responses."],
       ["Which meningeal layer is delicate, vascular, and adheres directly to brain and spinal cord?", ["Dura mater", "Arachnoid layer", "Pia mater", "Corpus callosum"], 2, "Dura = outermost 'hard mother'; Arachnoid = spider web; Pia = inner vascular 'tender mother'."],
-      ["Where does CSF (150 ml) flow, and what is its diagnostic value?", ["Above dura; measures glucose", "Between pia & arachnoid; lumbar puncture detects meningitis", "Inside white matter; detects stroke", "Inside skull bone; detects fractures"], 1, "CSF flows in the subarachnoid space and is sampled by lumbar puncture for CNS infections."],
-      ["Normal intracranial pressure (ICP) is 5–15 mm Hg. Which set lists classic causes of Increased ICP?", ["Exercise, dehydration, anemia, fasting", "Tumor growth, edema, excess CSF, hemorrhage", "Hypotension, sleep, cold, fasting", "Low glucose, asthma, bradycardia"], 1, "IICP signs: headache, confusion, shallow breathing, increased blood pressure, and nausea."],
-      ["Which clinical sign is typically seen with Increased ICP?", ["Decreased blood pressure", "Shallow breathing, confusion, and increased BP", "Improved vision and alertness", "Muscle hypertrophy"], 1, "Increased ICP presents with headache, confusion, increased BP, shallow breathing, and nausea."],
+      ["Where does cerebrospinal fluid (150 ml) flow, and what is its diagnostic value?", ["Above dura; measures glucose", "Between pia & arachnoid; lumbar puncture detects meningitis", "Inside white matter; detects stroke", "Inside skull bone; detects fractures"], 1, "Cerebrospinal fluid flows in the subarachnoid space and is sampled by lumbar puncture for central nervous system infections."],
+      ["Normal intracranial pressure is 5–15 mm Hg. Which set lists classic causes of Increased intracranial pressure?", ["Exercise, dehydration, anemia, fasting", "Tumor growth, edema, excess cerebrospinal fluid, hemorrhage", "Hypotension, sleep, cold, fasting", "Low glucose, asthma, bradycardia"], 1, "Increased intracranial pressure signs: headache, confusion, shallow breathing, increased blood pressure, and nausea."],
+      ["Which clinical sign is typically seen with Increased intracranial pressure?", ["Decreased blood pressure", "Shallow breathing, confusion, and increased blood pressure", "Improved vision and alertness", "Muscle hypertrophy"], 1, "Increased intracranial pressure presents with headache, confusion, increased blood pressure, shallow breathing, and nausea."],
       ["What percentage of blood pumped by the heart supplies the brain?", ["2–5%", "15–20%", "40–50%", "65–70%"], 1, "Brain receives 15–20% of cardiac output; interruption causes unconsciousness and irreversible injury."],
-      ["Which four cellular/structural elements appear in the revision Blood-Brain Barrier cross-section?", ["Myosin, actin, troponin, collagen", "Endothelial cell, tight junction, pericyte, astrocyte", "Pia, dura, CSF, neuron", "Axon, dendrite, myelin, Schwann"], 1, "BBB is a highly selective barrier critical to consider during CNS drug development."],
+      ["Which four cellular/structural elements appear in the revision Blood-Brain Barrier cross-section?", ["Myosin, actin, troponin, collagen", "Endothelial cell, tight junction, pericyte, astrocyte", "Pia, dura, cerebrospinal fluid, neuron", "Axon, dendrite, myelin, Schwann"], 1, "Blood-brain barrier is a highly selective barrier critical to consider during central nervous system drug development."],
       ["What is the typical width of the synaptic cleft labeled in the revision slide?", ["2–3 micrometers", "200–300 angstroms", "1–2 millimeters", "50–100 micrometers"], 1, "Neurotransmitters diffuse rapidly across the 200–300 angstrom synaptic cleft."],
-      ["Which ion shift produces an Inhibitory Postsynaptic Potential (IPSP)?", ["Opening Na+ channels", "Opening Cl- or K+ channels", "Closing all K+ channels", "Opening voltage-gated Ca2+ channels"], 1, "IPSP hyperpolarizes the postsynaptic membrane away from threshold (GABA, glycine, serotonin, endorphins)."],
-      ["Which CNS level houses cranial nerve nuclei III to XII and controls respiration, circulation, and digestion?", ["Cerebral cortex", "Brainstem", "Spinal cord", "Cerebellum"], 1, "Cerebrum = highest cognition; Brainstem = CN III–XII & vital centers; Spinal cord = reflexes."],
+      ["Which ion shift produces an Inhibitory Postsynaptic Potential?", ["Opening Na+ channels", "Opening Cl- or K+ channels", "Closing all K+ channels", "Opening voltage-gated Ca2+ channels"], 1, "Inhibitory postsynaptic potential hyperpolarizes the postsynaptic membrane away from threshold (GABA, glycine, serotonin, endorphins)."],
+      ["Which central nervous system level houses cranial nerve nuclei III to XII and controls respiration, circulation, and digestion?", ["Cerebral cortex", "Brainstem", "Spinal cord", "Cerebellum"], 1, "Cerebrum = highest cognition; Brainstem = cranial nerve III–XII & vital centers; Spinal cord = reflexes."],
       ["Thirst and hunger belong to which category of sensations?", ["Special sensations", "General sensations", "Organic sensations", "Emotional sensations"], 2, "General = somatic/visceral; Special = vision/hearing/taste/smell; Organic = thirst/hunger; Emotional = fear/sadness."],
       ["Which three types of pain-sensitive free nerve endings (nociceptors) exist?", ["Optic, auditory, olfactory", "Mechanosensitive, chemosensitive, thermosensitive", "Alpha, beta, gamma", "Motor, sensory, associative"], 1, "Nociceptors detect unpleasant pain sensation via mechanical, chemical, and thermal stimuli."],
       ["In which group of tissues are nociceptors ABSENT?", ["Skin, arteries, periosteum", "Brain, bone, liver parenchyma, lung alveoli, visceral serous membranes", "Deep muscles and joint surfaces", "All hollow viscera"], 1, "Pain receptors are absent in brain, bone, liver parenchyma, lung alveoli, and visceral serous layer."],
-      ["What percentage of headaches are extra-cranial vs. intra-cranial?", ["5–10% vs. 90–95%", "90–95% vs. 5–10%", "50% vs. 50%", "70% vs. 30%"], 1, "Extra-cranial (tension, spasm, sinusitis, eye, tooth, anemia); Intra-cranial (meningeal, tumor, loss of CSF, migraine, HTN)."],
+      ["What percentage of headaches are extra-cranial vs. intra-cranial?", ["5–10% vs. 90–95%", "90–95% vs. 5–10%", "50% vs. 50%", "70% vs. 30%"], 1, "Extra-cranial (tension, spasm, sinusitis, eye, tooth, anemia); Intra-cranial (meningeal, tumor, loss of cerebrospinal fluid, migraine, hypertension)."],
       ["Which symptom appears on the revision Peripheral Neuropathy infographic?", ["Increased bone density", "Ulcers, burning pain, numbness, trouble sleeping & increased falls", "Pupil dilation and tachycardia", "Muscle hypertrophy"], 1, "Also sensitivity to touch, lack of sensation, and difficulty walking; commonly caused by diabetes."],
       ["Drawing and painting use distal limb muscles and are classified as ___ movements.", ["Gross", "Fine", "Skilled", "Reflex"], 1, "Fine = distal (drawing); Gross = axial/proximal (standing/walking); Skilled = mixed."],
-      ["Where are Lower Motor Neuron (LMN) cell bodies located?", ["Cerebral cortex only", "Anterior horn cells (AHCs) & cranial nerve motor nuclei", "Dorsal root ganglia", "Lateral horn cells (LHCs)"], 1, "A lesion in either UMN or LMN causes paralysis."]
+      ["Where are Lower Motor Neuron cell bodies located?", ["Cerebral cortex only", "Anterior horn cells & cranial nerve motor nuclei", "Dorsal root ganglia", "Lateral horn cells (LHCs)"], 1, "A lesion in either upper motor neuron or lower motor neuron causes paralysis."]
     ], [
-      ["CNS / Meninges / BBB", true, "Final Rev • NS"],
-      ["Synapses / EPSP / IPSP", true, "Final Rev • NS"],
-      ["Sensations & Pain", true, "Final Rev • NS"],
-      ["Headache & Neuropathy", true, "Final Rev • NS"],
-      ["Reflex Arc", true, "Final Rev • NS"],
-      ["Motor / UMN / LMN", true, "Final Rev • NS"]
+      ["Central nervous system / Meninges / blood-brain barrier", true, "Final Rev • Nervous system"],
+      ["Synapses / excitatory postsynaptic potential / inhibitory postsynaptic potential", true, "Final Rev • Nervous system"],
+      ["Sensations & Pain", true, "Final Rev • Nervous system"],
+      ["Headache & Neuropathy", true, "Final Rev • Nervous system"],
+      ["Reflex Arc", true, "Final Rev • Nervous system"],
+      ["Motor / upper motor neuron / lower motor neuron", true, "Final Rev • Nervous system"]
     ], [
-      ["Describe Meninges, CSF volume/location, and two roles of CSF.", "Outer Dura mater ('hard mother'), middle Arachnoid (spider web), inner vascular Pia mater ('tender mother'). CSF (150 ml) flows between pia and arachnoid. Roles: protective cushion & diagnostic (lumbar puncture for meningitis).", [["3 layers outer→inner", ["dura", "arachnoid", "pia"]], ["150 ml, subarachnoid", ["150", "pia", "arachnoid"]], ["Protective & diagnostic", ["protect", "lumbar", "meningitis"]]]],
-      ["Compare EPSP and IPSP with ionic changes and two neurotransmitter examples each.", "EPSP: local depolarization bringing neuron closer to threshold (Na+/K+ channels; NE, epinephrine, ACh). IPSP: local hyperpolarization driving away from threshold (Cl- or K+; GABA, glycine, serotonin, endorphins).", [["EPSP + NTs", ["epsp", "depolarization", "na+", "norepinephrine", "epinephrine", "ach"]], ["IPSP + NTs", ["ipsp", "hyperpolarization", "cl-", "gaba", "glycine", "serotonin", "endorphin"]]]],
-      ["Classify Headache causes into Extra-cranial (90–95%) and Intra-cranial (5–10%) with three examples each.", "Extra-cranial (90–95%): tension headache, muscle spasm, eye diseases, sinusitis, toothache, anemia. Intra-cranial (5–10%): meningeal irritation, brain tumor, loss of CSF, migraine, hypertension.", [["Extra-cranial 90–95% + 3", ["90", "95", "tension", "spasm", "sinusitis", "eye", "toothache", "anemia"]], ["Intra-cranial 5–10% + 3", ["5", "10", "meningeal", "tumor", "loss of csf", "migraine", "hypertension"]]]],
+      ["Describe Meninges, cerebrospinal fluid volume/location, and two roles of cerebrospinal fluid.", "Outer Dura mater ('hard mother'), middle Arachnoid (spider web), inner vascular Pia mater ('tender mother'). Cerebrospinal fluid (150 ml) flows between pia and arachnoid. Roles: protective cushion & diagnostic (lumbar puncture for meningitis).", [["3 layers outer→inner", ["dura", "arachnoid", "pia"]], ["150 ml, subarachnoid", ["150", "pia", "arachnoid"]], ["Protective & diagnostic", ["protect", "lumbar", "meningitis"]]]],
+      ["Compare excitatory postsynaptic potential and inhibitory postsynaptic potential with ionic changes and two neurotransmitter examples each.", "Excitatory postsynaptic potential: local depolarization bringing neuron closer to threshold (Na+/K+ channels; Norepinephrine, epinephrine, acetylcholine). Inhibitory postsynaptic potential: local hyperpolarization driving away from threshold (Cl- or K+; GABA, glycine, serotonin, endorphins).", [["Excitatory postsynaptic potential + neurotransmitters", ["epsp", "depolarization", "na+", "norepinephrine", "epinephrine", "ach"]], ["Inhibitory postsynaptic potential + neurotransmitters", ["ipsp", "hyperpolarization", "cl-", "gaba", "glycine", "serotonin", "endorphin"]]]],
+      ["Classify Headache causes into Extra-cranial (90–95%) and Intra-cranial (5–10%) with three examples each.", "Extra-cranial (90–95%): tension headache, muscle spasm, eye diseases, sinusitis, toothache, anemia. Intra-cranial (5–10%): meningeal irritation, brain tumor, loss of cerebrospinal fluid, migraine, hypertension.", [["Extra-cranial 90–95% + 3", ["90", "95", "tension", "spasm", "sinusitis", "eye", "toothache", "anemia"]], ["Intra-cranial 5–10% + 3", ["5", "10", "meningeal", "tumor", "loss of csf", "migraine", "hypertension"]]]],
       ["Distinguish Fine, Gross, and Skilled voluntary movements and list the 5 components of a Reflex Arc.", "Fine (distal, drawing/painting), Gross (axial/proximal, standing/walking), Skilled (mixed). Reflex arc: Receptor → Afferent neuron → Integration center (interneuron) → Efferent neuron → Effector organ.", [["Fine, Gross, Skilled", ["fine", "distal", "gross", "proximal", "skilled", "mixed"]], ["5 reflex arc parts", ["receptor", "afferent", "integration", "efferent", "effector"]]]]
     ], [
-      ["Describe the anatomical protection of the CNS (Meninges, CSF, IICP, and Blood-Brain Barrier).", "Protected by skull/spine, 3 meninges (dura, arachnoid, pia), 150 ml CSF (protective & lumbar puncture), normal ICP 5–15 mm Hg (IICP from tumor/edema/excess CSF/hemorrhage → headache, confusion, shallow breathing, ↑BP, nausea). BBB (endothelial cells, tight junctions, pericytes, astrocytes) restricts entry and impacts CNS drug development.", [["Meninges & CSF", ["dura", "arachnoid", "pia", "150", "lumbar"]], ["IICP range, causes, signs", ["5-15", "5–15", "tumor", "edema", "hemorrhage", "confusion", "shallow"]], ["BBB components & drug relevance", ["endothelial", "tight junction", "pericyte", "astrocyte", "drug"]]]],
-      ["Explain Pain Sensation (nociceptors & distribution), Peripheral Neuropathy, and UMN vs. LMN.", "Pain uses mechano-, chemo-, and thermosensitive nociceptors; widely distributed (skin, arteries, periosteum, joints, viscera, muscles) but absent in brain, bone, liver parenchyma, lung alveoli, visceral serosa. Peripheral neuropathy affects motor/sensory/autonomic nerves (diabetes → ulcers, burning, numbness, falls). UMN = cortex/brainstem descending tracts; LMN = AHCs/cranial motor nuclei; lesion in either → paralysis.", [["Nociceptors & absent sites", ["mechano", "chemo", "thermo", "absent", "brain", "bone", "liver", "alveoli"]], ["Peripheral neuropathy", ["diabetes", "ulcer", "burning", "numb", "fall"]], ["UMN vs LMN & paralysis", ["umn", "lmn", "anterior horn", "paralysis"]]]]
+      ["Describe the anatomical protection of the central nervous system (Meninges, cerebrospinal fluid, increased intracranial pressure, and Blood-Brain Barrier).", "Protected by skull/spine, 3 meninges (dura, arachnoid, pia), 150 ml cerebrospinal fluid (protective & lumbar puncture), normal intracranial pressure 5–15 mm Hg (increased intracranial pressure from tumor/edema/excess cerebrospinal fluid/hemorrhage → headache, confusion, shallow breathing, ↑blood pressure, nausea). Blood-brain barrier (endothelial cells, tight junctions, pericytes, astrocytes) restricts entry and impacts central nervous system drug development.", [["Meninges & cerebrospinal fluid", ["dura", "arachnoid", "pia", "150", "lumbar"]], ["Increased intracranial pressure range, causes, signs", ["5-15", "5–15", "tumor", "edema", "hemorrhage", "confusion", "shallow"]], ["Blood-brain barrier components & drug relevance", ["endothelial", "tight junction", "pericyte", "astrocyte", "drug"]]]],
+      ["Explain Pain Sensation (nociceptors & distribution), Peripheral Neuropathy, and upper motor neuron vs. Lower motor neuron.", "Pain uses mechano-, chemo-, and thermosensitive nociceptors; widely distributed (skin, arteries, periosteum, joints, viscera, muscles) but absent in brain, bone, liver parenchyma, lung alveoli, visceral serosa. Peripheral neuropathy affects motor/sensory/autonomic nerves (diabetes → ulcers, burning, numbness, falls). Upper motor neuron = cortex/brainstem descending tracts; Lower motor neuron = anterior horn cells/cranial motor nuclei; lesion in either → paralysis.", [["Nociceptors & absent sites", ["mechano", "chemo", "thermo", "absent", "brain", "bone", "liver", "alveoli"]], ["Peripheral neuropathy", ["diabetes", "ulcer", "burning", "numb", "fall"]], ["Upper motor neuron vs lower motor neuron & paralysis", ["umn", "lmn", "anterior horn", "paralysis"]]]]
     ]);
 
     addQuickQuestions(REVISION_QUESTIONS, "rev-9", "rev-9", [
-      ["Massive fiber bundle connecting left & right cerebral hemispheres (2 words).", "Corpus callosum", ["corpus callosum"], "Final Rev • NS: Bridges both hemispheres."],
-      ["Normal CSF total volume in milliliters (1–2 words).", "150 ml", ["150", "150 ml", "150ml"], "Final Rev • NS: Flows between pia and arachnoid."],
-      ["Normal intracranial pressure range in mm Hg (1–2 words).", "5–15 mm Hg", ["5-15", "5–15", "5-15 mm hg", "5–15 mm hg"], "Final Rev • NS: Higher values indicate IICP."],
-      ["Selective capillary barrier separating blood from CNS (2–3 words).", "Blood-brain barrier", ["bbb", "blood-brain barrier", "blood brain barrier"], "Final Rev • NS: Key factor in CNS drug development."],
-      ["Specific free nerve endings detecting pain (1 word).", "Nociceptors", ["nociceptor", "nociceptors"], "Final Rev • NS: Mechano-, chemo-, and thermosensitive."],
-      ["Clinical outcome of either a UMN or LMN lesion (1 word).", "Paralysis", ["paralysis"], "Final Rev • NS: Loss of motor output to effector muscles."]
+      ["Massive fiber bundle connecting left & right cerebral hemispheres (2 words).", "Corpus callosum", ["corpus callosum"], "Final Rev • Nervous system: Bridges both hemispheres."],
+      ["Normal cerebrospinal fluid total volume in milliliters (1–2 words).", "150 ml", ["150", "150 ml", "150ml"], "Final Rev • Nervous system: Flows between pia and arachnoid."],
+      ["Normal intracranial pressure range in mm Hg (1–2 words).", "5–15 mm Hg", ["5-15", "5–15", "5-15 mm hg", "5–15 mm hg"], "Final Rev • Nervous system: Higher values indicate increased intracranial pressure."],
+      ["Selective capillary barrier separating blood from central nervous system (2–3 words).", "Blood-brain barrier", ["bbb", "blood-brain barrier", "blood brain barrier"], "Final Rev • Nervous system: Key factor in central nervous system drug development."],
+      ["Specific free nerve endings detecting pain (1 word).", "Nociceptors", ["nociceptor", "nociceptors"], "Final Rev • Nervous system: Mechano-, chemo-, and thermosensitive."],
+      ["Clinical outcome of either an upper motor neuron or lower motor neuron lesion (1 word).", "Paralysis", ["paralysis"], "Final Rev • Nervous system: Loss of motor output to effector muscles."]
     ]);
 
     addDefQuestions(REVISION_QUESTIONS, "rev-9", "rev-9", [
-      ["Define Synapse and briefly state how signals pass from the presynaptic to the postsynaptic neuron.", "Junction between two neurons where neurotransmitters diffuse across the synaptic cleft to bind postsynaptic receptors (excitatory or inhibitory).", [["Junction between two neurons", ["junction", "two neurons", "presynaptic", "postsynaptic"]], ["NT diffusion & receptors", ["neurotransmitter", "cleft", "receptor"]]], "Final Rev 6–12 • Nervous System"],
+      ["Define Synapse and briefly state how signals pass from the presynaptic to the postsynaptic neuron.", "Junction between two neurons where neurotransmitters diffuse across the synaptic cleft to bind postsynaptic receptors (excitatory or inhibitory).", [["Junction between two neurons", ["junction", "two neurons", "presynaptic", "postsynaptic"]], ["Neurotransmitter diffusion & receptors", ["neurotransmitter", "cleft", "receptor"]]], "Final Rev 6–12 • Nervous System"],
       ["Define Headache and state the percentage split between its extra-cranial and intra-cranial causes.", "Pain referred to the surface of the head from deep head structures (90–95% extra-cranial; 5–10% intra-cranial).", [["Referred pain to head surface", ["referred", "surface", "head", "deep"]], ["Extra vs intra-cranial", ["extra", "intra", "90", "5"]]], "Final Rev 6–12 • Nervous System"],
       ["Define Peripheral Neuropathy, stating which nerve types it affects and its most common cause.", "General term describing disease affecting peripheral motor, sensory, or autonomic nerves (commonly due to diabetes).", [["Disease of peripheral nerves", ["disease", "peripheral", "motor", "sensory", "autonomic"]], ["Common cause", ["diabetes"]]], "Final Rev 6–12 • Nervous System"],
       ["Define Reflex using its three key characteristics, and name the neural pathway that mediates it.", "Rapid, involuntary, predictable response brought about by a sensory stimulus (mediated via the reflex arc).", [["Rapid, involuntary, predictable", ["rapid", "involuntary", "predictable"]], ["Sensory stimulus / arc", ["stimulus", "reflex arc"]]], "Final Rev 6–12 • Nervous System"]
@@ -1101,53 +1101,53 @@
 
     // --- REV 10: Autonomic Nervous System (Final Rev ~Slides 70–90) — 38 Qs ---
     addRevisionBatch("rev-10", [
-      ["Which spinal cord site gives rise to Autonomic vs. Somatic efferent neurons?", ["Anterior horn cells (AHCs) vs. Lateral horn cells (LHCs)", "Lateral horn cells (LHCs) vs. Anterior horn cells (AHCs)", "Dorsal horn cells vs. Ventral horn cells", "Dorsal root ganglia vs. Lateral horn cells (LHCs)"], 1, "ANS originates in LHCs (2 neurons); Somatic originates in AHCs (1 neuron)."],
-      ["Which role comparison distinguishes Autonomic from Somatic nervous system?", ["Autonomic initiates (always excitatory); Somatic regulates", "Autonomic regulates (excitatory/inhibitory); Somatic initiates (always excitatory)", "Autonomic is always inhibitory; Somatic is excitatory or inhibitory", "Both divisions strictly initiate voluntary contractions"], 1, "ANS supplies smooth/cardiac muscle and exocrine glands; Somatic supplies skeletal muscle only."],
-      ["Which three functions describe an Autonomic Ganglion?", ["ATP synthesis, mitosis, excretion", "Site of relay, distributing center, site of action of drugs", "Pain reception, reflex center, CSF flow", "Muscle contraction, bone growth, hormone storage"], 1, "Four types: lateral, collateral, terminal, and adrenal gland."],
+      ["Which spinal cord site gives rise to Autonomic vs. Somatic efferent neurons?", ["Anterior horn cells vs. Lateral horn cells (LHCs)", "Lateral horn cells (LHCs) vs. Anterior horn cells", "Dorsal horn cells vs. Ventral horn cells", "Dorsal root ganglia vs. Lateral horn cells (LHCs)"], 1, "Autonomic nervous system originates in LHCs (2 neurons); Somatic originates in anterior horn cells (1 neuron)."],
+      ["Which role comparison distinguishes Autonomic from Somatic nervous system?", ["Autonomic initiates (always excitatory); Somatic regulates", "Autonomic regulates (excitatory/inhibitory); Somatic initiates (always excitatory)", "Autonomic is always inhibitory; Somatic is excitatory or inhibitory", "Both divisions strictly initiate voluntary contractions"], 1, "Autonomic nervous system supplies smooth/cardiac muscle and exocrine glands; Somatic supplies skeletal muscle only."],
+      ["Which three functions describe an Autonomic Ganglion?", ["ATP synthesis, mitosis, excretion", "Site of relay, distributing center, site of action of drugs", "Pain reception, reflex center, cerebrospinal fluid flow", "Muscle contraction, bone growth, hormone storage"], 1, "Four types: lateral, collateral, terminal, and adrenal gland."],
       ["Which five organs ('5S') receive SYMPATHETIC innervation ONLY?", ["Stomach, Salivary, Spine, Sinus, Septum", "Skin, Sweat glands, Spleen, Skeletal muscle blood vessels, Supra-renal gland", "Heart, Lungs, Liver, Bladder, Eye", "Salivary, Genitals, Heart, Gut, Lungs"], 1, "Remember the 5 S's: Skin, Sweat glands, Spleen, Skeletal muscle blood vessels, Supra-renal."],
       ["On which two organs are sympathetic and parasympathetic effects NOT simply opposite?", ["Eye and heart", "Salivary glands and genital organs", "Lungs and urinary bladder", "Stomach and intestines"], 1, "Salivary glands secrete viscous vs. watery saliva; genitals cooperate."],
-      ["Compare the anatomical origin of Sympathetic vs. Parasympathetic divisions.", ["Cranio-sacral vs. Thoraco-lumbar", "Thoraco-lumbar (T1–L2) vs. Cranio-sacral (CN III, VII, IX, X & S2–S4)", "C1–C8 vs. L1–L5", "T1–T6 vs. S1–S5"], 1, "Sympathetic = T1–L2; Parasympathetic = CN III, VII, IX, X and S2–S4."],
-      ["Which statement correctly contrasts Sympathetic vs. Parasympathetic ganglia and fibers?", ["Sym: terminal, long pre/short post; Para: lateral, short pre/long post", "Sym: lateral/collateral, short pre/long post; Para: terminal, long pre/short post", "Sym: lateral/collateral, long pre/short post; Para: terminal, short pre/long post", "Sym: terminal, short pre/long post; Para: collateral, long pre/short post"], 1, "Both release ACh at autonomic ganglia."],
-      ["Parasympathetic vagal tone on the heart's SAN reduces intrinsic rate from ___ to ___ bpm.", ["160 to 100", "120 to 70–90", "90 to 40", "70 to 50"], 1, "Vagal tone preserves cardiac energy during rest; sympathetic arteriolar tone maintains BP."],
-      ["Which organ-chart pairing is CORRECT for Parasympathetic vs. Sympathetic action?", ["Eye: far vision vs. near vision", "Salivary: watery vs. viscous secretions", "Lungs: dilate bronchi vs. constrict bronchi", "Bladder: relax wall vs. contract wall"], 1, "Parasympathetic: near vision, watery saliva, ↓HR, constrict bronchi, contract bladder."],
-      ["Which four sites contain Cholinergic neurons secreting ACh?", ["All postganglionic sympathetic, adrenal medulla, cardiac vessels, and skin", "All preganglionic, all para postganglionic, sym to sweat/skeletal vessels, and NMJ", "Postganglionic sym to heart, bronchi, spleen, and pupil dilator", "Adrenal cortex, renal arterioles, hair follicles, and sensory roots"], 1, "All preganglionic autonomic fibers (sym and para) are cholinergic."],
-      ["How many subtypes exist for Nicotinic vs. Muscarinic cholinergic receptors?", ["5 nicotinic; 2 muscarinic", "2 nicotinic (Nn, Nm); 5 muscarinic (M1–M5)", "4 nicotinic; 4 muscarinic", "1 nicotinic; 2 muscarinic"], 1, "Nicotinic (always excitatory) = ganglia & NMJ; Muscarinic (exc/inhib) = para effectors & sweat glands."],
-      ["Which blocker inhibits Neuromuscular (Nm) nicotinic receptors vs. Muscarinic receptors?", ["Atropine vs. Curare", "Curare vs. Atropine", "Propranolol vs. Phentolamine", "Nicotine small dose vs. ACh"], 1, "Large-dose nicotine blocks Nn ganglia; curare blocks Nm; atropine blocks muscarinic."],
+      ["Compare the anatomical origin of Sympathetic vs. Parasympathetic divisions.", ["Cranio-sacral vs. Thoraco-lumbar", "Thoraco-lumbar (T1–L2) vs. Cranio-sacral (cranial nerve III, VII, IX, X & S2–S4)", "C1–C8 vs. L1–L5", "T1–T6 vs. S1–S5"], 1, "Sympathetic = T1–L2; Parasympathetic = cranial nerve III, VII, IX, X and S2–S4."],
+      ["Which statement correctly contrasts Sympathetic vs. Parasympathetic ganglia and fibers?", ["Sympathetic: terminal, long pre/short post; Parasympathetic: lateral, short pre/long post", "Sympathetic: lateral/collateral, short pre/long post; Parasympathetic: terminal, long pre/short post", "Sympathetic: lateral/collateral, long pre/short post; Parasympathetic: terminal, short pre/long post", "Sympathetic: terminal, short pre/long post; Parasympathetic: collateral, long pre/short post"], 1, "Both release acetylcholine at autonomic ganglia."],
+      ["Parasympathetic vagal tone on the heart's sinoatrial node reduces intrinsic rate from ___ to ___ bpm.", ["160 to 100", "120 to 70–90", "90 to 40", "70 to 50"], 1, "Vagal tone preserves cardiac energy during rest; sympathetic arteriolar tone maintains blood pressure."],
+      ["Which organ-chart pairing is CORRECT for Parasympathetic vs. Sympathetic action?", ["Eye: far vision vs. near vision", "Salivary: watery vs. viscous secretions", "Lungs: dilate bronchi vs. constrict bronchi", "Bladder: relax wall vs. contract wall"], 1, "Parasympathetic: near vision, watery saliva, ↓heart rate, constrict bronchi, contract bladder."],
+      ["Which four sites contain Cholinergic neurons secreting acetylcholine?", ["All postganglionic sympathetic, adrenal medulla, cardiac vessels, and skin", "All preganglionic, all para postganglionic, sym to sweat/skeletal vessels, and neuromuscular junction", "Postganglionic sym to heart, bronchi, spleen, and pupil dilator", "Adrenal cortex, renal arterioles, hair follicles, and sensory roots"], 1, "All preganglionic autonomic fibers (sym and para) are cholinergic."],
+      ["How many subtypes exist for Nicotinic vs. Muscarinic cholinergic receptors?", ["5 nicotinic; 2 muscarinic", "2 nicotinic (Nn, Nm); 5 muscarinic (M1–M5)", "4 nicotinic; 4 muscarinic", "1 nicotinic; 2 muscarinic"], 1, "Nicotinic (always excitatory) = ganglia & neuromuscular junction; Muscarinic (exc/inhib) = para effectors & sweat glands."],
+      ["Which blocker inhibits Neuromuscular (Nm) nicotinic receptors vs. Muscarinic receptors?", ["Atropine vs. Curare", "Curare vs. Atropine", "Propranolol vs. Phentolamine", "Nicotine small dose vs. Acetylcholine"], 1, "Large-dose nicotine blocks Nn ganglia; curare blocks Nm; atropine blocks muscarinic."],
       ["What are two key clinical uses of Atropine?", ["Asthma and hypertension", "Fundus examination (mydriasis) and anti-spasmodic relief of colic", "Cardiac arrhythmia and skeletal paralysis", "Menstruation and diabetes"], 1, "Atropine is a parasympatholytic (cholinergic antagonist)."],
-      ["From which structure is adrenaline (epinephrine) EXCLUSIVELY released?", ["Sympathetic postganglionic endings", "Adrenal medulla chromaffin cells", "Parasympathetic terminal ganglia", "Somatic motor nerve terminals"], 1, "Chromaffin cells of the adrenal medulla release epinephrine and NE into blood."],
+      ["From which structure is adrenaline (epinephrine) EXCLUSIVELY released?", ["Sympathetic postganglionic endings", "Adrenal medulla chromaffin cells", "Parasympathetic terminal ganglia", "Somatic motor nerve terminals"], 1, "Chromaffin cells of the adrenal medulla release epinephrine and norepinephrine into blood."],
       ["Which adrenergic receptor sits on preganglionic neurons for inhibitory autoregulation?", ["α1", "α2", "β1", "β2"], 1, "α2 inhibits neurotransmitter release; α1 excites vessels/sphincters/dilator pupillae."],
       ["Which drug-receptor match is CORRECT for clinical use?", ["β2 antagonist for asthma; α1 & β1 agonists for hypertension", "β2 agonist for bronchial asthma; α1 & β1 blockers for hypertension", "α2 agonist for bronchial asthma; curare for hypertension", "Propranolol for α1 blockade; phentolamine for β1 blockade"], 1, "β1 blockers (propranolol) also treat cardiac arrhythmia; phentolamine blocks α receptors."]
     ], [
-      ["Autonomic vs Somatic", true, "Final Rev • ANS"],
-      ["Ganglia & 5S", true, "Final Rev • ANS"],
-      ["Sym vs Para Divisions", true, "Final Rev • ANS"],
-      ["Tone & Organ Effects", true, "Final Rev • ANS"],
-      ["Cholinergic System", true, "Final Rev • ANS"],
-      ["Adrenergic System", true, "Final Rev • ANS"]
+      ["Autonomic vs Somatic", true, "Final Rev • Autonomic nervous system"],
+      ["Ganglia & 5S", true, "Final Rev • Autonomic nervous system"],
+      ["Sympathetic vs Parasympathetic Divisions", true, "Final Rev • Autonomic nervous system"],
+      ["Tone & Organ Effects", true, "Final Rev • Autonomic nervous system"],
+      ["Cholinergic System", true, "Final Rev • Autonomic nervous system"],
+      ["Adrenergic System", true, "Final Rev • Autonomic nervous system"]
     ], [
-      ["Compare Autonomic and Somatic nervous systems across 5 criteria.", "Efferent neurons (2 vs 1), organs (smooth/cardiac/glands vs skeletal), role (regulatory exc/inhib vs excitatory initiation), NTs (ACh/NE vs ACh only), ganglia (present vs absent), site (LHCs vs AHCs).", [["2 vs 1 neuron & ganglia", ["two", "2", "one", "1", "ganglia", "lhc", "ahc"]], ["Organs, role & NTs", ["smooth", "cardiac", "skeletal", "regulat", "ach", "norepinephrine"]]]],
-      ["Explain Tonic Activity (both sympathetic & parasympathetic) and list the 5S organs.", "Sympathetic tone: partial arteriolar VC maintaining BP and glucose. Parasympathetic tone: vagal tone on SAN lowering HR 120→70–90 bpm & GIT tone. 5S: Skin, Sweat glands, Spleen, Skeletal muscle blood vessels, Supra-renal gland.", [["Sym & Para tone", ["arteriole", "blood pressure", "glucose", "vagal", "san", "120", "70", "90"]], ["5S organs", ["skin", "sweat", "spleen", "skeletal", "supra-renal", "adrenal"]]]],
-      ["Contrast Nicotinic and Muscarinic receptors (sites, subtypes, effect, blockers).", "Nicotinic: ganglia & NMJ; 2 subtypes (Nn, Nm); excitatory; blocked by large-dose nicotine (Nn) & curare (Nm). Muscarinic: para effectors & sweat glands; 5 subtypes (M1–M5); excitatory/inhibitory; blocked by atropine.", [["Nicotinic", ["nicotinic", "ganglia", "nmj", "nn", "nm", "curare"]], ["Muscarinic", ["muscarinic", "m1", "m5", "sweat", "atropine"]]]],
+      ["Compare Autonomic and Somatic nervous systems across 5 criteria.", "Efferent neurons (2 vs 1), organs (smooth/cardiac/glands vs skeletal), role (regulatory exc/inhib vs excitatory initiation), neurotransmitters (acetylcholine/norepinephrine vs acetylcholine only), ganglia (present vs absent), site (LHCs vs anterior horn cells).", [["2 vs 1 neuron & ganglia", ["two", "2", "one", "1", "ganglia", "lhc", "ahc"]], ["Organs, role & neurotransmitters", ["smooth", "cardiac", "skeletal", "regulat", "ach", "norepinephrine"]]]],
+      ["Explain Tonic Activity (both sympathetic & parasympathetic) and list the 5S organs.", "Sympathetic tone: partial arteriolar vasoconstriction maintaining blood pressure and glucose. Parasympathetic tone: vagal tone on sinoatrial node lowering heart rate 120→70–90 bpm & gastrointestinal tract tone. 5S: Skin, Sweat glands, Spleen, Skeletal muscle blood vessels, Supra-renal gland.", [["Sympathetic & Parasympathetic tone", ["arteriole", "blood pressure", "glucose", "vagal", "san", "120", "70", "90"]], ["5S organs", ["skin", "sweat", "spleen", "skeletal", "supra-renal", "adrenal"]]]],
+      ["Contrast Nicotinic and Muscarinic receptors (sites, subtypes, effect, blockers).", "Nicotinic: ganglia & neuromuscular junction; 2 subtypes (Nn, Nm); excitatory; blocked by large-dose nicotine (Nn) & curare (Nm). Muscarinic: para effectors & sweat glands; 5 subtypes (M1–M5); excitatory/inhibitory; blocked by atropine.", [["Nicotinic", ["nicotinic", "ganglia", "nmj", "nn", "nm", "curare"]], ["Muscarinic", ["muscarinic", "m1", "m5", "sweat", "atropine"]]]],
       ["Summarize the clinical uses of Atropine, β2 agonists, α1 blockers, and β1 blockers.", "Atropine: fundus exam (mydriasis) & colic (anti-spasmodic). β2 agonist: bronchodilation for bronchial asthma. α1 & β1 blockers: antihypertensive. β1 blocker (propranolol): cardiac arrhythmia.", [["Atropine & β2 agonist", ["atropine", "fundus", "mydriasis", "colic", "b2", "β2", "asthma", "bronchodilat"]], ["α1 & β1 blockers", ["a1", "α1", "b1", "β1", "hypertens", "arrhythmia", "propranolol"]]]]
     ], [
-      ["Compare Sympathetic and Parasympathetic divisions (metabolism, origin, ganglia, fibers, NT, and organ effects).", "Sympathetic: catabolic (fight-or-flight), generalized, T1–L2, lateral/collateral, short pre/long post, NE; dilates pupil/bronchi, viscous saliva, ↑HR/contraction, inhibits stomach/intestines, glucose release, relaxes bladder/contracts sphincter. Parasympathetic: anabolic (rest-and-digest), localized, CN III/VII/IX/X & S2–S4, terminal, long pre/short post, ACh; opposite actions.", [["Origins, ganglia, fibers, NT", ["catabolic", "anabolic", "t1", "cranio", "lateral", "terminal", "short", "long"]], ["Organ actions", ["pupil", "saliv", "heart", "bronchi", "stomach", "liver", "bladder", "sphincter"]]]],
-      ["Explain chemical transmission in the ANS: Cholinergic sites, Adrenergic sites, and α1/α2/β1/β2 receptors.", "Cholinergic (ACh): all preganglionic, all para postganglionic, sym to sweat/skeletal vessels, NMJ (nicotinic vs muscarinic). Adrenergic (NE; Epi ONLY from adrenal medulla): α1 (vessels/sphincters/dilator pupillae, exc, phentolamine), α2 (preganglionic autoregulation, inhib), β1 (heart, exc, propranolol), β2 (viscera/vessels/bronchi, inhib, β2 agonist).", [["Cholinergic & Adrenergic sites", ["preganglionic", "sweat", "nmj", "adrenal medulla", "epinephrine"]], ["α1, α2, β1, β2 + drugs", ["a1", "α1", "a2", "α2", "b1", "β1", "b2", "β2", "phentolamine", "propranolol"]]]]
+      ["Compare Sympathetic and Parasympathetic divisions (metabolism, origin, ganglia, fibers, neurotransmitter, and organ effects).", "Sympathetic: catabolic (fight-or-flight), generalized, T1–L2, lateral/collateral, short pre/long post, norepinephrine; dilates pupil/bronchi, viscous saliva, ↑heart rate/contraction, inhibits stomach/intestines, glucose release, relaxes bladder/contracts sphincter. Parasympathetic: anabolic (rest-and-digest), localized, cranial nerve III/VII/IX/X & S2–S4, terminal, long pre/short post, acetylcholine; opposite actions.", [["Origins, ganglia, fibers, neurotransmitter", ["catabolic", "anabolic", "t1", "cranio", "lateral", "terminal", "short", "long"]], ["Organ actions", ["pupil", "saliv", "heart", "bronchi", "stomach", "liver", "bladder", "sphincter"]]]],
+      ["Explain chemical transmission in the autonomic nervous system: Cholinergic sites, Adrenergic sites, and α1/α2/β1/β2 receptors.", "Cholinergic (acetylcholine): all preganglionic, all para postganglionic, sym to sweat/skeletal vessels, neuromuscular junction (nicotinic vs muscarinic). Adrenergic (norepinephrine; Epi ONLY from adrenal medulla): α1 (vessels/sphincters/dilator pupillae, exc, phentolamine), α2 (preganglionic autoregulation, inhib), β1 (heart, exc, propranolol), β2 (viscera/vessels/bronchi, inhib, β2 agonist).", [["Cholinergic & Adrenergic sites", ["preganglionic", "sweat", "nmj", "adrenal medulla", "epinephrine"]], ["α1, α2, β1, β2 + drugs", ["a1", "α1", "a2", "α2", "b1", "β1", "b2", "β2", "phentolamine", "propranolol"]]]]
     ]);
 
     addQuickQuestions(REVISION_QUESTIONS, "rev-10", "rev-10", [
-      ["Spinal cord region giving rise to autonomic efferent neurons (1–3 words).", "Lateral horn cells", ["lhc", "lhcs", "lateral horn", "lateral horn cells"], "Final Rev • ANS: Somatic originates in AHCs."],
-      ["Autonomic blocker used for fundus examination and colic (1 word).", "Atropine", ["atropine"], "Final Rev • ANS: Classic muscarinic antagonist."],
-      ["Neuromuscular blocker acting on Nm nicotinic receptors (1 word).", "Curare", ["curare"], "Final Rev • ANS: Blocks skeletal muscle NMJ."],
-      ["Alpha adrenergic receptor blocker named in the table (1 word).", "Phentolamine", ["phentolamine"], "Final Rev • ANS: Beta blocker is propranolol."],
-      ["Beta adrenergic receptor blocker named in the table (1 word).", "Propranolol", ["propranolol"], "Final Rev • ANS: Used for HTN and cardiac arrhythmia."],
-      ["Gland acting as the ONLY source of adrenaline release (2 words).", "Adrenal medulla", ["adrenal medulla", "adrenal gland", "supra-renal gland"], "Final Rev • ANS: Modified sympathetic ganglion with chromaffin cells."]
+      ["Spinal cord region giving rise to autonomic efferent neurons (1–3 words).", "Lateral horn cells", ["lhc", "lhcs", "lateral horn", "lateral horn cells"], "Final Rev • Autonomic nervous system: Somatic originates in anterior horn cells."],
+      ["Autonomic blocker used for fundus examination and colic (1 word).", "Atropine", ["atropine"], "Final Rev • Autonomic nervous system: Classic muscarinic antagonist."],
+      ["Neuromuscular blocker acting on Nm nicotinic receptors (1 word).", "Curare", ["curare"], "Final Rev • Autonomic nervous system: Blocks skeletal muscle neuromuscular junction."],
+      ["Alpha adrenergic receptor blocker named in the table (1 word).", "Phentolamine", ["phentolamine"], "Final Rev • Autonomic nervous system: Beta blocker is propranolol."],
+      ["Beta adrenergic receptor blocker named in the table (1 word).", "Propranolol", ["propranolol"], "Final Rev • Autonomic nervous system: Used for hypertension and cardiac arrhythmia."],
+      ["Gland acting as the ONLY source of adrenaline release (2 words).", "Adrenal medulla", ["adrenal medulla", "adrenal gland", "supra-renal gland"], "Final Rev • Autonomic nervous system: Modified sympathetic ganglion with chromaffin cells."]
     ]);
 
     addDefQuestions(REVISION_QUESTIONS, "rev-10", "rev-10", [
-      ["Define Autonomic Ganglion, stating where it is located and listing its three main functions.", "Collection of nerve cell bodies outside the CNS acting as a relay site, distributing center, and site of action of drugs.", [["Collection of nerve cells outside CNS", ["outside", "cns", "nerve cell", "collection"]], ["3 functions", ["relay", "distribut", "drug"]]], "Final Rev 6–12 • Autonomic NS"],
-      ["Define Tonic Activity in the ANS and give one physiological example.", "Continuous mild autonomic activity all the time (e.g., arteriolar BP tone; vagal tone slowing SAN).", [["Continuous mild activity", ["continuous", "mild", "all the time"]], ["Example", ["arteriole", "bp", "blood pressure", "vagal", "san", "70"]]], "Final Rev 6–12 • Autonomic NS"],
-      ["Define Cholinergic Agonist vs. Cholinergic Antagonist, including their alternative autonomic terms.", "Agonists (parasympathomimetics) mimic ACh actions; antagonists (parasympatholytics, e.g., atropine) produce actions opposite to ACh.", [["Agonist = parasympathomimetic", ["parasympathomimetic", "similar", "ach"]], ["Antagonist = parasympatholytic", ["parasympatholytic", "opposite", "atropine"]]], "Final Rev 6–12 • Autonomic NS"],
-      ["Define Adrenergic Agonist vs. Adrenergic Antagonist, including their alternative autonomic terms.", "Agonists (sympathomimetics, e.g., β2 agonists) mimic catecholamines; antagonists (sympatholytics, e.g., α1/β1 blockers) oppose catecholamines.", [["Agonist = sympathomimetic", ["sympathomimetic", "similar", "catecholamine"]], ["Antagonist = sympatholytic", ["sympatholytic", "opposite", "blocker"]]], "Final Rev 6–12 • Autonomic NS"]
+      ["Define Autonomic Ganglion, stating where it is located and listing its three main functions.", "Collection of nerve cell bodies outside the central nervous system acting as a relay site, distributing center, and site of action of drugs.", [["Collection of nerve cells outside central nervous system", ["outside", "cns", "nerve cell", "collection"]], ["3 functions", ["relay", "distribut", "drug"]]], "Final Rev 6–12 • Autonomic nervous system"],
+      ["Define Tonic Activity in the autonomic nervous system and give one physiological example.", "Continuous mild autonomic activity all the time (e.g., arteriolar blood pressure tone; vagal tone slowing sinoatrial node).", [["Continuous mild activity", ["continuous", "mild", "all the time"]], ["Example", ["arteriole", "bp", "blood pressure", "vagal", "san", "70"]]], "Final Rev 6–12 • Autonomic nervous system"],
+      ["Define Cholinergic Agonist vs. Cholinergic Antagonist, including their alternative autonomic terms.", "Agonists (parasympathomimetics) mimic acetylcholine actions; antagonists (parasympatholytics, e.g., atropine) produce actions opposite to acetylcholine.", [["Agonist = parasympathomimetic", ["parasympathomimetic", "similar", "ach"]], ["Antagonist = parasympatholytic", ["parasympatholytic", "opposite", "atropine"]]], "Final Rev 6–12 • Autonomic nervous system"],
+      ["Define Adrenergic Agonist vs. Adrenergic Antagonist, including their alternative autonomic terms.", "Agonists (sympathomimetics, e.g., β2 agonists) mimic catecholamines; antagonists (sympatholytics, e.g., α1/β1 blockers) oppose catecholamines.", [["Agonist = sympathomimetic", ["sympathomimetic", "similar", "catecholamine"]], ["Antagonist = sympatholytic", ["sympatholytic", "opposite", "blocker"]]], "Final Rev 6–12 • Autonomic nervous system"]
     ]);
 
     // --- REV 11: Anatomy — Terminology, Body Plan, Bones & Muscles (Final Rev ~Slides 91–107) — 36 Qs ---
@@ -1175,7 +1175,7 @@
       ["Axial & Appendicular", true, "Final Rev • Anatomy"],
       ["Muscles & Joints", true, "Final Rev • Anatomy"]
     ], [
-      ["List the six functions and four components of the Skeleton.", "Functions: framework, levers for muscles, organ protection, mineral storage, hemopoiesis (RBC synthesis), energy storage. Components: bones, cartilage, ligaments, tendons.", [["6 functions", ["framework", "lever", "protect", "mineral", "hemopoiesis", "energy"]], ["4 components", ["bone", "cartilage", "ligament", "tendon"]]]],
+      ["List the six functions and four components of the Skeleton.", "Functions: framework, levers for muscles, organ protection, mineral storage, hemopoiesis (red blood cell synthesis), energy storage. Components: bones, cartilage, ligaments, tendons.", [["6 functions", ["framework", "lever", "protect", "mineral", "hemopoiesis", "energy"]], ["4 components", ["bone", "cartilage", "ligament", "tendon"]]]],
       ["Classify the 6 bone shapes with one example and one key function/feature each.", "Long (appendicular; epiphysis/diaphysis/plate), Short (carpals/tarsals), Flat (skull roof/scapula/ribs; protection/muscle attachment), Pneumatic (maxillary/frontal sinuses; ↓weight, voice resonance), Irregular (vertebrae; cord protection), Sesamoid (patella; ↓tendon friction).", [["Long, Short, Flat", ["long", "short", "carpal", "flat", "scapula", "rib"]], ["Pneumatic, Irregular, Sesamoid", ["pneumatic", "sinus", "irregular", "vertebra", "sesamoid", "patella"]]]],
       ["Define Origin vs. Insertion and compare Fibrous, Cartilaginous, and Synovial joints.", "Origin = most fixed muscle attachment; Insertion = most mobile. Joints: Fibrous (fixed; skull), Cartilaginous (partly movable; spine/ribcage), Synovial (wide motion; shoulder/neck/knee/wrist).", [["Origin vs Insertion", ["origin", "fixed", "insertion", "mobile"]], ["3 joint types", ["fibrous", "skull", "cartilaginous", "vertebral", "synovial", "knee", "shoulder"]]]]
     ], [
@@ -1217,7 +1217,7 @@
       ["Which pairing correctly distinguishes Symptom from Sign?", ["Symptom = objective/rash; Sign = subjective/pain", "Symptom = subjective felt by patient; Sign = objective/physical finding", "Both are written drug orders", "Both mean predicted outcome"], 1, "Diagnosis = identification; Prognosis = predicted course and outcome."]
     ], [
       ["Prefixes & Suffixes", true, "Final Rev • MedTerm"],
-      ["General & CV Terms", true, "Final Rev • MedTerm"],
+      ["General & cardiovascular Terms", true, "Final Rev • MedTerm"],
       ["Pulmonary & Nervous", true, "Final Rev • MedTerm"],
       ["MSK, GI & Endocrine", true, "Final Rev • MedTerm"],
       ["Clinical & Course Terms", true, "Final Rev • MedTerm"]
@@ -1226,7 +1226,7 @@
       ["Give two combining forms and two example terms for Pulmonary and Digestive systems.", "Pulmonary: pulmon/o, bronch/o, thorac/o (pulmonology, bronchitis, dyspnea, bronchoscope, thoracotomy). Digestive: gastr/o, hepat/o, col/o, enter/o (gastritis, hepatitis, cholecystectomy, colonoscopy, enteritis).", [["Pulmonary roots & terms", ["pulmon", "bronch", "thorac", "dyspnea", "bronchoscope", "thoracotomy"]], ["Digestive roots & terms", ["gastr", "hepat", "col", "enter", "cholecystectomy", "colonoscopy"]]]],
       ["Distinguish: (1) Symptom vs. Sign, (2) Diagnosis vs. Prognosis, (3) Prescription vs. Treatment.", "Symptom (subjective, pain/fever/fatigue) vs Sign (objective physical finding, rash/thermometer). Diagnosis (identifying disease via testing) vs Prognosis (predicted course/outcome). Prescription (written order for drug) vs Treatment (medical care to cure).", [["Symptom vs Sign", ["symptom", "subjective", "sign", "objective", "rash", "thermometer"]], ["Diagnosis vs Prognosis", ["diagnosis", "identif", "prognosis", "predict", "outcome"]], ["Prescription vs Treatment", ["prescription", "written", "treatment", "cure"]]]]
     ], [
-      ["Provide key roots and example terms for Cardiovascular, Nervous, Musculoskeletal, and Endocrine systems.", "CV: cardi/o, my/o, angi/o, tension (cardiomegaly, cardiorraphy, cardiomyopathy, ECG, angioplasty, HTN/hypotension). Nervous: neur/o, cerebr/o (neuropathy, cerebrovascular, neuralgia, synapse, EEG). MSK: oste/o, arthr/o, my/o, chondr/o (arthritis, myositis, arthroplasty, chondromalacia). Endocrine: endocrin/o, thyr/o, pancreat/o, adren/o (endocrinology, hypothyroidism, pancreatitis, adrenalectomy).", [["CV & Nervous", ["cardi", "angi", "cardiomegaly", "angioplasty", "neur", "cerebr", "neuralgia", "eeg"]], ["MSK & Endocrine", ["oste", "arthr", "chondr", "chondromalacia", "thyr", "pancreat", "adren", "adrenalectomy"]]]]
+      ["Provide key roots and example terms for Cardiovascular, Nervous, Musculoskeletal, and Endocrine systems.", "Cardiovascular: cardi/o, my/o, angi/o, tension (cardiomegaly, cardiorraphy, cardiomyopathy, ECG, angioplasty, hypertension/hypotension). Nervous: neur/o, cerebr/o (neuropathy, cerebrovascular, neuralgia, synapse, EEG). MSK: oste/o, arthr/o, my/o, chondr/o (arthritis, myositis, arthroplasty, chondromalacia). Endocrine: endocrin/o, thyr/o, pancreat/o, adren/o (endocrinology, hypothyroidism, pancreatitis, adrenalectomy).", [["Cardiovascular & Nervous", ["cardi", "angi", "cardiomegaly", "angioplasty", "neur", "cerebr", "neuralgia", "eeg"]], ["MSK & Endocrine", ["oste", "arthr", "chondr", "chondromalacia", "thyr", "pancreat", "adren", "adrenalectomy"]]]]
     ]);
 
     addQuickQuestions(REVISION_QUESTIONS, "rev-12", "rev-12", [
@@ -1260,13 +1260,13 @@
       ["Define Phosphodiester Bond, stating its bond type and which carbons of adjacent sugars it connects.", "Covalent nucleic-acid backbone bond linking 3'-C of one sugar to 5'-C of the next.", [["Covalent backbone bond", ["covalent", "backbone"]], ["3' to 5' sugar linkage", ["3'", "5'", "sugar"]]]],
       ["Define Promoter, stating what binds to it and what process it initiates.", "DNA recognition region where RNA polymerase binds to initiate transcription.", [["RNA pol binding site", ["rna polymerase", "bind", "dna"]], ["Initiates transcription", ["initiat", "start", "transcription"]]]],
       ["Define Introns and Exons, clearly contrasting their fate during eukaryotic pre-mRNA splicing.", "Introns are non-coding sequences spliced out; exons are joined to form mature mRNA.", [["Introns spliced out", ["intron", "non-coding", "removed", "splic"]], ["Exons joined", ["exon", "joined", "retained", "coding"]]]],
-      ["Define Genetic Code (Codon), stating its nucleotide length, amino acid vs. stop codon counts, and the start codon.", "3-nt mRNA triplets (61 AA + 3 stop; AUG start) read 5'→3' to order amino acids.", [["3-nt triplet", ["3", "three", "triplet", "nucleotide", "amino acid"]], ["61 + 3 stop, AUG", ["61", "stop", "aug", "start"]]]]
+      ["Define Genetic Code (Codon), stating its nucleotide length, amino acid vs. stop codon counts, and the start codon.", "3-nt mRNA triplets (61 amino acid + 3 stop; AUG start) read 5'→3' to order amino acids.", [["3-nt triplet", ["3", "three", "triplet", "nucleotide", "amino acid"]], ["61 + 3 stop, AUG", ["61", "stop", "aug", "start"]]]]
     ]);
     addDefQuestions(QUESTIONS, 4, "L4", [
       ["Define Nucleosome, stating its protein core and approximately how many base pairs of DNA wrap around it.", "Chromatin unit wrapping ~146 bp of DNA (~200 bp w/ linker) around an H2A/H2B/H3/H4 octamer.", [["Histone octamer + DNA", ["histone", "octamer", "dna", "wrap"]], ["146/200 bp", ["146", "200", "h2a", "beads"]]]],
       ["Define SNPs, stating how frequently they occur in the genome and what share of human DNA variation they cause.", "Single-base DNA differences every ~1,000 bp causing ~85% of human variation.", [["Single base / 1,000 bp", ["single", "base", "1,000", "1000"]], ["~85% variation", ["85%", "variation", "difference"]]]],
       ["Define Meiosis, stating the number and ploidy of daughter cells produced and how it creates genetic diversity.", "Germ-cell division (2 divisions) yielding 4 genetically diverse haploid (23) gametes.", [["4 haploid (23) gametes", ["germ", "4", "haploid", "23", "gamete"]], ["Genetic diversity", ["diversity", "crossing over", "assortment", "oocyte", "spermatocyte"]]]],
-      ["Define Silent Mutation vs. Nonsense Mutation by contrasting their effects on the resulting protein.", "Silent leaves AA unchanged; nonsense creates a premature STOP codon.", [["Silent = same AA", ["silent", "same", "degenerate"]], ["Nonsense = STOP", ["nonsense", "stop", "non-functional", "nonfunctional"]]]]
+      ["Define Silent Mutation vs. Nonsense Mutation by contrasting their effects on the resulting protein.", "Silent leaves amino acid unchanged; nonsense creates a premature STOP codon.", [["Silent = same amino acid", ["silent", "same", "degenerate"]], ["Nonsense = STOP", ["nonsense", "stop", "non-functional", "nonfunctional"]]]]
     ]);
     addDefQuestions(QUESTIONS, 5, "L5", [
       ["Define Clonal Expansion in tumor biology, stating how a tumor originates and progresses.", "Tumor growth from one common ancestral mutated cell accumulating further mutations.", [["One ancestral cell", ["single", "ancestral", "common", "mutated"]], ["Accumulates mutations", ["tumor", "accumulat", "proliferat"]]]],
@@ -1275,28 +1275,28 @@
       ["Define Germline Mutation vs. Somatic Mutation, contrasting where each occurs and whether it is heritable.", "Germline (gametes, heritable, all offspring cells); Somatic (body tissues, non-heritable).", [["Germline", ["germline", "egg", "sperm", "heritable"]], ["Somatic", ["somatic", "non-heritable", "nonheritable", "sporadic"]]]]
     ]);
     addDefQuestions(QUESTIONS, 7, "L7", [
-      ["Define Resting Membrane Potential (RMP), stating its value in nerves and the percentage split of passive vs. active forces.", "-70 mV nerve resting polarity (93% passive K+/anions; 7% active Na+/K+ pump).", [["-70 mV", ["-70", "negative", "rest"]], ["93% / 7% split", ["93", "7", "pump", "potassium", "k+"]]]],
-      ["Define the All-or-None Law, contrasting subthreshold, threshold, and suprathreshold stimuli.", "Subthreshold = no AP; threshold/suprathreshold = identical full AP.", [["Threshold rule", ["subthreshold", "threshold", "suprathreshold", "full"]], ["Identical size/duration", ["same", "identical", "amplitude", "duration"]]]],
-      ["Define Saltatory Conduction, stating where impulses jump and its two main advantages.", "Jumping AP across Nodes of Ranvier in myelinated axons (~50× faster, saves ATP).", [["Nodes of Ranvier", ["jump", "node", "ranvier", "myelin"]], ["50× faster / ATP", ["50", "faster", "economic", "atp", "energy"]]]],
+      ["Define Resting Membrane Potential, stating its value in nerves and the percentage split of passive vs. active forces.", "-70 mV nerve resting polarity (93% passive K+/anions; 7% active Na+/K+ pump).", [["-70 mV", ["-70", "negative", "rest"]], ["93% / 7% split", ["93", "7", "pump", "potassium", "k+"]]]],
+      ["Define the All-or-None Law, contrasting subthreshold, threshold, and suprathreshold stimuli.", "Subthreshold = no action potential; threshold/suprathreshold = identical full action potential.", [["Threshold rule", ["subthreshold", "threshold", "suprathreshold", "full"]], ["Identical size/duration", ["same", "identical", "amplitude", "duration"]]]],
+      ["Define Saltatory Conduction, stating where impulses jump and its two main advantages.", "Jumping action potential across Nodes of Ranvier in myelinated axons (~50× faster, saves ATP).", [["Nodes of Ranvier", ["jump", "node", "ranvier", "myelin"]], ["50× faster / ATP", ["50", "faster", "economic", "atp", "energy"]]]],
       ["Define Absolute Refractory Period vs. Relative Refractory Period by contrasting the neuron's response to a second stimulus.", "Absolute = completely resistant; Relative = needs stronger-than-normal stimulus.", [["Absolute", ["absolute", "completely", "resistant", "no"]], ["Relative", ["relative", "stronger"]]]]
     ]);
     addDefQuestions(QUESTIONS, 8, "L8", [
-      ["Define Neuromuscular Junction, stating the two cells that meet and the neurotransmitter/receptor involved.", "Synapse where motor axon terminals meet skeletal muscle via ACh.", [["Motor axon → muscle", ["motor", "axon", "muscle", "membrane"]], ["ACh / nicotinic", ["acetylcholine", "ach", "nicotinic"]]]],
+      ["Define Neuromuscular Junction, stating the two cells that meet and the neurotransmitter/receptor involved.", "Synapse where motor axon terminals meet skeletal muscle via acetylcholine.", [["Motor axon → muscle", ["motor", "axon", "muscle", "membrane"]], ["Acetylcholine / nicotinic", ["acetylcholine", "ach", "nicotinic"]]]],
       ["Define Sarcomere, stating its boundaries and the two filament types it contains.", "Smallest functional contractile unit between two Z lines containing thick & thin filaments.", [["Between two Z lines", ["smallest", "contractile", "z line"]], ["Myosin & actin", ["myosin", "actin", "filament"]]]],
-      ["Define a Triad in skeletal muscle, naming the exact tubular and reticular components.", "One T tubule flanked on both sides by two SR terminal cisternae.", [["One T tubule", ["t tubule", "t-tubule", "transverse tubule"]], ["Two SR terminal cisternae", ["sarcoplasmic", "sr", "cisternae", "two", "either side"]]]],
-      ["Define Myasthenia Gravis, stating its autoimmune mechanism at the NMJ and its hallmark clinical symptom.", "Autoimmune antibody loss of NMJ ACh receptors causing progressive weakness.", [["Autoimmune receptor loss", ["autoimmune", "antibody", "ach", "acetylcholine", "receptor"]], ["Weakness", ["weakness", "droop", "nmj"]]]]
+      ["Define a Triad in skeletal muscle, naming the exact tubular and reticular components.", "One T tubule flanked on both sides by two sarcoplasmic reticulum terminal cisternae.", [["One T tubule", ["t tubule", "t-tubule", "transverse tubule"]], ["Two sarcoplasmic reticulum terminal cisternae", ["sarcoplasmic", "sr", "cisternae", "two", "either side"]]]],
+      ["Define Myasthenia Gravis, stating its autoimmune mechanism at the neuromuscular junction and its hallmark clinical symptom.", "Autoimmune antibody loss of neuromuscular junction acetylcholine receptors causing progressive weakness.", [["Autoimmune receptor loss", ["autoimmune", "antibody", "ach", "acetylcholine", "receptor"]], ["Weakness", ["weakness", "droop", "nmj"]]]]
     ]);
     addDefQuestions(QUESTIONS, 9, "L9", [
       ["Define Blood-Brain Barrier, stating its main function and naming its key structural/cellular components.", "Selective barrier (tight junctions, pericytes, astrocytes) controlling brain entry.", [["3 structural parts", ["endothelial", "tight junction", "pericyte", "astrocyte"]], ["Selective entry", ["selective", "protect", "brain", "drug"]]]],
       ["Define Reflex (three key characteristics) and list the five components of a Reflex Arc in order.", "Rapid, involuntary, predictable response via receptor → afferent → center → efferent → effector.", [["3 features", ["rapid", "involuntary", "predictable"]], ["5 parts", ["receptor", "afferent", "integration", "efferent", "effector"]]]],
-      ["Define EPSP vs. IPSP by contrasting the direction of membrane polarity change and the ions involved.", "EPSP = local depol (Na+); IPSP = local hyperpol (Cl-/K+).", [["EPSP", ["epsp", "depolariz", "na+", "threshold"]], ["IPSP", ["ipsp", "hyperpolariz", "cl-", "k+"]]]],
+      ["Define excitatory postsynaptic potential vs. Inhibitory postsynaptic potential by contrasting the direction of membrane polarity change and the ions involved.", "Excitatory postsynaptic potential = local depol (Na+); Inhibitory postsynaptic potential = local hyperpol (Cl-/K+).", [["Excitatory postsynaptic potential", ["epsp", "depolariz", "na+", "threshold"]], ["Inhibitory postsynaptic potential", ["ipsp", "hyperpolariz", "cl-", "k+"]]]],
       ["Define Nociceptors, stating what they detect and naming at least two body sites where they are absent.", "Pain free nerve endings (absent in brain, bone, liver parenchyma, alveoli).", [["Pain endings", ["pain", "free nerve", "mechano", "chemo", "thermo", "45"]], ["Absent sites", ["absent", "brain", "bone", "liver", "alveoli"]]]]
     ]);
     addDefQuestions(QUESTIONS, 10, "L10", [
       ["Define Autonomic Nervous System, naming the effector organs it controls and how many efferent neurons it uses.", "Involuntary 2-neuron efferent pathway (LHCs + ganglia) to cardiac/smooth muscle & glands.", [["Involuntary effectors", ["involuntary", "cardiac", "smooth", "gland"]], ["2 neurons / ganglia", ["2", "two", "ganglia", "lateral horn"]]]],
-      ["Define Tonic Activity in the ANS and give one sympathetic or parasympathetic example.", "Continuous mild baseline autonomic activity (arteriolar BP tone; vagal SAN tone).", [["Continuous mild activity", ["continuous", "mild", "baseline", "all the time"]], ["Example", ["arteriole", "blood pressure", "vagal", "70", "90", "san"]]]],
+      ["Define Tonic Activity in the autonomic nervous system and give one sympathetic or parasympathetic example.", "Continuous mild baseline autonomic activity (arteriolar blood pressure tone; vagal sinoatrial node tone).", [["Continuous mild activity", ["continuous", "mild", "baseline", "all the time"]], ["Example", ["arteriole", "blood pressure", "vagal", "70", "90", "san"]]]],
       ["Define Mydriasis vs. Miosis, stating which autonomic division produces each effect on the pupil.", "Mydriasis = sympathetic pupil dilation; Miosis = parasympathetic constriction.", [["Mydriasis", ["mydriasis", "dilat", "sympathetic"]], ["Miosis", ["miosis", "constrict", "parasympathetic"]]]],
-      ["Define Autonomic Ganglion, stating its location relative to the CNS and its three main functions.", "Peripheral neuron cell-body cluster acting as relay, distributing & drug-action site.", [["Outside CNS", ["outside", "cns", "cell bodies"]], ["3 functions", ["relay", "distribut", "drug"]]]]
+      ["Define Autonomic Ganglion, stating its location relative to the central nervous system and its three main functions.", "Peripheral neuron cell-body cluster acting as relay, distributing & drug-action site.", [["Outside central nervous system", ["outside", "cns", "cell bodies"]], ["3 functions", ["relay", "distribut", "drug"]]]]
     ]);
     addDefQuestions(QUESTIONS, 11, "L11", [
       ["Define Standard Anatomical Position, describing posture, face, feet, palms, and thumbs.", "Erect, face/feet/palms forward, thumbs pointing away from body.", [["Erect / forward", ["erect", "forward", "palm"]], ["Thumbs away", ["thumb", "away"]]]],
@@ -1305,7 +1305,7 @@
       ["Define Origin vs. Insertion of a skeletal muscle by contrasting their relative mobility.", "Origin = most fixed muscle attachment; Insertion = most mobile.", [["Origin fixed", ["origin", "fixed"]], ["Insertion mobile", ["insertion", "mobile", "mov"]]]]
     ]);
     addDefQuestions(QUESTIONS, 12, "L12", [
-      ["Define Sign vs. Symptom, contrasting objective vs. subjective findings with one example of each.", "Sign = objective external finding (rash, HR); Symptom = subjective internal feeling (pain, fatigue).", [["Sign", ["sign", "objective", "external", "rash", "thermometer"]], ["Symptom", ["symptom", "subjective", "internal", "pain", "fatigue", "nausea"]]]],
+      ["Define Sign vs. Symptom, contrasting objective vs. subjective findings with one example of each.", "Sign = objective external finding (rash, heart rate); Symptom = subjective internal feeling (pain, fatigue).", [["Sign", ["sign", "objective", "external", "rash", "thermometer"]], ["Symptom", ["symptom", "subjective", "internal", "pain", "fatigue", "nausea"]]]],
       ["Define Diagnosis vs. Prognosis in clinical practice.", "Diagnosis = disease identification; Prognosis = predicted course & outcome.", [["Diagnosis", ["diagnosis", "identif"]], ["Prognosis", ["prognosis", "predict", "outcome", "course"]]]],
       ["Define Acute vs. Chronic by contrasting onset and duration.", "Acute = sudden/severe/short; Chronic = long-lasting or recurring.", [["Acute", ["acute", "sudden", "severe", "short"]], ["Chronic", ["chronic", "long", "recurr"]]]],
       ["Define Synergistic Drugs vs. Antagonistic Drugs by contrasting how they interact.", "Synergistic = increased combined effect; Antagonistic = opposing actions.", [["Synergistic", ["synergistic", "together", "increased"]], ["Antagonistic", ["antagonistic", "oppos"]]]]
@@ -1323,16 +1323,16 @@
     ], [], []);
 
     addRevisionBatch("rev-8", [
-      ["Which statement accurately describes a physiological property of neuromuscular transmission?", ["Passes strictly in one direction only", "Conducts equally in both directions", "Resists fatigue under repeated firing", "Occurs instantaneously without delay"], 0, "Final Rev Slide 26: NMJ passes nerve → muscle only, is delayed, fatigues, and is drug-sensitive."],
+      ["Which statement accurately describes a physiological property of neuromuscular transmission?", ["Passes strictly in one direction only", "Conducts equally in both directions", "Resists fatigue under repeated firing", "Occurs instantaneously without delay"], 0, "Final Rev Slide 26: Neuromuscular junction passes nerve → muscle only, is delayed, fatigues, and is drug-sensitive."],
       ["Which summary correctly pairs Cardiac Muscle with its defining histological and functional traits?", ["Heart walls, striated, involuntary pumping", "Hollow viscera, non-striated, tonic waves", "Bone attachments, striated, voluntary lift", "Blood vessels, striated, voluntary control"], 0, "Final Rev Slide 27: Cardiac muscle is striated and involuntary; smooth muscle is non-striated."],
-      ["During the cross-bridge cycle, what directly repositions the myosin head back into its high-energy state?", ["Hydrolysis of ATP into ADP and Pi", "Release of ACh into the synaptic cleft", "Binding of troponin to thick myosin", "Active pumping of Na+ out of T-tubules"], 0, "Final Rev Slide 32: ATP hydrolysis re-cocks the myosin head; new ATP binding causes detachment."],
-      ["During skeletal muscle relaxation, how do thin filaments return to resting length after Ca2+ reuptake?", ["They slide back passively once actin sites are re-covered", "They are pushed outward actively by ATP-driven myosin", "They detach permanently from Z-lines until the next AP", "They are broken down enzymatically by cholinesterase"], 0, "Final Rev Slide 35: Ca2+ reuptake into SR is active (ATP); thin filament return is passive."]
+      ["During the cross-bridge cycle, what directly repositions the myosin head back into its high-energy state?", ["Hydrolysis of ATP into ADP and Pi", "Release of acetylcholine into the synaptic cleft", "Binding of troponin to thick myosin", "Active pumping of Na+ out of T-tubules"], 0, "Final Rev Slide 32: ATP hydrolysis re-cocks the myosin head; new ATP binding causes detachment."],
+      ["During skeletal muscle relaxation, how do thin filaments return to resting length after Ca2+ reuptake?", ["They slide back passively once actin sites are re-covered", "They are pushed outward actively by ATP-driven myosin", "They detach permanently from Z-lines until the next action potential", "They are broken down enzymatically by cholinesterase"], 0, "Final Rev Slide 35: Ca2+ reuptake into sarcoplasmic reticulum is active (ATP); thin filament return is passive."]
     ], [
-      ["E-C Coupling & DHP/RyR", true, "Final Rev • Muscle"]
+      ["E-C Coupling & dihydropyridine/ryanodine receptor", true, "Final Rev • Muscle"]
     ], [], []);
 
     addQuickQuestions(REVISION_QUESTIONS, "rev-8", "rev-8", [
-      ["Enzyme that rapidly destroys ACh at the motor end plate to stop re-excitation (1–2 words).", "Acetylcholinesterase", ["acetylcholinesterase", "ache", "acetylcholine esterase"], "Final Rev Slide 25: Rapid ACh destruction prevents prolonged muscle firing."]
+      ["Enzyme that rapidly destroys acetylcholine at the motor end plate to stop re-excitation (1–2 words).", "Acetylcholinesterase", ["acetylcholinesterase", "ache", "acetylcholine esterase"], "Final Rev Slide 25: Rapid acetylcholine destruction prevents prolonged muscle firing."]
     ]);
 
     addRevisionBatch("rev-10", [
@@ -1566,10 +1566,10 @@
   ],
   "L7-Q2": [
     [
-      "Nucleus, rough ER, Golgi body, and lysosome",
+      "Nucleus, rough endoplasmic reticulum, Golgi body, and lysosome",
       "Cell body, axon hillock, axon, and axon terminal",
       "Myelin sheath, sarcolemma, triad, and sarcomere",
-      "Dura mater, arachnoid layer, pia mater, and CSF"
+      "Dura mater, arachnoid layer, pia mater, and cerebrospinal fluid"
     ],
     1
   ],
@@ -1621,7 +1621,7 @@
   "L7-Q17": [
     [
       "Axon hillock, initial segment, and axon shaft",
-      "Sensory receptors, synapses, and the NMJ",
+      "Sensory receptors, synapses, and the neuromuscular junction",
       "Nodes of Ranvier, myelin sheaths, and tracts",
       "Dorsal roots, white columns, and motor axons"
     ],
@@ -1639,7 +1639,7 @@
   "L8-Q11": [
     [
       "Three energized thick myosin heads",
-      "One T tubule + two SR terminal cisternae",
+      "One T tubule + two sarcoplasmic reticulum terminal cisternae",
       "Three consecutive sarcomere Z lines",
       "Actin, troponin, and tropomyosin units"
     ],
@@ -1647,7 +1647,7 @@
   ],
   "L8-Q16": [
     [
-      "Ca2+ is actively pumped back into SR using ATP",
+      "Ca2+ is actively pumped back into sarcoplasmic reticulum using ATP",
       "Myosin heads actively push thin filaments back",
       "It fires a second repolarizing action potential",
       "Water enters the sarcoplasm via active osmosis"
@@ -1656,10 +1656,10 @@
   ],
   "L8-Q17": [
     [
-      "Excessive presynaptic ACh vesicle release",
-      "Antibody loss of postsynaptic ACh receptors",
+      "Excessive presynaptic acetylcholine vesicle release",
+      "Antibody loss of postsynaptic acetylcholine receptors",
       "Autoimmune destruction of thick myosin heads",
-      "Abnormal calcium overload inside SR cisternae"
+      "Abnormal calcium overload inside sarcoplasmic reticulum cisternae"
     ],
     1
   ],
@@ -1676,7 +1676,7 @@
     [
       "Cervical, thoracic, lumbar, and sacral roots",
       "Lateral, Collateral, Terminal & Adrenal gland",
-      "Dura mater, arachnoid, pia mater & CSF space",
+      "Dura mater, arachnoid, pia mater & cerebrospinal fluid space",
       "Nicotinic, muscarinic, alpha & beta receptors"
     ],
     1
@@ -1739,7 +1739,7 @@
     [
       "Nuclear envelope & Golgi membrane",
       "Plasma membrane & blood vessel wall",
-      "Mitochondrial cristae & smooth ER",
+      "Mitochondrial cristae & smooth endoplasmic reticulum",
       "Cell glycocalyx & basement lamina"
     ],
     1
@@ -1767,7 +1767,7 @@
       "Increased mitochondrial density & mass",
       "Fewer organelles & contractile proteins",
       "Ruptured lysosomes & nuclear lysis",
-      "Expanded rough ER & chromatin loss"
+      "Expanded rough endoplasmic reticulum & chromatin loss"
     ],
     1
   ],
@@ -1846,9 +1846,9 @@
   "L8-Q29": [
     [
       "Voltage-gated K+ channels open first",
-      "Ca2+ channels open → ACh release",
+      "Ca2+ channels open → acetylcholine release",
       "Axonal myelin sheath thickens rapidly",
-      "Postsynaptic AChE is inactivated"
+      "Postsynaptic acetylcholinesterase is inactivated"
     ],
     1
   ],
@@ -1864,7 +1864,7 @@
   "L9-Q32": [
     [
       "Hypotension, rapid deep breathing, and euphoria",
-      "Headache, confusion, shallow breathing, ↑BP, nausea",
+      "Headache, confusion, shallow breathing, ↑blood pressure, nausea",
       "Progressive skeletal muscle hypertrophy and tremor",
       "Isolated pupil constriction with normal alertness"
     ],
@@ -1875,14 +1875,14 @@
       "ATP synthesis, cell mitosis, and water osmosis",
       "Relay, distributing center, and drug action site",
       "Plasma filtration, hormone storage, and digestion",
-      "Pain reception, bone remodeling, and CSF secretion"
+      "Pain reception, bone remodeling, and cerebrospinal fluid secretion"
     ],
     1
   ],
   "L10-Q32": [
     [
-      "Sym contracts wall/relaxes sphincters; Para opposite",
-      "Sym relaxes wall/contracts sphincters; Para opposite",
+      "Sympathetic contracts wall/relaxes sphincters; Parasympathetic opposite",
+      "Sympathetic relaxes wall/contracts sphincters; Parasympathetic opposite",
       "Both divisions increase peristalsis and bile flow",
       "Both divisions inhibit motility and relax sphincters"
     ],
@@ -1910,7 +1910,7 @@
     [
       "Na+/Ca2+ efflux; K+ influx & shrinkage",
       "Na+/Ca2+/H2O influx; K+ efflux & swelling",
-      "Elevated rough ER protein synthesis rate",
+      "Elevated rough endoplasmic reticulum protein synthesis rate",
       "Reduced glycolysis and lower lactic acid"
     ],
     1
@@ -1920,7 +1920,7 @@
       "Elevated oxidative ATP synthesis",
       "Cytochrome c release → apoptosis",
       "Rapid physiological hyperplasia",
-      "Tighter ribosome ER attachment"
+      "Tighter ribosome endoplasmic reticulum attachment"
     ],
     1
   ],
@@ -2037,7 +2037,7 @@
       "Synthesize excessive mitotic cyclins",
       "Slow/stop Ras & the signal cascade",
       "Keep nuclear Myc constantly active",
-      "Secrete ectopic pituitary ADH hormone"
+      "Secrete ectopic pituitary antidiuretic hormone hormone"
     ],
     1
   ],
@@ -2145,7 +2145,7 @@
       "Dendrite, myelin sheath, Node of Ranvier, capillary",
       "Cell body, axon hillock, axon, and axon terminal",
       "Soma, sarcomere unit, Z-line boundary, T-tubule",
-      "Dura mater, arachnoid web, pia mater, CSF space"
+      "Dura mater, arachnoid web, pia mater, cerebrospinal fluid space"
     ],
     1
   ],
@@ -2189,8 +2189,8 @@
     [
       "Thick myosin filaments and sarcomere Z-lines",
       "Acetylcholine receptors and acetylcholinesterase",
-      "Transverse T-tubules and voltage DHP receptors",
-      "SR ryanodine receptors and abundant mitochondria"
+      "Transverse T-tubules and voltage dihydropyridine receptors",
+      "Sarcoplasmic reticulum ryanodine receptors and abundant mitochondria"
     ],
     1
   ],
@@ -2223,7 +2223,7 @@
   ],
   "rev-8-Q13": [
     [
-      "Rapid outpouring of SR calcium ions",
+      "Rapid outpouring of sarcoplasmic reticulum calcium ions",
       "Attachment of a new ATP molecule to myosin",
       "Enzymatic hydrolysis of bound ADP",
       "Proteolytic breakdown of tropomyosin"
@@ -2242,7 +2242,7 @@
   "rev-9-Q8": [
     [
       "Hypotension, rapid deep breathing, and euphoria",
-      "Shallow breathing, confusion, and increased BP",
+      "Shallow breathing, confusion, and increased blood pressure",
       "Sharpened vision, high alertness, and low pulse",
       "Skeletal hypertrophy, tremor, and low glucose"
     ],
@@ -2252,7 +2252,7 @@
     [
       "Myosin filament, actin, troponin, and collagen fiber",
       "Endothelial cell, tight junction, pericyte, astrocyte",
-      "Pia mater, dura mater, CSF cushion, and motor soma",
+      "Pia mater, dura mater, cerebrospinal fluid cushion, and motor soma",
       "Myelinated axon, dendrite, Ranvier node, Schwann cell"
     ],
     1
@@ -2287,7 +2287,7 @@
   "rev-9-Q20": [
     [
       "Primary motor cerebral cortex & subcortical centers",
-      "Anterior horn cells (AHCs) & cranial nerve motor nuclei",
+      "Anterior horn cells & cranial nerve motor nuclei",
       "Peripheral dorsal root ganglia & sensory nerve endings",
       "Spinal lateral horn cells (LHCs) & autonomic ganglia"
     ],
@@ -2297,7 +2297,7 @@
     [
       "ATP energy synthesis, cell mitosis, and renal excretion",
       "Site of relay, distributing center, site of action of drugs",
-      "Nociceptive pain reception, reflex center, and CSF flow",
+      "Nociceptive pain reception, reflex center, and cerebrospinal fluid flow",
       "Skeletal muscle contraction, bone growth, hormone storage"
     ],
     1
@@ -2322,8 +2322,8 @@
   ],
   "rev-10-Q6": [
     [
-      "Cranio-sacral (CN III, VII, IX, X & S2–S4) vs. Thoraco-lumbar (T1–L2)",
-      "Thoraco-lumbar (T1–L2) vs. Cranio-sacral (CN III, VII, IX, X & S2–S4)",
+      "Cranio-sacral (cranial nerve III, VII, IX, X & S2–S4) vs. Thoraco-lumbar (T1–L2)",
+      "Thoraco-lumbar (T1–L2) vs. Cranio-sacral (cranial nerve III, VII, IX, X & S2–S4)",
       "Cervico-thoracic (C1–T6) vs. Lumbo-sacral (L1–S5 & cranial nerve V)",
       "Thoraco-sacral (T1–T12 & S1–S5) vs. Cervico-lumbar (C1–C8 & L1–L5)"
     ],
@@ -2446,8 +2446,8 @@
         ["Receptor-mediated endocytosis", "Selective uptake of hormones using coated pits and coated vesicles"],
         ["Exocytosis", "Vesicle fusion releasing insulin, pancreatic enzymes, or dopamine"],
         ["Mitochondria", "Powerhouse of the cell generating ATP; abundant in hepatocytes"],
-        ["Rough ER (rER)", "Covered with polyribosomes for secretory protein synthesis & glycosylation"],
-        ["Smooth ER (sER)", "Lipid/steroid synthesis, drug detoxification, Ca2+ storage & HCl formation"],
+        ["Rough endoplasmic reticulum (rough endoplasmic reticulum)", "Covered with polyribosomes for secretory protein synthesis & glycosylation"],
+        ["Smooth endoplasmic reticulum (smooth endoplasmic reticulum)", "Lipid/steroid synthesis, drug detoxification, Ca2+ storage & HCl formation"],
         ["Golgi complex", "Post office of the cell modifying, sorting & packaging macromolecules (cis/trans)"],
         ["Lysosomes", "Single-membrane vesicles with hydrolytic enzymes (auto-/heterophagosomes)"],
         ["Microtubules", "25 nm hollow tubulin tubes maintaining shape and transporting vesicles"],
@@ -2455,8 +2455,8 @@
         ["Negative feedback", "Homeostatic response that opposes the initial change (e.g., insulin/glucagon)"],
         ["Positive feedback", "Response that strengthens the original stimulus (e.g., oxytocin in childbirth)"],
         ["Feed-forward control", "Anticipates a change before it happens (e.g., salivation at smell of food)"],
-        ["Intracellular Fluid (ICF)", "55% of total body water; most abundant cation is K+ and anions are proteins/phosphates"],
-        ["Extracellular Fluid (ECF)", "45% of total body water (~80% interstitial, ~20% plasma); rich in Na+ and Cl-"]
+        ["Intracellular Fluid", "55% of total body water; most abundant cation is K+ and anions are proteins/phosphates"],
+        ["Extracellular Fluid", "45% of total body water (~80% interstitial, ~20% plasma); rich in Na+ and Cl-"]
       ],
       2: [
         ["Hypoxia vs. Ischemia", "Oxygen deficiency vs. blood flow deficiency"],
@@ -2466,11 +2466,11 @@
         ["Ca2+-activated Phospholipase", "Degrades membrane phospholipids during loss of Ca2+ homeostasis"],
         ["Ca2+-activated Protease", "Disrupts membrane and cytoskeletal proteins"],
         ["Ca2+-activated Endonuclease", "Causes nuclear chromatin and DNA damage"],
-        ["Reactive Oxygen Species (ROS)", "Superoxide anion, hydroxyl radicals, and hydrogen peroxide damaging cells"],
-        ["Free radical neutralizers", "SOD, Glutathione (GSH), Catalase, and Vitamins E, A, C & β-carotene"],
+        ["Reactive Oxygen Species", "Superoxide anion, hydroxyl radicals, and hydrogen peroxide damaging cells"],
+        ["Free radical neutralizers", "Superoxide dismutase, Glutathione, Catalase, and Vitamins E, A, C & β-carotene"],
         ["Atrophy", "Decrease in cell size & function (disuse, denervation, menopause, starvation)"],
-        ["Hypertrophy", "Increase in cell size due to workload (exercise, single kidney, LV in HTN)"],
-        ["Hyperplasia", "Increase in cell number via mitosis in dividing cells (liver, wound healing, BPH)"],
+        ["Hypertrophy", "Increase in cell size due to workload (exercise, single kidney, left ventricular in hypertension)"],
+        ["Hyperplasia", "Increase in cell number via mitosis in dividing cells (liver, wound healing, benign prostatic hyperplasia)"],
         ["Physiologic metaplasia", "Normal transient cell-type switch (monocytes becoming macrophages)"],
         ["Pathologic metaplasia", "Ciliated columnar airway cells replaced by stratified squamous cells"],
         ["Dysplasia", "Abnormal cell size/shape/appearance from chronic irritation (airway, HPV cervix)"],
@@ -2492,8 +2492,8 @@
         ["Transcription bubble", "Locally unwound DNA region where RNA polymerase synthesizes RNA"],
         ["Promoter", "DNA recognition region where RNA polymerase binds to start transcription"],
         ["Template vs. Coding strand", "Strand copied complementarily vs. non-template strand matching RNA (U for T)"],
-        ["5' UTR", "Untranslated mRNA region recognized by ribosome to initiate translation"],
-        ["3' UTR", "Untranslated mRNA region critical for translation termination"],
+        ["5' untranslated region", "Untranslated mRNA region recognized by ribosome to initiate translation"],
+        ["3' untranslated region", "Untranslated mRNA region critical for translation termination"],
         ["Alternative splicing", "Regulated exon joining allowing one gene to code for multiple proteins"],
         ["AUG (Start codon)", "Initiates translation and encodes Methionine (N-terminus)"],
         ["UAA, UAG, UGA", "Three STOP codons marking the end of polypeptide synthesis"],
@@ -2538,7 +2538,7 @@
         ["Telomeres", "Chromosome end caps that shorten each division (the Cell Clock)"],
         ["Telomerase", "Enzyme secreted by cancer cells to rebuild telomeres for immortality"],
         ["Autonomy", "Uncontrolled cancer proliferation independent of normal growth signals (S & M stages)"],
-        ["Anaplasia", "Loss of differentiation; may cause ectopic ADH or PTH secretion in lung cancer"],
+        ["Anaplasia", "Loss of differentiation; may cause ectopic antidiuretic hormone or parathyroid hormone secretion in lung cancer"],
         ["Multistep carcinogenesis", "Normal → Hyperplasia → CIS → Invasive cancer → Metastasis"],
         ["Gap junctions", "Intercellular channels passing ions/small molecules for crowding cues"]
       ],
@@ -2555,15 +2555,15 @@
         ["Repolarization phase", "Na+ channels close and K+ channels open (300× permeability) causing K+ efflux"],
         ["After-hyperpolarization", "Prolonged K+ exit due to slow closure of voltage-gated K+ channels"],
         ["Absolute refractory period", "Neuron is completely resistant to any stimulus regardless of strength"],
-        ["Relative refractory period", "Neuron requires a stronger-than-normal stimulus to fire a new AP"],
-        ["Saltatory conduction", "Jumping AP at Nodes of Ranvier: 50× faster and conserves Na+/K+ pump ATP"],
+        ["Relative refractory period", "Neuron requires a stronger-than-normal stimulus to fire a new action potential"],
+        ["Saltatory conduction", "Jumping action potential at Nodes of Ranvier: 50× faster and conserves Na+/K+ pump ATP"],
         ["Local anesthetics (Lidocaine)", "Reversibly bind and block voltage-gated Na+ channels (Nav) to stop pain"],
         ["Graded (local) potential", "Short-distance, stimulus-dependent signal via non-voltage-gated channels"]
       ],
       8: [
         ["Neuromuscular junction", "Motor end plate where motor neuron axon terminals meet a muscle fiber"],
-        ["End Plate Potential (EPP)", "Local depolarization caused by ACh binding nicotinic receptors (Na+/K+ influx)"],
-        ["Acetylcholinesterase", "Enzyme at post-junctional membrane that rapidly destroys ACh"],
+        ["End Plate Potential (end-plate potential)", "Local depolarization caused by acetylcholine binding nicotinic receptors (Na+/K+ influx)"],
+        ["Acetylcholinesterase", "Enzyme at post-junctional membrane that rapidly destroys acetylcholine"],
         ["Skeletal muscle", "Striated, voluntary, multinucleated fibers incapable of mitosis"],
         ["Cardiac muscle", "Striated, involuntary muscle in heart walls producing pumping action"],
         ["Smooth muscle", "Non-striated, involuntary visceral/vascular muscle producing peristalsis"],
@@ -2572,47 +2572,47 @@
         ["Thick filaments", "Composed of the protein Myosin"],
         ["T tubules", "Sarcolemma invaginations carrying action potentials deep into the fiber"],
         ["Triad", "One T tubule flanked on both sides by sarcoplasmic reticulum terminal cisternae"],
-        ["DHP receptors", "Voltage-gated Ca2+ channels in T tubules acting as voltage sensors"],
-        ["Ryanodine receptors (RyR)", "Ca2+ release channels in SR wall (only Ca2+ source in skeletal muscle)"],
+        ["Dihydropyridine receptors", "Voltage-gated Ca2+ channels in T tubules acting as voltage sensors"],
+        ["Ryanodine receptors", "Ca2+ release channels in sarcoplasmic reticulum wall (only Ca2+ source in skeletal muscle)"],
         ["Power stroke", "Myosin heads spring forward pulling actin inward, releasing ADP & Pi"],
         ["New ATP binding to myosin", "Essential to detach the myosin cross-bridge from actin"],
-        ["Active muscle relaxation", "Ca2+ actively pumped back into SR so tropomyosin re-covers actin sites"],
-        ["Myasthenia gravis", "Autoimmune antibody-mediated loss of NMJ ACh receptors (3× more in women)"],
-        ["Botulinum toxin (Botox)", "Prevents ACh release at NMJ causing flaccid paralysis (Clostridium botulinum)"]
+        ["Active muscle relaxation", "Ca2+ actively pumped back into sarcoplasmic reticulum so tropomyosin re-covers actin sites"],
+        ["Myasthenia gravis", "Autoimmune antibody-mediated loss of neuromuscular junction acetylcholine receptors (3× more in women)"],
+        ["Botulinum toxin (Botox)", "Prevents acetylcholine release at neuromuscular junction causing flaccid paralysis (Clostridium botulinum)"]
       ],
       9: [
-        ["CNS vs. PNS", "Brain & spinal cord (skull/spine) vs. 12 cranial & 31 spinal nerve pairs"],
+        ["Central nervous system vs. Peripheral nervous system", "Brain & spinal cord (skull/spine) vs. 12 cranial & 31 spinal nerve pairs"],
         ["Cerebral cortex", "Thin 2–4 mm outer grey matter layer containing neuron cell bodies"],
         ["Corpus callosum", "Massive nerve fiber bundle connecting right and left cerebral hemispheres"],
         ["Meninges (outer to inner)", "Dura mater ('hard mother'), Arachnoid (spider web), Pia mater ('tender mother')"],
-        ["Cerebrospinal Fluid (CSF)", "150 ml fluid in subarachnoid space acting as a protective water cushion"],
-        ["Lumbar puncture", "Spinal needle inserted between L3 and L4 to diagnose CNS infections (meningitis)"],
-        ["Blood-Brain Barrier (BBB)", "Selective barrier of endothelial tight junctions, pericytes & astrocytes"],
-        ["Afferent vs. Efferent", "Carries sensory info TO CNS vs. carries motor orders FROM CNS to effectors"],
-        ["EPSP", "Local depolarization via Na+ influx (NE, epinephrine, ACh)"],
-        ["IPSP", "Local hyperpolarization via Cl- or K+ channels (GABA, glycine, serotonin, endorphins)"],
-        ["Brainstem", "Contains CN III–XII nuclei and controls respiration, circulation & digestion"],
+        ["Cerebrospinal Fluid", "150 ml fluid in subarachnoid space acting as a protective water cushion"],
+        ["Lumbar puncture", "Spinal needle inserted between L3 and L4 to diagnose central nervous system infections (meningitis)"],
+        ["Blood-Brain Barrier", "Selective barrier of endothelial tight junctions, pericytes & astrocytes"],
+        ["Afferent vs. Efferent", "Carries sensory info TO central nervous system vs. carries motor orders FROM central nervous system to effectors"],
+        ["Excitatory postsynaptic potential", "Local depolarization via Na+ influx (norepinephrine, epinephrine, acetylcholine)"],
+        ["Inhibitory postsynaptic potential", "Local hyperpolarization via Cl- or K+ channels (GABA, glycine, serotonin, endorphins)"],
+        ["Brainstem", "Contains cranial nerve III–XII nuclei and controls respiration, circulation & digestion"],
         ["Nociceptors", "Pain-sensitive free nerve endings (mechano-, chemo-, thermo- >45°C); absent in brain/bone"],
         ["Extra- vs. Intra-cranial headache", "90–95% (tension, sinusitis, spasm) vs. 5–10% (tumor, migraine, meningeal)"],
         ["Peripheral neuropathy", "Disease of peripheral nerves (e.g., diabetes) causing numbness, pain & ulcers"],
         ["Reflex arc", "5 parts: Receptor → Afferent neuron → Integration center → Efferent → Effector"],
-        ["UMN vs. LMN lesion", "Cortex/brainstem vs. AHCs/cranial motor nuclei; lesion in either causes paralysis"]
+        ["Upper motor neuron vs. Lower motor neuron lesion", "Cortex/brainstem vs. Anterior horn cells/cranial motor nuclei; lesion in either causes paralysis"]
       ],
       10: [
-        ["Somatic vs. Autonomic", "1 efferent neuron (AHCs, skeletal muscle) vs. 2 neurons (LHCs, smooth/cardiac/glands)"],
-        ["Autonomic ganglia", "Nerve cell collections outside CNS (Lateral, Collateral, Terminal, Adrenal)"],
+        ["Somatic vs. Autonomic", "1 efferent neuron (anterior horn cells, skeletal muscle) vs. 2 neurons (LHCs, smooth/cardiac/glands)"],
+        ["Autonomic ganglia", "Nerve cell collections outside central nervous system (Lateral, Collateral, Terminal, Adrenal)"],
         ["5S (Sympathetic-only organs)", "Skin, Sweat glands, Spleen, Skeletal muscle blood vessels, Supra-renal gland"],
         ["Sympathetic origin & fibers", "Thoraco-lumbar (T1–L2), catabolic, short preganglionic & long postganglionic"],
-        ["Parasympathetic origin & fibers", "Cranio-sacral (CN III, VII, IX, X & S2–S4), anabolic, long pre & short post"],
-        ["Vagal tone on heart", "Lowers intrinsic SAN rate from 120 down to 70–90 bpm during rest"],
+        ["Parasympathetic origin & fibers", "Cranio-sacral (cranial nerve III, VII, IX, X & S2–S4), anabolic, long pre & short post"],
+        ["Vagal tone on heart", "Lowers intrinsic sinoatrial node rate from 120 down to 70–90 bpm during rest"],
         ["Mydriasis vs. Miosis", "Sympathetic pupil dilation (radial) vs. Parasympathetic constriction (circular)"],
-        ["Cholinergic preganglionic", "ALL sympathetic and parasympathetic preganglionic fibers release ACh"],
-        ["Nicotinic receptors (Nn, Nm)", "Excitatory receptors at autonomic ganglia & NMJ; NMJ blocked by Curare"],
+        ["Cholinergic preganglionic", "ALL sympathetic and parasympathetic preganglionic fibers release acetylcholine"],
+        ["Nicotinic receptors (Nn, Nm)", "Excitatory receptors at autonomic ganglia & neuromuscular junction; Neuromuscular junction blocked by Curare"],
         ["Muscarinic receptors (M1–M5)", "At parasympathetic effectors & sweat glands; blocked by Atropine"],
         ["Atropine clinical uses", "Fundus examination (mydriasis) and anti-spasmodic relief of colic"],
         ["Adrenal medulla", "Modified sympathetic ganglion (chromaffin cells); ONLY source of epinephrine"],
         ["α1 adrenergic receptors", "Excitatory on blood vessels, sphincters & dilator pupillae (blocked by Phentolamine)"],
-        ["α2 adrenergic receptors", "Inhibitory autoreceptors on preganglionic neurons controlling NT release"],
+        ["α2 adrenergic receptors", "Inhibitory autoreceptors on preganglionic neurons controlling neurotransmitter release"],
         ["β1 adrenergic receptors", "Excitatory in heart; blocked by Propranolol for hypertension & arrhythmia"],
         ["β2 adrenergic receptors", "Inhibitory in bronchi/viscera; β2 agonists relieve bronchial asthma"]
       ],
@@ -2650,7 +2650,7 @@
         ["-necrosis (Osteonecrosis)", "Suffix meaning death of tissue (e.g., avascular death of bone tissue)"],
         ["-pnea & -scope", "Suffixes meaning Breathing (dyspnea) and Viewing instrument (bronchoscope)"],
         ["Synergistic vs. Antagonistic", "Acting together with increased effect vs. opposing each other"],
-        ["Sign vs. Symptom", "Objective external finding (rash, HR) vs. subjective internal feeling (pain, fatigue)"],
+        ["Sign vs. Symptom", "Objective external finding (rash, heart rate) vs. subjective internal feeling (pain, fatigue)"],
         ["Diagnosis vs. Prognosis", "Identification of disease via testing vs. predicted course and outcome"],
         ["Acute vs. Chronic", "Sudden/severe short onset vs. long-lasting or recurring condition"],
         ["Prescription vs. Treatment", "Written medication order (dosage/route/freq) vs. care to cure a condition"]
@@ -2882,7 +2882,7 @@
       "rev-7": "Final Rev 7–12 • Nerve Physiology (Slides 2–22)",
       "rev-8": "Final Rev 7–12 • Muscle Physiology (Slides 23–36)",
       "rev-9": "Final Rev 7–12 • Nervous System (Slides 37–59)",
-      "rev-10": "Final Rev 7–12 • Autonomic NS (Slides 60–80)",
+      "rev-10": "Final Rev 7–12 • Autonomic nervous system (Slides 60–80)",
       "rev-11": "Final Rev 7–12 • Anatomy (Slides 81–105)",
       "rev-12": "Final Rev 7–12 • Medical Terminology (Slides 106–111)",
       1: "Lecture 1 • Cell Biology & Fluids (Rev Slides 2–31)",

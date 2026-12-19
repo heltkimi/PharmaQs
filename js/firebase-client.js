@@ -1,5 +1,5 @@
-// PharmaDojo — Live Cloud Sync (Firestore Overrides, Student Reports, Anonymous Analytics & Optional Google Progress Sync)
-import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+// PharmaDojo — Live Cloud Sync (Firestore Overrides, Student Reports, Analytics, Optional Google Progress Sync & Firebase AI Logic Gemini Tutor)
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 import {
   getAuth,
   GoogleAuthProvider,
@@ -8,7 +8,7 @@ import {
   getRedirectResult,
   signOut,
   onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 import {
   getFirestore,
   collection,
@@ -20,7 +20,12 @@ import {
   deleteDoc,
   increment,
   serverTimestamp
-} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+import {
+  getAI,
+  getGenerativeModel,
+  GoogleAIBackend
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-ai.js";
 
 const ANON_DEVICE_KEY = "pharmadojo_anon_device_v1";
 const VISIT_STAMP_KEY = "pharmadojo_visit_day_v1";
@@ -59,7 +64,9 @@ function getAnonDeviceId() {
 let app = null;
 let auth = null;
 let db = null;
+let ai = null;
 let cloudReady = false;
+let aiReady = false;
 
 // Optional Student Auth & Cloud Progress Sync state
 let currentUser = null;
@@ -100,6 +107,12 @@ function initCloud() {
     app = getApps().length ? getApps()[0] : initializeApp(cfg);
     auth = getAuth(app);
     db = getFirestore(app);
+    try {
+      ai = getAI(app, { backend: new GoogleAIBackend() });
+      aiReady = true;
+    } catch (aiErr) {
+      console.warn("Firebase AI Logic init skipped:", aiErr?.message || aiErr);
+    }
     cloudReady = true;
     setupOptionalAuthListener();
     return true;
@@ -767,10 +780,114 @@ async function submitQuestionReport(report) {
   }
 }
 
+// =========================================================================
+// FIREBASE AI LOGIC — LIVE GEMINI TUTOR CHAT (GEMINI DEVELOPER API)
+// =========================================================================
+const GEMINI_TUTOR_MODELS = ["gemini-3.8-flash", "gemini-3.5-flash-lite"];
+
+async function askGeminiTutor({ questionContext, history = [], userMessage }) {
+  if (!userMessage || !String(userMessage).trim()) {
+    return { ok: false, error: "Please enter a question for Gemini." };
+  }
+
+  const systemInstruction = [
+    "You are PharmaDojo's friendly Year 1 Pharmacy (IBS 1, BUE) study tutor.",
+    "Always explain concepts in clear, simple English suited for a first-year pharmacy student.",
+    "Avoid unexplained abbreviations — always write out full terms (for example, write 'extracellular matrix' instead of 'ECM', 'sarcoplasmic reticulum' instead of 'SR').",
+    "Stay focused on the student's current IBS 1 question and lecture syllabus.",
+    "Keep replies concise and scannable (short paragraphs or 3-5 bullet points, under 180 words unless the student asks for a deep dive).",
+    "",
+    "CURRENT QUESTION CONTEXT:",
+    questionContext || "IBS 1 Year 1 Pharmacy question."
+  ].join("\n");
+
+  const cleanHistory = (Array.isArray(history) ? history : [])
+    .slice(-10)
+    .filter(m => m && (m.role === "user" || m.role === "model") && typeof m.text === "string" && m.text.trim())
+    .map(m => ({
+      role: m.role,
+      parts: [{ text: m.text.trim().slice(0, 1500) }]
+    }));
+
+  const msgText = String(userMessage).trim().slice(0, 800);
+
+  // 1. Primary path: Connected Firebase AI Logic (Gemini Developer API — zero user API key required)
+  if (aiReady && ai) {
+    let lastErr = null;
+    for (const modelName of GEMINI_TUTOR_MODELS) {
+      try {
+        const model = getGenerativeModel(ai, {
+          model: modelName,
+          systemInstruction,
+          generationConfig: {
+            temperature: 0.6,
+            maxOutputTokens: 600
+          }
+        });
+        const chat = model.startChat({ history: cleanHistory });
+        const result = await chat.sendMessage(msgText);
+        const reply = (result?.response?.text?.() || "").trim();
+        if (reply) {
+          return { ok: true, text: reply, model: modelName, source: "firebase-ai" };
+        }
+      } catch (err) {
+        lastErr = err;
+        console.warn(`Gemini Tutor (${modelName}) error:`, err?.message || err);
+      }
+    }
+    // If personal API key is also saved, try it as fallback before reporting error
+    const fallbackKey = (() => {
+      try { return (localStorage.getItem("pharmadojo_gemini_key_v1") || "").trim(); } catch (e) { return ""; }
+    })();
+    if (!fallbackKey) {
+      const msg = String(lastErr?.message || "");
+      if (/429|quota|resource_exhausted/i.test(msg)) {
+        return { ok: false, error: "Gemini is busy right now (rate limit). Wait a few seconds and try again." };
+      }
+      return { ok: false, error: "Could not reach Gemini right now. Please try again in a moment." };
+    }
+  }
+
+  // 2. Fallback path: Optional personal Gemini API key saved in browser
+  let personalKey = "";
+  try { personalKey = (localStorage.getItem("pharmadojo_gemini_key_v1") || "").trim(); } catch (e) {}
+  if (!personalKey) {
+    return { ok: false, error: "Gemini tutor is still initializing. Please try again in a moment." };
+  }
+
+  try {
+    const contents = [
+      ...cleanHistory,
+      { role: "user", parts: [{ text: msgText }] }
+    ];
+    const resp = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${encodeURIComponent(personalKey)}`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: systemInstruction }] },
+          contents,
+          generationConfig: { temperature: 0.6, maxOutputTokens: 600 }
+        })
+      }
+    );
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    const data = await resp.json();
+    const reply = (data?.candidates?.[0]?.content?.parts?.[0]?.text || "").trim();
+    if (!reply) throw new Error("Empty Gemini response");
+    return { ok: true, text: reply, model: "gemini-3.8-flash", source: "personal-key" };
+  } catch (err) {
+    return { ok: false, error: "Could not reach Gemini right now. Please try again." };
+  }
+}
+
 initCloud();
 
 window.PharmaCloud = {
   isReady: () => cloudReady,
+  isAIReady: () => aiReady,
+  askGeminiTutor,
   getCurrentUser: () => currentUser,
   getSyncState: () => syncState,
   signInWithGoogle,

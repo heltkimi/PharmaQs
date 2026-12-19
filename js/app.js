@@ -1662,6 +1662,9 @@
         flagged: new Set(),
         dojoChecked: {},
         dojoPending: {},
+        explainOpen: {},
+        explainChats: {},
+        explainLoading: {},
         aiGrades: {},
         overrides: {},
         trackedCloud: new Set(),
@@ -1880,10 +1883,12 @@
 
       const dojoCheckBtn = document.getElementById("btn-dojo-check");
       const dojoPeekBtn = document.getElementById("btn-dojo-peek");
+      const dojoExplainBtn = document.getElementById("btn-dojo-explain");
       const showDojoCheck = currentExam.mode === "dojo" && !checkedDojo && !currentExam.dojoPending[idx] && q.type !== "mcq";
       const showDojoPeek = currentExam.mode === "dojo" && !checkedDojo && !currentExam.dojoPending[idx];
       if (dojoCheckBtn) dojoCheckBtn.classList.toggle("hidden", !showDojoCheck);
       if (dojoPeekBtn) dojoPeekBtn.classList.toggle("hidden", !showDojoPeek);
+      if (dojoExplainBtn) dojoExplainBtn.classList.toggle("hidden", !showDojoPeek);
 
       renderDojoFeedback();
       renderPalette();
@@ -1928,6 +1933,299 @@
       if (!currentExam || currentExam.mode !== "dojo") return;
       currentExam.dojoChecked[currentExam.idx] = true;
       renderCurrentQuestion();
+    }
+
+    function openExplainDirectly() {
+      if (!currentExam || currentExam.mode !== "dojo") return;
+      const idx = currentExam.idx;
+      currentExam.dojoChecked[idx] = true;
+      currentExam.explainOpen[idx] = true;
+      renderCurrentQuestion();
+    }
+
+    function toggleDojoExplain() {
+      if (!currentExam) return;
+      const idx = currentExam.idx;
+      currentExam.explainOpen[idx] = !currentExam.explainOpen[idx];
+      renderDojoFeedback();
+    }
+
+    function formatTutorMarkdown(rawText) {
+      const safe = escapeHtml(rawText || "");
+      const lines = safe.split(/\r?\n/);
+      let html = "";
+      let inList = false;
+      for (const line of lines) {
+        const trimmed = line.trim();
+        const bullet = trimmed.match(/^[-*•]\s+(.*)$/);
+        if (bullet) {
+          if (!inList) { html += `<ul class="list-disc pl-4 space-y-1 my-1.5">`; inList = true; }
+          const formatted = bullet[1]
+            .replace(/\*\*(.+?)\*\*/g, `<strong class="font-bold text-slate-900 dark:text-white">$1</strong>`)
+            .replace(/`([^`]+)`/g, `<code class="px-1 py-0.5 rounded bg-slate-200/70 dark:bg-slate-700/70 text-[11px] font-mono">$1</code>`);
+          html += `<li>${formatted}</li>`;
+        } else {
+          if (inList) { html += `</ul>`; inList = false; }
+          if (!trimmed) continue;
+          const formatted = trimmed
+            .replace(/\*\*(.+?)\*\*/g, `<strong class="font-bold text-slate-900 dark:text-white">$1</strong>`)
+            .replace(/`([^`]+)`/g, `<code class="px-1 py-0.5 rounded bg-slate-200/70 dark:bg-slate-700/70 text-[11px] font-mono">$1</code>`);
+          html += `<p class="mb-1.5 last:mb-0">${formatted}</p>`;
+        }
+      }
+      if (inList) html += `</ul>`;
+      return html || safe;
+    }
+
+    function buildReadyExplanationHTML(q, idx) {
+      const answered = isQuestionAnswered(idx);
+      const userAns = currentExam.answers[idx];
+      const lecObj = REVISION_LECTURES.find(x => x.id === q.lec) || LECTURES.find(x => x.id === q.lec);
+      const lecTitle = lecObj ? `${lecObj.code} — ${lecObj.title}` : getLecShortLabel(q.lec);
+      const blocks = [];
+
+      if (q.type === "mcq") {
+        const letters = ["A", "B", "C", "D"];
+        const correctText = q.options[q.answer];
+        blocks.push(`
+          <div class="p-3 rounded-xl bg-emerald-50/75 dark:bg-emerald-500/10 border border-emerald-200/80 dark:border-emerald-500/25">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 mb-1">Why ${letters[q.answer]} is Correct</div>
+            <div class="font-semibold text-slate-900 dark:text-white">${letters[q.answer]}. ${escapeHtml(correctText)}</div>
+            ${q.explanation ? `<p class="mt-1.5 text-slate-700 dark:text-slate-200 leading-relaxed">${escapeHtml(q.explanation)}</p>` : ""}
+          </div>
+        `);
+        const distractors = q.options
+          .map((opt, oi) => oi === q.answer ? null : `<li><span class="font-bold text-slate-700 dark:text-slate-200">${letters[oi]}.</span> ${escapeHtml(opt)}</li>`)
+          .filter(Boolean)
+          .join("");
+        if (distractors) {
+          blocks.push(`
+            <div class="space-y-1">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Other Choices (Not the Answer Here)</div>
+              <ul class="space-y-1 text-slate-600 dark:text-slate-300 pl-1">${distractors}</ul>
+            </div>
+          `);
+        }
+      } else if (q.type === "match") {
+        const pairLines = (q.pairs || []).map(p => `<li class="flex items-start gap-2"><span class="text-indigo-500 font-bold">→</span><span><strong class="text-slate-900 dark:text-white">${escapeHtml(p[0])}</strong>: ${escapeHtml(p[1])}</span></li>`).join("");
+        blocks.push(`
+          <div class="space-y-2">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-300">Complete Matched Pairs</div>
+            <ul class="space-y-1.5 text-slate-700 dark:text-slate-200">${pairLines}</ul>
+            ${q.explanation ? `<p class="pt-1 text-slate-600 dark:text-slate-300 leading-relaxed"><strong>Key Concept:</strong> ${escapeHtml(q.explanation)}</p>` : ""}
+          </div>
+        `);
+      } else {
+        blocks.push(`
+          <div class="p-3 rounded-xl bg-indigo-50/70 dark:bg-indigo-500/10 border border-indigo-200/75 dark:border-indigo-500/25 space-y-1.5">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">Complete Answer Explained</div>
+            <div class="text-slate-900 dark:text-white leading-relaxed font-medium">${escapeHtml(q.modelAnswer || "")}</div>
+            ${q.explanation ? `<p class="text-slate-600 dark:text-slate-300 leading-relaxed pt-1 border-t border-indigo-200/50 dark:border-indigo-500/20">${escapeHtml(q.explanation)}</p>` : ""}
+          </div>
+        `);
+
+        if (Array.isArray(q.rubric) && q.rubric.length) {
+          const normUser = typeof userAns === "string" ? userAns.toLowerCase() : "";
+          const ptsHtml = q.rubric.map((r, ri) => {
+            const keys = Array.isArray(r.keys) ? r.keys : [];
+            const hit = answered && normUser && keys.some(k => normUser.includes(String(k).toLowerCase()));
+            const icon = answered
+              ? (hit
+                  ? `<span class="shrink-0 w-4 h-4 rounded-full bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 inline-flex items-center justify-center text-[10px] font-extrabold mt-0.5">✓</span>`
+                  : `<span class="shrink-0 w-4 h-4 rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-300 inline-flex items-center justify-center text-[10px] font-extrabold mt-0.5">+</span>`)
+              : `<span class="shrink-0 w-4 h-4 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 inline-flex items-center justify-center text-[10px] font-extrabold mt-0.5">${ri + 1}</span>`;
+            const hint = answered && !hit ? `<span class="ml-1.5 text-[10.5px] font-semibold text-amber-700 dark:text-amber-300">(add this point)</span>` : "";
+            return `<div class="flex items-start gap-2">${icon}<span class="text-slate-700 dark:text-slate-200">${escapeHtml(r.label)}${hint}</span></div>`;
+          }).join("");
+          blocks.push(`
+            <div class="space-y-1.5">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Exam Checklist (${q.rubric.length} Key Point${q.rubric.length === 1 ? "" : "s"})</div>
+              <div class="space-y-1.5">${ptsHtml}</div>
+            </div>
+          `);
+        }
+      }
+
+      blocks.push(`
+        <div class="text-[11px] text-slate-500 dark:text-slate-400 flex flex-wrap items-center gap-1.5 pt-1 border-t border-slate-200/70 dark:border-slate-800">
+          <span>📚</span>
+          <span><strong>Topic:</strong> ${escapeHtml(lecTitle)}</span>
+          ${q.slide ? `<span>·</span><span>${escapeHtml(q.slide)}</span>` : ""}
+        </div>
+      `);
+
+      return blocks.join("");
+    }
+
+    function buildQuestionTutorContext(q, idx) {
+      const lines = [
+        `Question Type: ${q.type}`,
+        `Lecture: ${getLecShortLabel(q.lec)}`,
+        q.slide ? `Slide Reference: ${q.slide}` : "",
+        `Question: ${q.prompt}`
+      ];
+      if (q.type === "mcq") {
+        const letters = ["A", "B", "C", "D"];
+        lines.push("Options: " + q.options.map((o, i) => `${letters[i]}. ${o}`).join(" | "));
+        lines.push(`Correct Answer: ${letters[q.answer]}. ${q.options[q.answer]}`);
+        if (q.explanation) lines.push(`Explanation: ${q.explanation}`);
+        if (typeof currentExam.answers[idx] === "number") {
+          lines.push(`Student Selected: ${letters[currentExam.answers[idx]]}. ${q.options[currentExam.answers[idx]]}`);
+        }
+      } else if (q.type === "match") {
+        lines.push("Correct Pairs: " + (q.pairs || []).map(p => `${p[0]} = ${p[1]}`).join("; "));
+        if (q.explanation) lines.push(`Explanation: ${q.explanation}`);
+      } else {
+        if (q.modelAnswer) lines.push(`Model Answer: ${q.modelAnswer}`);
+        if (Array.isArray(q.rubric) && q.rubric.length) {
+          lines.push("Key Points Required: " + q.rubric.map(r => r.label).join("; "));
+        }
+        if (q.explanation) lines.push(`Explanation: ${q.explanation}`);
+        if (typeof currentExam.answers[idx] === "string" && currentExam.answers[idx].trim()) {
+          lines.push(`Student's Typed Answer: ${currentExam.answers[idx].trim()}`);
+        }
+      }
+      return lines.filter(Boolean).join("\n");
+    }
+
+    function renderExplainPanelHTML(q, idx) {
+      if (!currentExam.explainOpen[idx]) return "";
+      const readyHtml = buildReadyExplanationHTML(q, idx);
+      const msgs = currentExam.explainChats[idx] || [];
+      const isLoading = !!currentExam.explainLoading[idx];
+      const answered = isQuestionAnswered(idx);
+
+      const chatBubbles = msgs.map(m => {
+        if (m.role === "user") {
+          return `
+            <div class="flex justify-end">
+              <div class="max-w-[85%] px-3.5 py-2 rounded-2xl rounded-br-md bg-dojo-500 text-white text-xs sm:text-[13px] leading-relaxed shadow-sm">${escapeHtml(m.text)}</div>
+            </div>
+          `;
+        }
+        if (m.isError) {
+          return `
+            <div class="flex justify-start">
+              <div class="max-w-[90%] px-3.5 py-2.5 rounded-2xl rounded-bl-md bg-rose-50 dark:bg-rose-500/15 border border-rose-200 dark:border-rose-500/30 text-rose-700 dark:text-rose-300 text-xs leading-relaxed">${escapeHtml(m.text)}</div>
+            </div>
+          `;
+        }
+        return `
+          <div class="flex justify-start">
+            <div class="max-w-[92%] px-3.5 py-2.5 rounded-2xl rounded-bl-md bg-white dark:bg-[#161A29] border border-slate-200/80 dark:border-white/10 text-slate-700 dark:text-slate-200 text-xs sm:text-[13px] leading-relaxed shadow-sm">
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-300 mb-1 flex items-center gap-1"><span>✨</span><span>Gemini Tutor</span></div>
+              ${formatTutorMarkdown(m.text)}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const loadingBubble = isLoading ? `
+        <div class="flex justify-start">
+          <div class="px-3.5 py-2.5 rounded-2xl rounded-bl-md bg-white dark:bg-[#161A29] border border-indigo-200/80 dark:border-indigo-500/30 text-indigo-700 dark:text-indigo-300 text-xs font-semibold flex items-center gap-2">
+            <span class="inline-block animate-spin">✨</span>
+            <span>Gemini is explaining…</span>
+          </div>
+        </div>
+      ` : "";
+
+      return `
+        <div id="dojo-explain-drawer" class="p-4 sm:p-5 rounded-2xl bg-slate-50/90 dark:bg-[#0E1220] border border-indigo-200/80 dark:border-indigo-500/30 space-y-4 text-xs sm:text-[13px] shadow-sm">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 inline-flex items-center justify-center text-sm">💡</span>
+              <span class="font-display font-extrabold text-slate-900 dark:text-white text-sm">Ready Explanation</span>
+            </div>
+            <button type="button" onclick="toggleDojoExplain()" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-white/10 transition-colors">Hide ✕</button>
+          </div>
+
+          <div class="space-y-3">
+            ${readyHtml}
+          </div>
+
+          <!-- Follow-up Chat with Gemini AI Tutor -->
+          <div class="pt-3.5 border-t border-slate-200/80 dark:border-white/10 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 font-bold text-slate-800 dark:text-slate-100 text-xs">
+                <span>✨</span>
+                <span>Need more help? Talk to Gemini</span>
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">Gemini API Connected</span>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" ${isLoading ? "disabled" : ""} onclick="askGeminiFollowUp('Explain this in super simple everyday words for a Year 1 Pharmacy student.')" class="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.05] hover:border-indigo-400 dark:hover:border-indigo-400/60 text-[11px] font-semibold text-slate-700 dark:text-slate-200 disabled:opacity-50 transition-colors">✨ Explain simpler</button>
+              <button type="button" ${isLoading ? "disabled" : ""} onclick="askGeminiFollowUp('Give me a quick memory trick or mnemonic to remember this for my exam.')" class="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.05] hover:border-indigo-400 dark:hover:border-indigo-400/60 text-[11px] font-semibold text-slate-700 dark:text-slate-200 disabled:opacity-50 transition-colors">🧠 Memory trick</button>
+              <button type="button" ${isLoading ? "disabled" : ""} onclick="askGeminiFollowUp('Give me a real clinical or pharmacy example so this sticks.')" class="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.05] hover:border-indigo-400 dark:hover:border-indigo-400/60 text-[11px] font-semibold text-slate-700 dark:text-slate-200 disabled:opacity-50 transition-colors">💊 Clinical example</button>
+              ${answered ? `<button type="button" ${isLoading ? "disabled" : ""} onclick="askGeminiFollowUp('Look at my answer and tell me kindly what I got right and what I should add to get full marks.')" class="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.05] hover:border-indigo-400 dark:hover:border-indigo-400/60 text-[11px] font-semibold text-slate-700 dark:text-slate-200 disabled:opacity-50 transition-colors">📝 Review my answer</button>` : ""}
+            </div>
+
+            ${(msgs.length || isLoading) ? `<div id="explain-chat-thread" class="space-y-2.5 max-h-72 overflow-y-auto pr-1">${chatBubbles}${loadingBubble}</div>` : ""}
+
+            <form onsubmit="submitExplainChatForm(event)" class="flex items-center gap-2">
+              <input id="explain-chat-input" type="text" autocomplete="off" ${isLoading ? "disabled" : ""} placeholder="Ask Gemini a follow-up question…" class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-white/15 bg-white dark:bg-[#141827] text-xs sm:text-[13px] text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-dojo-500 disabled:opacity-60" />
+              <button type="submit" ${isLoading ? "disabled" : ""} class="shrink-0 px-4 py-2.5 rounded-xl bg-dojo-500 hover:bg-dojo-600 disabled:opacity-50 text-white text-xs font-bold shadow-sm transition-colors">Ask Gemini →</button>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function submitExplainChatForm(event) {
+      if (event) event.preventDefault();
+      const inp = document.getElementById("explain-chat-input");
+      const text = (inp?.value || "").trim();
+      if (!text) return;
+      if (inp) inp.value = "";
+      askGeminiFollowUp(text);
+    }
+
+    async function askGeminiFollowUp(promptText) {
+      if (!currentExam) return;
+      const idx = currentExam.idx;
+      const q = currentExam.questions[idx];
+      const msg = String(promptText || "").trim();
+      if (!msg || currentExam.explainLoading[idx]) return;
+
+      if (!currentExam.explainChats[idx]) currentExam.explainChats[idx] = [];
+      const priorHistory = currentExam.explainChats[idx]
+        .filter(m => !m.isError)
+        .map(m => ({ role: m.role, text: m.text }));
+
+      currentExam.explainChats[idx].push({ role: "user", text: msg });
+      currentExam.explainLoading[idx] = true;
+      renderDojoFeedback();
+      const thread = document.getElementById("explain-chat-thread");
+      if (thread) thread.scrollTop = thread.scrollHeight;
+
+      try {
+        if (!window.PharmaCloud?.askGeminiTutor) {
+          throw new Error("Gemini API client is still loading — please try again in a second.");
+        }
+        const res = await window.PharmaCloud.askGeminiTutor({
+          questionContext: buildQuestionTutorContext(q, idx),
+          history: priorHistory,
+          userMessage: msg
+        });
+        if (!currentExam) return;
+        if (res.ok && res.text) {
+          currentExam.explainChats[idx].push({ role: "model", text: res.text });
+        } else {
+          currentExam.explainChats[idx].push({ role: "model", isError: true, text: res.error || "Could not get a reply from Gemini right now." });
+        }
+      } catch (err) {
+        if (!currentExam) return;
+        currentExam.explainChats[idx].push({ role: "model", isError: true, text: err?.message || "Could not reach Gemini right now." });
+      } finally {
+        if (currentExam) {
+          currentExam.explainLoading[idx] = false;
+          if (currentExam.idx === idx) {
+            renderDojoFeedback();
+            const t2 = document.getElementById("explain-chat-thread");
+            if (t2) t2.scrollTop = t2.scrollHeight;
+          }
+        }
+      }
     }
 
     function updateMatchAnswer(pairIdx, val) {
@@ -2117,6 +2415,10 @@
       const aiObj = currentExam.aiGrades[idx];
       const hasOverride = currentExam.overrides[idx] !== undefined;
 
+      const isExplainOpen = !!currentExam.explainOpen[idx];
+      const explainBtnHtml = `<button type="button" onclick="toggleDojoExplain()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border ${isExplainOpen ? "border-indigo-400 bg-indigo-600 text-white" : "border-indigo-300/80 dark:border-indigo-400/40 bg-indigo-50 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-200 hover:bg-indigo-100 dark:hover:bg-indigo-500/30"} text-[11px] font-bold transition-colors">${isExplainOpen ? "✕ Hide Explain" : "💡 Explain & Ask Gemini"}</button>`;
+      const explainPanelHtml = renderExplainPanelHTML(q, idx);
+
       // ExamMate-style Mark Scheme reveal (when peeking without answering yet OR written self-check)
       if (!answered) {
         let keyHtml = "";
@@ -2134,9 +2436,13 @@
         }
         box.innerHTML = `
           <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 space-y-1.5 text-xs sm:text-[13px] text-slate-700 dark:text-slate-200">
-            <div class="font-extrabold text-dojo-600 dark:text-indigo-300">📘 Mark Scheme</div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="font-extrabold text-dojo-600 dark:text-indigo-300">📘 Mark Scheme</div>
+              ${explainBtnHtml}
+            </div>
             ${keyHtml}
           </div>
+          ${explainPanelHtml}
         `;
         return;
       }
@@ -2149,6 +2455,7 @@
           <div class="p-4 rounded-2xl bg-dojo-50/60 dark:bg-dojo-500/10 border border-dojo-200/80 dark:border-indigo-500/30 space-y-2.5 text-xs sm:text-[13px]">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="font-extrabold text-dojo-700 dark:text-indigo-200">📘 Mark Scheme · Rubric Estimate: ${ev.earned} / ${q.pts}</span>
+              ${explainBtnHtml}
             </div>
             <div class="text-slate-800 dark:text-slate-100 leading-relaxed"><strong>Model Answer:</strong> ${escapeHtml(q.modelAnswer)}</div>
             ${rubricList}
@@ -2159,6 +2466,7 @@
               <button type="button" onclick="setDojoManualScore(${q.pts})" class="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-bold text-[11px]">Got It (${q.pts})</button>
             </div>
           </div>
+          ${explainPanelHtml}
         `;
         return;
       }
@@ -2186,7 +2494,16 @@
         }
       }
 
-      box.innerHTML = `<div class="p-4 rounded-2xl border space-y-1.5 text-xs sm:text-[13px] ${cls}"><div class="font-extrabold">${header}</div>${detail}</div>`;
+      box.innerHTML = `
+        <div class="p-4 rounded-2xl border space-y-1.5 text-xs sm:text-[13px] ${cls}">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="font-extrabold">${header}</div>
+            ${explainBtnHtml}
+          </div>
+          ${detail}
+        </div>
+        ${explainPanelHtml}
+      `;
     }
 
     function confirmExitExam() {
@@ -3120,6 +3437,8 @@
 
       const tag = (e.target && e.target.tagName) || "";
       const inEditable = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+
+      if (e.target && e.target.id === "explain-chat-input") return;
 
       if (e.key === "Enter" && !e.shiftKey) {
         if (tag === "SELECT") return;
