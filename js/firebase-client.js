@@ -783,7 +783,7 @@ async function submitQuestionReport(report) {
 // =========================================================================
 // FIREBASE AI LOGIC — LIVE GEMINI TUTOR CHAT (GEMINI DEVELOPER API)
 // =========================================================================
-const GEMINI_TUTOR_MODELS = ["gemini-3.8-flash", "gemini-3.5-flash-lite"];
+const GEMINI_TUTOR_MODELS = ["gemini-3.5-flash-lite", "gemini-2.5-flash-lite", "gemini-3.8-flash"];
 
 async function askGeminiTutor({ questionContext, history = [], userMessage }) {
   if (!userMessage || !String(userMessage).trim()) {
