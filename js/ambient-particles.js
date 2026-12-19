@@ -38,8 +38,8 @@
   function drawFrame() {
     ctx.clearRect(0, 0, width, height);
     const isDark = document.documentElement.classList.contains("dark");
-    const rgb = isDark ? "226, 236, 255" : "120, 113, 108";
-    const alphaScale = isDark ? 1 : 0.45;
+    const rgb = isDark ? "226, 236, 255" : "79, 98, 168";
+    const alphaScale = isDark ? 1 : 0.36;
 
     for (let i = 0; i < particles.length; i++) {
       const p = particles[i];
