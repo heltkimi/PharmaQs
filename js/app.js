@@ -2106,7 +2106,15 @@
         if (m.isError) {
           return `
             <div class="flex justify-start">
-              <div class="max-w-[90%] px-3.5 py-2.5 rounded-2xl rounded-bl-md bg-rose-50 dark:bg-rose-500/15 border border-rose-200 dark:border-rose-500/30 text-rose-700 dark:text-rose-300 text-xs leading-relaxed">${escapeHtml(m.text)}</div>
+              <div class="max-w-[92%] px-3.5 py-2.5 rounded-2xl rounded-bl-md bg-rose-50 dark:bg-rose-500/15 border border-rose-200 dark:border-rose-500/30 text-rose-700 dark:text-rose-300 text-xs leading-relaxed space-y-2">
+                <div>${escapeHtml(m.text)}</div>
+                ${m.needsKeyOrBilling ? `
+                  <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                    <input id="inline-gemini-key-input" type="password" placeholder="Paste Gemini API key (AIza…)…" class="flex-1 min-w-[160px] px-2.5 py-1.5 rounded-lg border border-rose-300/70 dark:border-white/15 bg-white dark:bg-[#141827] text-slate-900 dark:text-white text-[11px] focus:outline-none" />
+                    <button type="button" onclick="saveInlineGeminiKey()" class="px-2.5 py-1.5 rounded-lg bg-dojo-500 hover:bg-dojo-600 text-white text-[11px] font-bold">Save &amp; Retry</button>
+                  </div>
+                ` : ""}
+              </div>
             </div>
           `;
         }
@@ -2180,6 +2188,30 @@
       askGeminiFollowUp(text);
     }
 
+    function saveInlineGeminiKey() {
+      const inp = document.getElementById("inline-gemini-key-input");
+      const val = (inp?.value || "").trim();
+      if (!val) {
+        showToast("Please paste a valid Gemini API key first.");
+        return;
+      }
+      try { localStorage.setItem(AI_KEY_STORAGE, val); } catch (e) {}
+      showToast("Gemini API key saved! Retrying your question…");
+      if (!currentExam) return;
+      const idx = currentExam.idx;
+      const chat = currentExam.explainChats[idx] || [];
+      const lastUser = [...chat].reverse().find(m => m.role === "user");
+      // Remove trailing error + duplicate user prompt so retry stays clean
+      currentExam.explainChats[idx] = chat.filter(m => !m.isError);
+      if (lastUser) {
+        const lastIdx = currentExam.explainChats[idx].lastIndexOf(lastUser);
+        if (lastIdx >= 0) currentExam.explainChats[idx].splice(lastIdx, 1);
+        askGeminiFollowUp(lastUser.text);
+      } else {
+        renderDojoFeedback();
+      }
+    }
+
     async function askGeminiFollowUp(promptText) {
       if (!currentExam) return;
       const idx = currentExam.idx;
@@ -2211,7 +2243,7 @@
         if (res.ok && res.text) {
           currentExam.explainChats[idx].push({ role: "model", text: res.text });
         } else {
-          currentExam.explainChats[idx].push({ role: "model", isError: true, text: res.error || "Could not get a reply from Gemini right now." });
+          currentExam.explainChats[idx].push({ role: "model", isError: true, needsKeyOrBilling: !!res.needsKeyOrBilling, text: res.error || "Could not get a reply from Gemini right now." });
         }
       } catch (err) {
         if (!currentExam) return;
@@ -3438,7 +3470,7 @@
       const tag = (e.target && e.target.tagName) || "";
       const inEditable = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
 
-      if (e.target && e.target.id === "explain-chat-input") return;
+      if (e.target && (e.target.id === "explain-chat-input" || e.target.id === "inline-gemini-key-input")) return;
 
       if (e.key === "Enter" && !e.shiftKey) {
         if (tag === "SELECT") return;

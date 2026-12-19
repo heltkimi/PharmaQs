@@ -844,6 +844,13 @@ async function askGeminiTutor({ questionContext, history = [], userMessage }) {
       if (/429|quota|resource_exhausted/i.test(msg)) {
         return { ok: false, error: "Gemini is busy right now (rate limit). Wait a few seconds and try again." };
       }
+      if (/free tier is not available|billing|PERMISSION_DENIED|403/i.test(msg)) {
+        return {
+          ok: false,
+          needsKeyOrBilling: true,
+          error: "The shared Gemini API for this project needs billing enabled in Google AI Studio, OR you can paste your own Gemini API key below to chat right now."
+        };
+      }
       return { ok: false, error: "Could not reach Gemini right now. Please try again in a moment." };
     }
   }
