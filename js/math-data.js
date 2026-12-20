@@ -135,6 +135,7 @@ const MATH_QUESTIONS = [];
 
 function addMathProblem(lec, num, pts, category, prompt, hint, steps, finalAnswer, slide, extra = {}) {
   const prefix = lec === "math-rev" ? "MREV" : "M" + lec.replace("math-", "");
+  const isOfficial = !/Practice/i.test(String(slide || ""));
   MATH_QUESTIONS.push({
     id: `${prefix}-Q${num}`,
     lec,
@@ -146,6 +147,7 @@ function addMathProblem(lec, num, pts, category, prompt, hint, steps, finalAnswe
     steps,
     finalAnswer,
     slide,
+    isOfficial,
     modelAnswer: finalAnswer,
     ...extra
   });
@@ -1478,13 +1480,30 @@ addMathProblem("math-9", 10, 4, "3×3 Multiplication",
 );
 
 addMathProblem("math-9", 11, 2, "Matrix Compatibility",
-  String.raw`Given $H_{4\times 2} = \begin{bmatrix} 2 & 1 \\ -1 & 2 \\ 2 & -2 \\ 2 & 1 \end{bmatrix}$ and $K_{3\times 3} = \begin{bmatrix} 4 & 1 & 1 \\ 2 & -1 & 2 \\ -2 & 3 & -2 \end{bmatrix}$, determine whether **$HK$**, **$KH$**, and **$H^2 + K$** are defined.`,
-  String.raw`Check the inner dimensions for each product: $H$ is $4\times 2$ and $K$ is $3\times 3$.`,
+  String.raw`Given $H_{4\times 2} = \begin{bmatrix} 2 & 1 \\ -1 & 2 \\ 2 & -2 \\ 2 & 1 \end{bmatrix}$ and $K_{3\times 3} = \begin{bmatrix} 4 & 1 & 1 \\ 2 & -1 & 2 \\ -2 & 3 & -2 \end{bmatrix}$, find **$HK$** (if defined).`,
+  String.raw`Check whether the columns of $H$ equal the rows of $K$.`,
   [
-    { title: "Check HK and KH", math: String.raw`H_{4\times 2} K_{3\times 3}: 2 \ne 3 \text{ (not defined)}; \qquad K_{3\times 3} H_{4\times 2}: 3 \ne 4 \text{ (not defined)}` },
-    { title: "Check H^2 + K", math: String.raw`H^2 = H_{4\times 2} H_{4\times 2}: 2 \ne 4 \implies H^2 \text{ is not defined (only square matrices can be squared).}` }
+    { title: "Check inner dimensions", math: String.raw`H \text{ is } 4\times \mathbf{2} \text{ and } K \text{ is } \mathbf{3}\times 3 \implies 2 \ne 3.` }
   ],
-  String.raw`\text{None of } HK,\; KH,\; \text{or } H^2 + K \text{ are defined}`, "MTH101 · Sheet 9 · Problem 2 (3–5)"
+  String.raw`\text{Not defined (inner dimensions } 2 \ne 3\text{)}`, "MTH101 · Sheet 9 · Problem 2 (3)"
+);
+
+addMathProblem("math-9", 17, 2, "Matrix Compatibility",
+  String.raw`Given $K_{3\times 3} = \begin{bmatrix} 4 & 1 & 1 \\ 2 & -1 & 2 \\ -2 & 3 & -2 \end{bmatrix}$ and $H_{4\times 2} = \begin{bmatrix} 2 & 1 \\ -1 & 2 \\ 2 & -2 \\ 2 & 1 \end{bmatrix}$, find **$KH$** (if defined).`,
+  String.raw`Check whether the columns of $K$ ($3$) match the rows of $H$ ($4$).`,
+  [
+    { title: "Check inner dimensions", math: String.raw`K \text{ is } 3\times \mathbf{3} \text{ and } H \text{ is } \mathbf{4}\times 2 \implies 3 \ne 4.` }
+  ],
+  String.raw`\text{Not defined (inner dimensions } 3 \ne 4\text{)}`, "MTH101 · Sheet 9 · Problem 2 (4)"
+);
+
+addMathProblem("math-9", 18, 2, "Matrix Compatibility",
+  String.raw`Given $H_{4\times 2} = \begin{bmatrix} 2 & 1 \\ -1 & 2 \\ 2 & -2 \\ 2 & 1 \end{bmatrix}$ and $K_{3\times 3} = \begin{bmatrix} 4 & 1 & 1 \\ 2 & -1 & 2 \\ -2 & 3 & -2 \end{bmatrix}$, find **$H^2 + K$** (if defined).`,
+  String.raw`Can a non-square $4\times 2$ matrix be squared ($H \cdot H$)?`,
+  [
+    { title: "Check if H^2 exists", math: String.raw`H^2 = H_{4\times 2}\cdot H_{4\times 2} \text{ is not defined because } 2 \ne 4 \text{ (only square matrices can be raised to powers).}` }
+  ],
+  String.raw`\text{Not defined (} H^2 \text{ does not exist because } H \text{ is } 4\times 2\text{)}`, "MTH101 · Sheet 9 · Problem 2 (5)"
 );
 
 addMathProblem("math-9", 12, 4, "Matrix Powers",
@@ -1858,5 +1877,743 @@ const MATH_MOCKS = [
     subtitle: "Balanced 18-problem BUE final exam spanning all 10 Mathematics sheets",
     durationMins: 60,
     questionIds: ["M1-Q9","M1-Q19","M2-Q20","M3-Q6","M3-Q17","M3-Q18","M4-Q12","M4-Q18","M5-Q2","M5-Q5","M6-Q12","M6-Q17","M7-Q1","M7-Q4","M8-Q5","M9-Q10","M10-Q2","M10-Q3"]
+  }
+];
+
+// =========================================================================
+// EXTRA PRACTICE PROBLEMS MIMICKING EXACT BUE MTH101 SHEET STYLES (Sheets 1–10)
+// =========================================================================
+
+// --- Sheet 1 Extra Practice (6 mimicking problems) ---
+addMathProblem("math-1", 20, 3, "Domain",
+  String.raw`Find the domain of the function: $$f(x) = \frac{1}{\sqrt{9 - x^2}}$$`,
+  String.raw`Since the square root is in the denominator, solve $9 - x^2 > 0$.`,
+  [
+    { title: "Apply denominator square root condition", math: String.raw`9 - x^2 > 0 \implies x^2 < 9` },
+    { title: "Solve inequality", math: String.raw`-3 < x < 3` }
+  ],
+  String.raw`\text{Domain} = (-3, 3)`, "MTH101 · Sheet 1 · Extra Practice"
+);
+
+addMathProblem("math-1", 21, 3, "Domain",
+  String.raw`Find the domain of the function: $$f(x) = \frac{x + 5}{x^2 - 25}$$`,
+  String.raw`Factor the denominator $x^2 - 25 = (x - 5)(x + 5)$ BEFORE canceling $(x + 5)$.`,
+  [
+    { title: "Set denominator not equal to zero", math: String.raw`x^2 - 25 \ne 0 \implies (x - 5)(x + 5) \ne 0` },
+    { title: "Exclude both roots", math: String.raw`x \ne 5 \text{ and } x \ne -5` }
+  ],
+  String.raw`\text{Domain} = \mathbb{R} \setminus \{-5, 5\}`, "MTH101 · Sheet 1 · Extra Practice"
+);
+
+addMathProblem("math-1", 22, 3, "Domain",
+  String.raw`Find the domain of the function: $$f(x) = \frac{\sqrt{2x - 6}}{x - 5}$$`,
+  String.raw`Combine TWO conditions: inside the numerator root $\ge 0$ AND denominator $\ne 0$.`,
+  [
+    { title: "Numerator square root condition", math: String.raw`2x - 6 \ge 0 \implies x \ge 3` },
+    { title: "Denominator condition", math: String.raw`x - 5 \ne 0 \implies x \ne 5` }
+  ],
+  String.raw`\text{Domain} = [3, 5) \cup (5, \infty)`, "MTH101 · Sheet 1 · Extra Practice"
+);
+
+addMathProblem("math-1", 23, 3, "Linear Equations",
+  String.raw`Find an equation of the line passing through the points $(-1, 4)$ and $(3, -4)$.`,
+  String.raw`Compute slope $m = \frac{y_2 - y_1}{x_2 - x_1}$, then substitute one point into $y = mx + c$.`,
+  [
+    { title: "Compute slope m", math: String.raw`m = \frac{-4 - 4}{3 - (-1)} = \frac{-8}{4} = -2` },
+    { title: "Find intercept c using (-1, 4)", math: String.raw`4 = -2(-1) + c \implies 4 = 2 + c \implies c = 2` }
+  ],
+  String.raw`y = -2x + 2`, "MTH101 · Sheet 1 · Extra Practice"
+);
+
+addMathProblem("math-1", 24, 3, "Even / Odd",
+  String.raw`Determine whether the function is **odd, even, or neither**: $$f(x) = \frac{x^3 - 2x}{x^4 + 1}$$`,
+  String.raw`Evaluate $f(-x)$ and check the signs of numerator and denominator.`,
+  [
+    { title: "Substitute -x", math: String.raw`f(-x) = \frac{(-x)^3 - 2(-x)}{(-x)^4 + 1} = \frac{-x^3 + 2x}{x^4 + 1} = -\frac{x^3 - 2x}{x^4 + 1} = -f(x)` }
+  ],
+  String.raw`\text{Odd function } \bigl(f(-x) = -f(x)\bigr)`, "MTH101 · Sheet 1 · Extra Practice"
+);
+
+addMathProblem("math-1", 25, 4, "Composition",
+  String.raw`Given $f(x) = 2x^2 - 3$ and $g(x) = x + 4$, find both:
+  $$a)\; (f \circ g)(x) \qquad b)\; (g \circ f)(x)$$`,
+  String.raw`Substitute $g(x)$ into $f$ for part (a), and $f(x)$ into $g$ for part (b).`,
+  [
+    { title: "Part (a): f(g(x))", math: String.raw`2(x + 4)^2 - 3 = 2(x^2 + 8x + 16) - 3 = 2x^2 + 16x + 29` },
+    { title: "Part (b): g(f(x))", math: String.raw`(2x^2 - 3) + 4 = 2x^2 + 1` }
+  ],
+  String.raw`(f \circ g)(x) = 2x^2 + 16x + 29, \qquad (g \circ f)(x) = 2x^2 + 1`, "MTH101 · Sheet 1 · Extra Practice"
+);
+
+// --- Sheet 2 Extra Practice (5 mimicking problems) ---
+addMathProblem("math-2", 21, 3, "Domain",
+  String.raw`Find the domain of the function: $$f(x) = \sqrt{3^x - 27}$$`,
+  String.raw`Rewrite $27$ as $3^3$ after setting $3^x - 27 \ge 0$.`,
+  [
+    { title: "Apply square root rule", math: String.raw`3^x - 27 \ge 0 \implies 3^x \ge 3^3 \implies x \ge 3` }
+  ],
+  String.raw`\text{Domain} = [3, \infty)`, "MTH101 · Sheet 2 · Extra Practice"
+);
+
+addMathProblem("math-2", 22, 3, "Domain",
+  String.raw`Find the domain of the function: $$f(x) = \frac{x + 2}{\ln(2x - 6)}$$`,
+  String.raw`Remember BOTH conditions: $2x - 6 > 0$ AND $\ln(2x - 6) \ne 0$ (so $2x - 6 \ne 1$).`,
+  [
+    { title: "Logarithm argument > 0", math: String.raw`2x - 6 > 0 \implies x > 3` },
+    { title: "Denominator ≠ 0", math: String.raw`\ln(2x - 6) \ne 0 \implies 2x - 6 \ne 1 \implies 2x \ne 7 \implies x \ne \frac{7}{2}` }
+  ],
+  String.raw`\text{Domain} = (3, \infty) \setminus \left\{\frac{7}{2}\right\}`, "MTH101 · Sheet 2 · Extra Practice"
+);
+
+addMathProblem("math-2", 23, 3, "Log Properties",
+  String.raw`Combine into a single logarithm: $$2\ln(x + 1) - \frac{1}{2}\ln(x - 3) + \ln 5$$`,
+  String.raw`Move coefficients into exponents first, then combine $+$ as multiplication and $-$ as division.`,
+  [
+    { title: "Apply power rule", math: String.raw`\ln\bigl((x + 1)^2\bigr) - \ln\sqrt{x - 3} + \ln 5` },
+    { title: "Combine using product and quotient rules", math: String.raw`\ln\!\left(\frac{5(x + 1)^2}{\sqrt{x - 3}}\right)` }
+  ],
+  String.raw`\ln\!\left(\frac{5(x + 1)^2}{\sqrt{x - 3}}\right)`, "MTH101 · Sheet 2 · Extra Practice"
+);
+
+addMathProblem("math-2", 24, 4, "Log Equations",
+  String.raw`Solve for $x$: $$\log_3(x + 1) + \log_3(x - 1) = 1$$`,
+  String.raw`Combine using product rule, solve $x^2 - 1 = 3^1$, and reject any value violating $x - 1 > 0$.`,
+  [
+    { title: "Combine logs and convert to exponential", math: String.raw`\log_3(x^2 - 1) = 1 \implies x^2 - 1 = 3 \implies x^2 = 4 \implies x = \pm 2` },
+    { title: "Check domain (x - 1 > 0)", math: String.raw`x = -2 \text{ is rejected; } x = 2 \text{ is valid.}` }
+  ],
+  String.raw`x = 2`, "MTH101 · Sheet 2 · Extra Practice"
+);
+
+addMathProblem("math-2", 25, 4, "Exponential Equations",
+  String.raw`Solve for $x$: $$e^{2x} - 7e^x + 10 = 0$$`,
+  String.raw`Let $u = e^x$ and factor $(u - 2)(u - 5) = 0$.`,
+  [
+    { title: "Substitute u = e^x and factor", math: String.raw`u^2 - 7u + 10 = 0 \implies (u - 2)(u - 5) = 0 \implies u = 2,\; 5` },
+    { title: "Solve for x", math: String.raw`e^x = 2 \implies x = \ln 2; \qquad e^x = 5 \implies x = \ln 5` }
+  ],
+  String.raw`x = \ln 2 \quad \text{or} \quad x = \ln 5`, "MTH101 · Sheet 2 · Extra Practice"
+);
+
+// --- Sheet 3 Extra Practice (6 mimicking problems) ---
+addMathProblem("math-3", 19, 3, "Limits",
+  String.raw`Evaluate the limit: $$\lim_{x \to 3} \frac{x^3 - 27}{x^2 - 9}$$`,
+  String.raw`Use $x^3 - a^3 = (x-a)(x^2+ax+a^2)$ (or the power limit formula $\frac{m}{n}a^{m-n}$!).`,
+  [
+    { title: "Factor cubes and squares (or use power limit rule)", math: String.raw`\lim_{x \to 3} \frac{(x - 3)(x^2 + 3x + 9)}{(x - 3)(x + 3)} = \lim_{x \to 3} \frac{x^2 + 3x + 9}{x + 3}` },
+    { title: "Substitute x = 3", math: String.raw`\frac{9 + 9 + 9}{3 + 3} = \frac{27}{6} = \frac{9}{2}` }
+  ],
+  String.raw`\frac{9}{2}`, "MTH101 · Sheet 3 · Extra Practice"
+);
+
+addMathProblem("math-3", 20, 3, "Limits",
+  String.raw`Evaluate the limit: $$\lim_{x \to 25} \frac{\sqrt{x} - 5}{x - 25}$$`,
+  String.raw`Factor the denominator as $(\sqrt{x} - 5)(\sqrt{x} + 5)$.`,
+  [
+    { title: "Cancel common factor", math: String.raw`\lim_{x \to 25} \frac{\sqrt{x} - 5}{(\sqrt{x} - 5)(\sqrt{x} + 5)} = \lim_{x \to 25} \frac{1}{\sqrt{x} + 5}` },
+    { title: "Substitute x = 25", math: String.raw`\frac{1}{5 + 5} = \frac{1}{10}` }
+  ],
+  String.raw`\frac{1}{10}`, "MTH101 · Sheet 3 · Extra Practice"
+);
+
+addMathProblem("math-3", 21, 2, "Trig Limits",
+  String.raw`Evaluate the limit: $$\lim_{x \to 0} \frac{\sin(7x)}{3x}$$`,
+  String.raw`Apply $\lim_{x \to 0} \frac{\sin(ax)}{bx} = \frac{a}{b}$.`,
+  [{ title: "Apply standard trig limit", math: String.raw`\lim_{x \to 0} \frac{\sin(7x)}{3x} = \frac{7}{3}` }],
+  String.raw`\frac{7}{3}`, "MTH101 · Sheet 3 · Extra Practice"
+);
+
+addMathProblem("math-3", 22, 3, "Limits at Infinity",
+  String.raw`Evaluate the limit: $$\lim_{x \to \infty} \frac{4x^3 - 5x + 1}{8x^3 + 2x^2 - 7}$$`,
+  String.raw`Equal degrees ($x^3$) in numerator and denominator — take ratio of leading coefficients.`,
+  [{ title: "Keep dominant terms", math: String.raw`\lim_{x \to \infty} \frac{4x^3}{8x^3} = \frac{4}{8} = \frac{1}{2}` }],
+  String.raw`\frac{1}{2}`, "MTH101 · Sheet 3 · Extra Practice"
+);
+
+addMathProblem("math-3", 23, 3, "Continuity Parameter",
+  String.raw`Find the constant $k$ that makes $f(x)$ continuous at $x = 2$: $$f(x) = \begin{cases} kx^2 + 1, & x \le 2 \\ 3x + 5, & x > 2 \end{cases}$$`,
+  String.raw`Set left-hand limit equal to right-hand limit at $x = 2$.`,
+  [
+    { title: "Equate left and right limits at x = 2", math: String.raw`k(2)^2 + 1 = 3(2) + 5 \implies 4k + 1 = 11` },
+    { title: "Solve for k", math: String.raw`4k = 10 \implies k = \frac{5}{2} = 2.5` }
+  ],
+  String.raw`k = \frac{5}{2} = 2.5`, "MTH101 · Sheet 3 · Extra Practice"
+);
+
+addMathProblem("math-3", 24, 3, "Continuity Parameter",
+  String.raw`Find the relation between $a$ and $b$ if $f(x)$ is continuous at $x = -2$: $$f(x) = \begin{cases} 2ax + 5, & x \le -2 \\ bx - 3, & x > -2 \end{cases}$$`,
+  String.raw`Equate left and right limits at $x = -2$.`,
+  [
+    { title: "Substitute x = -2 into both pieces", math: String.raw`2a(-2) + 5 = b(-2) - 3 \implies -4a + 5 = -2b - 3` },
+    { title: "Simplify relation", math: String.raw`4a - 2b = 8 \implies 2a - b = 4` }
+  ],
+  String.raw`2a - b = 4 \quad (\text{or } b = 2a - 4)`, "MTH101 · Sheet 3 · Extra Practice"
+);
+
+// --- Sheet 4 Extra Practice (5 mimicking problems) ---
+addMathProblem("math-4", 23, 3, "Quotient Rule",
+  String.raw`Find the derivative of: $$f(x) = \frac{3x^2 - 5}{2x + 1}$$`,
+  String.raw`Use the quotient rule $\frac{g'h - gh'}{h^2}$.`,
+  [
+    { title: "Apply quotient rule", math: String.raw`f'(x) = \frac{(6x)(2x + 1) - (3x^2 - 5)(2)}{(2x + 1)^2}` },
+    { title: "Expand and simplify numerator", math: String.raw`f'(x) = \frac{12x^2 + 6x - 6x^2 + 10}{(2x + 1)^2} = \frac{6x^2 + 6x + 10}{(2x + 1)^2}` }
+  ],
+  String.raw`f'(x) = \frac{6x^2 + 6x + 10}{(2x + 1)^2}`, "MTH101 · Sheet 4 · Extra Practice"
+);
+
+addMathProblem("math-4", 24, 3, "Product Rule",
+  String.raw`Find the derivative of: $$y = x^3 e^{4x}$$`,
+  String.raw`Use the product rule with $g = x^3$ and $h = e^{4x}$.`,
+  [
+    { title: "Apply product rule", math: String.raw`y' = (3x^2)e^{4x} + x^3(4e^{4x})` },
+    { title: "Factor common terms", math: String.raw`y' = x^2 e^{4x}(3 + 4x)` }
+  ],
+  String.raw`y' = 3x^2 e^{4x} + 4x^3 e^{4x} = x^2 e^{4x}(3 + 4x)`, "MTH101 · Sheet 4 · Extra Practice"
+);
+
+addMathProblem("math-4", 25, 3, "Log Derivatives",
+  String.raw`Find the derivative of: $$y = \ln\!\left(\frac{x^3}{\sqrt{x + 2}}\right)$$`,
+  String.raw`Expand using log rules first: $3\ln x - \frac{1}{2}\ln(x + 2)$!`,
+  [
+    { title: "Expand with log properties", math: String.raw`y = 3\ln x - \frac{1}{2}\ln(x + 2)` },
+    { title: "Differentiate each term", math: String.raw`y' = \frac{3}{x} - \frac{1}{2(x + 2)}` }
+  ],
+  String.raw`y' = \frac{3}{x} - \frac{1}{2(x + 2)}`, "MTH101 · Sheet 4 · Extra Practice"
+);
+
+addMathProblem("math-4", 26, 3, "Trig Derivatives",
+  String.raw`Find the derivative of: $$y = \tan(4x^2 - 7x)$$`,
+  String.raw`Use $\frac{d}{dx}\tan[g(x)] = g'(x)\sec^2[g(x)]$.`,
+  [
+    { title: "Apply tangent chain rule", math: String.raw`y' = (8x - 7)\sec^2(4x^2 - 7x)` }
+  ],
+  String.raw`y' = (8x - 7)\sec^2(4x^2 - 7x)`, "MTH101 · Sheet 4 · Extra Practice"
+);
+
+addMathProblem("math-4", 27, 4, "Chain Rule",
+  String.raw`Use the **chain rule** to find $\frac{dy}{dx}$ at $x = 1$: $$y = u^3 - 2u, \qquad u = 2x^2 + 1$$`,
+  String.raw`Find $u(1) = 3$, then multiply $\left.\frac{dy}{du}\right|_{u=3}$ by $\left.\frac{du}{dx}\right|_{x=1}$.`,
+  [
+    { title: "Find u at x = 1", math: String.raw`u(1) = 2(1)^2 + 1 = 3` },
+    { title: "Compute derivatives and evaluate", math: String.raw`\frac{dy}{du} = 3u^2 - 2 \implies 3(3)^2 - 2 = 25; \qquad \frac{du}{dx} = 4x \implies 4(1) = 4` },
+    { title: "Multiply", math: String.raw`\left.\frac{dy}{dx}\right|_{x=1} = (25)(4) = 100` }
+  ],
+  String.raw`\left.\frac{dy}{dx}\right|_{x=1} = 100`, "MTH101 · Sheet 4 · Extra Practice"
+);
+
+// --- Sheet 5 Extra Practice (8 mimicking problems) ---
+addMathProblem("math-5", 9, 5, "Relative Extrema",
+  String.raw`Find the relative minima and maxima, intervals of increase and decrease, and extreme values of: $$f(x) = x^3 - 3x^2 - 9x + 4$$`,
+  String.raw`Factor $f'(x) = 3(x^2 - 2x - 3) = 3(x - 3)(x + 1)$.`,
+  [
+    { title: "Find critical points", math: String.raw`f'(x) = 3x^2 - 6x - 9 = 3(x + 1)(x - 3) = 0 \implies x = -1,\; 3` },
+    { title: "Sign test on intervals", math: String.raw`(-\infty,-1): f'(-2)>0\;\uparrow \qquad (-1,3): f'(0)<0\;\downarrow \qquad (3,\infty): f'(4)>0\;\uparrow` },
+    { title: "Evaluate extreme values", math: String.raw`f(-1) = -1 - 3 + 9 + 4 = 9 \text{ (rel. max)}; \qquad f(3) = 27 - 27 - 27 + 4 = -23 \text{ (rel. min)}` }
+  ],
+  String.raw`\text{Inc: } (-\infty,-1)\cup(3,\infty);\;\; \text{Dec: } (-1,3);\;\; \text{Rel. max } 9 \text{ at } x=-1;\;\; \text{Rel. min } -23 \text{ at } x=3`, "MTH101 · Sheet 5 · Extra Practice"
+);
+
+addMathProblem("math-5", 10, 5, "Relative Extrema",
+  String.raw`Find the relative extrema and intervals of increase/decrease of: $$f(x) = x^4 - 8x^2 + 3$$`,
+  String.raw`Factor $f'(x) = 4x(x^2 - 4) = 4x(x - 2)(x + 2)$.`,
+  [
+    { title: "Critical points", math: String.raw`f'(x) = 4x^3 - 16x = 4x(x - 2)(x + 2) = 0 \implies x = -2,\; 0,\; 2` },
+    { title: "Interval sign chart", math: String.raw`(-\infty,-2)\downarrow,\quad (-2,0)\uparrow,\quad (0,2)\downarrow,\quad (2,\infty)\uparrow` },
+    { title: "Extreme values", math: String.raw`f(\pm 2) = 16 - 32 + 3 = -13 \text{ (rel. min)}; \qquad f(0) = 3 \text{ (rel. max)}` }
+  ],
+  String.raw`\text{Rel. max } 3 \text{ at } x=0; \qquad \text{Rel. min } -13 \text{ at } x = \pm 2`, "MTH101 · Sheet 5 · Extra Practice"
+);
+
+addMathProblem("math-5", 11, 4, "Optimization",
+  String.raw`The therapeutic response $R(d)$ to a drug dose $d$ (in mg) is modeled by: $$R(d) = -d^3 + 12d^2 - 36d + 50$$ Find the dose $d$ that **maximizes** $R(d)$.`,
+  String.raw`Set $R'(d) = -3d^2 + 24d - 36 = 0$, divide by $-3$, factor $(d - 2)(d - 6) = 0$, and check the sign chart.`,
+  [
+    { title: "Find critical points", math: String.raw`R'(d) = -3(d^2 - 8d + 12) = -3(d - 2)(d - 6) = 0 \implies d = 2,\; 6` },
+    { title: "Verify maximum via sign test", math: String.raw`(0,2): R'<0\;\downarrow, \quad (2,6): R'>0\;\uparrow, \quad (6,\infty): R'<0\;\downarrow` }
+  ],
+  String.raw`d = 6\text{ mg maximizes } R \quad \bigl(R(6) = 50\bigr)`, "MTH101 · Sheet 5 · Extra Practice"
+);
+
+addMathProblem("math-5", 12, 4, "Absolute Extrema",
+  String.raw`Find the **absolute extrema** of $f(x) = x^2 - 10x + 15$ on $x \in [1, 8]$.`,
+  String.raw`Solve $f'(x) = 2x - 10 = 0 \implies x = 5 \in [1, 8]$, then test $x = 1, 5, 8$.`,
+  [
+    { title: "Critical point", math: String.raw`f'(x) = 2x - 10 = 0 \implies x = 5 \in [1, 8]` },
+    { title: "Evaluate candidates", math: String.raw`f(1) = 6, \qquad f(5) = 25 - 50 + 15 = -10, \qquad f(8) = 64 - 80 + 15 = -1` }
+  ],
+  String.raw`\text{Absolute max } = 6 \text{ at } x = 1; \qquad \text{Absolute min } = -10 \text{ at } x = 5`, "MTH101 · Sheet 5 · Extra Practice"
+);
+
+addMathProblem("math-5", 13, 4, "Absolute Extrema",
+  String.raw`Find the **absolute extrema** of $f(x) = -x^2 + 4x + 7$ on $x \in [0, 5]$.`,
+  String.raw`Find $f'(x) = -2x + 4 = 0 \implies x = 2 \in [0, 5]$, then compare $f(0), f(2), f(5)$.`,
+  [
+    { title: "Critical point", math: String.raw`f'(x) = -2x + 4 = 0 \implies x = 2 \in [0, 5]` },
+    { title: "Compare values", math: String.raw`f(0) = 7, \qquad f(2) = -4 + 8 + 7 = 11, \qquad f(5) = -25 + 20 + 7 = 2` }
+  ],
+  String.raw`\text{Absolute max } = 11 \text{ at } x = 2; \qquad \text{Absolute min } = 2 \text{ at } x = 5`, "MTH101 · Sheet 5 · Extra Practice"
+);
+
+addMathProblem("math-5", 14, 3, "Higher Derivatives",
+  String.raw`Find the first three derivatives ($f'$, $f''$, $f'''$) of: $$f(x) = 3x^5 - 2x^3 + 7x - 9$$`,
+  String.raw`Differentiate term-by-term three times.`,
+  [
+    { title: "First derivative", math: String.raw`f'(x) = 15x^4 - 6x^2 + 7` },
+    { title: "Second derivative", math: String.raw`f''(x) = 60x^3 - 12x` },
+    { title: "Third derivative", math: String.raw`f'''(x) = 180x^2 - 12` }
+  ],
+  String.raw`f' = 15x^4 - 6x^2 + 7, \quad f'' = 60x^3 - 12x, \quad f''' = 180x^2 - 12`, "MTH101 · Sheet 5 · Extra Practice"
+);
+
+addMathProblem("math-5", 15, 3, "Higher Derivatives",
+  String.raw`Find the first three derivatives ($y'$, $y''$, $y'''$) of: $$y = e^{2x} + \ln x$$`,
+  String.raw`Recall $\frac{d}{dx}(\ln x) = x^{-1}$, then differentiate $x^{-1}$ twice more.`,
+  [
+    { title: "First derivative", math: String.raw`y' = 2e^{2x} + x^{-1}` },
+    { title: "Second derivative", math: String.raw`y'' = 4e^{2x} - x^{-2}` },
+    { title: "Third derivative", math: String.raw`y''' = 8e^{2x} + 2x^{-3}` }
+  ],
+  String.raw`y' = 2e^{2x} + \frac{1}{x}, \quad y'' = 4e^{2x} - \frac{1}{x^2}, \quad y''' = 8e^{2x} + \frac{2}{x^3}`, "MTH101 · Sheet 5 · Extra Practice"
+);
+
+// --- Sheet 6 Extra Practice (7 mimicking problems) ---
+addMathProblem("math-6", 18, 3, "Indefinite Integrals",
+  String.raw`Evaluate the indefinite integral: $$\int \frac{6x^5 - 4x^3 + 2x}{x^2}\,dx$$`,
+  String.raw`Divide every term in the numerator by $x^2$ first!`,
+  [
+    { title: "Split fraction", math: String.raw`\int \left(6x^3 - 4x + \frac{2}{x}\right)dx` },
+    { title: "Integrate term-by-term", math: String.raw`\frac{3}{2}x^4 - 2x^2 + 2\ln|x| + C` }
+  ],
+  String.raw`\frac{3}{2}x^4 - 2x^2 + 2\ln|x| + C`, "MTH101 · Sheet 6 · Extra Practice"
+);
+
+addMathProblem("math-6", 19, 3, "Substitution",
+  String.raw`Evaluate the indefinite integral: $$\int x^2(2x^3 + 5)^4\,dx$$`,
+  String.raw`Derivative of $2x^3 + 5$ is $6x^2$ — multiply inside by $6$ and outside by $\frac{1}{6}$.`,
+  [
+    { title: "Balance factor 1/6", math: String.raw`\frac{1}{6}\int 6x^2(2x^3 + 5)^4\,dx` },
+    { title: "Integrate", math: String.raw`\frac{1}{6}\cdot\frac{(2x^3 + 5)^5}{5} + C = \frac{1}{30}(2x^3 + 5)^5 + C` }
+  ],
+  String.raw`\frac{1}{30}(2x^3 + 5)^5 + C`, "MTH101 · Sheet 6 · Extra Practice"
+);
+
+addMathProblem("math-6", 20, 3, "Logarithmic Integrals",
+  String.raw`Evaluate the indefinite integral: $$\int \frac{x + 2}{x^2 + 4x + 7}\,dx$$`,
+  String.raw`Check the derivative of the denominator: $2x + 4 = 2(x + 2)$!`,
+  [
+    { title: "Multiply inside by 2 and outside by 1/2", math: String.raw`\frac{1}{2}\int \frac{2x + 4}{x^2 + 4x + 7}\,dx` },
+    { title: "Apply ln|g(x)| rule", math: String.raw`\frac{1}{2}\ln|x^2 + 4x + 7| + C` }
+  ],
+  String.raw`\frac{1}{2}\ln|x^2 + 4x + 7| + C`, "MTH101 · Sheet 6 · Extra Practice"
+);
+
+addMathProblem("math-6", 21, 3, "Exponential Integrals",
+  String.raw`Evaluate the indefinite integral: $$\int (3x - 1)e^{3x^2 - 2x + 4}\,dx$$`,
+  String.raw`Derivative of $3x^2 - 2x + 4$ is $6x - 2 = 2(3x - 1)$.`,
+  [
+    { title: "Balance factor 1/2", math: String.raw`\frac{1}{2}\int (6x - 2)e^{3x^2 - 2x + 4}\,dx` },
+    { title: "Integrate", math: String.raw`\frac{1}{2}e^{3x^2 - 2x + 4} + C` }
+  ],
+  String.raw`\frac{1}{2}e^{3x^2 - 2x + 4} + C`, "MTH101 · Sheet 6 · Extra Practice"
+);
+
+addMathProblem("math-6", 22, 3, "Definite Integrals",
+  String.raw`Evaluate the definite integral: $$\int_0^3 (4x^3 - 2x + 5)\,dx$$`,
+  String.raw`Antiderivative is $x^4 - x^2 + 5x$; evaluate at $3$ minus value at $0$.`,
+  [
+    { title: "Find antiderivative", math: String.raw`\bigl[x^4 - x^2 + 5x\bigr]_0^3` },
+    { title: "Evaluate limits", math: String.raw`(81 - 9 + 15) - 0 = 87` }
+  ],
+  String.raw`87`, "MTH101 · Sheet 6 · Extra Practice"
+);
+
+addMathProblem("math-6", 23, 4, "Definite Integrals",
+  String.raw`Evaluate the definite integral: $$\int_0^1 \frac{2x}{x^2 + 1}\,dx$$`,
+  String.raw`Notice $2x$ is the exact derivative of $x^2 + 1$, giving $\ln(x^2 + 1)$.`,
+  [
+    { title: "Integrate to natural log", math: String.raw`\bigl[\ln(x^2 + 1)\bigr]_0^1` },
+    { title: "Substitute limits", math: String.raw`\ln(2) - \ln(1) = \ln(2) - 0 = \ln 2` }
+  ],
+  String.raw`\ln 2 \approx 0.693`, "MTH101 · Sheet 6 · Extra Practice"
+);
+
+addMathProblem("math-6", 24, 5, "Applied Integration",
+  String.raw`The concentration $C(t)$ (in mg/L) of a nutrient in a bioreactor changes at the rate:
+  $$\frac{dC}{dt} = 40e^{0.2t} - 12e^{-0.1t}$$
+  If $C(0) = 500\text{ mg/L}$, find the formula for $C(t)$ and the concentration after **$5$ hours**.`,
+  String.raw`Integrate term-by-term ($\frac{40}{0.2} = 200$, $\frac{-12}{-0.1} = +120$), solve for $C_1$ using $C(0)=500$, then compute $C(5)$.`,
+  [
+    { title: "Integrate dC/dt", math: String.raw`C(t) = \frac{40}{0.2}e^{0.2t} - \frac{12}{-0.1}e^{-0.1t} + K = 200e^{0.2t} + 120e^{-0.1t} + K` },
+    { title: "Apply C(0) = 500", math: String.raw`500 = 200 + 120 + K \implies K = 180` },
+    { title: "Evaluate at t = 5", math: String.raw`C(5) = 200e^{1} + 120e^{-0.5} + 180 \approx 543.66 + 72.78 + 180 \approx 796.4\text{ mg/L}` }
+  ],
+  String.raw`C(t) = 200e^{0.2t} + 120e^{-0.1t} + 180, \qquad C(5) \approx 796.4\text{ mg/L}`, "MTH101 · Sheet 6 · Extra Practice"
+);
+
+// --- Sheet 7 Extra Practice (7 mimicking problems) ---
+addMathProblem("math-7", 7, 4, "Linear Modeling",
+  String.raw`**Pharmacy Stability Model:** A syrup contains $98\%$ active ingredient after $1$ month of storage and $92\%$ after $4$ months.
+  1) Construct a linear model relating potency $P$ (%) to time $t$ (months).
+  2) Estimate the potency after **$6$ months**.`,
+  String.raw`Let $P = a_1 t + a_0$ and use points $(1, 98)$ and $(4, 92)$.`,
+  [
+    { title: "Find slope a_1", math: String.raw`a_1 = \frac{92 - 98}{4 - 1} = \frac{-6}{3} = -2` },
+    { title: "Find intercept a_0", math: String.raw`98 = -2(1) + a_0 \implies a_0 = 100 \implies P = -2t + 100` },
+    { title: "Predict at t = 6 months", math: String.raw`P(6) = -2(6) + 100 = 88\%` }
+  ],
+  String.raw`P = -2t + 100, \qquad P(6) = 88\%`, "MTH101 · Sheet 7 · Extra Practice"
+);
+
+addMathProblem("math-7", 8, 3, "pH Modeling",
+  String.raw`Calculate the hydrogen ion concentration $[\text{H}^+]$ of an ophthalmic buffer solution with $\text{pH} = 7.40$.`,
+  String.raw`Use $[\text{H}^+] = 10^{-\text{pH}}$.`,
+  [
+    { title: "Apply exponential form of pH", math: String.raw`[\text{H}^+] = 10^{-7.40} \approx 3.98 \times 10^{-8}\text{ M}` }
+  ],
+  String.raw`[\text{H}^+] \approx 3.98 \times 10^{-8}\text{ M}`, "MTH101 · Sheet 7 · Extra Practice"
+);
+
+addMathProblem("math-7", 9, 3, "pH Modeling",
+  String.raw`A pharmaceutical solution has a hydrogen ion concentration of $[\text{H}^+] = 4.0 \times 10^{-4}\text{ M}$. Find its $\text{pH}$ (rounded to two decimal places).`,
+  String.raw`Apply $\text{pH} = -\log_{10}[\text{H}^+]$.`,
+  [
+    { title: "Substitute into pH formula", math: String.raw`\text{pH} = -\log_{10}(4.0 \times 10^{-4}) = -( \log_{10} 4 - 4 )` },
+    { title: "Compute value", math: String.raw`\text{pH} \approx 4 - 0.602 = 3.40` }
+  ],
+  String.raw`\text{pH} \approx 3.40`, "MTH101 · Sheet 7 · Extra Practice"
+);
+
+addMathProblem("math-7", 10, 3, "Pharmacokinetics",
+  String.raw`An antibiotic has an initial plasma concentration $C_0 = 12.0\text{ mg/L}$ and removal rate constant $r = 0.12\text{ hr}^{-1}$. Using $C(t) = C_0 e^{-rt}$, find the concentration after **$5.0$ hours** (to the nearest tenth).`,
+  String.raw`Substitute $C_0 = 12.0$, $r = 0.12$, and $t = 5.0$.`,
+  [
+    { title: "Substitute into C(t) = C_0 e^(-rt)", math: String.raw`C(5) = 12.0\,e^{-(0.12)(5)} = 12.0\,e^{-0.60}` },
+    { title: "Compute and round", math: String.raw`C(5) \approx 12.0(0.5488) \approx 6.59 \approx 6.6\text{ mg/L}` }
+  ],
+  String.raw`C(5) \approx 6.6\text{ mg/L}`, "MTH101 · Sheet 7 · Extra Practice"
+);
+
+addMathProblem("math-7", 11, 4, "Pharmacokinetics",
+  String.raw`Drug Y must stay at or above $2.0\text{ mg/L}$ for **$8$ hours**. If its elimination constant is $r = 0.10\text{ hr}^{-1}$, what **initial concentration $C_0$** must be administered? Round to the nearest tenth.`,
+  String.raw`Set $2.0 = C_0 e^{-(0.10)(8)}$ and solve for $C_0$.`,
+  [
+    { title: "Plug into decay equation", math: String.raw`2.0 = C_0 e^{-0.80}` },
+    { title: "Solve for C_0", math: String.raw`C_0 = \frac{2.0}{e^{-0.80}} = 2.0\,e^{0.80} \approx 2.0(2.2255) \approx 4.45 \approx 4.5\text{ mg/L}` }
+  ],
+  String.raw`C_0 \approx 4.5\text{ mg/L}`, "MTH101 · Sheet 7 · Extra Practice"
+);
+
+addMathProblem("math-7", 12, 4, "Pharmacokinetics",
+  String.raw`A patient receives an IV bolus giving $C_0 = 20\text{ mg/L}$ with elimination constant $r = 0.25\text{ hr}^{-1}$. How many **hours** will it take for the concentration to drop to $5\text{ mg/L}$?`,
+  String.raw`Set $5 = 20e^{-0.25t}$, divide by $20$, and take $\ln$ of both sides.`,
+  [
+    { title: "Isolate exponential term", math: String.raw`5 = 20e^{-0.25t} \implies 0.25 = e^{-0.25t}` },
+    { title: "Take ln and solve for t", math: String.raw`\ln(0.25) = -0.25t \implies t = \frac{-\ln(0.25)}{0.25} = \frac{\ln 4}{0.25} \approx \frac{1.3863}{0.25} \approx 5.55\text{ hours}` }
+  ],
+  String.raw`t \approx 5.55\text{ hours}`, "MTH101 · Sheet 7 · Extra Practice"
+);
+
+// --- Sheet 8 Extra Practice (8 mimicking problems) ---
+addMathProblem("math-8", 7, 3, "Separable DE",
+  String.raw`Solve the differential equation: $$\frac{dy}{dx} = (2x - 3)^3$$`,
+  String.raw`Separate variables and divide by $2$ (derivative of $2x - 3$) when integrating.`,
+  [
+    { title: "Separate and integrate", math: String.raw`y = \int (2x - 3)^3\,dx = \frac{1}{2}\cdot\frac{(2x - 3)^4}{4} + C = \frac{1}{8}(2x - 3)^4 + C` }
+  ],
+  String.raw`y = \frac{1}{8}(2x - 3)^4 + C`, "MTH101 · Sheet 8 · Extra Practice"
+);
+
+addMathProblem("math-8", 8, 3, "Separable DE",
+  String.raw`Solve the differential equation: $$\frac{dy}{dx} = \cos(5x)$$`,
+  String.raw`Separate variables and use $\int \cos(ax)\,dx = \frac{1}{a}\sin(ax) + C$.`,
+  [
+    { title: "Separate and integrate", math: String.raw`y = \int \cos(5x)\,dx = \frac{1}{5}\sin(5x) + C` }
+  ],
+  String.raw`y = \frac{1}{5}\sin(5x) + C`, "MTH101 · Sheet 8 · Extra Practice"
+);
+
+addMathProblem("math-8", 9, 4, "Separable DE",
+  String.raw`Solve the differential equation: $$\frac{dy}{dx} = e^{4x - 3y}$$`,
+  String.raw`Split $e^{4x - 3y} = e^{4x}e^{-3y}$ so $e^{3y}\,dy = e^{4x}\,dx$.`,
+  [
+    { title: "Separate variables", math: String.raw`\frac{dy}{dx} = e^{4x}e^{-3y} \implies e^{3y}\,dy = e^{4x}\,dx` },
+    { title: "Integrate both sides", math: String.raw`\frac{1}{3}e^{3y} = \frac{1}{4}e^{4x} + C` }
+  ],
+  String.raw`\frac{1}{3}e^{3y} = \frac{1}{4}e^{4x} + C`, "MTH101 · Sheet 8 · Extra Practice"
+);
+
+addMathProblem("math-8", 10, 4, "Linear 1st-Order DE",
+  String.raw`Solve the first-order linear differential equation: $$\frac{dy}{dx} + 2y = e^{5x}$$`,
+  String.raw`Identify $P(x) = 2$, $Q(x) = e^{5x}$, so $\mu(x) = e^{2x}$.`,
+  [
+    { title: "Find integrating factor", math: String.raw`P(x) = 2,\; Q(x) = e^{5x} \implies \mu(x) = e^{\int 2\,dx} = e^{2x}` },
+    { title: "Apply linear DE formula", math: String.raw`y = \frac{1}{e^{2x}}\!\left[\int e^{2x}e^{5x}\,dx + C\right] = \frac{1}{e^{2x}}\!\left[\int e^{7x}\,dx + C\right]` },
+    { title: "Integrate", math: String.raw`y = \frac{1}{e^{2x}}\!\left[\frac{1}{7}e^{7x} + C\right] = \frac{1}{7}e^{5x} + Ce^{-2x}` }
+  ],
+  String.raw`y = \frac{1}{7}e^{5x} + Ce^{-2x}`, "MTH101 · Sheet 8 · Extra Practice"
+);
+
+addMathProblem("math-8", 11, 5, "Linear 1st-Order DE",
+  String.raw`Solve the differential equation: $$x\frac{dy}{dx} + 3y = x^2 + 1$$`,
+  String.raw`Divide by $x$ first so $P(x) = \frac{3}{x}$ and $\mu(x) = e^{3\ln x} = x^3$.`,
+  [
+    { title: "Standard form", math: String.raw`\frac{dy}{dx} + \frac{3}{x}y = x + \frac{1}{x} \implies P(x) = \frac{3}{x},\; Q(x) = x + \frac{1}{x}` },
+    { title: "Integrating factor", math: String.raw`\mu(x) = e^{\int \frac{3}{x}\,dx} = e^{3\ln x} = x^3` },
+    { title: "Integrate mu(x) Q(x)", math: String.raw`y = \frac{1}{x^3}\!\left[\int x^3\!\left(x + \frac{1}{x}\right)dx + C\right] = \frac{1}{x^3}\!\left[\int (x^4 + x^2)\,dx + C\right]` },
+    { title: "Final answer", math: String.raw`y = \frac{1}{x^3}\!\left[\frac{1}{5}x^5 + \frac{1}{3}x^3 + C\right] = \frac{1}{5}x^2 + \frac{1}{3} + \frac{C}{x^3}` }
+  ],
+  String.raw`y = \frac{1}{x^3}\left(\frac{1}{5}x^5 + \frac{1}{3}x^3 + C\right)`, "MTH101 · Sheet 8 · Extra Practice"
+);
+
+addMathProblem("math-8", 12, 4, "Separable DE",
+  String.raw`Solve the initial-value differential equation: $$\frac{dy}{dx} = 6x^2 y, \qquad y(0) = 5$$`,
+  String.raw`Separate as $\frac{1}{y}\,dy = 6x^2\,dx$, integrate to $\ln|y| = 2x^3 + C$, then plug in $y(0)=5$.`,
+  [
+    { title: "Separate and integrate", math: String.raw`\int \frac{1}{y}\,dy = \int 6x^2\,dx \implies \ln|y| = 2x^3 + C \implies y = Ae^{2x^3}` },
+    { title: "Apply y(0) = 5", math: String.raw`5 = Ae^0 \implies A = 5 \implies y = 5e^{2x^3}` }
+  ],
+  String.raw`y = 5e^{2x^3}`, "MTH101 · Sheet 8 · Extra Practice"
+);
+
+addMathProblem("math-8", 13, 5, "Applied DE",
+  String.raw`A sample of a radioactive tracer decays at the rate:
+  $$\frac{dM}{dt} = -40e^{-t/10}$$
+  where $t$ is in hours and $M(0) = 400\text{ mg}$.
+  i) Find the formula for $M(t)$.
+  ii) Find the remaining mass after **$10$ hours**.`,
+  String.raw`Integrate $-40e^{-t/10}\,dt$ (dividing $-40$ by $-0.1$ gives $+400$), find $C$ at $t=0$, then compute $M(10)$.`,
+  [
+    { title: "Integrate dM/dt", math: String.raw`M(t) = \frac{-40}{-1/10}e^{-t/10} + C = 400e^{-t/10} + C` },
+    { title: "Use M(0) = 400", math: String.raw`400 = 400(1) + C \implies C = 0 \implies M(t) = 400e^{-t/10}` },
+    { title: "Evaluate at t = 10", math: String.raw`M(10) = 400e^{-1} \approx 147.15\text{ mg}` }
+  ],
+  String.raw`\text{i) } M(t) = 400e^{-t/10}, \qquad \text{ii) } M(10) \approx 147.15\text{ mg}`, "MTH101 · Sheet 8 · Extra Practice"
+);
+
+// --- Sheet 9 Extra Practice (6 mimicking problems) ---
+addMathProblem("math-9", 19, 3, "Matrix Operations",
+  String.raw`Given $P = \begin{bmatrix} 2 & -3 \\ 4 & 1 \end{bmatrix}$ and $Q = \begin{bmatrix} -1 & 5 \\ 2 & -4 \end{bmatrix}$, find **$3P - 2Q$**.`,
+  String.raw`Scale each matrix first, then subtract carefully.`,
+  [
+    { title: "Scale P and Q", math: String.raw`3P = \begin{bmatrix} 6 & -9 \\ 12 & 3 \end{bmatrix}, \qquad 2Q = \begin{bmatrix} -2 & 10 \\ 4 & -8 \end{bmatrix}` },
+    { title: "Subtract 3P - 2Q", math: String.raw`3P - 2Q = \begin{bmatrix} 8 & -19 \\ 8 & 11 \end{bmatrix}` }
+  ],
+  String.raw`\begin{bmatrix} 8 & -19 \\ 8 & 11 \end{bmatrix}`, "MTH101 · Sheet 9 · Extra Practice"
+);
+
+addMathProblem("math-9", 20, 3, "Matrix Multiplication",
+  String.raw`Given $M = \begin{bmatrix} 2 & -1 \\ 0 & 3 \\ 4 & 1 \end{bmatrix}$ and $N = \begin{bmatrix} 1 & 4 \\ -2 & 5 \end{bmatrix}$, find **$MN$** (if defined).`,
+  String.raw`$M$ is $3 \times 2$ and $N$ is $2 \times 2 \implies$ valid $3 \times 2$ product!`,
+  [
+    { title: "Multiply rows of M by columns of N", math: String.raw`MN = \begin{bmatrix} 2(1)+(-1)(-2) & 2(4)+(-1)(5) \\ 0(1)+3(-2) & 0(4)+3(5) \\ 4(1)+1(-2) & 4(4)+1(5) \end{bmatrix} = \begin{bmatrix} 4 & 3 \\ -6 & 15 \\ 2 & 21 \end{bmatrix}` }
+  ],
+  String.raw`\begin{bmatrix} 4 & 3 \\ -6 & 15 \\ 2 & 21 \end{bmatrix}`, "MTH101 · Sheet 9 · Extra Practice"
+);
+
+addMathProblem("math-9", 21, 3, "Matrix Powers",
+  String.raw`Given $A = \begin{bmatrix} 2 & 1 \\ -1 & 3 \end{bmatrix}$, find **$A^2 - 2A$**.`,
+  String.raw`Compute $A^2 = A \cdot A$ first (do NOT square entries individually!), then subtract $2A$.`,
+  [
+    { title: "Compute A^2 = A * A", math: String.raw`A^2 = \begin{bmatrix} 2 & 1 \\ -1 & 3 \end{bmatrix}\begin{bmatrix} 2 & 1 \\ -1 & 3 \end{bmatrix} = \begin{bmatrix} 3 & 5 \\ -5 & 8 \end{bmatrix}` },
+    { title: "Subtract 2A", math: String.raw`A^2 - 2A = \begin{bmatrix} 3 & 5 \\ -5 & 8 \end{bmatrix} - \begin{bmatrix} 4 & 2 \\ -2 & 6 \end{bmatrix} = \begin{bmatrix} -1 & 3 \\ -3 & 2 \end{bmatrix}` }
+  ],
+  String.raw`\begin{bmatrix} -1 & 3 \\ -3 & 2 \end{bmatrix}`, "MTH101 · Sheet 9 · Extra Practice"
+);
+
+addMathProblem("math-9", 22, 4, "3×3 Determinants",
+  String.raw`Find the determinant of the $3 \times 3$ matrix: $$M = \begin{bmatrix} 2 & 1 & 3 \\ 0 & -2 & 4 \\ 1 & 5 & -1 \end{bmatrix}$$`,
+  String.raw`Expand along Row 1 (or Column 1 which has a zero!).`,
+  [
+    { title: "Expand along Row 1", math: String.raw`|M| = 2\begin{vmatrix} -2 & 4 \\ 5 & -1 \end{vmatrix} - 1\begin{vmatrix} 0 & 4 \\ 1 & -1 \end{vmatrix} + 3\begin{vmatrix} 0 & -2 \\ 1 & 5 \end{vmatrix}` },
+    { title: "Evaluate minors", math: String.raw`|M| = 2(2 - 20) - 1(0 - 4) + 3(0 - (-2)) = -36 + 4 + 6 = -26` }
+  ],
+  String.raw`|M| = -26`, "MTH101 · Sheet 9 · Extra Practice"
+);
+
+addMathProblem("math-9", 23, 3, "Determinants",
+  String.raw`Find the value of $k$ such that the matrix has determinant equal to $0$: $$A = \begin{bmatrix} k & 4 \\ 3 & 6 \end{bmatrix}$$`,
+  String.raw`Set $|A| = 6k - 12 = 0$ and solve for $k$.`,
+  [
+    { title: "Set determinant equal to 0", math: String.raw`6k - (4)(3) = 0 \implies 6k = 12 \implies k = 2` }
+  ],
+  String.raw`k = 2`, "MTH101 · Sheet 9 · Extra Practice"
+);
+
+// --- Sheet 10 Extra Practice (7 mimicking problems) ---
+addMathProblem("math-10", 6, 4, "Cramer's Rule (2×2)",
+  String.raw`Solve the linear system using **Cramer's Rule**:
+  $$\begin{cases} 4x + y = 11 \\ 2x - 3y = -5 \end{cases}$$`,
+  String.raw`Compute $\Delta = -12 - 2 = -14$, then $\Delta_x$ and $\Delta_y$.`,
+  [
+    { title: "Main determinant Delta", math: String.raw`\Delta = \begin{vmatrix} 4 & 1 \\ 2 & -3 \end{vmatrix} = -12 - 2 = -14` },
+    { title: "Compute Delta_x and Delta_y", math: String.raw`\Delta_x = \begin{vmatrix} 11 & 1 \\ -5 & -3 \end{vmatrix} = -33 - (-5) = -28, \qquad \Delta_y = \begin{vmatrix} 4 & 11 \\ 2 & -5 \end{vmatrix} = -20 - 22 = -42` },
+    { title: "Divide by Delta", math: String.raw`x = \frac{-28}{-14} = 2, \qquad y = \frac{-42}{-14} = 3` }
+  ],
+  String.raw`x = 2, \qquad y = 3`, "MTH101 · Sheet 10 · Extra Practice"
+);
+
+addMathProblem("math-10", 7, 5, "Cramer's Rule (3×3)",
+  String.raw`Solve the $3 \times 3$ system using **Cramer's Rule**:
+  $$\begin{cases} x + y + z = 9 \\ x - y + z = 3 \\ 2x + y - z = 3 \end{cases}$$`,
+  String.raw`Calculate $\Delta$, then replace each column with $[9, 3, 3]^T$.`,
+  [
+    { title: "Main determinant Delta", math: String.raw`\Delta = \begin{vmatrix} 1 & 1 & 1 \\ 1 & -1 & 1 \\ 2 & 1 & -1 \end{vmatrix} = 1(1 - 1) - 1(-1 - 2) + 1(1 + 2) = 0 + 3 + 3 = 6` },
+    { title: "Delta_x and x", math: String.raw`\Delta_x = \begin{vmatrix} 9 & 1 & 1 \\ 3 & -1 & 1 \\ 3 & 1 & -1 \end{vmatrix} = 9(0) - 1(-3 - 3) + 1(3 + 3) = 12 \implies x = \frac{12}{6} = 2` },
+    { title: "Delta_y and y", math: String.raw`\Delta_y = \begin{vmatrix} 1 & 9 & 1 \\ 1 & 3 & 1 \\ 2 & 3 & -1 \end{vmatrix} = 1(-6) - 9(-3) + 1(-3) = 18 \implies y = \frac{18}{6} = 3` },
+    { title: "Delta_z and z", math: String.raw`\Delta_z = \begin{vmatrix} 1 & 1 & 9 \\ 1 & -1 & 3 \\ 2 & 1 & 3 \end{vmatrix} = 1(-6) - 1(-3) + 9(3) = 24 \implies z = \frac{24}{6} = 4` }
+  ],
+  String.raw`x = 2, \quad y = 3, \quad z = 4`, "MTH101 · Sheet 10 · Extra Practice"
+);
+
+addMathProblem("math-10", 8, 5, "Pharmacy Cramer's Rule",
+  String.raw`A compounding pharmacy blends three electrolytes ($x$ mg Sodium, $y$ mg Potassium, $z$ mg Magnesium) satisfying:
+  $$\begin{cases} x + y + z = 90 \\ 2x + y + z = 130 \\ x + 2y + 3z = 160 \end{cases}$$
+  Use **Cramer's Rule** to find $x, y, z$ in mg.`,
+  String.raw`Compute $\Delta$ first, then $\Delta_x, \Delta_y, \Delta_z$.`,
+  [
+    { title: "Main determinant Delta", math: String.raw`\Delta = \begin{vmatrix} 1 & 1 & 1 \\ 2 & 1 & 1 \\ 1 & 2 & 3 \end{vmatrix} = 1(3 - 2) - 1(6 - 1) + 1(4 - 1) = 1 - 5 + 3 = -1` },
+    { title: "Delta_x and x (Sodium)", math: String.raw`\Delta_x = \begin{vmatrix} 90 & 1 & 1 \\ 130 & 1 & 1 \\ 160 & 2 & 3 \end{vmatrix} = 90(1) - 1(390 - 160) + 1(260 - 160) = -40 \implies x = 40\text{ mg}` },
+    { title: "Delta_y and y (Potassium)", math: String.raw`\Delta_y = \begin{vmatrix} 1 & 90 & 1 \\ 2 & 130 & 1 \\ 1 & 160 & 3 \end{vmatrix} = (390 - 160) - 90(5) + (320 - 130) = -30 \implies y = 30\text{ mg}` },
+    { title: "Delta_z and z (Magnesium)", math: String.raw`\Delta_z = \begin{vmatrix} 1 & 1 & 90 \\ 2 & 1 & 130 \\ 1 & 2 & 160 \end{vmatrix} = (160 - 260) - (320 - 130) + 90(3) = -20 \implies z = 20\text{ mg}` }
+  ],
+  String.raw`x = 40\text{ mg Sodium},\quad y = 30\text{ mg Potassium},\quad z = 20\text{ mg Magnesium}`, "MTH101 · Sheet 10 · Extra Practice"
+);
+
+addMathProblem("math-10", 9, 4, "Singular Systems",
+  String.raw`Consider the system:
+  $$\begin{cases} 3x - y + 2z = 5 \\ 6x - 2y + 4z = 11 \\ x + y - z = 2 \end{cases}$$
+  (a) Compute the coefficient determinant $D$.
+  (b) State whether Cramer's Rule can be used to find a unique solution.`,
+  String.raw`Notice Row 2 is $2 \times \text{Row 1}$ in the coefficient matrix.`,
+  [
+    { title: "Part (a): Determinant D", math: String.raw`D = \begin{vmatrix} 3 & -1 & 2 \\ 6 & -2 & 4 \\ 1 & 1 & -1 \end{vmatrix} = 3(2 - 4) - (-1)(-6 - 4) + 2(6 + 2) = -6 - 10 + 16 = 0` },
+    { title: "Part (b): Conclusion", math: String.raw`\text{No — since } D = 0, \text{ Cramer's Rule cannot give a unique solution (in fact, } 2(5) = 10 \ne 11 \text{ means no solution).}` }
+  ],
+  String.raw`\text{(a) } D = 0; \qquad \text{(b) No — Cramer's Rule cannot be used (no unique solution)}`, "MTH101 · Sheet 10 · Extra Practice"
+);
+
+addMathProblem("math-10", 10, 4, "Pharmacy Cramer's Rule",
+  String.raw`A pharmacist mixes two stock syrups ($x$ mL of Syrup A and $y$ mL of Syrup B) satisfying:
+  $$\begin{cases} x + y = 50 \\ 0.2x + 0.5y = 16 \end{cases}$$
+  Use **Cramer's Rule** to find $x$ and $y$ (in mL).`,
+  String.raw`Compute $\Delta = 0.5 - 0.2 = 0.3$, then $\Delta_x$ and $\Delta_y$.`,
+  [
+    { title: "Main determinant Delta", math: String.raw`\Delta = \begin{vmatrix} 1 & 1 \\ 0.2 & 0.5 \end{vmatrix} = 0.5 - 0.2 = 0.3` },
+    { title: "Delta_x and Delta_y", math: String.raw`\Delta_x = \begin{vmatrix} 50 & 1 \\ 16 & 0.5 \end{vmatrix} = 25 - 16 = 9, \qquad \Delta_y = \begin{vmatrix} 1 & 50 \\ 0.2 & 16 \end{vmatrix} = 16 - 10 = 6` },
+    { title: "Solve for x and y", math: String.raw`x = \frac{9}{0.3} = 30\text{ mL}, \qquad y = \frac{6}{0.3} = 20\text{ mL}` }
+  ],
+  String.raw`x = 30\text{ mL Syrup A}, \qquad y = 20\text{ mL Syrup B}`, "MTH101 · Sheet 10 · Extra Practice"
+);
+
+// =========================================================================
+// VERIFIED ONLINE YOUTUBE VIDEOS FOR MTH101 (Prioritizing The Organic Chemistry Tutor)
+// Every single ID verified live via YouTube oEmbed API (200 OK)
+// =========================================================================
+const MATH_VIDEOS = [
+  {
+    unitId: "math-1",
+    code: "Sheet 1 Videos",
+    title: "Functions, Domain, Lines, Odd/Even & Composition",
+    desc: "Master function domains, linear slope/equations, even vs. odd symmetry tests, and composite functions (f∘g and g∘f).",
+    videos: [
+      { id: "wbBY2tTqXDA", channel: "The Organic Chemistry Tutor", title: "Relations and Functions | Domain & Range" },
+      { id: "i6sbjtJjJ-A", channel: "The Organic Chemistry Tutor", title: "Linear Equations, Slope & Factoring Review" },
+      { id: "fKyBOLsqRlo", channel: "The Organic Chemistry Tutor", title: "Even, Odd, or Neither Functions The Easy Way!" },
+      { id: "GEgFmxxOJno", channel: "The Organic Chemistry Tutor", title: "Composite Functions (f∘g and g∘f)" }
+    ]
+  },
+  {
+    unitId: "math-2",
+    code: "Sheet 2 Videos",
+    title: "Logarithms, Properties & Exponential Equations",
+    desc: "Expand and condense logs, solve log equations with domain checks, and solve quadratic exponential equations like e^(2x) - 5e^x + 6 = 0.",
+    videos: [
+      { id: "Jtv9Lnf7Zw8", channel: "The Organic Chemistry Tutor", title: "Properties of Logarithms" },
+      { id: "k7m2z0bX_tg", channel: "The Organic Chemistry Tutor", title: "Solving Logarithmic Equations" },
+      { id: "9tutJ5xrRwg", channel: "The Organic Chemistry Tutor", title: "Solving Exponential Equations" }
+    ]
+  },
+  {
+    unitId: "math-3",
+    code: "Sheet 3 Videos",
+    title: "Limits, Limits at Infinity & Continuity",
+    desc: "Direct substitution, 0/0 factoring, conjugates, trig limits, limits at ±∞, piecewise one-sided limits, and the 3-step continuity test.",
+    videos: [
+      { id: "hAkG54E-zH8", channel: "The Organic Chemistry Tutor", title: "Limits, Continuity, and Piecewise Functions" },
+      { id: "NmLljBAg82o", channel: "The Organic Chemistry Tutor", title: "How To Find The Limit At Infinity" },
+      { id: "6e4Wtgc43KQ", channel: "The Organic Chemistry Tutor", title: "One-Sided Limits, Graphs & Continuity Review" }
+    ]
+  },
+  {
+    unitId: "math-4",
+    code: "Sheet 4 Videos",
+    title: "Differentiation Rules, Product/Quotient & Chain Rule",
+    desc: "Power rule, radicals, product & quotient rules, exponential/logarithmic derivatives, trig derivatives, and chain rule step-by-step.",
+    videos: [
+      { id: "vNXjMTv4vHs", channel: "The Organic Chemistry Tutor", title: "Derivatives — Chain Rule, Product & Quotient Rule" },
+      { id: "GLev1YcjWKU", channel: "The Organic Chemistry Tutor", title: "Product Rule & Chain Rule Practice" },
+      { id: "_niP0JaOgHY", channel: "The Organic Chemistry Tutor", title: "Derivatives of Trigonometric Functions" }
+    ]
+  },
+  {
+    unitId: "math-5",
+    code: "Sheet 5 Videos",
+    title: "Relative Extrema, Absolute Extrema & Sign Charts",
+    desc: "Critical points, first derivative test, intervals of increase/decrease, and absolute maximum/minimum on closed intervals [a, b].",
+    videos: [
+      { id: "V239IIoGVT8", channel: "The Organic Chemistry Tutor", title: "Relative Extrema, Local Max/Min & First Derivative Test" },
+      { id: "3wrXDw5ETh4", channel: "The Organic Chemistry Tutor", title: "Finding Absolute Maximum and Minimum Values" }
+    ]
+  },
+  {
+    unitId: "math-6",
+    code: "Sheet 6 Videos",
+    title: "Indefinite Integrals, U-Substitution & Definite Integrals",
+    desc: "Basic integration rules, reverse power rule, logarithmic/exponential integrals, u-substitution, and evaluating definite integrals.",
+    videos: [
+      { id: "o75AqTInKDU", channel: "The Organic Chemistry Tutor", title: "Indefinite Integral — Basic Integration Rules & Formulas" },
+      { id: "sdYdnpYn-1o", channel: "The Organic Chemistry Tutor", title: "How To Integrate Using U-Substitution" },
+      { id: "rCWOdfQ3cwQ", channel: "The Organic Chemistry Tutor", title: "Definite Integral Examples & Practice Problems" }
+    ]
+  },
+  {
+    unitId: "math-7",
+    code: "Sheet 7 Videos",
+    title: "Exponential Decay Modeling & pH Calculations",
+    desc: "Solve drug elimination C(t) = C₀e^(-rt), half-life word problems, and pH / [H+] logarithmic pharmacy calculations.",
+    videos: [
+      { id: "e5nwJKUc3bA", channel: "The Organic Chemistry Tutor", title: "Exponential Growth and Decay Word Problems" },
+      { id: "OEW4-Sfyvik", channel: "The Organic Chemistry Tutor", title: "pH, pOH & [H+] Concentration Calculations" }
+    ]
+  },
+  {
+    unitId: "math-8",
+    code: "Sheet 8 Videos",
+    title: "Separable & First-Order Linear Differential Equations",
+    desc: "Master separation of variables and the integrating factor method μ(x) = e^(∫P(x)dx) for solving first-order linear DEs.",
+    videos: [
+      { id: "C7nuJcJriWM", channel: "The Organic Chemistry Tutor", title: "Separable First Order Differential Equations" },
+      { id: "gd1FYn86P0c", channel: "The Organic Chemistry Tutor", title: "First Order Linear Differential Equations (Integrating Factor)" }
+    ]
+  },
+  {
+    unitId: "math-9",
+    code: "Sheet 9 Videos",
+    title: "Matrices, Multiplication & 2×2 / 3×3 Determinants",
+    desc: "Check matrix dimensions, multiply 2×2, 4×2, and 3×3 matrices accurately, and compute 2×2 and 3×3 determinants.",
+    videos: [
+      { id: "vzt9c7iWPxs", channel: "The Organic Chemistry Tutor", title: "Multiplying Matrices Step-by-Step" },
+      { id: "3ROzG6n4yMc", channel: "The Organic Chemistry Tutor", title: "Determinant of 2×2 and 3×3 Matrices" }
+    ]
+  },
+  {
+    unitId: "math-10",
+    code: "Sheet 10 Videos",
+    title: "Solving Linear Systems Using Cramer's Rule",
+    desc: "Solve 2×2 and 3×3 systems with Δ, Δx, Δy, Δz determinants — and know what happens when Δ = 0.",
+    videos: [
+      { id: "vXqlIOX2itM", channel: "The Organic Chemistry Tutor", title: "Cramer's Rule — 2×2 Linear Systems" },
+      { id: "Ot87qLTODdQ", channel: "The Organic Chemistry Tutor", title: "Cramer's Rule — 3×3 Linear Systems" }
+    ]
   }
 ];

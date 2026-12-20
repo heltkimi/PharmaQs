@@ -645,7 +645,7 @@
     const ALL_VIEWS = [
       "home", "empty-folder", "ibs-hub", "ibs-mocks",
       "ibs-revision", "ibs-lectures", "ibs-videos",
-      "math-hub", "math-sheets", "math-revision", "math-mocks",
+      "math-hub", "math-sheets", "math-revision", "math-mocks", "math-videos",
       "exam", "results"
     ];
 
@@ -673,6 +673,7 @@
       const badgeVideos = document.getElementById("nav-badge-videos");
       const badgeMathSheets = document.getElementById("nav-badge-math-sheets");
       const badgeMathRev = document.getElementById("nav-badge-math-rev");
+      const badgeMathVids = document.getElementById("nav-badge-math-videos");
       if (dailyTxt) dailyTxt.textContent = `${todaySolved} / ${DAILY_GOAL} Qs`;
       if (dailyBar) dailyBar.style.width = `${pct}%`;
       const st = computeStreak();
@@ -685,6 +686,9 @@
       }
       if (badgeMathRev && typeof MATH_QUESTIONS !== "undefined") {
         badgeMathRev.textContent = String(MATH_QUESTIONS.filter(q => q.lec === "math-rev").length);
+      }
+      if (badgeMathVids && typeof MATH_VIDEOS !== "undefined") {
+        badgeMathVids.textContent = String(MATH_VIDEOS.reduce((s, g) => s + g.videos.length, 0));
       }
     }
 
@@ -706,6 +710,9 @@
     function switchView(name) {
       if (activeView === "ibs-videos" && name !== "ibs-videos") {
         closeIBSVideoPlayer(true);
+      }
+      if (activeView === "math-videos" && name !== "math-videos") {
+        closeMathVideoPlayer(true);
       }
       activeView = name;
       ALL_VIEWS.forEach(v => {
@@ -776,6 +783,7 @@
     // MATHEMATICS (MTH101) — NAVIGATION, HUB, SHEETS, REVISION, MOCKS & FORMULA SHEET
     // =========================================================================
     let mathRevCategoryFilter = "all";
+    let mathSheetSourceFilter = "all"; // "all" | "official" | "practice"
 
     function openMathHub() {
       renderMathHub();
@@ -793,6 +801,10 @@
       } else if (folder === "math-mocks") {
         renderMathMocks();
         switchView("math-mocks");
+      } else if (folder === "math-videos") {
+        closeMathVideoPlayer(true);
+        renderMathVideos();
+        switchView("math-videos");
       }
     }
 
@@ -878,23 +890,77 @@
             <div class="flex items-center justify-between text-xs font-bold text-violet-600 dark:text-violet-400"><span>Open Math Mocks</span><span class="group-hover:translate-x-1 transition-transform">→</span></div>
           </div>
         </button>
+
+        <button onclick="openMathFolder('math-videos')" class="group text-left p-6 rounded-3xl rd-card rd-card-interactive border-t-[3px] border-t-rose-500 flex flex-col justify-between gap-5">
+          <div class="space-y-3.5">
+            <div class="flex items-center justify-between">
+              <div class="w-11 h-11 rounded-2xl bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-300 flex items-center justify-center">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="3"/><polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none"/></svg>
+              </div>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300">${typeof MATH_VIDEOS !== "undefined" ? MATH_VIDEOS.reduce((s, g) => s + g.videos.length, 0) : 26} YouTube Videos</span>
+            </div>
+            <div>
+              <h2 class="font-display text-lg font-extrabold text-slate-900 dark:text-white">Math Videos</h2>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Curated YouTube tutorials by The Organic Chemistry Tutor covering every MTH101 sheet (1–10).</p>
+            </div>
+          </div>
+          <div class="space-y-2.5">
+            <div class="flex flex-wrap gap-1.5 text-[10.5px] font-semibold text-slate-500 dark:text-slate-400">
+              <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800">The Organic Chemistry Tutor</span>
+              <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800">Sheets 1–10</span>
+            </div>
+            <div class="flex items-center justify-between text-xs font-bold text-rose-600 dark:text-rose-400"><span>Watch YouTube Lessons</span><span class="group-hover:translate-x-1 transition-transform">→</span></div>
+          </div>
+        </button>
       `;
+    }
+
+    function setMathSheetSourceFilter(mode) {
+      mathSheetSourceFilter = mode;
+      renderMathSheets();
     }
 
     function renderMathSheets() {
       const grid = document.getElementById("math-sheets-grid");
+      const bar = document.getElementById("math-sheets-filter-bar");
       if (!grid || typeof MATH_UNITS === "undefined") return;
       const units = MATH_UNITS.filter(u => u.group === "sheets");
+      const allSheetQs = MATH_QUESTIONS.filter(q => q.lec !== "math-rev");
+      const offTotal = allSheetQs.filter(q => q.isOfficial).length;
+      const extTotal = allSheetQs.length - offTotal;
+
+      if (bar) {
+        const pills = [
+          { id: "all", label: `All Problems (${allSheetQs.length})` },
+          { id: "official", label: `Official Sheet Only (${offTotal})` },
+          { id: "practice", label: `Extra Practice Only (${extTotal})` }
+        ];
+        bar.innerHTML = pills.map(p => `
+          <button type="button" onclick="setMathSheetSourceFilter('${p.id}')" class="px-3.5 py-1.5 rounded-xl border text-xs font-bold transition-colors ${mathSheetSourceFilter === p.id ? "bg-dojo-500 border-dojo-500 text-white shadow-sm" : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-dojo-400"}">${p.label}</button>
+        `).join("");
+      }
+
       grid.innerHTML = units.map(u => {
-        const qs = MATH_QUESTIONS.filter(q => q.lec === u.id);
+        const allQs = MATH_QUESTIONS.filter(q => q.lec === u.id);
+        const offCnt = allQs.filter(q => q.isOfficial).length;
+        const extCnt = allQs.length - offCnt;
+        const qs = mathSheetSourceFilter === "official"
+          ? allQs.filter(q => q.isOfficial)
+          : mathSheetSourceFilter === "practice"
+            ? allQs.filter(q => !q.isOfficial)
+            : allQs;
         const solvedCnt = qs.filter(q => records.solvedQuestions && records.solvedQuestions[q.id]).length;
         const rec = records.lectures[u.id];
-        const cats = [...new Set(qs.map(q => q.category))].slice(0, 4);
+        const cats = [...new Set(allQs.map(q => q.category))].slice(0, 4);
+        const hasVid = typeof MATH_VIDEOS !== "undefined" && MATH_VIDEOS.some(v => v.unitId === u.id);
         return `
           <div class="p-5 rounded-3xl rd-card rd-card-interactive flex flex-col justify-between gap-4">
             <div class="space-y-2.5">
               <div class="flex items-start justify-between gap-2">
-                <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">${escapeHtml(u.code)}</span>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">${escapeHtml(u.code)}</span>
+                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 tabular-nums">${offCnt} sheet + ${extCnt} extra</span>
+                </div>
                 ${rec
                   ? `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 tabular-nums">Best ${rec.bestPct}% (${getLetterGrade(rec.bestPct)})</span>`
                   : solvedCnt > 0
@@ -910,15 +976,87 @@
               </div>
             </div>
             <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-slate-800/80">
-              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums">📓 ${qs.length} problems${solvedCnt > 0 && rec ? ` · ${solvedCnt} solved` : ""}</span>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums">📓 ${qs.length} Qs</span>
+                ${hasVid ? `<button type="button" onclick="openMathFolder('math-videos'); openMathVideo('${u.id}', 0)" class="text-[11px] font-bold px-2 py-1 rounded-lg bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-500/25 transition-colors">▶ Video</button>` : ""}
+              </div>
               <div class="flex items-center gap-1.5">
-                <button type="button" onclick="startMathSheet('${u.id}', { shuffle: true })" title="Shuffle problems" class="px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-bold text-slate-600 dark:text-slate-300 transition-colors">🔀</button>
-                <button type="button" onclick="startMathSheet('${u.id}')" class="px-4 py-2 rounded-xl bg-dojo-500 hover:bg-dojo-600 text-white text-xs font-bold shadow-sm transition-colors">Solve Sheet →</button>
+                <button type="button" onclick="startMathSheet('${u.id}', { shuffle: true, sourceFilter: '${mathSheetSourceFilter}' })" ${qs.length === 0 ? "disabled" : ""} title="Shuffle problems" class="px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 text-xs font-bold text-slate-600 dark:text-slate-300 transition-colors">🔀</button>
+                <button type="button" onclick="startMathSheet('${u.id}', { sourceFilter: '${mathSheetSourceFilter}' })" ${qs.length === 0 ? "disabled" : ""} class="px-4 py-2 rounded-xl bg-dojo-500 hover:bg-dojo-600 disabled:opacity-40 text-white text-xs font-bold shadow-sm transition-colors">Solve Sheet →</button>
               </div>
             </div>
           </div>
         `;
       }).join("");
+    }
+
+    function renderMathVideos() {
+      const grid = document.getElementById("math-videos-grid");
+      if (!grid || typeof MATH_VIDEOS === "undefined") return;
+      grid.innerHTML = MATH_VIDEOS.map(g => `
+        <div class="p-5 rounded-3xl rd-card flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-rose-50 dark:bg-rose-500/20 text-rose-700 dark:text-rose-300">${escapeHtml(g.code)}</span>
+              <span class="text-[10.5px] font-bold text-slate-500 dark:text-slate-400">${g.videos.length} YouTube lessons</span>
+            </div>
+            <div>
+              <h3 class="font-display text-[15.5px] font-extrabold text-slate-900 dark:text-white leading-snug">${escapeHtml(g.title)}</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">${escapeHtml(g.desc)}</p>
+            </div>
+            <div class="space-y-1.5 pt-1">
+              ${g.videos.map((v, vi) => `
+                <button type="button" onclick="openMathVideo('${g.unitId}', ${vi})" class="w-full text-left px-3 py-2 rounded-xl border border-slate-200/80 dark:border-white/10 bg-slate-50/70 dark:bg-white/[0.04] hover:border-rose-400 dark:hover:border-rose-400/60 hover:bg-rose-50/50 dark:hover:bg-rose-500/10 transition-colors flex items-center justify-between gap-2.5">
+                  <span class="flex items-center gap-2 min-w-0">
+                    <span class="w-6 h-6 rounded-lg bg-rose-600 text-white text-[10px] font-extrabold flex items-center justify-center shrink-0">▶</span>
+                    <span class="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">${escapeHtml(v.title)}</span>
+                  </span>
+                  <span class="text-[10px] font-semibold text-slate-400 shrink-0 hidden sm:inline">Organic Chem Tutor</span>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-slate-800/80">
+            <button type="button" onclick="startMathSheet('${g.unitId}')" class="text-xs font-bold text-dojo-600 dark:text-indigo-400 hover:underline">📓 Practice ${escapeHtml(g.code.replace(" Videos", ""))} →</button>
+            <button type="button" onclick="openMathVideo('${g.unitId}', 0)" class="px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm transition-colors">▶ Watch First</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openMathVideo(unitId, vidIdx = 0) {
+      if (typeof MATH_VIDEOS === "undefined") return;
+      const group = MATH_VIDEOS.find(g => g.unitId === unitId);
+      if (!group || !group.videos.length) return;
+      const idx = Math.max(0, Math.min(group.videos.length - 1, Number(vidIdx) || 0));
+      const v = group.videos[idx];
+      const wrap = document.getElementById("math-video-player-wrap");
+      const iframe = document.getElementById("math-vid-iframe");
+      const titleEl = document.getElementById("math-vid-player-title");
+      const badgeEl = document.getElementById("math-vid-unit-badge");
+      const ytLink = document.getElementById("math-vid-yt-link");
+      const sw = document.getElementById("math-vid-switcher");
+
+      if (badgeEl) badgeEl.textContent = group.code.replace(" Videos", "");
+      if (titleEl) titleEl.textContent = v.title;
+      if (ytLink) ytLink.href = `https://www.youtube.com/watch?v=${v.id}`;
+      if (iframe) iframe.src = `https://www.youtube-nocookie.com/embed/${v.id}?rel=0&autoplay=1`;
+      if (sw) {
+        sw.innerHTML = group.videos.map((item, i) => `
+          <button type="button" onclick="openMathVideo('${unitId}', ${i})" class="px-3 py-1.5 rounded-xl border text-xs font-bold transition-colors ${i === idx ? "bg-rose-600 border-rose-600 text-white" : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-rose-400"}">▶ ${escapeHtml(item.title)}</button>
+        `).join("");
+      }
+      wrap?.classList.remove("hidden");
+      window.PharmaCloud?.trackVideoPlay?.(`math_${unitId}_${v.id}`);
+      wrap?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function closeMathVideoPlayer(silent = false) {
+      const wrap = document.getElementById("math-video-player-wrap");
+      const iframe = document.getElementById("math-vid-iframe");
+      if (iframe) iframe.src = "";
+      if (wrap) wrap.classList.add("hidden");
+      if (!silent) window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function setMathRevFilter(cat) {
@@ -1003,6 +1141,11 @@
       if (typeof MATH_QUESTIONS === "undefined") return;
       const unit = MATH_UNITS.find(u => u.id === unitId);
       let qs = MATH_QUESTIONS.filter(q => q.lec === unitId);
+      if (opts.sourceFilter === "official") {
+        qs = qs.filter(q => q.isOfficial);
+      } else if (opts.sourceFilter === "practice") {
+        qs = qs.filter(q => !q.isOfficial);
+      }
       if (opts.category && opts.category !== "all") {
         qs = qs.filter(q => q.category === opts.category);
       }
@@ -1299,6 +1442,12 @@
           sub: `${m.badge} · ${m.questionIds.length} sheet problems`,
           action: () => { closeModal("modal-search"); startMathMock(m.id); }
         })) : []),
+        ...(typeof MATH_VIDEOS !== "undefined" ? MATH_VIDEOS.map(v => ({
+          tag: "Math Video",
+          title: `${v.code}: ${v.title}`,
+          sub: `${v.videos.length} YouTube lessons · The Organic Chemistry Tutor`,
+          action: () => { closeModal("modal-search"); openMathFolder("math-videos"); openMathVideo(v.unitId, 0); }
+        })) : []),
         {
           tag: "Math Ref",
           title: "MTH101 Official Formula Sheet",
@@ -1457,7 +1606,7 @@
             </div>
             <div>
               <h3 class="font-display text-xl font-extrabold text-slate-900 dark:text-white">Mathematics</h3>
-              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">MTH101 — Official Sheets 1–10, Revision Sheet &amp; 4 Mock Papers with step-by-step math.</p>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">MTH101 — Official Sheets 1–10 + Extra Practice, Revision Sheet, 4 Mocks &amp; Organic Chem Tutor videos.</p>
             </div>
           </div>
           <div class="space-y-3">
@@ -2159,8 +2308,12 @@
       document.getElementById("q-counter").textContent = `Q ${idx + 1} / ${total}`;
       const tm = TYPE_META[q.type] || TYPE_META.mcq;
       const typeChip = document.getElementById("q-type-chip");
-      typeChip.textContent = tm.label;
-      typeChip.className = `text-[11px] font-bold px-2.5 py-1 rounded-lg ${tm.cls}`;
+      typeChip.textContent = q.type === "math" ? (q.isOfficial ? "Official Sheet" : "Extra Practice") : tm.label;
+      typeChip.className = q.type === "math"
+        ? (q.isOfficial
+            ? "text-[11px] font-bold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300"
+            : "text-[11px] font-bold px-2.5 py-1 rounded-lg bg-sky-50 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300")
+        : `text-[11px] font-bold px-2.5 py-1 rounded-lg ${tm.cls}`;
       document.getElementById("q-pts-badge").textContent = `${q.pts} pt${q.pts === 1 ? "" : "s"}`;
       document.getElementById("q-lec-chip").textContent = getLecShortLabel(q.lec);
 
