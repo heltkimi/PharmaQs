@@ -12,3 +12,6 @@ window.PHARMADOJO_FIREBASE_CONFIG = {
 
 // Strictly authorized Admin email for /admin.html (enforced in Firestore Security Rules)
 window.PHARMADOJO_ADMIN_EMAIL = "heltkimi@gmail.com";
+
+// Secure origin-locked Cloudflare Worker proxy for Gemini AI Tutor (API key stored encrypted on Cloudflare)
+window.PHARMADOJO_GEMINI_PROXY_URL = "https://pharmadojo-gemini.heltkimi.workers.dev";

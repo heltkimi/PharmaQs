@@ -824,9 +824,9 @@ async function submitQuestionReport(report) {
 }
 
 // =========================================================================
-// FIREBASE AI LOGIC — LIVE GEMINI TUTOR CHAT (GEMINI DEVELOPER API)
+// GEMINI TUTOR CHAT — SECURE PROXY / FIREBASE AI LOGIC / OPTIONAL LOCAL KEY
 // =========================================================================
-const GEMINI_TUTOR_MODELS = ["gemini-3.5-flash-lite", "gemini-2.5-flash-lite", "gemini-3.8-flash"];
+const GEMINI_TUTOR_MODELS = ["gemini-2.5-flash-lite", "gemini-2.5-flash", "gemini-flash-lite-latest"];
 
 async function askGeminiTutor({ questionContext, history = [], userMessage }) {
   if (!userMessage || !String(userMessage).trim()) {
@@ -834,14 +834,14 @@ async function askGeminiTutor({ questionContext, history = [], userMessage }) {
   }
 
   const systemInstruction = [
-    "You are PharmaDojo's friendly Year 1 Pharmacy (IBS 1, BUE) study tutor.",
+    "You are PharmaDojo's friendly Year 1 Pharmacy (BUE) study tutor covering IBS 1, Mathematics (MTH101), and Organic Chemistry 1 (PMC102).",
     "Always explain concepts in clear, simple English suited for a first-year pharmacy student.",
     "Avoid unexplained abbreviations — always write out full terms (for example, write 'extracellular matrix' instead of 'ECM', 'sarcoplasmic reticulum' instead of 'SR').",
-    "Stay focused on the student's current IBS 1 question and lecture syllabus.",
+    "Stay strictly focused on the student's current question and active lecture syllabus.",
     "Keep replies concise and scannable (short paragraphs or 3-5 bullet points, under 180 words unless the student asks for a deep dive).",
     "",
     "CURRENT QUESTION CONTEXT:",
-    questionContext || "IBS 1 Year 1 Pharmacy question."
+    questionContext || "Year 1 Pharmacy (BUE) study question."
   ].join("\n");
 
   const cleanHistory = (Array.isArray(history) ? history : [])
@@ -853,8 +853,71 @@ async function askGeminiTutor({ questionContext, history = [], userMessage }) {
     }));
 
   const msgText = String(userMessage).trim().slice(0, 800);
+  const contents = [
+    ...cleanHistory,
+    { role: "user", parts: [{ text: msgText }] }
+  ];
 
-  // 1. Primary path: Connected Firebase AI Logic (Gemini Developer API — zero user API key required)
+  // 0. Preferred path when configured: Secure backend proxy (e.g., Cloudflare Worker holding the secret key)
+  const proxyUrl = String(window.PHARMADOJO_GEMINI_PROXY_URL || "").trim();
+  if (proxyUrl) {
+    try {
+      const resp = await fetch(proxyUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: systemInstruction }] },
+          contents,
+          generationConfig: { temperature: 0.6, maxOutputTokens: 600 }
+        })
+      });
+      if (resp.ok) {
+        const data = await resp.json();
+        const reply = (data?.text || data?.candidates?.[0]?.content?.parts?.[0]?.text || "").trim();
+        if (reply) {
+          return { ok: true, text: reply, model: data?.model || "gemini-2.5-flash-lite", source: "secure-proxy" };
+        }
+      }
+    } catch (err) {
+      console.warn("Gemini Tutor proxy error:", err?.message || err);
+    }
+  }
+
+  // 1. Personal Gemini API key saved locally in the user's own browser (supports both AQ. auth keys and AIza keys)
+  let personalKey = "";
+  try { personalKey = (localStorage.getItem("pharmadojo_gemini_key_v1") || "").trim(); } catch (e) {}
+  if (personalKey) {
+    for (const modelName of GEMINI_TUTOR_MODELS) {
+      try {
+        const resp = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "x-goog-api-key": personalKey
+            },
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: systemInstruction }] },
+              contents,
+              generationConfig: { temperature: 0.6, maxOutputTokens: 600 }
+            })
+          }
+        );
+        if (resp.ok) {
+          const data = await resp.json();
+          const reply = (data?.candidates?.[0]?.content?.parts?.[0]?.text || "").trim();
+          if (reply) {
+            return { ok: true, text: reply, model: modelName, source: "personal-key" };
+          }
+        }
+      } catch (err) {
+        console.warn(`Personal Gemini key (${modelName}) error:`, err?.message || err);
+      }
+    }
+  }
+
+  // 2. Connected Firebase AI Logic fallback (Gemini Developer API — zero user API key required)
   if (aiReady && ai) {
     let lastErr = null;
     for (const modelName of GEMINI_TUTOR_MODELS) {
@@ -878,65 +941,28 @@ async function askGeminiTutor({ questionContext, history = [], userMessage }) {
         console.warn(`Gemini Tutor (${modelName}) error:`, err?.message || err);
       }
     }
-    // If personal API key is also saved, try it as fallback before reporting error
-    const fallbackKey = (() => {
-      try { return (localStorage.getItem("pharmadojo_gemini_key_v1") || "").trim(); } catch (e) { return ""; }
-    })();
-    if (!fallbackKey) {
-      const msg = String(lastErr?.message || "");
-      if (/429|quota|resource_exhausted/i.test(msg)) {
-        return { ok: false, error: "Gemini is busy right now (rate limit). Wait a few seconds and try again." };
-      }
-      if (/free tier is not available|billing|PERMISSION_DENIED|403/i.test(msg)) {
-        return {
-          ok: false,
-          needsKeyOrBilling: true,
-          error: "The shared Gemini API for this project needs billing enabled in Google AI Studio, OR you can paste your own Gemini API key below to chat right now."
-        };
-      }
-      return { ok: false, error: "Could not reach Gemini right now. Please try again in a moment." };
+    const msg = String(lastErr?.message || "");
+    if (/429|quota|resource_exhausted/i.test(msg)) {
+      return { ok: false, error: "Gemini is busy right now (rate limit). Wait a few seconds and try again." };
     }
+    if (/free tier is not available|billing|PERMISSION_DENIED|403/i.test(msg)) {
+      return {
+        ok: false,
+        needsKeyOrBilling: true,
+        error: "The shared Gemini API for this project needs billing enabled in Google AI Studio, OR you can paste your own Gemini API key below to chat right now."
+      };
+    }
+    return { ok: false, error: "Could not reach Gemini right now. Please try again in a moment." };
   }
 
-  // 2. Fallback path: Optional personal Gemini API key saved in browser
-  let personalKey = "";
-  try { personalKey = (localStorage.getItem("pharmadojo_gemini_key_v1") || "").trim(); } catch (e) {}
-  if (!personalKey) {
-    return { ok: false, error: "Gemini tutor is still initializing. Please try again in a moment." };
-  }
-
-  try {
-    const contents = [
-      ...cleanHistory,
-      { role: "user", parts: [{ text: msgText }] }
-    ];
-    const resp = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${encodeURIComponent(personalKey)}`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: systemInstruction }] },
-          contents,
-          generationConfig: { temperature: 0.6, maxOutputTokens: 600 }
-        })
-      }
-    );
-    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-    const data = await resp.json();
-    const reply = (data?.candidates?.[0]?.content?.parts?.[0]?.text || "").trim();
-    if (!reply) throw new Error("Empty Gemini response");
-    return { ok: true, text: reply, model: "gemini-3.8-flash", source: "personal-key" };
-  } catch (err) {
-    return { ok: false, error: "Could not reach Gemini right now. Please try again." };
-  }
+  return { ok: false, needsKeyOrBilling: true, error: "Gemini tutor is not connected yet. Paste your Gemini API key below or connect the site proxy." };
 }
 
 initCloud();
 
 window.PharmaCloud = {
   isReady: () => cloudReady,
-  isAIReady: () => aiReady,
+  isAIReady: () => Boolean(String(window.PHARMADOJO_GEMINI_PROXY_URL || "").trim() || aiReady),
   askGeminiTutor,
   sendPresenceHeartbeat,
   getCurrentUser: () => currentUser,

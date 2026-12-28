@@ -50,8 +50,8 @@ rules_version = '2';
 //     lec_rev_1..lec_rev_5, lec_rev_7..lec_rev_12 (emitted when client normalizes '-' to '_'),
 //     lec_math-1..lec_math-10, lec_math-rev (MTH101 hyphenated),
 //     lec_math_1..lec_math_10, lec_math_rev (MTH101 underscored),
-//     lec_org-1..lec_org-6, lec_org-oral (PMC102 hyphenated),
-//     lec_org_1..lec_org_6, lec_org_oral (PMC102 underscored),
+//     lec_org-1..lec_org-7, lec_org-oral (PMC102 hyphenated),
+//     lec_org_1..lec_org_7, lec_org_oral (PMC102 underscored),
 //     lec_unknown
 //
 // Collection: analytics_visitors
@@ -268,9 +268,9 @@ service cloud.firestore {
         'lec_math_1', 'lec_math_2', 'lec_math_3', 'lec_math_4', 'lec_math_5',
         'lec_math_6', 'lec_math_7', 'lec_math_8', 'lec_math_9', 'lec_math_10', 'lec_math_rev',
         'lec_org-1', 'lec_org-2', 'lec_org-3', 'lec_org-4', 'lec_org-5',
-        'lec_org-6', 'lec_org-oral',
+        'lec_org-6', 'lec_org-7', 'lec_org-oral',
         'lec_org_1', 'lec_org_2', 'lec_org_3', 'lec_org_4', 'lec_org_5',
-        'lec_org_6', 'lec_org_oral',
+        'lec_org_6', 'lec_org_7', 'lec_org_oral',
         'lec_unknown'
       ];
     }
@@ -359,6 +359,7 @@ service cloud.firestore {
         isValidCounterCreate(data, 'lec_org-4', 100) &&
         isValidCounterCreate(data, 'lec_org-5', 100) &&
         isValidCounterCreate(data, 'lec_org-6', 100) &&
+        isValidCounterCreate(data, 'lec_org-7', 100) &&
         isValidCounterCreate(data, 'lec_org-oral', 100) &&
         isValidCounterCreate(data, 'lec_org_1', 100) &&
         isValidCounterCreate(data, 'lec_org_2', 100) &&
@@ -366,6 +367,7 @@ service cloud.firestore {
         isValidCounterCreate(data, 'lec_org_4', 100) &&
         isValidCounterCreate(data, 'lec_org_5', 100) &&
         isValidCounterCreate(data, 'lec_org_6', 100) &&
+        isValidCounterCreate(data, 'lec_org_7', 100) &&
         isValidCounterCreate(data, 'lec_org_oral', 100);
     }
 
@@ -453,6 +455,7 @@ service cloud.firestore {
         isValidCounterUpdate(after, before, changed, 'lec_org-4', 100) &&
         isValidCounterUpdate(after, before, changed, 'lec_org-5', 100) &&
         isValidCounterUpdate(after, before, changed, 'lec_org-6', 100) &&
+        isValidCounterUpdate(after, before, changed, 'lec_org-7', 100) &&
         isValidCounterUpdate(after, before, changed, 'lec_org-oral', 100) &&
         isValidCounterUpdate(after, before, changed, 'lec_org_1', 100) &&
         isValidCounterUpdate(after, before, changed, 'lec_org_2', 100) &&
@@ -460,6 +463,7 @@ service cloud.firestore {
         isValidCounterUpdate(after, before, changed, 'lec_org_4', 100) &&
         isValidCounterUpdate(after, before, changed, 'lec_org_5', 100) &&
         isValidCounterUpdate(after, before, changed, 'lec_org_6', 100) &&
+        isValidCounterUpdate(after, before, changed, 'lec_org_7', 100) &&
         isValidCounterUpdate(after, before, changed, 'lec_org_oral', 100);
     }
 

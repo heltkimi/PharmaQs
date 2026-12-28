@@ -177,7 +177,7 @@
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                   <span>Math Mocks</span>
                 </span>
-                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300">4</span>
+                <span id="nav-badge-math-mocks" class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300">4</span>
               </button>
               <button data-nav="math-videos" onclick="navigateWithGuard(() => openMathFolder('math-videos'))" class="sidebar-link w-full flex items-center justify-between px-3 py-2 rounded-xl text-[13px] font-semibold transition-colors">
                 <span class="flex items-center gap-2.5">
@@ -210,21 +210,21 @@
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
                   <span>Lectures 1–12</span>
                 </span>
-                <span id="nav-badge-org-lecs" class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-white/10 text-violet-200 tabular-nums">103</span>
+                <span id="nav-badge-org-lecs" class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-white/10 text-violet-200 tabular-nums">405</span>
               </button>
               <button data-nav="org-oral" onclick="navigateWithGuard(() => openOrganicFolder('org-oral'))" class="sidebar-link w-full flex items-center justify-between px-3 py-2 rounded-xl text-[13px] font-semibold transition-colors">
                 <span class="flex items-center gap-2.5">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
                   <span>Final &amp; Oral Bank</span>
                 </span>
-                <span id="nav-badge-org-oral" class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-white/10 text-violet-200 tabular-nums">12</span>
+                <span id="nav-badge-org-oral" class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-white/10 text-violet-200 tabular-nums">104</span>
               </button>
               <button data-nav="org-mocks" onclick="navigateWithGuard(() => openOrganicFolder('org-mocks'))" class="sidebar-link w-full flex items-center justify-between px-3 py-2 rounded-xl text-[13px] font-semibold transition-colors">
                 <span class="flex items-center gap-2.5">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                   <span>Organic Mocks</span>
                 </span>
-                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300">4</span>
+                <span id="nav-badge-org-mocks" class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300">6</span>
               </button>
               <button data-nav="org-videos" onclick="navigateWithGuard(() => openOrganicFolder('org-videos'))" class="sidebar-link w-full flex items-center justify-between px-3 py-2 rounded-xl text-[13px] font-semibold transition-colors">
                 <span class="flex items-center gap-2.5">
@@ -559,7 +559,7 @@
             <div class="space-y-1">
               <button onclick="openOrganicHub()" class="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-violet-600 dark:hover:text-violet-400 inline-flex items-center gap-1">← Organic Hub</button>
               <h1 class="font-display text-2xl font-extrabold text-slate-900 dark:text-white">Lectures 1–12 (Active Syllabus)</h1>
-              <p class="text-sm text-slate-500 dark:text-slate-400">Six focused units covering the required PMC102 lectures, official questions, mechanisms and structures.</p>
+              <p class="text-sm text-slate-500 dark:text-slate-400">Clean, focused units covering all 12 PMC102 lectures with MCQs, matching, mechanisms, and chemical structures.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <button type="button" onclick="openOrganicCheatSheet()" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-violet-500 transition-colors">🧪 Cheat Sheets</button>
@@ -589,8 +589,8 @@
           <div class="flex flex-wrap items-end justify-between gap-3">
             <div class="space-y-1">
               <button onclick="openOrganicHub()" class="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-violet-600 dark:hover:text-violet-400 inline-flex items-center gap-1">← Organic Hub</button>
-              <h1 class="font-display text-2xl font-extrabold text-slate-900 dark:text-white">Organic Chemistry Mock Exams (1–4)</h1>
-              <p class="text-sm text-slate-500 dark:text-slate-400">Formative, midterm, Oral Exam and full Written Final simulations from the active PMC102 bank.</p>
+              <h1 class="font-display text-2xl font-extrabold text-slate-900 dark:text-white">Organic Chemistry Mock Exams (1–6)</h1>
+              <p class="text-sm text-slate-500 dark:text-slate-400">Full 100-mark Written Final papers (75 Qs), half-course deep mocks, and the Official Oral Exam Simulator.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <button type="button" onclick="openOrganicCheatSheet()" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-violet-500 transition-colors">🧪 Cheat Sheets</button>
@@ -1257,11 +1257,12 @@
         </div>
         <button type="button" onclick="closeModal('modal-org-sheets')" aria-label="Close" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
       </div>
-      <div id="org-sheet-tabs" class="flex flex-wrap gap-2" role="tablist" aria-label="Organic reference sheets">
-        <button type="button" role="tab" data-org-sheet-tab="se" onclick="renderOrganicCheatSheet('se')" class="px-3 py-2 rounded-xl border text-xs font-bold transition-colors">SE Table &amp; 21 Reagents</button>
-        <button type="button" role="tab" data-org-sheet-tab="directors" onclick="renderOrganicCheatSheet('directors')" class="px-3 py-2 rounded-xl border text-xs font-bold transition-colors">Activators &amp; Deactivators</button>
-        <button type="button" role="tab" data-org-sheet-tab="aromaticity" onclick="renderOrganicCheatSheet('aromaticity')" class="px-3 py-2 rounded-xl border text-xs font-bold transition-colors">Aromaticity (Hückel)</button>
-        <button type="button" role="tab" data-org-sheet-tab="common" onclick="renderOrganicCheatSheet('common')" class="px-3 py-2 rounded-xl border text-xs font-bold transition-colors">16 Common Names</button>
+      <div id="org-sheet-tabs" class="flex flex-wrap gap-1.5" role="tablist" aria-label="Organic reference sheets">
+        <button type="button" role="tab" data-org-sheet-tab="se" onclick="renderOrganicCheatSheet('se')" class="px-3 py-1.5 rounded-xl border text-xs font-bold transition-colors">Benzene SE</button>
+        <button type="button" role="tab" data-org-sheet-tab="reagents" onclick="renderOrganicCheatSheet('reagents')" class="px-3 py-1.5 rounded-xl border text-xs font-bold transition-colors">Reagents (21)</button>
+        <button type="button" role="tab" data-org-sheet-tab="directors" onclick="renderOrganicCheatSheet('directors')" class="px-3 py-1.5 rounded-xl border text-xs font-bold transition-colors">Directors (o/p vs m)</button>
+        <button type="button" role="tab" data-org-sheet-tab="aromaticity" onclick="renderOrganicCheatSheet('aromaticity')" class="px-3 py-1.5 rounded-xl border text-xs font-bold transition-colors">Aromaticity</button>
+        <button type="button" role="tab" data-org-sheet-tab="common" onclick="renderOrganicCheatSheet('common')" class="px-3 py-1.5 rounded-xl border text-xs font-bold transition-colors">Common Names &amp; Rules</button>
       </div>
       <div id="org-sheets-body" class="space-y-4"></div>
       <div class="flex justify-end pt-2 border-t border-slate-100 dark:border-slate-800">
@@ -1289,12 +1290,12 @@
   <div id="toast" class="fixed bottom-5 right-5 z-[90] px-4 py-2.5 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs sm:text-sm font-bold shadow-xl translate-y-24 opacity-0 pointer-events-none transition-all duration-200"></div>
 
   <script src="ibs-videos/data/youtube-catalog.js?v=1"></script>
-  <script src="js/firebase-config.js?v=6"></script>
+  <script src="js/firebase-config.js?v=7"></script>
   <script src="js/questions-data.js?v=9"></script>
   <script src="js/math-data.js?v=2"></script>
-  <script src="js/organic-data.js?v=1"></script>
-  <script src="js/app.js?v=13"></script>
+  <script src="js/organic-data.js?v=2"></script>
+  <script src="js/app.js?v=14"></script>
   <script src="js/ambient-particles.js?v=9"></script>
-  <script type="module" src="js/firebase-client.js?v=12"></script>
+  <script type="module" src="js/firebase-client.js?v=13"></script>
 </body>
 </html>

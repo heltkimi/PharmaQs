@@ -55,12 +55,21 @@ const ORGANIC_UNITS = [
   },
   {
     id: "org-6",
-    code: "Lectures 9–12",
-    title: "Directors, SN2Ar, Arenes, Alcohols, Ethers & Phenols",
-    subtitle: "Activators/deactivators, SN2Ar, benzylic oxidation, NaBH4/LiAlH4, Grignard, PCC/KMnO4, Williamson, ethers/epoxides & Aspirin (Kolbe)",
+    code: "Lectures 9 & 10",
+    title: "Directing Effects, SN2Ar & Arenes",
+    subtitle: "Activators (+M/+I), meta deactivators (−M/−I), halogen exception (−I > +M), disubstituted orientation & sterics, SN2Ar & benzylic oxidation",
+    prof: "Prof. Bassem Heshmat Naguib",
+    icon: "🧭",
+    examTip: "Meisenheimer details on p.7 and benzyne on p.9 are excluded. Master directing effects, disubstituted orientation, addition–elimination SN2Ar, and benzylic oxidation."
+  },
+  {
+    id: "org-7",
+    code: "Lectures 11 & 12",
+    title: "Alcohols, Ethers, Epoxides & Phenols",
+    subtitle: "IUPAC naming, H-bonding BP, NaBH4/LiAlH4, Grignard, PCC/KMnO4/H2Cr2O7, Williamson, ether cleavage, epoxides, phenol acidity, cresol & Aspirin (Kolbe)",
     prof: "Prof. Bassem Heshmat Naguib",
     icon: "💊",
-    examTip: "Benzyne (p.9), p.7, NaBH4/LiAlH4 structures, alcohol→RX mech (p.17–18), ether mechs, vanillin & p.27 anisole alkylation are excluded. Master Directors, Oxidation/Reduction, Grignard, Cresol & Aspirin!"
+    examTip: "NaBH4/LiAlH4 structures, alcohol→RX mechanisms, ether mechanisms, vanillin, and phenol→anisole alkylation are excluded. Focus on products, selectivity, acidity, and Aspirin synthesis."
   },
   {
     id: "org-oral",
@@ -134,12 +143,19 @@ const ORGANIC_VIDEOS = [
   },
   {
     unitId: "org-6",
-    code: "Lectures 9–12 Videos",
-    title: "Directors, SN2Ar, Arenes, Alcohols, Ethers & Phenols",
+    code: "Lectures 9 & 10 Videos",
+    title: "Directing Effects, SN2Ar & Arenes",
     videos: [
       { id: "BDooDi7zQxo", title: "Ortho, Meta, Para Directors — Activating & Deactivating Groups", channel: "The Organic Chemistry Tutor" },
       { id: "IaplvqRJL1I", title: "Nucleophilic Aromatic Substitution (SN2Ar Meisenheimer)", channel: "The Organic Chemistry Tutor" },
-      { id: "UnL46hdLhTU", title: "Benzene Side Chain Oxidation (Arenes → Benzoic Acid)", channel: "The Organic Chemistry Tutor" },
+      { id: "UnL46hdLhTU", title: "Benzene Side Chain Oxidation (Arenes → Benzoic Acid)", channel: "The Organic Chemistry Tutor" }
+    ]
+  },
+  {
+    unitId: "org-7",
+    code: "Lectures 11 & 12 Videos",
+    title: "Alcohols, Ethers, Epoxides & Phenols",
+    videos: [
       { id: "kggg1dqvxX8", title: "Naming Alcohols — IUPAC Nomenclature", channel: "The Organic Chemistry Tutor" },
       { id: "K07VceUan0k", title: "Oxidation of Alcohols (PCC, KMnO4, H2Cr2O7)", channel: "The Organic Chemistry Tutor" },
       { id: "Pp0LeL0SkRg", title: "NaBH4 & LiAlH4 Reduction of Aldehydes, Ketones & Acids", channel: "The Organic Chemistry Tutor" },
@@ -750,7 +766,7 @@ const ORGANIC_QUESTIONS = [
   // =========================================================================
   {
     id: "O3-Q1", lec: "org-3", type: "mcq", pts: 1, isOfficial: true, examWeight: "Written Final",
-    prompt: "What are the common names for Ethene, Propene, and 2-Methylpropene? (Prof. Bassem: Guaranteed in Final!)",
+    prompt: "What are the common names for Ethene, Propene, and 2-Methylpropene?",
     smiles: [
       { smiles: "C=C", label: "Ethene" },
       { smiles: "CC=C", label: "Propene" },
@@ -902,7 +918,7 @@ const ORGANIC_QUESTIONS = [
   },
   {
     id: "O3-Q14", lec: "org-3", type: "org", pts: 3, isOfficial: true, examWeight: "Written Final",
-    prompt: "GUARANTEED WRITTEN FINAL MECHANISM #1: Write the complete 3-step E1 mechanism for the dehydration of 2-butanol (CH3–CH2–CH(OH)–CH3) with conc. H2SO4 at 180°C.",
+    prompt: "Write the complete 3-step E1 mechanism for the dehydration of 2-butanol (CH3–CH2–CH(OH)–CH3) with conc. H2SO4 at 180°C.",
     smiles: "CCC(O)C",
     hint: "3 steps: (1) Protonation of −OH → oxonium ion; (2) Dehydration (−H2O) → 2° carbocation; (3) Deprotonation (−H+) via Saytzeff's rule → 2-butene (major) + 1-butene (minor).",
     steps: [
@@ -920,7 +936,7 @@ const ORGANIC_QUESTIONS = [
   },
   {
     id: "O3-Q15", lec: "org-3", type: "org", pts: 3, isOfficial: true, examWeight: "Both Written & Oral",
-    prompt: "GUARANTEED WRITTEN FINAL MECHANISM #2: Write the complete 2-step electrophilic addition mechanism of propene (CH3–CH=CH2) + HBr (Markovnikov's rule).",
+    prompt: "Write the complete 2-step electrophilic addition mechanism of propene (CH3–CH=CH2) + HBr (Markovnikov's rule).",
     smiles: "CC=C",
     hint: "Show BOTH possible carbocation pathways (2° carbocation formed vs 1° carbocation NOT formed), then attack by Br− on the 2° carbocation!",
     steps: [
@@ -1154,7 +1170,7 @@ const ORGANIC_QUESTIONS = [
   },
   {
     id: "O4-Q9", lec: "org-4", type: "org", pts: 2, isOfficial: true, examWeight: "Both Written & Oral",
-    prompt: "Official Oral Q2: Classify each alkyl chloride below as 1°, 2°, or 3°, then arrange them in DECREASING order of reactivity toward SN2 reaction:",
+    prompt: "Classify each alkyl chloride below as 1°, 2°, or 3°, then arrange them in decreasing order of reactivity toward SN2 reaction:",
     smiles: [
       { smiles: "CCC(C)Cl", label: "(A) 2-chlorobutane" },
       { smiles: "CCC(C)(C)Cl", label: "(B) 2-chloro-2-methylbutane" },
@@ -1230,7 +1246,7 @@ const ORGANIC_QUESTIONS = [
   },
   {
     id: "O4-Q13", lec: "org-4", type: "org", pts: 3, isOfficial: true, examWeight: "Oral Exam",
-    prompt: "ORAL MECHANISM DRILL: Explain and write the key differences & steps of SN2 (1° RX + OH−) vs SN1 (3° RX + Nu−).",
+    prompt: "Explain and write the key differences & steps of SN2 (1° RX + OH−) vs SN1 (3° RX + Nu−).",
     hint: "Remember: Prof. Bassem said in Recording 2 that SN1 & SN2 mechanisms can be asked in the Oral Exam!",
     steps: [
       { title: "SN2 — Bimolecular (1 Step, 1° Haloalkane)", math: "\\text{Rate} = k[\\text{RX}][\\text{Nu}^-] \\quad|\\quad \\text{HO}^- \\text{ attacks backside} \\rightarrow [\\text{HO}\\cdots\\text{CH}_3\\cdots\\text{Cl}]^\\ddagger \\text{ (TS)} \\rightarrow \\text{CH}_3\\text{OH} + \\text{Cl}^-" },
@@ -1368,7 +1384,7 @@ const ORGANIC_QUESTIONS = [
   },
   {
     id: "O5-Q10", lec: "org-5", type: "match", pts: 2, isOfficial: true, examWeight: "Written Final",
-    prompt: "MASTER TABLE DRILL (Prof. Bassem: 'Very Important for MCQ, Complete & Conversion!'): Match each Benzene SE reaction with its exact electrophile:",
+    prompt: "Match each Benzene electrophilic substitution (SE) reaction with its exact electrophile:",
     pairs: [
       { term: "Nitration (HNO3 / H2SO4)", match: "Nitronium cation (NO2+)" },
       { term: "Sulfonation (fuming H2SO4)", match: "Sulfur trioxide gas (SO3)" },
@@ -1396,7 +1412,7 @@ const ORGANIC_QUESTIONS = [
   },
   {
     id: "O5-Q12", lec: "org-5", type: "org", pts: 3, isOfficial: true, examWeight: "Written Final",
-    prompt: "GUARANTEED WRITTEN FINAL MECHANISM #3: Write the complete 3-step mechanism for the Nitration of Benzene (Benzene + HNO3 / H2SO4 → Nitrobenzene).",
+    prompt: "Write the complete 3-step mechanism for the Nitration of Benzene (Benzene + HNO3 / H2SO4 → Nitrobenzene).",
     smiles: "c1ccccc1",
     hint: "3 steps: (1) Formation of NO2+ electrophile; (2) Slow electrophilic attack → resonance-stabilized σ-complex (3 resonance forms); (3) Fast deprotonation by HSO4− → nitrobenzene + H2SO4.",
     steps: [
@@ -1411,7 +1427,7 @@ const ORGANIC_QUESTIONS = [
   },
   {
     id: "O5-Q13", lec: "org-5", type: "org", pts: 3, isOfficial: true, examWeight: "Both Written & Oral",
-    prompt: "GUARANTEED WRITTEN FINAL MECHANISM #4: Write the complete 3-step mechanism for the Bromination (or Chlorination) of Benzene (Benzene + Br2 / FeBr3).",
+    prompt: "Write the complete 3-step mechanism for the Bromination (or Chlorination) of Benzene (Benzene + Br2 / FeBr3).",
     smiles: "c1ccccc1",
     hint: "Step 1 generates Br+ + FeBr4− (or Cl+ + FeCl4−); Step 2 adds Br+ to form σ-complex; Step 3 FeBr4− removes H+ → Bromobenzene + HBr + FeBr3.",
     steps: [
@@ -1426,7 +1442,7 @@ const ORGANIC_QUESTIONS = [
   },
   {
     id: "O5-Q14", lec: "org-5", type: "org", pts: 3, isOfficial: true, examWeight: "Written Final",
-    prompt: "GUARANTEED WRITTEN FINAL MECHANISMS #5 & #6: Write the 3-step mechanisms for (A) Friedel-Crafts Alkylation (Benzene + CH3Cl / AlCl3) and (B) Friedel-Crafts Acylation (Benzene + CH3COCl / AlCl3).",
+    prompt: "Write the 3-step mechanisms for (A) Friedel-Crafts Alkylation (Benzene + CH3Cl / AlCl3) and (B) Friedel-Crafts Acylation (Benzene + CH3COCl / AlCl3).",
     smiles: "c1ccccc1",
     hint: "Alkylation electrophile = CH3+ (+ AlCl4−) → Toluene. Acylation electrophile = acylium cation CH3–C+=O ↔ CH3–C≡O+ (+ AlCl4−) → Acetophenone.",
     steps: [
@@ -1445,7 +1461,7 @@ const ORGANIC_QUESTIONS = [
   },
   {
     id: "O5-Q15", lec: "org-5", type: "org", pts: 2, isOfficial: true, examWeight: "Both Written & Oral",
-    prompt: "Mono- & Disubstituted Aromatic Nomenclature (Official Oral Q3): Write the correct ortho/meta/para AND numbered IUPAC names for these 5 benzene derivatives:",
+    prompt: "Write the correct ortho/meta/para and numbered IUPAC names for these 5 benzene derivatives:",
     smiles: [
       { smiles: "Cc1ccc(Cl)cc1", label: "(1)" },
       { smiles: "Nc1ccccc1Cl", label: "(2)" },
@@ -1467,7 +1483,7 @@ const ORGANIC_QUESTIONS = [
   },
   {
     id: "O5-Q16", lec: "org-5", type: "org", pts: 2, isOfficial: true, examWeight: "Both Written & Oral",
-    prompt: "Draw the skeletal structures for these 6 disubstituted & phenyl aromatic compounds (Official Oral Q1):\n(1) m-chlorobenzaldehyde, (2) 1,4-dichlorobenzene, (3) p-methoxytoluene, (4) m-nitrobenzoic acid, (5) 2-phenylpropanol, (6) 2-phenylpentane.",
+    prompt: "Draw the skeletal structures for these 6 disubstituted and phenyl aromatic compounds:\n(1) m-chlorobenzaldehyde, (2) 1,4-dichlorobenzene, (3) p-methoxytoluene, (4) m-nitrobenzoic acid, (5) 2-phenylpropanol, (6) 2-phenylpentane.",
     hint: "When a benzene ring is attached to an alkyl chain with a functional group (like −OH) or branched chain, the ring is named as the substituent 'phenyl' (C6H5−)!",
     steps: [
       { title: "Disubstituted benzenes (1–4)", math: "\\text{m- (1,3), p- (1,4); benzaldehyde = Ph-CHO, toluene = Ph-CH}_3\\text{, benzoic acid = Ph-COOH}" },
@@ -1487,9 +1503,9 @@ const ORGANIC_QUESTIONS = [
   },
 
   // =========================================================================
-  // UNIT 6 (org-6): LECTURES 9–12 — DIRECTORS, SN2Ar, ARENES, ALCOHOLS, ETHERS & PHENOLS
-  // (Excludes cancelled p.7/9 Benzyne, NaBH4/LiAlH4 structures, p.17-18 alc->RX mech,
-  //  p.19 note, ether mechs, vanillin, oxocyclopropane, 3-chloro-1,2-epoxypropane, p.27 anisole)
+  // UNIT 6 (org-6): LECTURES 9 & 10 — DIRECTORS, SN2Ar & ARENES
+  // (Excludes cancelled p.7 Meisenheimer details and p.9 benzyne)
+  // O6-Q6–Q12 and O6-Q16–Q18 belong to org-7; their IDs remain unchanged for mock compatibility.
   // =========================================================================
   {
     id: "O6-Q1", lec: "org-6", type: "mcq", pts: 1, isOfficial: true, examWeight: "Both Written & Oral",
@@ -1560,7 +1576,7 @@ const ORGANIC_QUESTIONS = [
     slide: "Lect 9–12 p.11 · Imp. Reagents #14(c)"
   },
   {
-    id: "O6-Q6", lec: "org-6", type: "mcq", pts: 1, isOfficial: true, examWeight: "Written Final",
+    id: "O6-Q6", lec: "org-7", type: "mcq", pts: 1, isOfficial: true, examWeight: "Written Final",
     prompt: "Why do alcohols (R–OH) have significantly HIGHER boiling points than ethers (R–O–R) of the same molecular weight?",
     options: [
       "Ethers have higher molecular weights",
@@ -1573,7 +1589,7 @@ const ORGANIC_QUESTIONS = [
     slide: "Lect 9–12 p.13–14"
   },
   {
-    id: "O6-Q7", lec: "org-6", type: "mcq", pts: 1, isOfficial: true, examWeight: "Written Final",
+    id: "O6-Q7", lec: "org-7", type: "mcq", pts: 1, isOfficial: true, examWeight: "Written Final",
     prompt: "Compare the reducing agents NaBH4 (mild) and LiAlH4 (very strong):",
     options: [
       "NaBH4 reduces carboxylic acids, aldehydes, and ketones; LiAlH4 reduces aldehydes only",
@@ -1586,7 +1602,7 @@ const ORGANIC_QUESTIONS = [
     slide: "Lect 9–12 p.15 · Imp. Reagents #16 & #17"
   },
   {
-    id: "O6-Q8", lec: "org-6", type: "mcq", pts: 1, isOfficial: true, examWeight: "Written Final",
+    id: "O6-Q8", lec: "org-7", type: "mcq", pts: 1, isOfficial: true, examWeight: "Written Final",
     prompt: "What alcohol class is produced when a Grignard reagent (CH3MgBr in THF, followed by H2O hydrolysis) reacts with (A) an aldehyde vs (B) a ketone?",
     options: [
       "(A) 1° alcohol | (B) 2° alcohol",
@@ -1599,7 +1615,7 @@ const ORGANIC_QUESTIONS = [
     slide: "Lect 9–12 p.16 · Imp. Reagents #18"
   },
   {
-    id: "O6-Q9", lec: "org-6", type: "mcq", pts: 1, isOfficial: true, examWeight: "Written Final",
+    id: "O6-Q9", lec: "org-7", type: "mcq", pts: 1, isOfficial: true, examWeight: "Written Final",
     prompt: "Compare oxidation of 1°, 2°, and 3° alcohols using PCC (mild) vs KMnO4 / H2Cr2O7 (strong):",
     options: [
       "1° alcohol + PCC → carboxylic acid; 1° alcohol + KMnO4 → aldehyde",
@@ -1612,7 +1628,7 @@ const ORGANIC_QUESTIONS = [
     slide: "Lect 9–12 p.20–21 · Imp. Reagents #14 & #15"
   },
   {
-    id: "O6-Q10", lec: "org-6", type: "mcq", pts: 1, isOfficial: true, examWeight: "Both Written & Oral",
+    id: "O6-Q10", lec: "org-7", type: "mcq", pts: 1, isOfficial: true, examWeight: "Both Written & Oral",
     prompt: "Why are phenols MORE acidic than aliphatic alcohols, and how do −NO2 and −CH3 affect phenol acidity?",
     smiles: [
       { smiles: "Oc1ccc([N+](=O)[O-])cc1", label: "p-Nitrophenol" },
@@ -1630,7 +1646,7 @@ const ORGANIC_QUESTIONS = [
     slide: "Lect 9–12 p.25–26 · Final Oral Q6(8)"
   },
   {
-    id: "O6-Q11", lec: "org-6", type: "mcq", pts: 1, isOfficial: true, examWeight: "Written Final",
+    id: "O6-Q11", lec: "org-7", type: "mcq", pts: 1, isOfficial: true, examWeight: "Written Final",
     prompt: "Which reaction sequence is used to synthesize Aspirin (acetylsalicylic acid) starting from Phenol?",
     smiles: "CC(=O)Oc1ccccc1C(=O)O",
     options: [
@@ -1644,7 +1660,7 @@ const ORGANIC_QUESTIONS = [
     slide: "Lect 9–12 p.27 · Revision p.4–5 Q10"
   },
   {
-    id: "O6-Q12", lec: "org-6", type: "mcq", pts: 1, isOfficial: true, examWeight: "Written Final",
+    id: "O6-Q12", lec: "org-7", type: "mcq", pts: 1, isOfficial: true, examWeight: "Written Final",
     prompt: "How are cyclic ethers (epoxides / alkene oxides) prepared from alkenes (e.g., 2-butene → 2-butene oxide)?",
     smiles: "CC1OC1C",
     options: [
@@ -1709,7 +1725,7 @@ const ORGANIC_QUESTIONS = [
     slide: "Lect 9–12 p.5 · Final Oral Q4(2)"
   },
   {
-    id: "O6-Q16", lec: "org-6", type: "org", pts: 2, isOfficial: true, examWeight: "Both Written & Oral",
+    id: "O6-Q16", lec: "org-7", type: "org", pts: 2, isOfficial: true, examWeight: "Both Written & Oral",
     prompt: "Alcohol Oxidation & Reduction Drill (Lect 9–12 p.15, 20–22 & Final Oral Q5 #1):\n(1) 2-Propanol (isopropanol) + H2Cr2O7 → ?\n(2) Benzyl alcohol (Ph–CH2OH) + PCC → ?\n(3) Benzyl alcohol (Ph–CH2OH) + KMnO4 → ?\n(4) Cyclohexanol + H2Cr2O7 → ?\n(5) Acetic acid (CH3COOH) + LiAlH4 / H2O → ?",
     smiles: [
       { smiles: "CC(O)C", label: "(1) 2-propanol" },
@@ -1735,7 +1751,7 @@ const ORGANIC_QUESTIONS = [
     slide: "Lect 9–12 p.15, 21 · Final Oral Q5(1)"
   },
   {
-    id: "O6-Q17", lec: "org-6", type: "org", pts: 2, isOfficial: true, examWeight: "Both Written & Oral",
+    id: "O6-Q17", lec: "org-7", type: "org", pts: 2, isOfficial: true, examWeight: "Both Written & Oral",
     prompt: "Williamson Ether Synthesis, Ether Cleavage & Phenol Reactions (Official Final Oral Q5 #9 & Lect 9–12):\n(1) 2 CH3CH2OH + 2 Na → [A] + CH3I → [B]\n(2) CH3–O–CH3 + excess HI (or HBr) → ?\n(3) Phenol + CH3COCl → ?\n(4) Phenol + (1) NaOH/CO2, (2) HCl → [C] + acetic anhydride → [D]",
     smiles: [
       { smiles: "CCO", label: "(1) Ethanol" },
@@ -1759,7 +1775,7 @@ const ORGANIC_QUESTIONS = [
     slide: "Final Oral Q5(9) · Lect 9–12 p.19, 24–27"
   },
   {
-    id: "O6-Q18", lec: "org-6", type: "org", pts: 2, isOfficial: false, examWeight: "Written Final",
+    id: "O6-Q18", lec: "org-7", type: "org", pts: 2, isOfficial: false, examWeight: "Written Final",
     prompt: "Grignard Synthesis Practice: Predict the alcohol product of each Grignard reaction:\n(1) Acetone (CH3COCH3) + CH3MgBr / THF, then H2O → ?\n(2) Acetaldehyde (CH3CHO) + CH3MgBr / THF, then H2O → ?\n(3) Benzaldehyde (PhCHO) + CH3MgBr / THF, then H2O → ?",
     smiles: [
       { smiles: "CC(=O)C", label: "(1) Acetone" },
@@ -1783,11 +1799,11 @@ const ORGANIC_QUESTIONS = [
   },
 
   // =========================================================================
-  // UNIT 7 (org-oral): FINAL REVISION 26–27 & OFFICIAL ORAL TRAINING BANK
+  // ORAL UNIT (org-oral): FINAL REVISION 26–27 & OFFICIAL ORAL TRAINING BANK
   // =========================================================================
   {
     id: "OR-Q1", lec: "org-oral", type: "mcq", pts: 1, isOfficial: true, examWeight: "Written Final",
-    prompt: "PROF. BASSEM LIVE CORRECTION (Recording 1): What is the CORRECT IUPAC name for the 5-carbon chloro-alcohol shown in Final Revision 26–27 Example (2)?",
+    prompt: "What is the correct IUPAC name for the 5-carbon chloro-alcohol shown below?",
     smiles: "CCC(Cl)CCO",
     options: [
       "3-chlorobutan-1-ol",
@@ -1801,7 +1817,7 @@ const ORGANIC_QUESTIONS = [
   },
   {
     id: "OR-Q2", lec: "org-oral", type: "mcq", pts: 1, isOfficial: true, examWeight: "Written Final",
-    prompt: "PROF. BASSEM LIVE ADDITION (Recording 1): What is the structure of o-Cresol (which Prof. Bassem added live to the Common Names list)?",
+    prompt: "What is the chemical structure of o-Cresol (required common name)?",
     smiles: "Cc1ccccc1O",
     options: [
       "Benzene ring with −OH and −OCH3 at positions 1,2",
@@ -1815,7 +1831,7 @@ const ORGANIC_QUESTIONS = [
   },
   {
     id: "OR-Q3", lec: "org-oral", type: "match", pts: 2, isOfficial: true, examWeight: "Written Final",
-    prompt: "COMMON NAMES MASTER DRILL (Prof. Bassem: 'Guaranteed in the Final!'): Match each common name with its exact structure/formula:",
+    prompt: "Match each required common name with its exact structure or formula:",
     pairs: [
       { term: "Anisole", match: "Ph–OCH3 (methoxybenzene)" },
       { term: "Acetophenone", match: "Ph–COCH3 (methyl phenyl ketone)" },
@@ -1846,7 +1862,7 @@ const ORGANIC_QUESTIONS = [
   },
   {
     id: "OR-Q5", lec: "org-oral", type: "org", pts: 3, isOfficial: true, examWeight: "Written Final",
-    prompt: "FINAL REVISION 1-STEP CONVERSIONS SET A (Prof. Bassem: 'Final conversions come from these exact ideas!'):\n(1) Propane → 2-bromopropane\n(2) Propane → 2-chloropropane + 1-chloropropane\n(3) Propene → 2-bromopropane\n(4) Propene → 1-bromopropane\n(5) Propene → 3-bromopropene\n(6) Ethylene → Ethylene glycol (1,2-ethanediol)",
+    prompt: "Complete these 1-step organic conversions (Set A):\n(1) Propane → 2-bromopropane\n(2) Propane → 2-chloropropane + 1-chloropropane\n(3) Propene → 2-bromopropane\n(4) Propene → 1-bromopropane\n(5) Propene → 3-bromopropene\n(6) Ethylene → Ethylene glycol (1,2-ethanediol)",
     hint: "Every single one of these 6 is a 1-STEP reagent conversion! Distinguish Br2/UV vs Cl2/UV vs HBr vs HBr/H2O2 vs NBS vs cold KMnO4.",
     steps: [
       { title: "(1) Selective alkane bromination", math: "\\text{CH}_3\\text{CH}_2\\text{CH}_3 + \\textbf{Br}_2 / \\textbf{UV} \\rightarrow \\text{CH}_3\\text{CH(Br)CH}_3" },
@@ -1862,7 +1878,7 @@ const ORGANIC_QUESTIONS = [
   },
   {
     id: "OR-Q6", lec: "org-oral", type: "org", pts: 3, isOfficial: true, examWeight: "Written Final",
-    prompt: "FINAL REVISION 1-STEP CONVERSIONS SET B:\n(7) Sodium acetylide → Propyne\n(8) Benzene → Nitrobenzene, Bromobenzene, Toluene, and Acetophenone (write ALL 4 reagents with catalysts!)\n(9) 2-Butyne → (a) cis-2-butene AND (b) trans-2-butene\n(10) Phenol → Aspirin (2 steps)\n(12) 2-Butanol → 2-butene (major product)",
+    prompt: "Complete these 1-step organic conversions (Set B):\n(7) Sodium acetylide → Propyne\n(8) Benzene → Nitrobenzene, Bromobenzene, Toluene, and Acetophenone (write ALL 4 reagents with catalysts!)\n(9) 2-Butyne → (a) cis-2-butene AND (b) trans-2-butene\n(10) Phenol → Aspirin (2 steps)\n(12) 2-Butanol → 2-butene (major product)",
     hint: "In (8), DO NOT forget AlCl3 for toluene & acetophenone (Prof. Bassem's live reminder in Recording 1!).",
     steps: [
       { title: "(7) Terminal alkyne elongation", math: "\\text{HC}\\equiv\\text{C}^-\\text{Na}^+ + \\textbf{CH}_3\\textbf{Cl} \\rightarrow \\text{CH}_3\\text{C}\\equiv\\text{CH} + \\text{NaCl}" },
@@ -1882,7 +1898,7 @@ const ORGANIC_QUESTIONS = [
   },
   {
     id: "OR-Q7", lec: "org-oral", type: "org", pts: 2, isOfficial: true, examWeight: "Oral Exam",
-    prompt: "OFFICIAL ORAL NOMENCLATURE MIX (Final Oral Q3 #2,5,7,8): Write the IUPAC name for each of these 4 non-aromatic structures:",
+    prompt: "Write the IUPAC name for each of these 4 non-aromatic structures:",
     smiles: [
       { smiles: "CCCC(O)CC", label: "(2)" },
       { smiles: "CC(C)=C(C)C(C)C", label: "(5)" },
@@ -1902,7 +1918,7 @@ const ORGANIC_QUESTIONS = [
   },
   {
     id: "OR-Q8", lec: "org-oral", type: "mcq", pts: 1, isOfficial: true, examWeight: "Oral Exam",
-    prompt: "OFFICIAL ORAL T/F CHECK: Which of the following statements from Final Oral Q6 is FALSE?",
+    prompt: "True or False Check: Which of the following Organic Chemistry statements is FALSE?",
     options: [
       "SN1 is a two-step mechanism with formation of a carbocation",
       "Allylic chlorination occurs by reacting with Cl2 / 500°C",
@@ -1915,7 +1931,7 @@ const ORGANIC_QUESTIONS = [
   },
   {
     id: "OR-Q9", lec: "org-oral", type: "mcq", pts: 1, isOfficial: true, examWeight: "Oral Exam",
-    prompt: "OFFICIAL ORAL T/F CHECK: Which of the following statements from Final Oral Q6 is TRUE?",
+    prompt: "True or False Check: Which of the following Organic Chemistry statements is TRUE?",
     options: [
       "3° alkyl halides react faster by SN2 mechanism",
       "CH3 group is an activator and meta director",
@@ -1928,7 +1944,7 @@ const ORGANIC_QUESTIONS = [
   },
   {
     id: "OR-Q10", lec: "org-oral", type: "org", pts: 2, isOfficial: true, examWeight: "Oral Exam",
-    prompt: "OFFICIAL ORAL Q5 #3,5,6,7 + Q8: Complete these 4 reactions & draw ONE example of an anti-aromatic compound:\n(1) 1-Pentene + HBr + ROOR → ?\n(2) Benzene + fuming H2SO4 → ?\n(3) Benzene + Cl2 + FeCl3 → ?\n(4) Draw an example of an anti-aromatic compound and justify why.",
+    prompt: "Complete these 4 reactions and draw one example of an anti-aromatic compound:\n(1) 1-Pentene + HBr + ROOR → ?\n(2) Benzene + fuming H2SO4 → ?\n(3) Benzene + Cl2 + FeCl3 → ?\n(4) Draw an example of an anti-aromatic compound and justify why.",
     smiles: "CCCC=C",
     hint: "(1) Anti-Markovnikov (Kharasch) → 1-bromopentane; (4) Cyclobutadiene (4 πe) or Cyclopentadienyl cation (4 πe) or Cycloheptatrienyl anion (8 πe).",
     steps: [
@@ -1948,7 +1964,7 @@ const ORGANIC_QUESTIONS = [
   },
   {
     id: "OR-Q11", lec: "org-oral", type: "org", pts: 2, isOfficial: true, examWeight: "Written Final",
-    prompt: "SCIENTISTS & NAMED RULES DRILL (Imp. Reagents & Scientists p.6): Write ONE balanced chemical equation illustrating each of:\n(1) Saytzeff's rule\n(2) Markovnikov's rule\n(3) Kharasch effect\n(4) Lindlar catalyst",
+    prompt: "Write one balanced chemical equation illustrating each named rule or catalyst (Part 1):\n(1) Saytzeff's rule\n(2) Markovnikov's rule\n(3) Kharasch effect\n(4) Lindlar catalyst",
     hint: "Prof. Bassem specifically mentioned in Recording 1: 'Write one equation to illustrate the role or use of the following scientists'!",
     steps: [
       { title: "(1) Saytzeff's rule (2-chlorobutane + alc. KOH)", math: "\\text{CH}_3\\text{CH(Cl)CH}_2\\text{CH}_3 \\xrightarrow{\\text{alc. KOH/}\\Delta} \\text{CH}_3\\text{CH=CHCH}_3\\text{ (major)} + \\text{CH}_2\\text{=CHCH}_2\\text{CH}_3" },
@@ -1962,7 +1978,7 @@ const ORGANIC_QUESTIONS = [
   },
   {
     id: "OR-Q12", lec: "org-oral", type: "org", pts: 2, isOfficial: true, examWeight: "Written Final",
-    prompt: "SCIENTISTS & NAMED RULES DRILL PART 2 (Imp. Reagents & Scientists p.6): Write ONE balanced chemical equation illustrating each of:\n(5) Friedel-Crafts Alkylation & Acylation\n(6) Williamson Synthesis\n(7) Kolbe's Synthesis\n(8) Grignard Reagent",
+    prompt: "Write one balanced chemical equation illustrating each named reaction or reagent (Part 2):\n(5) Friedel-Crafts Alkylation & Acylation\n(6) Williamson Synthesis\n(7) Kolbe's Synthesis\n(8) Grignard Reagent",
     hint: "Include AlCl3 for Friedel-Crafts, 1° RX for Williamson, NaOH/CO2 + HCl for Kolbe's, and H2O hydrolysis for Grignard!",
     steps: [
       { title: "(5) Friedel-Crafts Alkylation & Acylation", math: "\\text{C}_6\\text{H}_6 + \\text{CH}_3\\text{Cl}/\\text{AlCl}_3 \\rightarrow \\text{C}_6\\text{H}_5\\text{CH}_3 + \\text{HCl} \\quad|\\quad \\text{C}_6\\text{H}_6 + \\text{CH}_3\\text{COCl}/\\text{AlCl}_3 \\rightarrow \\text{C}_6\\text{H}_5\\text{COCH}_3 + \\text{HCl}" },
@@ -1976,51 +1992,494 @@ const ORGANIC_QUESTIONS = [
   }
 ];
 
+const organicMcq = (id, lec, prompt, options, answer, explanation, smiles, answerSmiles) => ({
+  id, lec, type: "mcq", pts: 1, isOfficial: false, examWeight: "Written Final",
+  prompt, options, answer, explanation, ...(smiles ? { smiles } : {}), ...(answerSmiles ? { answerSmiles } : {}),
+  slide: "Focused PMC102 syllabus drill"
+});
+const organicReveal = (id, lec, prompt, finalAnswer, answerSmiles, hint, steps) => ({
+  id, lec, type: "org", pts: 2, isOfficial: false, examWeight: "Written Final",
+  prompt, hint: hint || "Apply the lecture rule, then check the revealed answer.",
+  steps: steps || [{ title: "Answer check", math: finalAnswer }],
+  ...(answerSmiles ? { answerSmiles } : {}), finalAnswer,
+  explanation: "Single-focus PMC102 drill aligned to the active lecture syllabus.",
+  slide: "Focused PMC102 syllabus drill"
+});
+const organicMatch = (id, lec, prompt, pairs, distractors, explanation) => ({
+  id, lec, type: "match", pts: 2, isOfficial: false, examWeight: "Written Final",
+  prompt, pairs, distractors, explanation, slide: "Focused PMC102 syllabus drill"
+});
+
+ORGANIC_QUESTIONS.push(
+  // org-1: nineteen additional single-focus bonding and formula drills.
+  organicMcq("O1-Q17", "org-1", "Which Pauling electronegativity order is correct?", ["O > N > C > H", "N > O > H > C", "C > O > N > H", "H > C > N > O"], 0, "Pauling values are O 3.5, N 3.0, C 2.5, and H 2.1."),
+  organicMcq("O1-Q18", "org-1", "Which atom is more electronegative: nitrogen or carbon?", ["Carbon, because it has four bonds", "Nitrogen, because EN 3.0 exceeds 2.5", "They have equal EN", "Carbon, because it is larger"], 1, "Nitrogen attracts shared electrons more strongly than carbon."),
+  organicMcq("O1-Q19", "org-1", "Which halogen has the higher Pauling electronegativity?", ["Br", "I", "Cl", "They are equal"], 2, "Electronegativity decreases down Group 17: Cl 3.0 is greater than Br 2.8."),
+  organicMcq("O1-Q20", "org-1", "Which electronegativity comparison is correct?", ["I > Br", "Br > I", "I = Br", "Both exceed F"], 1, "Br 2.8 is more electronegative than I 2.5."),
+  organicMcq("O1-Q21", "org-1", "Which alkali metal is less electronegative?", ["Na", "K", "They have equal EN", "Neither attracts electrons"], 1, "K 0.8 is lower than Na 0.9 on the Pauling scale."),
+  organicMcq("O1-Q22", "org-1", "Using K = 0.8 and Cl = 3.0, classify the K–Cl bond.", ["Non-polar covalent", "Polar covalent", "Ionic", "Metallic"], 2, "ΔEN = 2.2, above the ionic threshold of 1.7."),
+  organicMcq("O1-Q23", "org-1", "Using Na = 0.9 and Br = 2.8, classify the Na–Br bond.", ["Ionic", "Polar covalent", "Non-polar covalent", "Coordinate"], 0, "ΔEN = 1.9, so electron transfer gives an ionic bond."),
+  organicMcq("O1-Q24", "org-1", "Using Na = 0.9 and Cl = 3.0, classify the Na–Cl bond.", ["Non-polar covalent", "Ionic", "Polar covalent", "Hydrogen bond"], 1, "ΔEN = 2.1, greater than 1.7."),
+  organicMcq("O1-Q25", "org-1", "Using C = 2.5 and Cl = 3.0, classify a C–Cl bond by the lecture cutoffs.", ["Ionic", "Non-polar covalent", "Polar covalent", "Metallic"], 2, "ΔEN = 0.5 lies in the polar covalent range."),
+  organicMcq("O1-Q26", "org-1", "Which bond has ΔEN = 1.0 and is polar covalent?", ["C–O", "C–H", "O–O", "Br–Br"], 0, "For C–O, ΔEN = 3.5 − 2.5 = 1.0."),
+  organicMcq("O1-Q27", "org-1", "What is the classification of C–N using C = 2.5 and N = 3.0?", ["Non-polar covalent", "Polar covalent", "Ionic", "Metallic"], 1, "ΔEN = 0.5, so the bond is polar covalent."),
+  organicMcq("O1-Q28", "org-1", "Which polarity assignment is correct for O–H?", ["Oδ+–Hδ−", "Oδ−–Hδ+", "Both atoms δ+", "No bond dipole"], 1, "Oxygen is more electronegative and carries δ−."),
+  organicMcq("O1-Q29", "org-1", "Why is Br–Br non-polar covalent?", ["ΔEN = 0", "ΔEN = 1.0", "It transfers electrons", "It contains oxygen"], 0, "Identical atoms share electrons equally."),
+  organicMcq("O1-Q30", "org-1", "What is the bond dipole of O–O?", ["Toward the left O", "Toward the right O", "Zero", "Ionic in both directions"], 2, "Equal electronegativities give ΔEN = 0 and no bond dipole."),
+  organicMcq("O1-Q31", "org-1", "In H–Cl, toward which atom does the bond polarity arrow point?", ["Hδ+", "Clδ−", "Neither atom", "Both atoms equally"], 1, "The arrow points toward the more electronegative chlorine atom."),
+  organicMcq("O1-Q32", "org-1", "Which substituent exerts a +I effect?", ["−NO2", "−F", "−CH2CH3", "−Cl"], 2, "Alkyl groups donate electron density through sigma bonds."),
+  organicMcq("O1-Q33", "org-1", "Which order shows decreasing −I strength for halogens?", ["I > Br > Cl > F", "F > Cl > Br > I", "Cl > F > I > Br", "Br > I > F > Cl"], 1, "The −I effect follows electronegativity: F > Cl > Br > I."),
+  organicMcq("O1-Q34", "org-1", "How many hydrogens are implicit in the line-angle structure of 2-methylbutane?", ["10", "11", "12", "14"], 2, "The formula is C5H12, so twelve C–H hydrogens are omitted in the skeletal drawing.", "CCC(C)C"),
+  organicReveal("O1-Q35", "org-1", "Convert the condensed formula CH3CH2OH into a line-angle structure.", "\\text{Ethanol: a two-carbon zigzag ending in }-\\text{OH}", "CCO", "Keep O and its attached H explicit; omit only the C–H hydrogens."),
+
+  // org-2: thirty additional alkane, nomenclature, and sigma/pi drills.
+  organicMcq("O2-Q21", "org-2", "What is the molecular formula of tetradecane, an acyclic alkane with 14 carbons?", ["C14H28", "C14H30", "C14H26", "C14H32"], 1, "For an acyclic alkane, H = 2n + 2 = 30."),
+  organicMcq("O2-Q22", "org-2", "What is the molecular formula of cyclononane?", ["C9H20", "C9H18", "C9H16", "C9H14"], 1, "A monocyclic cycloalkane follows CnH2n: C9H18."),
+  organicMcq("O2-Q23", "org-2", "Which prefix denotes 13 carbons in an unbranched alkane?", ["Dodeca-", "Trideca-", "Tetradeca-", "Undeca-"], 1, "Undeca = 11, dodeca = 12, trideca = 13, tetradeca = 14."),
+  organicMcq("O2-Q24", "org-2", "What is the normal physical state of pentane at room temperature?", ["Gas", "Liquid", "Waxy solid", "Plasma"], 1, "C5–C17 alkanes are liquids."),
+  organicMcq("O2-Q25", "org-2", "What is the normal physical state of octadecane, C18H38?", ["Gas", "Liquid", "Waxy solid", "Aqueous solution"], 2, "Alkanes with more than 17 carbons are waxy solids."),
+  organicMcq("O2-Q26", "org-2", "Which process separates petroleum into fractions such as gasoline and kerosene?", ["Fractional distillation", "Ozonolysis", "Hydrogenation", "Esterification"], 0, "Petroleum fractions are separated according to boiling range by fractional distillation."),
+  organicMcq("O2-Q27", "org-2", "Classify the central carbon in 2,2-dimethylpropane.", ["Primary", "Secondary", "Tertiary", "Quaternary"], 3, "The central carbon is bonded to four other carbons and has no hydrogen.", "CC(C)(C)C"),
+  organicMcq("O2-Q28", "org-2", "Classify C-2 in 2-methylbutane.", ["Primary", "Secondary", "Tertiary", "Quaternary"], 2, "C-2 is bonded to three carbons and one hydrogen.", "CCC(C)C"),
+  organicMcq("O2-Q29", "org-2", "How many primary carbons are present in 2-methylbutane?", ["2", "3", "4", "5"], 1, "The three methyl groups are primary; the CH2 is secondary and CH is tertiary.", "CCC(C)C"),
+  organicMcq("O2-Q30", "org-2", "Name CH3CH2CH(CH3)CH2CH3.", ["2-methylpentane", "3-methylpentane", "3-ethylpentane", "2-ethylbutane"], 1, "The longest chain is pentane with a methyl at C-3.", "CCC(C)CC"),
+  organicMcq("O2-Q31", "org-2", "Name the shown alkane.", ["2,2-dimethylbutane", "2,3-dimethylbutane", "3,3-dimethylbutane", "2-methylpentane"], 1, "The parent is butane with methyl groups at C-2 and C-3.", "CC(C)C(C)C"),
+  organicMcq("O2-Q32", "org-2", "Name the shown alkane.", ["2,2-dimethylbutane", "2,3-dimethylbutane", "3-ethyl-3-methylbutane", "2-methylpentane"], 0, "Lowest locants give 2,2-dimethylbutane.", "CC(C)(C)CC"),
+  organicMcq("O2-Q33", "org-2", "Name CH3CH2CH(CH2CH3)CH2CH3.", ["3-ethylhexane", "3-ethylpentane", "3-methylhexane", "4-ethylpentane"], 1, "The longest chain is pentane and the ethyl substituent is at C-3.", "CCC(CC)CC"),
+  organicMcq("O2-Q34", "org-2", "Name the shown cycloalkane.", ["sec-Butylcyclohexane", "Isobutylcyclohexane", "Isopropylcyclohexane", "tert-Butylcyclohexane"], 2, "The substituent −CH(CH3)2 is isopropyl.", "CC(C)C1CCCCC1"),
+  organicMcq("O2-Q35", "org-2", "Name the shown branched alkane.", ["2,5-dimethylhexane", "2,4-dimethylhexane", "3,4-dimethylhexane", "2,5-dimethylpentane"], 0, "The six-carbon parent has methyl groups at C-2 and C-5.", "CC(C)CCC(C)C"),
+  organicReveal("O2-Q36", "org-2", "Draw sec-butylcyclohexane.", "\\text{sec-Butylcyclohexane}", "CCC(C)C1CCCCC1", "Attach the ring to the secondary carbon of the butyl group."),
+  organicReveal("O2-Q37", "org-2", "Draw isobutylcyclopentane.", "\\text{Isobutylcyclopentane}", "CC(C)CC1CCCC1", "Isobutyl is −CH2CH(CH3)2."),
+  organicMcq("O2-Q38", "org-2", "How many sigma bonds are in ethane, C2H6?", ["5", "6", "7", "8"], 2, "Six C–H sigma bonds plus one C–C sigma bond give seven."),
+  organicMcq("O2-Q39", "org-2", "What are the sigma and pi bond counts in ethene?", ["4σ, 2π", "5σ, 1π", "6σ, 0π", "5σ, 2π"], 1, "Ethene has five sigma bonds and one pi bond."),
+  organicMcq("O2-Q40", "org-2", "What are the sigma and pi bond counts in ethyne?", ["3σ, 2π", "2σ, 3π", "4σ, 1π", "5σ, 0π"], 0, "Two C–H sigma bonds, one C–C sigma bond, and two pi bonds."),
+  organicMcq("O2-Q41", "org-2", "How many sigma bonds are in propene?", ["6", "7", "8", "9"], 2, "Six C–H and two C–C sigma bonds give eight; there is also one pi bond."),
+  organicMcq("O2-Q42", "org-2", "What are the sigma and pi bond counts in propyne?", ["6σ, 2π", "5σ, 2π", "6σ, 1π", "8σ, 1π"], 0, "Four C–H and two C–C sigma bonds give six, with two pi bonds."),
+  organicMcq("O2-Q43", "org-2", "How many total sigma bonds are in 1-butene, C4H8?", ["10", "11", "12", "13"], 1, "Eight C–H and three C–C sigma bonds total eleven."),
+  organicMcq("O2-Q44", "org-2", "How many sigma bonds are in 2-butyne, C4H6?", ["8", "9", "10", "11"], 1, "Six C–H and three C–C sigma bonds total nine; the triple bond adds two pi bonds."),
+  organicMcq("O2-Q45", "org-2", "What are the sigma and pi bond counts in benzene?", ["6σ, 6π", "12σ, 3π", "9σ, 3π", "12σ, 6π"], 1, "Benzene has six C–H and six C–C sigma bonds, plus three pi bonds in a Kekulé form."),
+  organicMcq("O2-Q46", "org-2", "How many sigma bonds are in cyclohexane, C6H12?", ["12", "15", "18", "24"], 2, "Twelve C–H plus six C–C bonds gives eighteen sigma bonds."),
+  organicMcq("O2-Q47", "org-2", "What are the products of complete combustion of propane?", ["CO and H2", "CO2 and H2O", "C and H2O", "CH3OH only"], 1, "Complete combustion gives carbon dioxide, water, and heat."),
+  organicMcq("O2-Q48", "org-2", "What is the major product when 2-methylbutane reacts with Br2 under UV?", ["1-bromo-2-methylbutane", "2-bromo-2-methylbutane", "2-bromo-3-methylbutane", "1-bromopentane"], 1, "Selective bromination replaces the tertiary hydrogen at C-2.", "CCC(C)C"),
+  organicMcq("O2-Q49", "org-2", "Why can bromination not replace a hydrogen on a quaternary carbon?", ["It has four hydrogens", "It has no C–H bond", "It is always primary", "It contains a pi bond"], 1, "A quaternary carbon is bonded to four carbons and therefore has no hydrogen."),
+  organicMatch("O2-Q50", "org-2", "Match each molecule to its carbon–carbon bond composition.", [
+    { term: "Ethane", match: "One C–C sigma bond" },
+    { term: "Ethene", match: "One C–C sigma and one pi bond" },
+    { term: "Ethyne", match: "One C–C sigma and two pi bonds" }
+  ], ["Three pi bonds", "No sigma bonds"], "Every carbon–carbon multiple bond contains one sigma bond; double adds one pi and triple adds two pi."),
+
+  // org-3: forty additional alkene drills, including ten new ozonolysis cases.
+  organicMcq("O3-Q21", "org-3", "Which suffix identifies an alkene in IUPAC nomenclature?", ["-ane", "-ene", "-yne", "-ol"], 1, "The alkane ending -ane changes to -ene."),
+  organicMcq("O3-Q22", "org-3", "Name CH2=CHCH2CH3.", ["1-Butene", "2-Butene", "1-Butyne", "Butane"], 0, "Number from the end nearest the double bond: but-1-ene.", "C=CCC"),
+  organicMcq("O3-Q23", "org-3", "Name CH3CH=CHCH2CH3.", ["1-Pentene", "2-Pentene", "3-Pentene", "2-Pentyne"], 1, "The five-carbon chain has its double bond at C-2.", "CC=CCC"),
+  organicMcq("O3-Q24", "org-3", "Name the shown alkene.", ["2-Methyl-1-butene", "2-Methyl-2-butene", "3-Methyl-2-butene", "2-Methylpentene"], 1, "The parent is but-2-ene with a methyl at C-2.", "CC(C)=CC"),
+  organicMcq("O3-Q25", "org-3", "What is the IUPAC name of CH2=CH–CH=CH2?", ["1,2-Butadiene", "1,3-Butadiene", "1,4-Butadiene", "2-Butene"], 1, "The double bonds are at C-1 and C-3: buta-1,3-diene.", "C=CC=C"),
+  organicMcq("O3-Q26", "org-3", "Name CH2=CHCH2CH=CH2.", ["1,3-Pentadiene", "1,4-Pentadiene", "2,4-Pentadiene", "1-Pentene"], 1, "The double bonds occupy C-1 and C-4.", "C=CCC=C"),
+  organicMcq("O3-Q27", "org-3", "Name the five-membered ring containing one double bond.", ["Cyclopentane", "Cyclopentene", "Cyclopentyne", "1,3-Cyclopentadiene"], 1, "A cycloalkene with one double bond is cyclopentene.", "C1=CCCC1"),
+  organicMcq("O3-Q28", "org-3", "Name the shown cycloalkene.", ["1-Methylcyclopentene", "2-Methylcyclopentene", "3-Methylcyclopentene", "Methylcyclopentane"], 0, "The double-bond carbons are C-1 and C-2; choose C-1 to give methyl the lower locant.", "CC1=CCCC1"),
+  organicReveal("O3-Q29", "org-3", "Draw 2-methyl-2-pentene.", "\\text{2-Methyl-2-pentene}", "CC(C)=CCC", "The parent has five carbons, C=C at C-2, and methyl at C-2."),
+  organicMcq("O3-Q30", "org-3", "What is the product of chloroethane plus alcoholic KOH and heat?", ["Ethanol", "Ethene", "Ethane", "1,2-Dichloroethane"], 1, "E2 dehydrohalogenation removes HCl to form ethene."),
+  organicMcq("O3-Q31", "org-3", "What is the major product of 2-bromopentane plus alcoholic KOH and heat?", ["1-Pentene", "2-Pentene", "2-Pentanol", "Pentane"], 1, "Saytzeff elimination favors the more substituted 2-pentene.", "CCCC(Br)C"),
+  organicMcq("O3-Q32", "org-3", "What is the major dehydration product of 2-methyl-2-butanol with conc. H2SO4 at 180°C?", ["2-Methyl-1-butene", "2-Methyl-2-butene", "3-Methyl-1-butene", "2-Methylbutane"], 1, "Elimination gives the trisubstituted alkene 2-methyl-2-butene as major.", "CCC(C)(C)O"),
+  organicMcq("O3-Q33", "org-3", "In dehydration of 2-butanol, which alkene is minor?", ["1-Butene", "2-Butene", "Isobutylene", "1,3-Butadiene"], 0, "2-Butene is major; the less substituted terminal 1-butene is minor."),
+  organicMcq("O3-Q34", "org-3", "Which alkene is more stable?", ["Propene", "2-Methylpropene", "Ethene", "They are equally stable"], 1, "2-Methylpropene is disubstituted, whereas propene is monosubstituted."),
+  organicMcq("O3-Q35", "org-3", "What is the product of propene plus HCl?", ["1-Chloropropane", "2-Chloropropane", "1,2-Dichloropropane", "Propanol"], 1, "Markovnikov addition places Cl on the more substituted carbon.", null, "CC(Cl)C"),
+  organicMcq("O3-Q36", "org-3", "What is the product of 2-methylpropene plus HI?", ["1-Iodo-2-methylpropane", "2-Iodo-2-methylpropane", "1-Iodobutane", "2-Iodobutane"], 1, "Protonation gives the tertiary carbocation, followed by iodide attack.", null, "CC(C)(C)I"),
+  organicMcq("O3-Q37", "org-3", "What is the major product of 1-pentene plus HBr?", ["1-Bromopentane", "2-Bromopentane", "3-Bromopentane", "1,2-Dibromopentane"], 1, "Ordinary HBr addition follows Markovnikov's rule.", "CCCC=C"),
+  organicMcq("O3-Q38", "org-3", "What alcohol forms when 1-butene undergoes acid-catalyzed hydration?", ["1-Butanol", "2-Butanol", "2-Methyl-1-propanol", "Butanal"], 1, "Water adds with OH on the more substituted carbon.", null, "CCC(O)C"),
+  organicMcq("O3-Q39", "org-3", "What is the product of 2-methylpropene plus H2O/H2SO4?", ["tert-Butyl alcohol", "Isobutyl alcohol", "2-Butanol", "Butanone"], 0, "Markovnikov hydration gives 2-methyl-2-propanol.", null, "CC(C)(C)O"),
+  organicMcq("O3-Q40", "org-3", "What is the product of 1-butene plus HBr/H2O2?", ["1-Bromobutane", "2-Bromobutane", "1,2-Dibromobutane", "2-Butanol"], 0, "The Kharasch effect gives anti-Markovnikov 1-bromobutane.", null, "CCCCBr"),
+  organicMcq("O3-Q41", "org-3", "Which hydrogen halide shows the Kharasch anti-Markovnikov effect with peroxides?", ["HF", "HCl", "HBr", "HI"], 2, "The lecture's peroxide effect applies specifically to HBr."),
+  organicMcq("O3-Q42", "org-3", "What is the product of propene plus Br2/CCl4?", ["1-Bromopropane", "2-Bromopropane", "1,2-Dibromopropane", "1,3-Dibromopropane"], 2, "Bromine adds across the double bond to give a vicinal dibromide.", null, "CC(Br)CBr"),
+  organicMcq("O3-Q43", "org-3", "What observation is a positive Br2/CCl4 test for an alkene?", ["Reddish-brown color disappears", "Blue precipitate forms", "Silver mirror forms", "Gas turns limewater milky"], 0, "Consumption of bromine by addition decolorizes the reddish-brown reagent."),
+  organicMcq("O3-Q44", "org-3", "What is the product of propene plus H2/Ni?", ["Propane", "Propyne", "2-Propanol", "Cyclopropane"], 0, "Catalytic hydrogenation converts the alkene into an alkane."),
+  organicMcq("O3-Q45", "org-3", "Cyclohexene + NBS gives which allylic bromination product?", ["3-Bromocyclohexene", "1,2-Dibromocyclohexane", "1-Bromocyclohexene", "Bromocyclohexane"], 0, "NBS substitutes bromine selectively at the allylic C-3 position without touching the double bond.", "C1=CCCCC1", "BrC1CCCC=C1"),
+  organicMcq("O3-Q46", "org-3", "Which conditions convert propene to 3-chloropropene by allylic chlorination?", ["Cl2 at 500°C", "Cl2 in the dark", "HCl/H2O2", "Cold KMnO4"], 0, "High-temperature Cl2 gives allylic substitution, not ordinary double-bond addition."),
+  organicMcq("O3-Q47", "org-3", "What is the product of propene plus cold KMnO4?", ["Propanal", "Propanone", "Propane-1,2-diol", "Propane-1,3-diol"], 2, "Syn addition of two OH groups gives a vicinal diol.", null, "CC(O)CO"),
+  organicMcq("O3-Q48", "org-3", "What carbonyl product forms from ozonolysis of ethene with O3 then Zn/AcOH?", ["Two molecules of methanal", "One molecule of ethanal", "Two molecules of propanone", "One molecule of ethane"], 0, "Each alkene carbon is CH2, so cleavage gives two HCHO molecules.", null, "C=O"),
+  organicMcq("O3-Q49", "org-3", "What are the ozonolysis products of propene?", ["Ethanal and methanal", "Propanal only", "Propanone and methanal", "Two molecules of ethanal"], 0, "CH3CH=CH2 cleaves to CH3CHO and HCHO."),
+  organicMcq("O3-Q50", "org-3", "What are the ozonolysis products of 1-butene?", ["Butanal and methanal", "Propanal and methanal", "Ethanal and ethanal", "Butanone and water"], 1, "CH2=CHCH2CH3 gives HCHO and CH3CH2CHO."),
+  organicMcq("O3-Q51", "org-3", "What is the carbonyl product from ozonolysis of 2-butene?", ["Two molecules of methanal", "Two molecules of ethanal", "Two molecules of propanone", "Ethanal and propanone"], 1, "Each alkene carbon is CH3CH–, producing two CH3CHO molecules."),
+  organicMcq("O3-Q52", "org-3", "What are the ozonolysis products of 2-methylpropene?", ["Propanone and methanal", "Propanal and methanal", "Two molecules of propanone", "Ethanal and methanal"], 0, "(CH3)2C=CH2 gives acetone and formaldehyde."),
+  organicReveal("O3-Q53", "org-3", "Predict the single ring-opened dicarbonyl product of 1-methylcyclohexene ozonolysis.", "\\text{6-Oxoheptanal}", "CC(=O)CCCCC=O", "The methyl-bearing alkene carbon becomes a ketone; the other becomes an aldehyde."),
+  organicMcq("O3-Q54", "org-3", "An alkene gives propanone and methanal on ozonolysis. Identify the alkene.", ["Propene", "2-Methylpropene", "2-Butene", "2-Methyl-2-butene"], 1, "Join (CH3)2C= and =CH2 to obtain 2-methylpropene."),
+  organicMcq("O3-Q55", "org-3", "An alkene gives two molecules of propanal on ozonolysis. Identify it.", ["2-Pentene", "3-Hexene", "2-Hexene", "1-Hexene"], 1, "Join two CH3CH2CH= fragments to form CH3CH2CH=CHCH2CH3."),
+  organicReveal("O3-Q56", "org-3", "Reverse ozonolysis: benzaldehyde and acetone arise from which alkene?", "\\text{2-Methyl-1-phenylpropene}", "CC(C)=Cc1ccccc1", "Join the two carbonyl carbons as PhCH=C(CH3)2."),
+  organicMcq("O3-Q57", "org-3", "Which pair forms when 2-pentene undergoes O3 then Zn/AcOH?", ["Ethanal and propanal", "Methanal and butanal", "Propanone and ethanal", "Two molecules of propanal"], 0, "Cleavage gives CH3CHO and CH3CH2CHO."),
+  organicMcq("O3-Q58", "org-3", "Which step is rate-limiting in E1 dehydration of a secondary alcohol?", ["Protonation of OH", "Loss of water to form a carbocation", "Final deprotonation", "Hydrogenation of C=C"], 1, "Formation of the carbocation by loss of water is the slow step."),
+  organicMcq("O3-Q59", "org-3", "Why does HBr add to propene through a secondary rather than primary carbocation?", ["Secondary carbocations are more stable", "Primary carbocations have more alkyl groups", "Bromide repels secondary carbons", "The product must be terminal"], 0, "Carbocation stability is 3° > 2° > 1° > methyl."),
+  organicMatch("O3-Q60", "org-3", "Match each alkene reagent to its reaction type.", [
+    { term: "Cold KMnO4", match: "Syn vicinal diol formation" },
+    { term: "Br2/CCl4", match: "Anti dibromide addition" },
+    { term: "H2/Ni", match: "Catalytic reduction to alkane" }
+  ], ["Anti-Markovnikov HBr addition", "Allylic substitution"], "These three reagents are distinguished by oxidation, halogen addition, and reduction."),
+
+  // org-4: thirty-two additional alkyne and haloalkane drills.
+  organicMcq("O4-Q14", "org-4", "What is the common name of ethyne?", ["Ethylene", "Acetylene", "Methane", "Acetaldehyde"], 1, "HC≡CH is commonly called acetylene.", "C#C"),
+  organicMcq("O4-Q15", "org-4", "Name HC≡CCH2CH2CH3.", ["1-Pentene", "1-Pentyne", "2-Pentyne", "Pentane"], 1, "The five-carbon parent has a terminal triple bond: pent-1-yne.", "C#CCCC"),
+  organicMcq("O4-Q16", "org-4", "Name the shown alkyne.", ["4-Methyl-1-pentyne", "4-Methyl-2-pentyne", "2-Methyl-3-pentyne", "4-Methyl-2-pentene"], 1, "Number to give the triple bond priority over the methyl substituent.", "CC#CC(C)C"),
+  organicMcq("O4-Q17", "org-4", "What is the molecular formula of 1-heptyne?", ["C7H14", "C7H12", "C7H10", "C7H16"], 1, "An acyclic alkyne follows CnH2n−2: C7H12."),
+  organicMcq("O4-Q18", "org-4", "What is the geometry around each carbon of a C≡C triple bond?", ["Linear, 180°", "Trigonal planar, 120°", "Tetrahedral, 109.5°", "Bent, 90°"], 0, "The alkyne unit is linear with a 180° bond angle."),
+  organicMcq("O4-Q19", "org-4", "Which bonds compose a carbon–carbon triple bond?", ["Three sigma bonds", "One sigma and two pi bonds", "Two sigma and one pi bond", "Three pi bonds"], 1, "A triple bond contains one strong sigma bond and two weaker pi bonds."),
+  organicMcq("O4-Q20", "org-4", "Which carbon has 50% s-character in its C–H bond?", ["Alkane carbon", "Alkene carbon", "Terminal alkyne carbon", "Aromatic ring carbon"], 2, "Terminal alkyne carbon is sp; alkene is 33% and alkane is 25% s-character."),
+  organicMcq("O4-Q21", "org-4", "Why does NaOH fail to deprotonate a terminal alkyne efficiently in this syllabus?", ["NaOH is not strong enough", "The alkyne has no hydrogen", "NaOH adds bromine", "The product is always an alkane"], 0, "NaNH2 in liquid NH3 is used as the sufficiently strong base."),
+  organicMcq("O4-Q22", "org-4", "What forms when acetylene reacts with NaNH2 in liquid NH3?", ["Sodium acetylide", "Sodium ethoxide", "Ethane", "Sodium benzoate"], 0, "Deprotonation of HC≡CH gives HC≡C−Na+."),
+  organicMcq("O4-Q23", "org-4", "Acetylene is treated with NaNH2/liquid NH3 and then CH3CH2Br. What is the product?", ["Propyne", "1-Butyne", "2-Butyne", "1-Pentyne"], 1, "Acetylide attacks the primary ethyl halide to give HC≡CCH2CH3.", null, "CCC#C"),
+  organicMcq("O4-Q24", "org-4", "Propyne is treated with NaNH2/liquid NH3 and then CH3CH2Br. What is the product?", ["2-Pentyne", "1-Pentyne", "2-Hexyne", "3-Methyl-1-butyne"], 0, "CH3C≡C− adds an ethyl group to form CH3C≡CCH2CH3.", null, "CCC#CC"),
+  organicMcq("O4-Q25", "org-4", "1-Butyne is deprotonated and then treated with CH3Br. What is the product?", ["1-Pentyne", "2-Pentyne", "2-Hexyne", "3-Pentyne"], 1, "The acetylide adds one methyl carbon to form CH3CH2C≡CCH3.", null, "CCC#CC"),
+  organicMcq("O4-Q26", "org-4", "Which alkyl halide is appropriate for terminal alkyne elongation?", ["Primary RX", "Tertiary RX", "Aryl fluoride only", "Quaternary carbon"], 0, "The acetylide substitution uses a primary alkyl halide."),
+  organicReveal("O4-Q27", "org-4", "Give the two-step conversion of ethene to ethyne.", "\\text{1) Br}_2/\\text{CCl}_4\\text{; 2) two mol NaNH}_2/\\text{liquid NH}_3", "C#C", "First make the vicinal dibromide, then eliminate two HBr molecules."),
+  organicReveal("O4-Q28", "org-4", "Give the two-step conversion of propene to propyne.", "\\text{1) Br}_2/\\text{CCl}_4\\text{; 2) two mol NaNH}_2/\\text{liquid NH}_3", "CC#C", "Brominate C=C, then perform double dehydrohalogenation."),
+  organicMcq("O4-Q29", "org-4", "What is the product of propyne plus two moles of HBr?", ["1,1-Dibromopropane", "2,2-Dibromopropane", "1,2-Dibromopropane", "1,3-Dibromopropane"], 1, "Two Markovnikov additions put both bromines on C-2.", null, "CC(Br)(Br)C"),
+  organicMcq("O4-Q30", "org-4", "What is the product of 1-butyne plus two moles of HCl?", ["1,1-Dichlorobutane", "2,2-Dichlorobutane", "1,2-Dichlorobutane", "2,3-Dichlorobutane"], 1, "Both chlorines attach to the more substituted C-2.", null, "CCC(C)(Cl)Cl"),
+  organicMcq("O4-Q31", "org-4", "What is the product of acetylene plus two moles of Br2?", ["1,2-Dibromoethene", "1,1,2,2-Tetrabromoethane", "1,1-Dibromoethane", "Bromoethane"], 1, "Two bromine molecules add across the triple bond to give a tetrabromide.", null, "BrC(Br)C(Br)Br"),
+  organicMcq("O4-Q32", "org-4", "What is the final product of exhaustive hydrogenation of 2-butyne with H2/Ni?", ["cis-2-Butene", "trans-2-Butene", "Butane", "2-Butanol"], 2, "Full catalytic reduction consumes both pi bonds to give butane."),
+  organicMcq("O4-Q33", "org-4", "What stereochemistry results from 3-hexyne + H2 / Lindlar catalyst?", ["cis-3-Hexene", "trans-3-Hexene", "Hexane", "1-Hexene"], 0, "Lindlar poisoned catalyst delivers syn addition to yield cis-3-hexene.", "CCC#CCC", "CC/C=C\\CC"),
+  organicMcq("O4-Q34", "org-4", "What stereochemistry results from 3-hexyne + Na / liquid NH3?", ["cis-3-Hexene", "trans-3-Hexene", "Hexane", "2-Hexyne"], 1, "Dissolving-metal reduction adds hydrogens anti to yield trans-3-hexene.", "CCC#CCC", "CC/C=C/CC"),
+  organicMcq("O4-Q35", "org-4", "Which reagent converts an alkane into a chloroalkane?", ["Cl2/UV", "HCl alone", "NaCl/acetone", "Cold KMnO4"], 0, "Free-radical chlorination substitutes alkane hydrogens under UV."),
+  organicMcq("O4-Q36", "org-4", "What is the product of ethanol plus HBr?", ["Bromoethane", "Chloroethane", "Ethene only", "Ethoxyethane"], 0, "The OH group is replaced by Br, with water as the other product."),
+  organicMcq("O4-Q37", "org-4", "Which hydrogen halide is most reactive in converting alcohols to haloalkanes?", ["HF", "HCl", "HBr", "HI"], 3, "The lecture order is HI > HBr > HCl > HF."),
+  organicMcq("O4-Q38", "org-4", "Which set lists all products of ethanol plus SOCl2?", ["Chloroethane, SO2, HCl", "Ethanol, SO3, H2", "Ethene, SO2, H2O", "Chloroethane, POCl3, HCl"], 0, "ROH + SOCl2 → RCl + SO2 + HCl."),
+  organicMcq("O4-Q39", "org-4", "What is the SN1 rate law?", ["rate = k[RX][Nu−]", "rate = k[RX]", "rate = k[Nu−]²", "rate is independent of RX"], 1, "Only substrate ionization occurs in the slow step."),
+  organicMcq("O4-Q40", "org-4", "What is the SN2 rate law?", ["rate = k[RX]", "rate = k[RX][Nu−]", "rate = k[Nu−] only", "rate = k[RX]²"], 1, "The single bimolecular step involves both reactants."),
+  organicMcq("O4-Q41", "org-4", "Which species forms as an intermediate in SN1?", ["Carbocation", "Transition state only", "Alkyne", "Phenoxide"], 0, "Slow loss of the leaving group gives a carbocation intermediate."),
+  organicMcq("O4-Q42", "org-4", "What occurs in the single SN2 step?", ["Frontside attack with carbocation", "Backside attack through a transition state", "Two separate carbocation steps", "Electrophilic addition"], 1, "Bond formation and leaving-group departure occur simultaneously."),
+  organicMatch("O4-Q43", "org-4", "Match each substitution pathway to its favored solvent and substrate trend.", [
+    { term: "SN1", match: "Water/alcohol; 3° > 2° > 1°" },
+    { term: "SN2", match: "Acetone/DMF; 1° > 2° > 3°" },
+    { term: "Leaving-group rate", match: "I > Br > Cl > F" }
+  ], ["1° > 3° for SN1", "F > I"], "Solvent, sterics, and leaving-group ability distinguish the two mechanisms."),
+  organicMcq("O4-Q44", "org-4", "What is the product of bromoethane plus NaOCH3?", ["Methoxyethane", "Ethanol", "Dimethyl ether", "Ethene only"], 0, "Methoxide performs SN2 substitution to give CH3CH2OCH3.", null, "CCOC"),
+  organicMcq("O4-Q45", "org-4", "What organic product forms when bromoethane reacts with NH3?", ["Ethylamine", "Acetonitrile", "Ethanol", "Methoxyethane"], 0, "Ammonia substitutes for bromide to give ethylamine.", null, "CCN"),
+
+  // org-5: forty-four additional aromaticity, SE, and nomenclature drills.
+  organicMcq("O5-Q17", "org-5", "What is the molecular formula of benzene?", ["C6H12", "C6H6", "C6H14", "C8H8"], 1, "Benzene is C6H6.", "c1ccccc1"),
+  organicMcq("O5-Q18", "org-5", "What is the length of each carbon–carbon bond in benzene?", ["1.34 Å", "1.40 Å", "1.46 Å", "Alternating 1.34 and 1.46 Å"], 1, "All bonds are equal and intermediate between double 1.34 Å and single 1.46 Å."),
+  organicMcq("O5-Q19", "org-5", "What best describes the real structure of benzene?", ["One frozen Kekulé form", "A resonance hybrid with delocalized pi electrons", "A non-planar ring", "Three isolated double bonds"], 1, "The two Kekulé contributors represent one delocalized resonance hybrid."),
+  organicMcq("O5-Q20", "org-5", "What is the consequence of benzene's resonance energy?", ["Lower stability than cyclohexatriene", "Extra thermodynamic stability", "Only addition reactions", "Unequal bond lengths"], 1, "Delocalization gives benzene unusual stability and favors substitution."),
+  organicMcq("O5-Q21", "org-5", "Classify cyclopropenyl cation.", ["Aromatic", "Anti-aromatic", "Non-aromatic", "Non-cyclic"], 0, "It is cyclic, planar, conjugated, and has 2 pi electrons with n = 0."),
+  organicMcq("O5-Q22", "org-5", "Why is cyclopropene non-aromatic?", ["It has 4 pi electrons", "It contains an sp3 CH2 carbon", "It is not cyclic", "It is a cation"], 1, "The sp3 carbon interrupts full conjugation."),
+  organicMcq("O5-Q23", "org-5", "Classify cyclopropenyl anion.", ["Aromatic with 2 pi electrons", "Anti-aromatic with 4 pi electrons", "Non-aromatic because acyclic", "Aromatic with 6 pi electrons"], 1, "It is planar and conjugated but has 4 pi electrons."),
+  organicMcq("O5-Q24", "org-5", "Classify cyclobutadienyl dication.", ["Aromatic", "Anti-aromatic", "Non-aromatic", "Saturated"], 0, "Loss of two electrons leaves 2 pi electrons, satisfying 4n + 2 with n = 0."),
+  organicMcq("O5-Q25", "org-5", "Classify cyclobutadiene.", ["Aromatic", "Anti-aromatic", "Non-aromatic", "Non-conjugated"], 1, "It is cyclic, planar, conjugated, and has 4 pi electrons."),
+  organicMcq("O5-Q26", "org-5", "Classify cyclopentadienyl anion.", ["Aromatic", "Anti-aromatic", "Non-aromatic", "Non-planar"], 0, "The anion has 6 pi electrons and is fully conjugated."),
+  organicMcq("O5-Q27", "org-5", "Why is cyclopentadiene non-aromatic?", ["It has 8 pi electrons", "An sp3 CH2 interrupts conjugation", "It is acyclic", "It has a positive charge"], 1, "The saturated CH2 carbon prevents continuous overlap."),
+  organicMcq("O5-Q28", "org-5", "Classify cyclopentadienyl cation.", ["Aromatic", "Anti-aromatic", "Non-aromatic", "Saturated"], 1, "The planar conjugated cation has 4 pi electrons."),
+  organicMcq("O5-Q29", "org-5", "Classify benzene by Hückel's rule.", ["Aromatic with 6 pi electrons", "Anti-aromatic with 6 pi electrons", "Non-aromatic with 4 pi electrons", "Anti-aromatic with 8 pi electrons"], 0, "Six pi electrons satisfy 4n + 2 for n = 1."),
+  organicMcq("O5-Q30", "org-5", "Classify tropylium cation, C7H7+.", ["Aromatic", "Anti-aromatic", "Non-aromatic", "Non-conjugated"], 0, "It is cyclic, planar, conjugated, and has 6 pi electrons."),
+  organicMcq("O5-Q31", "org-5", "Why is cycloheptatriene non-aromatic?", ["It has an sp3 CH2 carbon", "It has only 2 pi electrons", "It is acyclic", "It has a full positive charge"], 0, "The saturated CH2 interrupts full conjugation."),
+  organicMcq("O5-Q32", "org-5", "Classify cycloheptatrienyl anion.", ["Aromatic with 6 pi electrons", "Anti-aromatic with 8 pi electrons", "Non-aromatic because non-planar", "Non-aromatic because acyclic"], 1, "The planar conjugated anion has 8 pi electrons."),
+  organicMcq("O5-Q33", "org-5", "Which structural feature makes cyclooctatetraene non-aromatic?", ["An sp3 CH2", "A tub-shaped non-planar ring", "Only 2 pi electrons", "A positive charge"], 1, "The tub conformation avoids planarity and continuous conjugation."),
+  organicMcq("O5-Q34", "org-5", "How does cyclooctatetraene react with Br2?", ["Aromatic substitution", "Alkene-like addition", "No reaction under any conditions", "Benzylic oxidation"], 1, "Its non-aromatic double bonds behave like ordinary alkene bonds."),
+  organicMcq("O5-Q35", "org-5", "Which value of n gives 6 pi electrons in Hückel's 4n + 2 rule?", ["0", "1", "2", "1/2"], 1, "4(1) + 2 = 6."),
+  organicMcq("O5-Q36", "org-5", "Which pi-electron count is a 4n count associated with anti-aromaticity in a planar conjugated ring?", ["2", "4", "6", "10"], 1, "Four is 4n for n = 1; 2, 6, and 10 are 4n + 2 counts."),
+  organicMcq("O5-Q37", "org-5", "Which reagent mixture nitrates benzene?", ["HNO3/H2SO4", "H2SO4 only", "HNO2/NaOH", "NH3/AlCl3"], 0, "Concentrated nitric and sulfuric acids generate nitronium ion."),
+  organicMcq("O5-Q38", "org-5", "What is the electrophile in benzene nitration?", ["NO2+", "NO3−", "SO3", "CH3+"], 0, "Nitronium cation NO2+ attacks the ring."),
+  organicMcq("O5-Q39", "org-5", "What is the product of benzene nitration?", ["Aniline", "Nitrobenzene", "Benzoic acid", "Phenol"], 1, "A nitro group replaces one aromatic hydrogen.", null, "[O-][N+](=O)c1ccccc1"),
+  organicMcq("O5-Q40", "org-5", "Which reagent is used for benzene sulfonation?", ["Fuming H2SO4", "Dilute NaOH", "SOCl2", "HNO3 only"], 0, "Fuming sulfuric acid supplies SO3."),
+  organicMcq("O5-Q41", "org-5", "What is the active electrophile in sulfonation?", ["SO2", "SO3", "HSO4−", "H3O+"], 1, "SO3 is the required electrophile; its detailed mechanism is not tested."),
+  organicMcq("O5-Q42", "org-5", "What is the product and key reversibility feature of benzene sulfonation?", ["Benzenesulfonic acid; reversible", "Nitrobenzene; irreversible", "Phenol; reversible", "Benzoic acid; irreversible"], 0, "Sulfonation gives benzenesulfonic acid and is reversible.", null, "O=S(=O)(O)c1ccccc1"),
+  organicMcq("O5-Q43", "org-5", "Which reagent system chlorinates benzene?", ["Cl2/FeCl3", "Cl2/UV", "HCl/NaOH", "CH3Cl only"], 0, "FeCl3 activates chlorine for aromatic substitution."),
+  organicMcq("O5-Q44", "org-5", "Which reagent system brominates benzene?", ["Br2/FeBr3", "Br2/H2O", "HBr/ROOR", "NBS"], 0, "FeBr3 is the Lewis-acid catalyst for bromination."),
+  organicMcq("O5-Q45", "org-5", "Which reagents are required for Friedel–Crafts alkylation of benzene with methyl chloride?", ["CH3Cl/AlCl3", "CH3Cl/FeBr3", "CH3COCl/AlCl3", "CH4/UV"], 0, "The alkyl chloride and Lewis acid AlCl3 are both required."),
+  organicMcq("O5-Q46", "org-5", "What product forms when benzene reacts with CH3CH2Cl/AlCl3?", ["Toluene", "Ethylbenzene", "Acetophenone", "Chlorobenzene"], 1, "Friedel–Crafts alkylation installs an ethyl group.", null, "CCc1ccccc1"),
+  organicMcq("O5-Q47", "org-5", "Which reagents convert benzene to acetophenone?", ["CH3COCl/AlCl3", "CH3Cl/AlCl3", "CH3COOH/NaOH", "CH3OH/H+"], 0, "Friedel–Crafts acylation uses acetyl chloride and AlCl3."),
+  organicMcq("O5-Q48", "org-5", "What is the acylation electrophile generated from CH3COCl/AlCl3?", ["CH3+", "CH3CO+", "NO2+", "Cl−"], 1, "The resonance-stabilized acylium cation is CH3C+=O."),
+  organicMcq("O5-Q49", "org-5", "Name the product PhCOCH3 of benzene acetylation.", ["Benzaldehyde", "Acetophenone", "Benzoic acid", "Anisole"], 1, "Acetophenone is 1-phenylethanone.", "CC(=O)c1ccccc1"),
+  organicMcq("O5-Q50", "org-5", "Why is electrophile addition to benzene slow in an SE mechanism?", ["It temporarily destroys aromaticity", "It forms an alkane", "It requires no energy", "It produces two rings"], 0, "Formation of the sigma complex interrupts aromatic stabilization."),
+  organicMcq("O5-Q51", "org-5", "What is the role of the final deprotonation step in SE?", ["Destroy the ring", "Restore aromaticity", "Add a second electrophile", "Reduce benzene"], 1, "Loss of H+ restores the aromatic pi system."),
+  organicMcq("O5-Q52", "org-5", "Which catalyst is regenerated at the end of benzene bromination?", ["FeBr3", "AlCl4−", "Ni", "Pd"], 0, "FeBr4− removes H+ and regenerates FeBr3 while forming HBr."),
+  organicMcq("O5-Q53", "org-5", "Why is the acylium ion resonance-stabilized?", ["Charge is delocalized between C and O", "It contains benzene", "It has four alkyl groups", "It is an anion"], 0, "CH3–C+=O ↔ CH3–C≡O+ distributes the positive charge."),
+  organicMcq("O5-Q54", "org-5", "What is the name of C6H5Br?", ["Bromocyclohexane", "Bromobenzene", "Benzyl bromide", "m-Dibromobenzene"], 1, "A bromine directly attached to benzene gives bromobenzene.", "Brc1ccccc1"),
+  organicMcq("O5-Q55", "org-5", "What is the name of C6H5NO2?", ["Nitrobenzene", "Aniline", "Benzonitrile", "Nitrocyclohexane"], 0, "The monosubstituted compound is nitrobenzene.", "[O-][N+](=O)c1ccccc1"),
+  organicMcq("O5-Q56", "org-5", "What is the common disubstituted name of 1,2-dimethylbenzene?", ["o-Xylene", "m-Xylene", "p-Xylene", "o-Cresol"], 0, "Two methyl groups at 1,2 positions give ortho-xylene.", "Cc1ccccc1C"),
+  organicMcq("O5-Q57", "org-5", "What is the ortho/meta/para name of 1,3-dichlorobenzene?", ["o-Dichlorobenzene", "m-Dichlorobenzene", "p-Dichlorobenzene", "Chlorobenzene"], 1, "The 1,3 relationship is meta.", "Clc1cccc(Cl)c1"),
+  organicMcq("O5-Q58", "org-5", "Name the shown disubstituted phenol.", ["o-Chlorophenol", "m-Chlorophenol", "p-Chlorophenol", "p-Chloroanisole"], 2, "OH is position 1 and Cl is para at position 4.", "Oc1ccc(Cl)cc1"),
+  organicReveal("O5-Q59", "org-5", "Draw p-nitroanisole.", "\\text{p-Nitroanisole}", "COc1ccc([N+](=O)[O-])cc1", "Place OCH3 and NO2 in a 1,4 relationship."),
+  organicReveal("O5-Q60", "org-5", "Draw 1-phenylpropane, using phenyl as the chain substituent.", "\\text{1-Phenylpropane}", "CCCc1ccccc1", "Attach the benzene ring to C-1 of propane."),
+
+  // org-6: deep Lectures 9–10 coverage with twenty individual SE product drills.
+  organicMcq("O6-Q19", "org-6", "Classify the OH group of phenol in SE.", ["Strong activator; o/p director", "Strong deactivator; meta director", "Weak deactivator; o/p director", "No directing effect"], 0, "Phenol donates by +M and reacts faster than benzene."),
+  organicMcq("O6-Q20", "org-6", "Which effect makes aniline a strong activator?", ["−M", "+M lone-pair donation", "Pure −I", "No resonance"], 1, "The NH2 lone pair donates electron density to the ring by resonance."),
+  organicMcq("O6-Q21", "org-6", "Classify anisole's OCH3 group.", ["Strong deactivator", "Moderate activator; o/p director", "Weak activator; meta director", "Moderate deactivator; meta director"], 1, "Anisole activates by +M and directs ortho/para."),
+  organicMcq("O6-Q22", "org-6", "Classify acetanilide's NHCOCH3 group.", ["Moderate activator; o/p director", "Strong deactivator; meta director", "Pure −I deactivator", "Weak activator; meta director"], 0, "The nitrogen lone pair donates by +M, moderated by the adjacent carbonyl."),
+  organicMcq("O6-Q23", "org-6", "Why is toluene a weak activator?", ["CH3 donates by +I", "CH3 withdraws by −M", "CH3 has a lone pair", "CH3 is strongly electronegative"], 0, "Alkyl groups donate electron density through sigma bonds."),
+  organicMcq("O6-Q24", "org-6", "How does an activating group change the rate of SE relative to benzene?", ["Slower", "Faster", "No change", "Stops all substitution"], 1, "Activation increases ring electron density and electrophilic attack rate."),
+  organicMcq("O6-Q25", "org-6", "What is the usual ortho/para product distribution for an activated ring?", ["Ortho major, para absent", "Para major, ortho minor", "Meta only", "Equal meta and para"], 1, "Para is usually major and ortho minor."),
+  organicMcq("O6-Q26", "org-6", "Which effects make nitrobenzene a strong deactivator?", ["+M and +I", "−M and −I", "+M only", "+I only"], 1, "NO2 withdraws by both resonance and induction and directs meta."),
+  organicMcq("O6-Q27", "org-6", "Which electronic effect operates in CF3 on trifluoromethylbenzene?", ["Pure strong −I", "+M only", "+I only", "Pure +M"], 0, "CF3 is a strong meta deactivator through induction only."),
+  organicMcq("O6-Q28", "org-6", "Where does benzaldehyde direct an incoming electrophile?", ["Ortho", "Meta", "Para only", "No substitution"], 1, "CHO is a moderate −M/−I deactivator and meta director."),
+  organicMcq("O6-Q29", "org-6", "Where does benzoic acid direct an incoming electrophile?", ["Ortho/para", "Meta", "Benzylic carbon", "No preferred position"], 1, "COOH is a moderate meta deactivator."),
+  organicMcq("O6-Q30", "org-6", "Classify acetophenone's COCH3 substituent.", ["Activator; o/p", "Deactivator; meta", "Activator; meta", "Deactivator; o/p halogen exception"], 1, "The acyl group withdraws by −M/−I and directs meta."),
+  organicMcq("O6-Q31", "org-6", "What is the directing class of SO3H in benzenesulfonic acid?", ["Moderate deactivator; meta", "Strong activator; o/p", "Weak activator; o/p", "Deactivator; o/p"], 0, "SO3H withdraws electron density and directs meta."),
+  organicMcq("O6-Q32", "org-6", "What is the directing class of CN in benzonitrile?", ["Moderate deactivator; meta", "Strong activator; o/p", "Weak activator; meta", "Halogen exception"], 0, "CN withdraws by −M/−I and directs meta."),
+  organicMcq("O6-Q33", "org-6", "How does a meta deactivator affect SE rate?", ["Faster than benzene", "Slower than benzene", "Identical to phenol", "Always instantaneous"], 1, "Reduced electron density slows electrophilic attack."),
+  organicMcq("O6-Q34", "org-6", "Classify fluorobenzene in SE.", ["Activator; meta", "Deactivator; o/p", "Activator; o/p only because +I", "Deactivator; meta"], 1, "Fluorine is deactivating overall but its lone pairs direct o/p."),
+  organicMcq("O6-Q35", "org-6", "Which relationship explains chlorobenzene's behavior?", ["+I > −M", "−I > +M", "+M > −I with activation", "No inductive effect"], 1, "Inductive withdrawal dominates rate, while resonance donation controls orientation."),
+  organicMcq("O6-Q36", "org-6", "Where does bromobenzene direct nitration?", ["Meta only", "Ortho/para", "No reaction", "Side chain"], 1, "Bromine is an o/p director despite being deactivating."),
+  organicMcq("O6-Q37", "org-6", "Why is –Cl an unusual substituent on benzene?", ["It activates and directs meta", "It deactivates and directs o/p", "It deactivates and directs meta", "It has no resonance effect"], 1, "Halogens withdraw inductively (deactivating) yet donate lone pairs by resonance (ortho/para-directing)."),
+  organicMcq("O6-Q38", "org-6", "Predict the major product of anisole plus HNO3/H2SO4.", ["m-Nitroanisole", "p-Nitroanisole", "Benzoic acid", "p-Bromoanisole"], 1, "OCH3 directs para as the major site.", null, "COc1ccc([N+](=O)[O-])cc1"),
+  organicMcq("O6-Q39", "org-6", "Predict the major product of anisole plus Br2/FeBr3.", ["p-Bromoanisole", "m-Bromoanisole", "Bromobenzene", "o-Bromophenol only"], 0, "Anisole undergoes SE mainly para.", null, "COc1ccc(Br)cc1"),
+  organicMcq("O6-Q40", "org-6", "Predict the major product of toluene nitration.", ["m-Nitrotoluene", "p-Nitrotoluene", "Benzoic acid", "Benzyl nitrate"], 1, "CH3 is an o/p director, with para major.", null, "Cc1ccc([N+](=O)[O-])cc1"),
+  organicMcq("O6-Q41", "org-6", "Predict the major product of toluene plus Cl2/FeCl3.", ["m-Chlorotoluene", "p-Chlorotoluene", "Benzyl chloride", "Chlorobenzene"], 1, "Ring chlorination occurs mainly para to CH3.", null, "Cc1ccc(Cl)cc1"),
+  organicMcq("O6-Q42", "org-6", "Predict the major product of toluene sulfonation with fuming H2SO4.", ["p-Toluenesulfonic acid", "m-Toluenesulfonic acid", "Benzenesulfonic acid", "Benzoic acid"], 0, "SO3H enters mainly para to methyl.", null, "Cc1ccc(S(=O)(=O)O)cc1"),
+  organicMcq("O6-Q43", "org-6", "Predict the major product of toluene plus CH3COCl/AlCl3.", ["p-Methylacetophenone", "m-Methylacetophenone", "Benzoic acid", "Acetophenone only"], 0, "Acylation occurs mainly para to CH3.", null, "CC(=O)c1ccc(C)cc1"),
+  organicMcq("O6-Q44", "org-6", "Predict the product of benzoic acid nitration.", ["o-Nitrobenzoic acid", "m-Nitrobenzoic acid", "p-Nitrobenzoic acid", "Nitrobenzene"], 1, "COOH directs the incoming nitro group meta.", null, "O=C(O)c1cccc([N+](=O)[O-])c1"),
+  organicMcq("O6-Q45", "org-6", "Predict the product of benzoic acid plus Br2/FeBr3.", ["m-Bromobenzoic acid", "p-Bromobenzoic acid", "o-Bromobenzoic acid", "Bromobenzene"], 0, "The carboxyl group directs meta.", null, "O=C(O)c1cccc(Br)c1"),
+  organicMcq("O6-Q46", "org-6", "Predict the product orientation for nitrobenzene plus Cl2/FeCl3.", ["Ortho", "Meta", "Para", "Benzylic"], 1, "NO2 directs chlorine meta.", null, "Clc1cccc([N+](=O)[O-])c1"),
+  organicMcq("O6-Q47", "org-6", "Nitrobenzene + Br2 / FeBr3 gives which major product?", ["o-Bromonitrobenzene", "p-Bromonitrobenzene", "m-Bromonitrobenzene", "Bromobenzene"], 2, "The strongly deactivating –NO2 group directs electrophilic bromination to the meta position.", "[O-][N+](=O)c1ccccc1", "Brc1cccc([N+](=O)[O-])c1"),
+  organicMcq("O6-Q48", "org-6", "Predict the major product of bromobenzene plus Br2/FeBr3.", ["p-Dibromobenzene", "m-Dibromobenzene", "Bromocyclohexane", "Nitrobenzene"], 0, "The existing Br directs the second Br mainly para.", null, "Brc1ccc(Br)cc1"),
+  organicMcq("O6-Q49", "org-6", "Predict the major product of bromobenzene plus CH3COCl/AlCl3.", ["p-Bromoacetophenone", "m-Bromoacetophenone", "o-Bromobenzoic acid", "Acetophenone"], 0, "Br directs the incoming acyl group mainly para.", null, "CC(=O)c1ccc(Br)cc1"),
+  organicMcq("O6-Q50", "org-6", "Phenol + dilute HNO3 (mononitration) yields which para-predominant isomer?", ["p-Nitrophenol (with o-nitrophenol)", "m-Nitrophenol", "Nitrobenzene", "Picric acid only"], 0, "The strongly activating –OH group directs dilute mononitration to the ortho and para positions.", "Oc1ccccc1", "Oc1ccc([N+](=O)[O-])cc1"),
+  organicMcq("O6-Q51", "org-6", "Anisole + CH3COCl / AlCl3 gives which major Friedel–Crafts acylation product?", ["p-Methoxyacetophenone", "m-Methoxyacetophenone", "Phenyl acetate", "Acetophenone"], 0, "The strongly activating –OCH3 group directs Friedel–Crafts acylation predominantly para to give p-methoxyacetophenone.", "COc1ccccc1", "COc1ccc(C(=O)C)cc1"),
+  organicMcq("O6-Q52", "org-6", "Predict the major product of acetanilide nitration.", ["p-Nitroacetanilide", "m-Nitroacetanilide", "Nitrobenzene", "Aniline"], 0, "NHCOCH3 directs mainly para.", null, "CC(=O)Nc1ccc([N+](=O)[O-])cc1"),
+  organicMcq("O6-Q53", "org-6", "Predict the major product of acetanilide plus Br2/FeBr3.", ["m-Bromoacetanilide", "p-Bromoacetanilide", "Bromobenzene", "Benzoic acid"], 1, "Bromination occurs mainly para to NHCOCH3.", null, "CC(=O)Nc1ccc(Br)cc1"),
+  organicMcq("O6-Q54", "org-6", "Predict the major product orientation for acetanilide plus CH3COCl/AlCl3.", ["Ortho to NHCOCH3 only", "Para to NHCOCH3", "Meta to NHCOCH3", "No orientation"], 1, "The amide substituent directs the second acyl group mainly para.", null, "CC(=O)Nc1ccc(C(C)=O)cc1"),
+  organicMcq("O6-Q55", "org-6", "Predict the product of benzaldehyde nitration.", ["m-Nitrobenzaldehyde", "p-Nitrobenzaldehyde", "o-Nitrobenzaldehyde", "Benzoic acid"], 0, "CHO directs nitro meta.", null, "O=Cc1cccc([N+](=O)[O-])c1"),
+  organicMcq("O6-Q56", "org-6", "Predict the product of benzaldehyde plus Br2/FeBr3.", ["p-Bromobenzaldehyde", "m-Bromobenzaldehyde", "o-Bromobenzaldehyde", "Benzyl bromide"], 1, "Bromine enters meta to CHO.", null, "O=Cc1cccc(Br)c1"),
+  organicMcq("O6-Q57", "org-6", "Benzaldehyde + Cl2 / FeCl3 gives which major product?", ["o-Chlorobenzaldehyde", "p-Chlorobenzaldehyde", "m-Chlorobenzaldehyde", "Chlorobenzene"], 2, "The deactivating –CHO group directs electrophilic chlorination to the meta position.", "O=Cc1ccccc1", "O=Cc1cccc(Cl)c1"),
+  organicMcq("O6-Q58", "org-6", "During nitration of p-nitrotoluene, which group controls orientation?", ["NO2", "CH3", "Neither", "The entering NO2"], 1, "The stronger activating group CH3 controls, giving entry ortho to CH3."),
+  organicMcq("O6-Q59", "org-6", "Where does nitration occur in p-tert-butyltoluene because of sterics?", ["Ortho to methyl", "Ortho to tert-butyl", "Meta to both groups", "On tert-butyl"], 0, "The electrophile uses the less hindered site ortho to CH3."),
+  organicMcq("O6-Q60", "org-6", "In p-cresol nitration, which position is favored?", ["Ortho to OH", "Meta to OH", "On CH3", "Para to OH"], 0, "The stronger activator OH controls orientation; para is occupied, so entry is ortho to OH.", null, "Cc1ccc(O)c([N+](=O)[O-])c1"),
+  organicMcq("O6-Q61", "org-6", "Why does plain chlorobenzene resist nucleophilic substitution?", ["The ring electron cloud repels the nucleophile", "It has no chlorine", "It is a strong acid", "It contains an alkyne"], 0, "An unactivated aromatic ring resists direct nucleophilic attack."),
+  organicMcq("O6-Q62", "org-6", "Which substituent position activates chlorobenzene toward SN2Ar?", ["NO2 ortho or para to Cl", "CH3 meta to Cl", "CH3 para to Cl", "NO2 meta only"], 0, "An ortho/para nitro group stabilizes the anionic addition intermediate."),
+  organicMcq("O6-Q63", "org-6", "What is the product of p-chloronitrobenzene plus NaOH?", ["p-Nitrophenol", "p-Nitroanisole", "Chlorobenzene", "p-Cresol"], 0, "Hydroxide replaces Cl by addition–elimination.", null, "Oc1ccc([N+](=O)[O-])cc1"),
+  organicMcq("O6-Q64", "org-6", "What is the product of p-chloronitrobenzene plus CH3ONa/CH3OH?", ["p-Nitrophenol", "p-Nitroanisole", "p-Nitrotoluene", "Anisole"], 1, "Methoxide replaces Cl with OCH3.", null, "COc1ccc([N+](=O)[O-])cc1"),
+  organicMcq("O6-Q65", "org-6", "What is the product of p-chloronitrobenzene plus CH3NH2?", ["N-Methyl-p-nitroaniline", "p-Nitrophenol", "p-Nitroanisole", "Benzylamine"], 0, "Methylamine replaces Cl with NHCH3.", null, "CNc1ccc([N+](=O)[O-])cc1"),
+  organicMcq("O6-Q66", "org-6", "What is the first step of SN2Ar addition–elimination?", ["Cl− leaves before attack", "Nucleophile attacks to form an anionic intermediate", "The ring is hydrogenated", "A carbocation forms"], 1, "Addition of the nucleophile forms the resonance-stabilized anion."),
+  organicMcq("O6-Q67", "org-6", "What is the second step of SN2Ar addition–elimination?", ["Protonation of NO2", "Loss of Cl− restores aromaticity", "Addition of a second nucleophile", "Oxidation of the ring"], 1, "Elimination of chloride restores the aromatic ring."),
+  organicMcq("O6-Q68", "org-6", "What is the product of toluene oxidation with alkaline KMnO4?", ["Benzaldehyde", "Benzoic acid", "Phenol", "Benzyl alcohol"], 1, "The benzylic CH3 has hydrogens and oxidizes to COOH.", null, "O=C(O)c1ccccc1"),
+  organicMcq("O6-Q69", "org-6", "What is the product of ethylbenzene oxidation with Na2Cr2O7/H2SO4?", ["Acetophenone", "Benzoic acid", "Phenylacetic acid", "Styrene"], 1, "The entire side chain oxidizes to one carboxyl group on the ring.", null, "O=C(O)c1ccccc1"),
+  organicMcq("O6-Q70", "org-6", "What is the product of n-propylbenzene benzylic oxidation?", ["Benzoic acid", "Phenylpropanoic acid", "Propiophenone", "p-Cresol"], 0, "Side-chain length does not change the benzoic acid outcome.", null, "O=C(O)c1ccccc1"),
+  organicMcq("O6-Q71", "org-6", "Does isopropylbenzene oxidize to benzoic acid?", ["No, no benzylic carbon", "Yes, its benzylic CH has one H", "No, it is aromatic", "Only to phenol"], 1, "The benzylic carbon has one hydrogen, so oxidation proceeds.", null, "O=C(O)c1ccccc1"),
+  organicMcq("O6-Q72", "org-6", "What is the product of isobutylbenzene benzylic oxidation?", ["Benzoic acid", "Isobutyric acid", "Benzaldehyde", "No product because no benzylic H"], 0, "Its benzylic CH2 has hydrogens and gives benzoic acid.", null, "O=C(O)c1ccccc1"),
+  organicMcq("O6-Q73", "org-6", "What happens when tert-butylbenzene is subjected to benzylic oxidation conditions?", ["Benzoic acid forms rapidly", "No reaction because no benzylic H", "Phenol forms", "Toluene forms"], 1, "The benzylic carbon is quaternary and lacks the required hydrogen.", "CC(C)(C)c1ccccc1"),
+  organicMcq("O6-Q74", "org-6", "Name the arene with an isopropyl group attached to benzene.", ["Isopropylbenzene", "Isobutylbenzene", "n-Propylbenzene", "tert-Butylbenzene"], 0, "The substituent is −CH(CH3)2.", "CC(C)c1ccccc1"),
+  organicMcq("O6-Q75", "org-6", "What structural requirement must an alkylbenzene meet for benzylic oxidation to benzoic acid?", ["At least one benzylic H", "A quaternary benzylic C", "A nitro group", "A double bond in the ring"], 0, "The carbon directly attached to the ring must carry hydrogen."),
+
+  // org-7: eighty individual Lectures 11–12 drills; ten retained O6 items bring the unit above 65.
+  organicMcq("O7-Q1", "org-7", "Classify ethanol as an alcohol.", ["Primary", "Secondary", "Tertiary", "Quaternary"], 0, "The carbon bearing OH is attached to one carbon."),
+  organicMcq("O7-Q2", "org-7", "Classify 2-propanol as an alcohol.", ["Primary", "Secondary", "Tertiary", "Phenolic"], 1, "The carbinol carbon is attached to two carbons.", "CC(O)C"),
+  organicMcq("O7-Q3", "org-7", "Classify tert-butyl alcohol.", ["Primary", "Secondary", "Tertiary", "Aromatic"], 2, "The carbinol carbon is attached to three methyl groups.", "CC(C)(C)O"),
+  organicMcq("O7-Q4", "org-7", "Name the shown alcohol.", ["1-Pentanol", "2-Pentanol", "3-Pentanol", "2-Hexanol"], 1, "The five-carbon parent has OH at C-2.", "CCCC(O)C"),
+  organicMcq("O7-Q5", "org-7", "Name ClCH2CH2CH(Cl)CH2CH2OH.", ["3,5-Dichloropentan-1-ol", "1,3-Dichloropentan-5-ol", "3-Chloropentan-1-ol", "2,4-Dichloropentan-1-ol"], 0, "The principal –OH group defines pentan-1-ol (C-1); chlorines occur at C-3 and C-5.", "OCCC(Cl)CCCl"),
+  organicMcq("O7-Q6", "org-7", "Name HOCH2CH2OH.", ["1,2-Ethanediol", "1,3-Propanediol", "Ethanol", "Glycerol"], 0, "Two OH groups on adjacent carbons give ethane-1,2-diol.", "OCCO"),
+  organicMcq("O7-Q7", "org-7", "Name HOCH2CH(OH)CH2OH.", ["1,2-Propanediol", "1,2,3-Propanetriol", "1,3-Propanediol", "2-Propanol"], 1, "Three OH groups on propane give propane-1,2,3-triol.", "OCC(O)CO"),
+  organicMcq("O7-Q8", "org-7", "Name the shown cyclic alcohol.", ["1-Methylcyclohexanol", "2-Methylcyclohexanol", "Cyclohexylmethanol", "1-Methylcyclohexene"], 0, "OH and methyl share C-1 of cyclohexanol.", "CC1(O)CCCCC1"),
+  organicMcq("O7-Q9", "org-7", "Name the six-membered ring bearing one OH group.", ["Cyclohexane", "Cyclohexanol", "Cyclohexanone", "Phenol"], 1, "The saturated ring alcohol is cyclohexanol.", "OC1CCCCC1"),
+  organicMcq("O7-Q10", "org-7", "Which has the higher boiling point: ethanol or dimethyl ether?", ["Ethanol", "Dimethyl ether", "Exactly equal", "Neither can boil"], 0, "Ethanol molecules form intermolecular O–H hydrogen bonds."),
+  organicMcq("O7-Q11", "org-7", "Why can pure ethers not hydrogen-bond with one another?", ["They have no oxygen", "They have no O–H bond", "They are ionic", "They always contain OH"], 1, "Ether oxygen can accept H-bonds from water, but pure ether lacks an H-bond donor O–H."),
+  organicMcq("O7-Q12", "org-7", "What is the product of acid-catalyzed hydration of propene?", ["1-Propanol", "2-Propanol", "Propanal", "Propane"], 1, "Markovnikov addition places OH on C-2.", null, "CC(O)C"),
+  organicMcq("O7-Q13", "org-7", "What happens when propene is mixed with water without an acid catalyst?", ["2-Propanol forms", "1-Propanol forms", "No reaction", "Propanone forms"], 2, "Pi-electron and oxygen lone-pair repulsion prevents hydration without H+."),
+  organicMcq("O7-Q14", "org-7", "What is the product of acetaldehyde plus NaBH4, then water?", ["Ethanol", "Methanol", "2-Propanol", "Acetic acid"], 0, "Aldehyde reduction gives a primary alcohol.", null, "CCO"),
+  organicMcq("O7-Q15", "org-7", "What is the product of acetone plus NaBH4, then water?", ["1-Propanol", "2-Propanol", "Propanal", "Acetic acid"], 1, "Ketone reduction gives a secondary alcohol.", null, "CC(O)C"),
+  organicMcq("O7-Q16", "org-7", "What is the product of benzaldehyde plus NaBH4, then water?", ["Benzyl alcohol", "Benzoic acid", "Phenol", "1-Phenylethanol"], 0, "PhCHO is reduced to PhCH2OH.", null, "OCc1ccccc1"),
+  organicMcq("O7-Q17", "org-7", "What is the product of cyclohexanone plus NaBH4, then water?", ["Cyclohexanol", "Cyclohexane", "Phenol", "Cyclohexene"], 0, "The ketone becomes the secondary alcohol cyclohexanol.", null, "OC1CCCCC1"),
+  organicMcq("O7-Q18", "org-7", "What happens when acetic acid is treated with NaBH4?", ["Ethanol forms", "Methanol forms", "No reduction", "Ethanal only"], 2, "NaBH4 reduces aldehydes and ketones, not carboxylic acids."),
+  organicMcq("O7-Q19", "org-7", "What is the product of acetic acid plus LiAlH4, then water?", ["Methanol", "Ethanol", "2-Propanol", "No reaction"], 1, "LiAlH4 reduces carboxylic acids to primary alcohols.", null, "CCO"),
+  organicMcq("O7-Q20", "org-7", "What is the product of benzoic acid plus LiAlH4, then water?", ["Phenol", "Benzyl alcohol", "Benzaldehyde", "Cyclohexanol"], 1, "PhCOOH is reduced to PhCH2OH.", null, "OCc1ccccc1"),
+  organicMcq("O7-Q21", "org-7", "What is the product of propanal plus LiAlH4, then water?", ["1-Propanol", "2-Propanol", "Propanoic acid", "1-Butanol"], 0, "The aldehyde gives the corresponding primary alcohol.", null, "CCCO"),
+  organicMcq("O7-Q22", "org-7", "What is the product of butanone plus LiAlH4, then water?", ["1-Butanol", "2-Butanol", "Butanal", "2-Methyl-2-propanol"], 1, "The ketone gives 2-butanol.", null, "CCC(O)C"),
+  organicMcq("O7-Q23", "org-7", "What is the product of formaldehyde plus NaBH4, then water?", ["Methanol", "Ethanol", "Formic acid", "Ethylene glycol"], 0, "HCHO is reduced to CH3OH.", null, "CO"),
+  organicMcq("O7-Q24", "org-7", "What is the product of pentan-3-one plus NaBH4, then water?", ["Pentan-1-ol", "Pentan-2-ol", "Pentan-3-ol", "Pentanal"], 2, "The ketone carbon becomes the secondary alcohol center.", null, "CCC(O)CC"),
+  organicMcq("O7-Q25", "org-7", "What is the product of phenylacetaldehyde plus LiAlH4, then water?", ["1-Phenylethanol", "2-Phenylethanol", "Benzyl alcohol", "Benzoic acid"], 1, "PhCH2CHO is reduced to PhCH2CH2OH.", null, "OCCc1ccccc1"),
+  organicMcq("O7-Q26", "org-7", "How is CH3MgBr prepared?", ["CH3Br + Mg in THF", "CH3OH + NaOH", "CH4 + Br2/UV", "CH3COOH + PCC"], 0, "Methyl bromide reacts with magnesium in dry THF."),
+  organicMcq("O7-Q27", "org-7", "Formaldehyde reacts with CH3MgBr, then H2O. What is the alcohol?", ["Methanol", "Ethanol", "2-Propanol", "tert-Butanol"], 1, "The Grignard adds one methyl carbon to formaldehyde, giving ethanol.", null, "CCO"),
+  organicMcq("O7-Q28", "org-7", "Acetaldehyde reacts with CH3MgBr, then H2O. What is the alcohol?", ["Ethanol", "2-Propanol", "2-Butanol", "tert-Butanol"], 1, "An aldehyde other than formaldehyde gives a secondary alcohol.", null, "CC(O)C"),
+  organicMcq("O7-Q29", "org-7", "Propanal reacts with CH3MgBr, then H2O. Name the product.", ["1-Butanol", "2-Butanol", "2-Pentanol", "2-Methyl-2-propanol"], 1, "CH3CH2CHO plus CH3− gives CH3CH2CH(OH)CH3.", null, "CCC(O)C"),
+  organicMcq("O7-Q30", "org-7", "Acetone reacts with CH3MgBr, then H2O. Name the product.", ["2-Propanol", "2-Methyl-2-propanol", "2-Butanol", "2-Methyl-2-butanol"], 1, "A ketone gives a tertiary alcohol: tert-butanol.", null, "CC(C)(C)O"),
+  organicMcq("O7-Q31", "org-7", "Butanone reacts with CH3MgBr, then H2O. Name the product.", ["2-Methyl-2-butanol", "2-Butanol", "3-Methyl-2-butanol", "2-Pentanol"], 0, "The product is CH3C(OH)(CH3)CH2CH3.", null, "CCC(C)(C)O"),
+  organicMcq("O7-Q32", "org-7", "Benzaldehyde reacts with CH3MgBr, then H2O. Name the product.", ["Benzyl alcohol", "1-Phenylethanol", "2-Phenylethanol", "Acetophenone"], 1, "The product is PhCH(OH)CH3.", null, "CC(O)c1ccccc1"),
+  organicMcq("O7-Q33", "org-7", "Formaldehyde reacts with CH3CH2MgBr, then H2O. Name the product.", ["Ethanol", "1-Propanol", "2-Propanol", "1-Butanol"], 1, "Formaldehyde plus an ethyl Grignard gives a primary alcohol with one added ethyl group.", null, "CCCO"),
+  organicMcq("O7-Q34", "org-7", "Acetone reacts with CH3CH2MgBr, then H2O. Name the product.", ["2-Methyl-2-butanol", "2-Butanol", "3-Pentanol", "2-Methyl-2-propanol"], 0, "The tertiary alcohol has methyl, methyl, and ethyl on the carbinol carbon.", null, "CCC(C)(C)O"),
+  organicMcq("O7-Q35", "org-7", "Which starting pair gives 2-butanol by a Grignard reaction?", ["Propanal + CH3MgBr", "Acetone + CH3MgBr", "Formaldehyde + CH3MgBr", "Benzaldehyde + CH3MgBr"], 0, "Propanal supplies three carbons and methylmagnesium bromide supplies the fourth."),
+  organicMcq("O7-Q36", "org-7", "Which starting pair gives 1-phenylethanol by a Grignard reaction?", ["Benzaldehyde + CH3MgBr", "Acetophenone + CH3MgBr", "Formaldehyde + PhMgBr", "Benzoic acid + CH3MgBr"], 0, "Benzaldehyde plus methyl Grignard gives PhCH(OH)CH3 after hydrolysis."),
+  organicMcq("O7-Q37", "org-7", "What is the organic product of ethanol plus HCl?", ["Chloroethane", "Bromoethane", "Ethene", "Ethoxyethane"], 0, "OH is replaced by Cl and water forms.", null, "CCCl"),
+  organicMcq("O7-Q38", "org-7", "What is the product of 1-propanol plus SOCl2?", ["1-Chloropropane", "2-Chloropropane", "Propanal", "Propene"], 0, "SOCl2 converts the primary alcohol to the corresponding alkyl chloride.", null, "CCCCl"),
+  organicMcq("O7-Q39", "org-7", "Which products form when ethanol reacts with PCl5?", ["Chloroethane, POCl3, HCl", "Chloroethane, SO2, HCl", "Ethene, H3PO3", "Ethanol, PCl3"], 0, "ROH + PCl5 → RCl + POCl3 + HCl."),
+  organicMcq("O7-Q40", "org-7", "Complete: 3 CH3CH2OH + PCl3 →", ["3 CH3CH2Cl + H3PO3", "CH3CH2Cl + POCl3", "3 CH3CH2Br + H3PO4", "3 CH3CHO + HCl"], 0, "Three alcohol molecules give three alkyl chlorides and phosphorous acid."),
+  organicMcq("O7-Q41", "org-7", "What forms when ethanol reacts with sodium metal?", ["Sodium ethoxide and H2", "Sodium hydroxide and ethane", "Ethanal and NaH", "Ethyl sodium and water"], 0, "2 EtOH + 2 Na → 2 EtONa + H2."),
+  organicMcq("O7-Q42", "org-7", "What ether forms from sodium ethoxide plus CH3I?", ["Methoxyethane", "Ethoxyethane", "Methoxymethane", "1-Propanol"], 0, "Williamson synthesis gives CH3CH2OCH3.", null, "CCOC"),
+  organicMcq("O7-Q43", "org-7", "What ether forms from sodium methoxide plus bromoethane?", ["Methoxyethane", "Ethoxyethane", "Methoxymethane", "2-Methoxypropane"], 0, "Methoxide attacks the primary ethyl halide to form ethyl methyl ether.", null, "CCOC"),
+  organicMcq("O7-Q44", "org-7", "What is the product of 1-propanol plus PCC?", ["Propanal", "Propanoic acid", "Propanone", "No reaction"], 0, "PCC stops primary alcohol oxidation at the aldehyde.", null, "CCC=O"),
+  organicMcq("O7-Q45", "org-7", "What is the product of 1-propanol plus strong KMnO4 oxidation?", ["Propanal", "Propanoic acid", "Propanone", "2-Propanol"], 1, "Strong oxidation carries a primary alcohol to the carboxylic acid.", null, "CCC(=O)O"),
+  organicMcq("O7-Q46", "org-7", "What is the product of 2-propanol plus PCC?", ["Propanal", "Propanoic acid", "Propanone", "No reaction"], 2, "Both mild and strong oxidants convert secondary alcohols to ketones.", null, "CC(=O)C"),
+  organicMcq("O7-Q47", "org-7", "What is the product of 1-butanol plus PCC?", ["Butanal", "Butanoic acid", "Butanone", "No reaction"], 0, "PCC gives butanal from the primary alcohol.", null, "CCCC=O"),
+  organicMcq("O7-Q48", "org-7", "What is the product of 1-butanol plus H2Cr2O7?", ["Butanal", "Butanoic acid", "Butanone", "2-Butanol"], 1, "Strong chromic oxidation gives butanoic acid.", null, "CCCC(=O)O"),
+  organicMcq("O7-Q49", "org-7", "What is the product of 2-butanol plus H2Cr2O7?", ["Butanal", "Butanoic acid", "Butanone", "No reaction"], 2, "A secondary alcohol gives a ketone.", null, "CCC(=O)C"),
+  organicMcq("O7-Q50", "org-7", "What happens when tert-butyl alcohol is treated with PCC?", ["Butanone forms", "2-Methylpropanal forms", "No reaction", "Isobutyric acid forms"], 2, "The tertiary carbinol carbon has no alpha hydrogen."),
+  organicMcq("O7-Q51", "org-7", "What happens when 2-methyl-2-pentanol is treated with strong H2Cr2O7?", ["2-Methylpentanal forms", "2-Methyl-2-pentanone forms", "No reaction", "A primary alcohol forms"], 2, "Tertiary alcohols resist both mild and strong oxidation.", "CCCC(C)(C)O"),
+  organicMcq("O7-Q52", "org-7", "What is the product of cyclohexanol plus PCC?", ["Cyclohexanone", "Cyclohexanal", "Benzoic acid", "No reaction"], 0, "Cyclohexanol is secondary and gives cyclohexanone.", null, "O=C1CCCCC1"),
+  organicMcq("O7-Q53", "org-7", "Strong oxidation of ethanol with KMnO4 / H2Cr2O7 yields:", ["Acetaldehyde only", "Acetic acid", "Acetone", "Ethene"], 1, "Strong oxidants oxidize primary alcohols like ethanol all the way to the carboxylic acid (acetic acid).", null, "CC(=O)O"),
+  organicMcq("O7-Q54", "org-7", "What is the IUPAC name of CH3CH2OCH3?", ["Methoxyethane", "Ethoxyethane", "Methoxymethane", "2-Methoxypropane"], 0, "The ethyl group is the parent chain and OCH3 is methoxy.", "CCOC"),
+  organicMcq("O7-Q55", "org-7", "What is the IUPAC name of CH3CH2OCH2CH3?", ["Methoxyethane", "Ethoxyethane", "Ethoxymethane", "Diethyl alcohol"], 1, "One ethyl group is the parent and the other is ethoxy.", "CCOCC"),
+  organicMcq("O7-Q56", "org-7", "Name CH3OCH2CH(Br)CH3 using alkoxy nomenclature.", ["2-Bromo-1-methoxypropane", "1-Bromo-2-methoxypropane", "2-Bromomethoxyethane", "2-Bromo-2-methoxypropane"], 0, "The parent is propane with methoxy at C-1 and bromo at C-2.", "COCC(Br)C"),
+  organicMcq("O7-Q57", "org-7", "What is the common name of methoxymethane?", ["Dimethyl ether", "Ethyl methyl ether", "Diethyl ether", "Ethylene oxide"], 0, "CH3OCH3 is commonly called dimethyl ether.", "COC"),
+  organicMcq("O7-Q58", "org-7", "What is the common name of methoxyethane?", ["Dimethyl ether", "Ethyl methyl ether", "Diethyl ether", "Methyl propyl ether"], 1, "CH3OCH2CH3 contains methyl and ethyl groups.", "CCOC"),
+  organicMcq("O7-Q59", "org-7", "What is the IUPAC name of ethylene oxide?", ["Oxirane", "Cyclopropanol", "Ethylene glycol", "Methoxyethane"], 0, "The three-membered cyclic ether is oxirane, commonly ethylene oxide.", "C1CO1"),
+  organicMcq("O7-Q60", "org-7", "Heating 2 equivalents of ethanol with conc. H2SO4 at 140°C forms which symmetric ether?", ["Ethoxyethane (diethyl ether)", "Methoxymethane", "Methoxyethane", "Ethene"], 0, "Intermolecular dehydration of ethanol at 140°C gives diethyl ether (whereas 180°C favors elimination to ethene).", null, "CCOCC"),
+  organicMcq("O7-Q61", "org-7", "What forms from isobutylene plus CH3OH/H+?", ["tert-Butyl methyl ether", "Ethyl methyl ether", "tert-Butyl alcohol", "Diethyl ether"], 0, "Markovnikov addition gives MTBE, also called 2-methoxy-2-methylpropane.", null, "CC(C)(C)OC"),
+  organicMcq("O7-Q62", "org-7", "What products form when dimethyl ether reacts with one mole of HI?", ["Methanol and CH3I", "Two CH3I only", "Ethanol and CH3I", "Methane and water"], 0, "One cleavage gives CH3OH + CH3I."),
+  organicMcq("O7-Q63", "org-7", "What products form when ethoxyethane reacts with excess HI?", ["Two CH3CH2I and H2O", "Ethanol only", "CH3I and ethanol", "Ethene and water only"], 0, "Excess HI cleaves both sides to two alkyl iodides and water."),
+  organicMcq("O7-Q64", "org-7", "What is the product of ethene plus a peracid, RCOOOH?", ["Oxirane", "Ethylene glycol", "Ethoxyethane", "Ethanol"], 0, "Epoxidation gives ethylene oxide, IUPAC oxirane.", null, "C1CO1"),
+  organicMcq("O7-Q65", "org-7", "What is the product of 2-butene plus H2O2/AcOH?", ["2,3-Dimethyloxirane", "2,3-Butanediol", "2-Butanone", "Ethoxyethane"], 0, "The alkene is converted to 2-butene oxide, an epoxide.", null, "CC1OC1C"),
+  organicMcq("O7-Q66", "org-7", "What product forms when a vicinal halohydrin is treated with base in the epoxide preparation route?", ["Epoxide", "Alkyne", "Carboxylic acid", "Aromatic ring"], 0, "Intramolecular ring closure gives the three-membered cyclic ether."),
+  organicMcq("O7-Q67", "org-7", "What structural feature defines a phenol?", ["OH directly bonded to an aromatic ring", "OH bonded to any saturated carbon", "An ether with two methyls", "A carboxyl group on benzene"], 0, "Phenol is hydroxybenzene, PhOH.", null, "Oc1ccccc1"),
+  organicMcq("O7-Q68", "org-7", "What is the systematic name of o-cresol?", ["2-Methylphenol", "3-Methylphenol", "4-Methylphenol", "2-Methoxyphenol"], 0, "Ortho cresol has OH and CH3 at positions 1 and 2.", null, "Cc1ccccc1O"),
+  organicMcq("O7-Q69", "org-7", "What is the systematic name of m-cresol?", ["2-Methylphenol", "3-Methylphenol", "4-Methylphenol", "3-Methoxyphenol"], 1, "Meta cresol has a 1,3 OH/CH3 relationship.", null, "Cc1cccc(O)c1"),
+  organicMcq("O7-Q70", "org-7", "What is the systematic name of p-cresol?", ["2-Methylphenol", "3-Methylphenol", "4-Methylphenol", "4-Methoxyphenol"], 2, "Para cresol has a 1,4 OH/CH3 relationship.", null, "Cc1ccc(O)cc1"),
+  organicMcq("O7-Q71", "org-7", "What forms when phenol reacts with NaOH?", ["Sodium phenoxide and water", "Anisole and water", "Benzyl alcohol", "No reaction"], 0, "Phenol is acidic enough to form PhONa with NaOH.", null, "[Na+].[O-]c1ccccc1"),
+  organicMcq("O7-Q72", "org-7", "Why is phenol more acidic than ethanol?", ["Phenoxide is resonance-stabilized", "Ethoxide is aromatic", "Phenol has no oxygen", "Ethanol is ionic"], 0, "The phenoxide negative charge delocalizes into the aromatic ring."),
+  organicMcq("O7-Q73", "org-7", "How does a para NO2 group affect phenol acidity?", ["Increases acidity", "Decreases acidity", "No effect", "Removes oxygen"], 0, "The electron-withdrawing nitro group stabilizes phenoxide."),
+  organicMcq("O7-Q74", "org-7", "How does a para CH3 group affect phenol acidity?", ["Increases acidity strongly", "Decreases acidity", "No effect", "Converts it to an alcohol"], 1, "The electron-donating methyl group destabilizes phenoxide relative to unsubstituted phenoxide."),
+  organicMcq("O7-Q75", "org-7", "Which acidity order is correct?", ["p-Cresol > phenol > p-nitrophenol", "p-Nitrophenol > phenol > p-cresol", "Phenol > p-nitrophenol > p-cresol", "All are equally acidic"], 1, "Electron withdrawal increases acidity; electron donation decreases it."),
+  organicMcq("O7-Q76", "org-7", "What is the product of phenol plus CH3COCl?", ["Phenyl acetate", "Anisole", "Aspirin", "Benzoic acid"], 0, "Phenol acylation gives PhOCOCH3 plus HCl.", null, "CC(=O)Oc1ccccc1"),
+  organicMcq("O7-Q77", "org-7", "Which sequence is Kolbe's synthesis of salicylic acid from phenol?", ["NaOH/CO2, then HCl", "CH3I, then NaOH", "KMnO4, then PCC", "Br2/FeBr3, then HCl"], 0, "Carboxylation with NaOH/CO2 followed by acidification gives salicylic acid."),
+  organicMcq("O7-Q78", "org-7", "What is the structure of salicylic acid?", ["o-Hydroxybenzoic acid", "p-Methylphenol", "Phenyl acetate", "Benzenesulfonic acid"], 0, "Salicylic acid has adjacent OH and COOH groups.", null, "O=C(O)c1ccccc1O"),
+  organicMcq("O7-Q79", "org-7", "Which reagent converts salicylic acid to Aspirin?", ["Acetic anhydride", "NaBH4", "Fuming H2SO4", "NBS"], 0, "Acetylation of the phenolic OH gives acetylsalicylic acid."),
+  organicMcq("O7-Q80", "org-7", "What is the chemical name of Aspirin?", ["Acetylsalicylic acid", "Benzoic acid", "Phenyl acetate", "Sodium phenoxide"], 0, "Aspirin is acetylsalicylic acid.", "CC(=O)Oc1ccccc1C(=O)O"),
+
+  // org-oral: every common name and Final Revision conversion as a separate rapid-fire item.
+  organicMcq("OR-Q13", "org-oral", "Which common name corresponds to ethene?", ["Ethylene", "Propylene", "Acetylene", "Isobutylene"], 0, "Ethylene is the common name of ethene.", "C=C"),
+  organicMcq("OR-Q14", "org-oral", "Which common name corresponds to propene?", ["Ethylene", "Propylene", "Isobutylene", "Acetylene"], 1, "Propylene is CH3CH=CH2.", "CC=C"),
+  organicMcq("OR-Q15", "org-oral", "Which common name corresponds to 2-methylpropene?", ["Propylene", "Isobutane", "Isobutylene", "Acetylene"], 2, "Isobutylene is CH2=C(CH3)2.", "CC(C)=C"),
+  organicMcq("OR-Q16", "org-oral", "Which common name corresponds to ethyne?", ["Ethylene", "Acetylene", "Propylene", "Methane"], 1, "Acetylene is HC≡CH.", "C#C"),
+  organicMcq("OR-Q17", "org-oral", "Identify the common name of PhNH2.", ["Phenol", "Aniline", "Acetanilide", "Benzylamine"], 1, "Aniline is aminobenzene.", "Nc1ccccc1"),
+  organicMcq("OR-Q18", "org-oral", "Identify the common name of PhCH3.", ["Toluene", "Anisole", "Phenol", "Xylene"], 0, "Toluene is methylbenzene.", "Cc1ccccc1"),
+  organicMcq("OR-Q19", "org-oral", "Identify the common name of PhOCH3.", ["Phenol", "Anisole", "Aniline", "Cresol"], 1, "Anisole is methoxybenzene.", "COc1ccccc1"),
+  organicMcq("OR-Q20", "org-oral", "Identify the common name of PhOH.", ["Anisole", "Phenol", "Cresol", "Benzyl alcohol"], 1, "Phenol is hydroxybenzene.", "Oc1ccccc1"),
+  organicMcq("OR-Q21", "org-oral", "Identify o-cresol.", ["2-Methylphenol", "3-Methylphenol", "4-Methylphenol", "Methoxybenzene"], 0, "o-Cresol has adjacent OH and CH3 groups.", null, "Cc1ccccc1O"),
+  organicMcq("OR-Q22", "org-oral", "Identify m-cresol.", ["2-Methylphenol", "3-Methylphenol", "4-Methylphenol", "3-Methoxyphenol"], 1, "m-Cresol is 3-methylphenol.", null, "Cc1cccc(O)c1"),
+  organicMcq("OR-Q23", "org-oral", "Identify p-cresol.", ["2-Methylphenol", "3-Methylphenol", "4-Methylphenol", "4-Methoxyphenol"], 2, "p-Cresol is 4-methylphenol.", null, "Cc1ccc(O)cc1"),
+  organicMcq("OR-Q24", "org-oral", "Identify the common name of PhCOCH3.", ["Benzaldehyde", "Acetophenone", "Acetanilide", "Benzoic acid"], 1, "Acetophenone is methyl phenyl ketone.", "CC(=O)c1ccccc1"),
+  organicMcq("OR-Q25", "org-oral", "Identify the common name of PhNHCOCH3.", ["Aniline", "Acetanilide", "Acetophenone", "Benzamide"], 1, "Acetanilide is N-phenylethanamide.", "CC(=O)Nc1ccccc1"),
+  organicMcq("OR-Q26", "org-oral", "Identify the common name of PhCHO.", ["Benzaldehyde", "Benzoic acid", "Acetophenone", "Benzyl alcohol"], 0, "Benzaldehyde is benzenecarbaldehyde.", "O=Cc1ccccc1"),
+  organicMcq("OR-Q27", "org-oral", "Identify the common name of PhCOOH.", ["Benzaldehyde", "Benzoic acid", "Phenol", "Salicylic acid"], 1, "Benzoic acid is benzenecarboxylic acid.", "O=C(O)c1ccccc1"),
+  organicMcq("OR-Q28", "org-oral", "Identify the common name of CH3OCH3.", ["Ethyl methyl ether", "Dimethyl ether", "Diethyl ether", "Ethylene oxide"], 1, "Methoxymethane is dimethyl ether.", "COC"),
+  organicMcq("OR-Q29", "org-oral", "Identify the common name of CH3OCH2CH3.", ["Dimethyl ether", "Ethyl methyl ether", "Diethyl ether", "Ethylene oxide"], 1, "Methoxyethane is ethyl methyl ether.", "CCOC"),
+  organicMcq("OR-Q30", "org-oral", "Identify the common name of oxirane.", ["Ethylene glycol", "Ethylene oxide", "Dimethyl ether", "Epoxyethanol"], 1, "Oxirane is commonly called ethylene oxide.", "C1CO1"),
+  organicMcq("OR-Q31", "org-oral", "Final Revision conversion: propane → 2-bromopropane. Choose the reagent.", ["Br2/UV", "HBr", "NBS", "Cl2/UV"], 0, "Selective bromination substitutes the secondary hydrogen."),
+  organicMcq("OR-Q32", "org-oral", "Final Revision conversion: propane → 2-chloropropane plus 1-chloropropane. Choose the reagent.", ["Br2/UV", "Cl2/UV", "HCl", "SOCl2"], 1, "Cl2/UV is non-selective and gives both isomers."),
+  organicMcq("OR-Q33", "org-oral", "Final Revision conversion: propene → 2-bromopropane. Choose the reagent.", ["HBr", "HBr/ROOR", "NBS", "Br2/CCl4"], 0, "Ordinary HBr addition is Markovnikov."),
+  organicMcq("OR-Q34", "org-oral", "Final Revision conversion: propene → 1-bromopropane. Choose the reagent.", ["HBr", "HBr/H2O2 or ROOR", "NBS", "Br2/UV"], 1, "Peroxides give anti-Markovnikov HBr addition."),
+  organicMcq("OR-Q35", "org-oral", "Final Revision conversion: propene → 3-bromopropene. Choose the reagent.", ["HBr", "Br2/CCl4", "NBS", "Cold KMnO4"], 2, "NBS replaces an allylic hydrogen."),
+  organicMcq("OR-Q36", "org-oral", "Final Revision conversion: ethylene → ethylene glycol. Choose the reagent.", ["H2/Lindlar", "Cold KMnO4", "O3/Zn", "H2/Ni"], 1, "Cold KMnO4 gives syn vicinal diol formation."),
+  organicMcq("OR-Q37", "org-oral", "Final Revision conversion: sodium acetylide → propyne. Choose the second reactant.", ["CH3Cl", "CH3COCl", "Cl2/UV", "NaNH2 only"], 0, "Acetylide is alkylated by methyl chloride."),
+  organicMcq("OR-Q38", "org-oral", "Final Revision conversion: benzene → nitrobenzene. Choose the reagents.", ["HNO3/H2SO4", "Fuming H2SO4", "NO2/UV", "NH3/AlCl3"], 0, "Nitration uses mixed nitric and sulfuric acids."),
+  organicMcq("OR-Q39", "org-oral", "Final Revision conversion: benzene → bromobenzene. Choose the reagents.", ["Br2/FeBr3", "HBr/ROOR", "NBS", "Br2/UV"], 0, "Aromatic bromination requires FeBr3."),
+  organicMcq("OR-Q40", "org-oral", "Final Revision conversion: benzene → toluene. Choose the reagents.", ["CH3Cl/AlCl3", "CH4/UV", "CH3COCl/AlCl3", "CH3OH/H+"], 0, "Friedel–Crafts methylation uses CH3Cl and AlCl3."),
+  organicMcq("OR-Q41", "org-oral", "Final Revision conversion: benzene → acetophenone. Choose the reagents.", ["CH3COCl/AlCl3", "CH3Cl/AlCl3", "CH3COOH/NaOH", "CH3CHO/PCC"], 0, "Friedel–Crafts acylation uses acetyl chloride and AlCl3."),
+  organicMcq("OR-Q42", "org-oral", "Final Revision conversion: 2-butyne → cis-2-butene. Choose the conditions.", ["H2/Lindlar", "Na/liquid NH3", "Excess H2/Ni", "Cold KMnO4"], 0, "Lindlar gives syn partial reduction."),
+  organicMcq("OR-Q43", "org-oral", "Final Revision conversion: 2-butyne → trans-2-butene. Choose the conditions.", ["H2/Lindlar", "Na/liquid NH3", "H2/Ni", "NaNH2/liquid NH3"], 1, "Dissolving sodium gives anti partial reduction."),
+  organicMcq("OR-Q44", "org-oral", "Final Revision conversion: phenol → Aspirin. Choose the sequence.", ["NaOH/CO2 then HCl; then acetic anhydride", "CH3I then NaOH", "PCC then KMnO4", "Br2/FeBr3 then acetyl chloride"], 0, "Kolbe synthesis gives salicylic acid, which is then acetylated."),
+  organicMcq("OR-Q45", "org-oral", "Final Revision conversion: 2-butanol → 2-butene as major product. Choose the conditions.", ["Conc. H2SO4/180°C", "NaBH4/H2O", "PCC", "H2/Ni"], 0, "Acid-catalyzed dehydration follows Saytzeff's rule."),
+  organicMcq("OR-Q46", "org-oral", "Which named rule predicts the more substituted alkene as the major elimination product?", ["Markovnikov's rule", "Saytzeff's rule", "Kharasch effect", "Hückel's rule"], 1, "Saytzeff's rule is summarized as poor gets poorer."),
+  organicMcq("OR-Q47", "org-oral", "Which named rule predicts 2-bromopropane from propene plus HBr?", ["Saytzeff's rule", "Markovnikov's rule", "Kharasch effect", "Kolbe's synthesis"], 1, "Markovnikov addition proceeds through the more stable carbocation."),
+  organicMcq("OR-Q48", "org-oral", "Which named effect predicts 1-bromopropane from propene plus HBr/ROOR?", ["Kharasch effect", "Saytzeff's rule", "Williamson synthesis", "Friedel–Crafts reaction"], 0, "Kharasch is anti-Markovnikov HBr addition with peroxides."),
+  organicMcq("OR-Q49", "org-oral", "Which named catalyst system converts 2-butyne to cis-2-butene?", ["Lindlar catalyst", "Friedel–Crafts catalyst", "Grignard reagent", "PCC"], 0, "H2/Lindlar gives a cis-alkene."),
+  organicMcq("OR-Q50", "org-oral", "Which named reaction uses RCl/AlCl3 or RCOCl/AlCl3 on benzene?", ["Williamson synthesis", "Friedel–Crafts alkylation or acylation", "Kolbe synthesis", "Kharasch effect"], 1, "Friedel–Crafts reactions install alkyl or acyl groups on benzene."),
+  organicMcq("OR-Q51", "org-oral", "Which named synthesis uses an alkoxide and a primary alkyl halide to make an ether?", ["Kolbe synthesis", "Williamson synthesis", "Friedel–Crafts acylation", "Saytzeff elimination"], 1, "Williamson synthesis forms ROR′ and sodium halide."),
+  organicMcq("OR-Q52", "org-oral", "Which named synthesis converts phenol to salicylic acid using NaOH/CO2 then HCl?", ["Williamson synthesis", "Kolbe's synthesis", "Grignard reaction", "Kharasch effect"], 1, "Kolbe carboxylation is the first step toward Aspirin."),
+  organicMcq("OR-Q53", "org-oral", "Which named reagent is RMgX and forms alcohols from carbonyl compounds after hydrolysis?", ["Grignard reagent", "Lindlar catalyst", "Tollens reagent", "NBS"], 0, "Grignard reagents add carbon groups to aldehydes and ketones."),
+  organicReveal("OR-Q54", "org-oral", "Final Oral true/false: Phenol is a strong deactivator and meta director.", "\\text{False}", null, "Recall phenol's +M donation.", [{ title: "Correction", math: "\\text{Phenol is a strong activator and ortho/para director.}" }]),
+  organicReveal("OR-Q55", "org-oral", "Final Oral true/false: SN1 is a two-step mechanism with formation of a carbocation.", "\\text{True}", null, "Separate ionization and nucleophilic attack.", [{ title: "Reason", math: "\\text{Step 1 forms the carbocation; step 2 is nucleophilic attack.}" }]),
+  organicReveal("OR-Q56", "org-oral", "Final Oral true/false: Tertiary alkyl halides react faster by SN2.", "\\text{False}", null, "Consider backside steric hindrance.", [{ title: "Correction", math: "\\text{SN2 reactivity is }1^\\circ > 2^\\circ > 3^\\circ" }]),
+  organicReveal("OR-Q57", "org-oral", "Final Oral true/false: Allylic chlorination uses Cl2 at 500°C.", "\\text{True}", null, "High temperature favors allylic substitution.", [{ title: "Reason", math: "\\text{Cl}_2/500^\\circ\\text{C replaces an allylic H.}" }]),
+  organicReveal("OR-Q58", "org-oral", "Final Oral true/false: Alkanes are unsaturated compounds.", "\\text{False}", null, "Check for pi bonds.", [{ title: "Correction", math: "\\text{Alkanes are saturated and contain only sigma bonds.}" }]),
+  organicReveal("OR-Q59", "org-oral", "Final Oral true/false: Cyclobutadiene is aromatic.", "\\text{False}", null, "Count its 4 pi electrons.", [{ title: "Correction", math: "\\text{Cyclobutadiene is anti-aromatic.}" }]),
+  organicReveal("OR-Q60", "org-oral", "Final Oral true/false: CH3 is an activator and meta director.", "\\text{False}", null, "Recall the alkyl +I effect.", [{ title: "Correction", math: "\\text{CH}_3\\text{ is a weak activator and ortho/para director.}" }]),
+  organicReveal("OR-Q61", "org-oral", "Final Oral true/false: p-Nitrophenol is more acidic than phenol.", "\\text{True}", null, "NO2 stabilizes phenoxide.", [{ title: "Reason", math: "\\text{The electron-withdrawing NO}_2\\text{ group stabilizes phenoxide.}" }]),
+  organicReveal("OR-Q62", "org-oral", "Final Oral true/false: Alkenes with cold KMnO4 give a vicinal diol.", "\\text{True}", null, "Two OH groups add syn.", [{ title: "Reason", math: "\\text{Cold KMnO}_4\\text{ breaks only the pi bond and adds two OH groups.}" }]),
+  organicReveal("OR-Q63", "org-oral", "Final Oral true/false: Benzene reacts by electrophilic substitution.", "\\text{True}", null, "Substitution preserves aromaticity.", [{ title: "Reason", math: "\\text{Electrophilic substitution restores the aromatic ring.}" }]),
+  organicReveal("OR-Q64", "org-oral", "Final Oral true/false: Primary alkyl halides are more reactive than tertiary RX by SN2.", "\\text{True}", null, "Less hindered backside attack is faster.", [{ title: "Reason", math: "\\text{Primary substrates have the least steric hindrance.}" }]),
+  organicReveal("OR-Q65", "org-oral", "Final Oral true/false: CF3 is an activator and meta director.", "\\text{False}", null, "CF3 is pure −I.", [{ title: "Correction", math: "\\text{CF}_3\\text{ is a strong deactivator and meta director.}" }]),
+  organicReveal("OR-Q66", "org-oral", "Final Oral true/false: Aniline is an activator and ortho/para director.", "\\text{True}", null, "NH2 donates by +M.", [{ title: "Reason", math: "\\text{Aniline is a strong activator through lone-pair donation.}" }]),
+  organicReveal("OR-Q67", "org-oral", "Final Oral true/false: Terminal alkynes have acidic protons.", "\\text{True}", null, "The acetylide anion has 50% s-character stabilization.", [{ title: "Reason", math: "\\text{NaNH}_2\\text{ removes the terminal alkyne proton.}" }]),
+  organicReveal("OR-Q68", "org-oral", "Final Oral true/false: Cyclopentadienyl anion is anti-aromatic.", "\\text{False}", null, "The anion has 6 pi electrons.", [{ title: "Correction", math: "\\text{Cyclopentadienyl anion is aromatic.}" }]),
+
+  // Official oral draw/name drills that remain inside the active mono-/disubstituted syllabus.
+  organicReveal("OR-Q69", "org-oral", "Final Oral: draw 2-methyl-2-pentene.", "\\text{2-Methyl-2-pentene}", "CC(C)=CCC", "Use a five-carbon parent with C=C and CH3 at C-2."),
+  organicReveal("OR-Q70", "org-oral", "Final Oral: draw 2-phenylpropan-1-ol.", "\\text{2-Phenylpropan-1-ol}", "CC(CO)c1ccccc1", "Put phenyl on C-2 of the three-carbon alcohol."),
+  organicReveal("OR-Q71", "org-oral", "Final Oral: draw m-chlorobenzaldehyde.", "\\text{m-Chlorobenzaldehyde}", "O=Cc1cccc(Cl)c1", "Place Cl meta to CHO."),
+  organicReveal("OR-Q72", "org-oral", "Final Oral: draw 1,4-dichlorobenzene.", "\\text{1,4-Dichlorobenzene}", "Clc1ccc(Cl)cc1", "The chlorine atoms are para."),
+  organicReveal("OR-Q73", "org-oral", "Final Oral: draw p-methoxytoluene.", "\\text{p-Methoxytoluene}", "COc1ccc(C)cc1", "Place OCH3 para to CH3."),
+  organicReveal("OR-Q74", "org-oral", "Final Oral: draw 3-methylcyclohexene.", "\\text{3-Methylcyclohexene}", "CC1C=CCCC1", "Number C=C as C-1/C-2 and place methyl at C-3."),
+  organicReveal("OR-Q75", "org-oral", "Final Oral: draw m-nitrobenzoic acid.", "\\text{m-Nitrobenzoic acid}", "O=C(O)c1cccc([N+](=O)[O-])c1", "Place NO2 meta to COOH."),
+  organicReveal("OR-Q76", "org-oral", "Final Oral: draw p-hydroxybenzaldehyde.", "\\text{p-Hydroxybenzaldehyde}", "O=Cc1ccc(O)cc1", "Place OH para to CHO."),
+  organicReveal("OR-Q77", "org-oral", "Final Oral: draw 4-methoxy-2-pentene.", "\\text{4-Methoxy-2-pentene}", "CC=CC(C)OC", "The parent is pent-2-ene with OCH3 at C-4."),
+  organicReveal("OR-Q78", "org-oral", "Final Oral: draw 2-phenylpentane.", "\\text{2-Phenylpentane}", "CCCC(C)c1ccccc1", "Attach phenyl to C-2 of pentane."),
+  organicReveal("OR-Q79", "org-oral", "Final Oral: draw 1,2-dimethylcyclopentene.", "\\text{1,2-Dimethylcyclopentene}", "CC1=C(C)CCC1", "Both double-bond carbons carry a methyl group."),
+  organicReveal("OR-Q80", "org-oral", "Final Oral: draw 4-methyl-2-pentyne.", "\\text{4-Methyl-2-pentyne}", "CC#CC(C)C", "Give C≡C the lower locant."),
+  organicReveal("OR-Q81", "org-oral", "Final Oral: draw 5-methoxy-2-hexyne.", "\\text{5-Methoxy-2-hexyne}", "CC#CCC(C)OC", "Use hex-2-yne and put OCH3 at C-5."),
+  organicReveal("OR-Q82", "org-oral", "Final Oral: draw trifluoromethylbenzene.", "\\text{Trifluoromethylbenzene}", "FC(F)(F)c1ccccc1", "Attach CF3 directly to the ring."),
+  organicReveal("OR-Q83", "org-oral", "Final Oral: draw p-chloroanisole.", "\\text{p-Chloroanisole}", "COc1ccc(Cl)cc1", "Place Cl para to OCH3."),
+  organicReveal("OR-Q84", "org-oral", "Final Oral: draw p-chloronitrobenzene.", "\\text{p-Chloronitrobenzene}", "Clc1ccc([N+](=O)[O-])cc1", "Place NO2 para to Cl."),
+  organicMcq("OR-Q85", "org-oral", "Final Oral: name the shown disubstituted toluene.", ["p-Chlorotoluene", "m-Chlorotoluene", "o-Chlorotoluene", "p-Chloroanisole"], 0, "CH3 is C-1 and Cl is para at C-4.", "Cc1ccc(Cl)cc1"),
+  organicMcq("OR-Q86", "org-oral", "Final Oral: name the shown alcohol.", ["2-Hexanol", "3-Hexanol", "3-Pentanol", "Hexan-1-ol"], 1, "The six-carbon alcohol is hexan-3-ol.", "CCCC(O)CC"),
+  organicMcq("OR-Q87", "org-oral", "Final Oral: name the shown chloroaniline.", ["o-Chloroaniline", "m-Chloroaniline", "p-Chloroaniline", "o-Chlorophenol"], 0, "Cl is ortho to NH2.", "Nc1ccccc1Cl"),
+  organicMcq("OR-Q88", "org-oral", "Final Oral: name the shown bromophenol.", ["o-Bromophenol", "m-Bromophenol", "p-Bromophenol", "p-Bromoanisole"], 2, "Br is para to OH.", "Oc1ccc(Br)cc1"),
+  organicMcq("OR-Q89", "org-oral", "Final Oral: name the shown alkene.", ["2,3,4-Trimethyl-2-pentene", "2,3,4-Trimethyl-3-pentene", "2,4-Dimethyl-2-hexene", "2-Methyl-2-pentene"], 0, "The pent-2-ene parent has methyl groups at C-2, C-3, and C-4.", "CC(C)=C(C)C(C)C"),
+  organicMcq("OR-Q90", "org-oral", "Final Oral: name the shown hydroxybenzoic acid.", ["o-Hydroxybenzoic acid", "m-Hydroxybenzoic acid", "p-Hydroxybenzoic acid", "m-Methoxybenzoic acid"], 1, "OH is meta to COOH.", "O=C(O)c1cccc(O)c1"),
+  organicMcq("OR-Q91", "org-oral", "Final Oral: name the shown cycloalkene.", ["1-Methylcyclohexene", "3-Methylcyclohexene", "2-Methylcyclohexene", "Methylcyclohexane"], 0, "The methyl-bearing alkene carbon is C-1.", "CC1=CCCCC1"),
+  organicMcq("OR-Q92", "org-oral", "Final Oral: name the shown methoxyalkene.", ["4-Methoxy-2-hexene", "5-Methoxy-2-hexene", "2-Methoxy-4-hexene", "5-Methoxy-1-hexene"], 1, "Double-bond priority gives hex-2-ene with methoxy at C-5.", "CC=CCC(C)OC"),
+  organicMcq("OR-Q93", "org-oral", "Final Oral: name the shown bromobenzoic acid.", ["o-Bromobenzoic acid", "m-Bromobenzoic acid", "p-Bromobenzoic acid", "m-Bromobenzaldehyde"], 1, "Br is meta to COOH.", "O=C(O)c1cccc(Br)c1"),
+  organicMcq("OR-Q94", "org-oral", "Written-exam strategy: which omission loses a key mark in Friedel–Crafts mechanisms?", ["Writing AlCl3", "Omitting AlCl3", "Showing the sigma complex", "Restoring aromaticity"], 1, "Always include AlCl3 in alkylation and acylation electrophile formation."),
+  organicMcq("OR-Q95", "org-oral", "Oral-exam strategy: after classifying aromaticity, what should you state next?", ["Only the final label", "Cyclic/planar/conjugated checks and pi-electron count", "A random reaction mechanism", "Only the molecular weight"], 1, "A full oral answer justifies the label using the structural rules and Hückel count."),
+  organicMcq("OR-Q96", "org-oral", "Final Oral completion: 2-propanol + H2Cr2O7 →", ["Propanal", "Acetone", "Propanoic acid", "No reaction"], 1, "The secondary alcohol gives acetone.", null, "CC(=O)C"),
+  organicMcq("OR-Q97", "org-oral", "Final Oral completion: CH3Cl + NaOH → product and mechanism?", ["CH3OH; SN2", "CH3OH; SN1", "CH4; SN2", "CH3CN; SN1"], 0, "Methyl chloride undergoes backside SN2 attack to form methanol.", null, "CO"),
+  organicMcq("OR-Q98", "org-oral", "Final Oral completion: 1-pentene + HBr/ROOR →", ["1-Bromopentane", "2-Bromopentane", "3-Bromopentane", "1,2-Dibromopentane"], 0, "The Kharasch effect gives the anti-Markovnikov product.", null, "CCCCCBr"),
+  organicMcq("OR-Q99", "org-oral", "Final Oral completion: p-chloronitrobenzene + NaOH →", ["p-Nitrophenol", "p-Nitroanisole", "Chlorobenzene", "p-Cresol"], 0, "Hydroxide replaces chloride by SN2Ar addition–elimination.", null, "Oc1ccc([N+](=O)[O-])cc1"),
+  organicMcq("OR-Q100", "org-oral", "Final Oral completion: benzene + fuming H2SO4 →", ["Nitrobenzene", "Benzenesulfonic acid", "Phenol", "Benzoic acid"], 1, "Sulfonation installs SO3H.", null, "O=S(=O)(O)c1ccccc1"),
+  organicReveal("OR-Q101", "org-oral", "Final Oral completion with mechanism: propene + HBr. State the intermediate and product.", "\\text{Secondary carbocation; 2-bromopropane}", "CC(Br)C", "Protonation precedes bromide attack.", [
+    { title: "Step 1", math: "\\text{H}^+\\text{ adds to form the more stable secondary carbocation.}" },
+    { title: "Step 2", math: "\\text{Br}^-\\text{ attacks to give 2-bromopropane.}" }
+  ]),
+  organicMcq("OR-Q102", "org-oral", "Final Oral completion: benzene + Cl2/FeCl3 →", ["Chlorobenzene", "Benzyl chloride", "1,2-Dichloroethane", "Benzoic acid"], 0, "Aromatic chlorination gives chlorobenzene and HCl.", null, "Clc1ccccc1"),
+  organicMcq("OR-Q103", "org-oral", "Final Oral completion: CH3Cl + KCN →", ["CH3CN + KCl", "CH3OH + KCl", "CH3NH2 + KCl", "CH3COOH + KCl"], 0, "Cyanide substitutes for chloride by SN2.", null, "CC#N"),
+  organicMcq("OR-Q104", "org-oral", "Final Oral completion: 2 ethanol + 2 Na, then CH3I → which ether?", ["Methoxyethane", "Ethoxyethane", "Methoxymethane", "2-Methoxypropane"], 0, "Sodium ethoxide plus methyl iodide gives ethyl methyl ether.", null, "CCOC")
+);
+
 const ORGANIC_MOCKS = [
   {
     id: "org-mock-1",
-    title: "Formative Assessments 1 & 2 (Lectures 1–3)",
-    subtitle: "Official BUE MCQs + Alkane/Alkene IUPAC Naming & Br2/Cl2 Halogenation",
-    timeMin: 35,
-    questionIds: [
-      "O1-Q1","O1-Q3","O1-Q4","O1-Q5","O1-Q6","O1-Q7","O1-Q9","O1-Q10",
-      "O2-Q1","O2-Q2","O2-Q4","O2-Q6","O2-Q8","O2-Q9","O2-Q10","O2-Q11","O2-Q14","O2-Q17",
-      "O3-Q1","O3-Q3","O3-Q5","O3-Q7","O3-Q8"
-    ]
+    title: "Full Written Final Exam — Paper A",
+    subtitle: "Complete 100-mark BUE Final blueprint across all 12 lectures: MCQs, Common Names, Aromaticity, 1-Step Conversions & all 6 core mechanisms",
+    timeMin: 120,
+    questionIds: ["O1-Q1","O1-Q2","O1-Q3","O1-Q4","O1-Q5","O2-Q1","O2-Q2","O2-Q3","O2-Q4","O2-Q5","O2-Q6","O2-Q7","O3-Q1","O3-Q2","O3-Q3","O3-Q4","O3-Q5","O3-Q6","O3-Q7","O3-Q8","O4-Q1","O4-Q2","O4-Q3","O4-Q4","O4-Q5","O4-Q6","O5-Q1","O5-Q2","O5-Q3","O5-Q4","O5-Q5","O5-Q6","O5-Q7","O5-Q8","O6-Q1","O6-Q2","O6-Q3","O6-Q4","O6-Q5","O6-Q19","O6-Q20","O6-Q21","O6-Q6","O6-Q7","O6-Q8","O6-Q9","O6-Q10","O6-Q11","O6-Q12","O7-Q1","O7-Q2","O7-Q3","OR-Q1","OR-Q2","OR-Q3","OR-Q4","OR-Q5","OR-Q6","OR-Q13","OR-Q14","OR-Q15","OR-Q16","OR-Q17","OR-Q18","OR-Q19","O3-Q14","O3-Q15","O5-Q11","O5-Q12","O5-Q13","O5-Q14","O2-Q19","O6-Q16","OR-Q11","OR-Q12"]
   },
   {
     id: "org-mock-2",
-    title: "Midterm Coverage Mock (Lectures 1–6)",
-    subtitle: "Alkanes, Alkenes (E1/E2, Markovnikov, Ozonolysis), Alkynes & Haloalkanes (SN1/SN2)",
-    timeMin: 45,
-    questionIds: [
-      "O1-Q8","O1-Q13","O2-Q8","O2-Q9","O2-Q15","O2-Q19",
-      "O3-Q2","O3-Q4","O3-Q9","O3-Q10","O3-Q11","O3-Q12","O3-Q14","O3-Q15","O3-Q16","O3-Q17",
-      "O4-Q1","O4-Q2","O4-Q3","O4-Q4","O4-Q6","O4-Q8","O4-Q9","O4-Q10"
-    ]
+    title: "Full Written Final Exam — Paper B",
+    subtitle: "Second full-length Written Final paper with 75 completely distinct questions spanning Lectures 1–12, nomenclature, structures & reactions",
+    timeMin: 120,
+    questionIds: ["O1-Q6","O1-Q7","O1-Q8","O1-Q9","O1-Q10","O1-Q11","O2-Q8","O2-Q9","O2-Q10","O2-Q11","O2-Q12","O2-Q13","O2-Q21","O3-Q9","O3-Q10","O3-Q11","O3-Q12","O3-Q13","O3-Q21","O3-Q22","O3-Q23","O3-Q24","O4-Q7","O4-Q14","O4-Q15","O4-Q16","O4-Q17","O4-Q18","O4-Q19","O5-Q9","O5-Q17","O5-Q18","O5-Q19","O5-Q20","O5-Q21","O5-Q22","O5-Q23","O5-Q24","O6-Q22","O6-Q23","O6-Q24","O6-Q25","O6-Q26","O6-Q27","O6-Q28","O6-Q29","O6-Q30","O7-Q4","O7-Q5","O7-Q6","O7-Q7","O7-Q8","O7-Q9","O7-Q10","O7-Q11","O7-Q12","O7-Q13","O7-Q14","O1-Q14","O2-Q14","O2-Q15","O3-Q16","O3-Q17","O4-Q9","O4-Q10","O5-Q15","O5-Q16","O6-Q17","O6-Q18","OR-Q8","OR-Q9","OR-Q20","OR-Q21","OR-Q7","OR-Q10"]
   },
   {
     id: "org-mock-3",
-    title: "Official Oral Exam Simulator (10 Marks)",
-    subtitle: "Exact Prof. Bassem Oral Sheet Format: Naming, SN2 Order, Aromaticity, Complete, T/F & Oral Mechanisms",
-    timeMin: 25,
-    questionIds: [
-      "OR-Q7","O5-Q15","O5-Q16","O4-Q9","O5-Q11","O5-Q3","O5-Q4",
-      "O3-Q15","O6-Q15","O5-Q13","O6-Q13","O4-Q12","O6-Q17","OR-Q8","OR-Q9","OR-Q10"
-    ]
+    title: "Full Written Final Exam — Paper C (Distinction)",
+    subtitle: "Third full-length Written Final paper with 75 distinct high-yield questions focusing on synthesis, ozonolysis, directing groups & alcohols/phenols",
+    timeMin: 120,
+    questionIds: ["O1-Q12","O1-Q16","O1-Q17","O1-Q18","O1-Q19","O2-Q22","O2-Q23","O2-Q24","O2-Q25","O2-Q26","O2-Q27","O2-Q28","O3-Q25","O3-Q26","O3-Q27","O3-Q28","O3-Q30","O3-Q31","O3-Q32","O3-Q33","O3-Q34","O4-Q20","O4-Q21","O4-Q22","O4-Q23","O4-Q24","O4-Q25","O4-Q26","O5-Q25","O5-Q26","O5-Q27","O5-Q28","O5-Q29","O5-Q30","O5-Q31","O5-Q32","O5-Q33","O6-Q31","O6-Q32","O6-Q33","O6-Q34","O6-Q35","O6-Q36","O6-Q37","O6-Q38","O6-Q39","O6-Q40","O7-Q15","O7-Q16","O7-Q17","O7-Q18","O7-Q19","O7-Q20","O7-Q21","O7-Q22","O7-Q23","O7-Q24","O7-Q25","O7-Q26","O2-Q16","O2-Q17","O3-Q18","O3-Q19","O4-Q11","O4-Q12","O5-Q59","O5-Q60","OR-Q22","OR-Q23","OR-Q24","OR-Q25","OR-Q26","OR-Q54","OR-Q55","OR-Q56"]
   },
   {
     id: "org-mock-4",
-    title: "Full PMC102 Written Final Simulation (100-Mark Style)",
-    subtitle: "Balanced across all 12 Lectures: MCQs + Common Names + Aromaticity + 1-Step Conversions + All 6 Guaranteed Final Mechanisms",
+    title: "Lectures 1–6 Deep Mock (Aliphatic & Haloalkanes)",
+    subtitle: "60 comprehensive questions covering Bonding, Alkanes, σ/π Bonds, Alkenes (E1/E2, Markovnikov, Ozonolysis), Alkynes & SN1/SN2",
     timeMin: 75,
-    questionIds: [
-      "O1-Q4","O1-Q9","O2-Q8","O2-Q9","O2-Q13","O3-Q1","O3-Q3","O3-Q10","O3-Q11",
-      "O4-Q2","O4-Q3","O4-Q6","O4-Q7","O5-Q2","O5-Q3","O5-Q6","O5-Q8","O5-Q10",
-      "O6-Q1","O6-Q2","O6-Q3","O6-Q5","O6-Q7","O6-Q8","O6-Q9","O6-Q10","O6-Q11",
-      "OR-Q1","OR-Q2","OR-Q3","OR-Q4","OR-Q5","OR-Q6","O5-Q11",
-      "O3-Q14","O3-Q15","O5-Q12","O5-Q13","O5-Q14","OR-Q11","OR-Q12"
-    ]
+    questionIds: ["O1-Q11","O1-Q12","O1-Q16","O1-Q17","O1-Q18","O1-Q19","O1-Q20","O1-Q21","O1-Q22","O1-Q23","O1-Q14","O1-Q15","O2-Q13","O2-Q21","O2-Q22","O2-Q23","O2-Q24","O2-Q25","O2-Q26","O2-Q27","O2-Q28","O2-Q29","O2-Q30","O2-Q31","O2-Q32","O2-Q16","O2-Q17","O2-Q18","O3-Q23","O3-Q24","O3-Q25","O3-Q26","O3-Q27","O3-Q28","O3-Q30","O3-Q31","O3-Q32","O3-Q33","O3-Q34","O3-Q35","O3-Q36","O3-Q37","O3-Q17","O3-Q18","O3-Q19","O3-Q20","O4-Q17","O4-Q18","O4-Q19","O4-Q20","O4-Q21","O4-Q22","O4-Q23","O4-Q24","O4-Q25","O4-Q26","O4-Q29","O4-Q11","O4-Q12","O4-Q13"]
+  },
+  {
+    id: "org-mock-5",
+    title: "Lectures 7–12 Deep Mock (Aromatic, Directors, Alcohols, Ethers & Phenols)",
+    subtitle: "70 comprehensive questions covering Aromaticity, Benzene SE, Directing Groups, SN2Ar, Arenes, Reductions, Grignard, Oxidation, Ethers & Phenols",
+    timeMin: 90,
+    questionIds: ["O5-Q18","O5-Q19","O5-Q20","O5-Q21","O5-Q22","O5-Q23","O5-Q24","O5-Q25","O5-Q26","O5-Q27","O5-Q28","O5-Q29","O5-Q30","O5-Q31","O5-Q32","O5-Q33","O5-Q34","O5-Q13","O5-Q14","O5-Q15","O6-Q24","O6-Q25","O6-Q26","O6-Q27","O6-Q28","O6-Q29","O6-Q30","O6-Q31","O6-Q32","O6-Q33","O6-Q34","O6-Q35","O6-Q36","O6-Q37","O6-Q38","O6-Q39","O6-Q40","O6-Q41","O6-Q42","O6-Q43","O6-Q14","O6-Q15","O6-Q13","O7-Q6","O7-Q7","O7-Q8","O7-Q9","O7-Q10","O7-Q11","O7-Q12","O7-Q13","O7-Q14","O7-Q15","O7-Q16","O7-Q17","O7-Q18","O7-Q19","O7-Q20","O7-Q21","O7-Q22","O7-Q23","O7-Q24","O7-Q25","O7-Q26","O7-Q27","O7-Q28","O7-Q29","O6-Q16","O6-Q17","O6-Q18"]
+  },
+  {
+    id: "org-mock-6",
+    title: "Official Oral Exam Simulator (10 Marks)",
+    subtitle: "30 rapid-fire oral questions in Prof. Bassem's exact sheet format: Draw/Name, SN2 ranking, Aromaticity, Complete Equations, T/F & Oral Mechanisms",
+    timeMin: 30,
+    questionIds: ["OR-Q7","OR-Q8","OR-Q9","OR-Q10","O5-Q15","O5-Q16","O4-Q9","O4-Q13","O5-Q11","O6-Q15","O6-Q17","O6-Q18","OR-Q29","OR-Q30","OR-Q31","OR-Q32","OR-Q33","OR-Q34","OR-Q35","OR-Q36","OR-Q37","OR-Q38","OR-Q59","OR-Q60","OR-Q61","OR-Q62","OR-Q63","OR-Q64","OR-Q65","OR-Q66"]
   }
 ];
-

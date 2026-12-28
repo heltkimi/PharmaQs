@@ -865,6 +865,10 @@
         if (badgeOrgLecs) badgeOrgLecs.textContent = String(ORGANIC_QUESTIONS.filter(q => q.lec !== "org-oral").length);
         if (badgeOrgOral) badgeOrgOral.textContent = String(ORGANIC_QUESTIONS.filter(q => q.lec === "org-oral").length);
       }
+      const badgeOrgMocks = document.getElementById("nav-badge-org-mocks");
+      if (badgeOrgMocks && typeof ORGANIC_MOCKS !== "undefined") {
+        badgeOrgMocks.textContent = String(ORGANIC_MOCKS.length);
+      }
       if (badgeOrgVids && typeof ORGANIC_VIDEOS !== "undefined") {
         badgeOrgVids.textContent = String(ORGANIC_VIDEOS.reduce((s, g) => s + g.videos.length, 0));
       }
@@ -1444,14 +1448,17 @@
       const solved = list => list.filter(q => records.solvedQuestions && records.solvedQuestions[q.id]).length;
       const lecturePct = lectureQs.length ? Math.round(solved(lectureQs) / lectureQs.length * 100) : 0;
       const oralPct = oralQs.length ? Math.round(solved(oralQs) / oralQs.length * 100) : 0;
+      const unitCount = typeof ORGANIC_UNITS !== "undefined" ? ORGANIC_UNITS.filter(u => u.id !== "org-oral").length : 7;
+      const mockCount = typeof ORGANIC_MOCKS !== "undefined" ? ORGANIC_MOCKS.length : 6;
+      const playlistCount = typeof ORGANIC_VIDEOS !== "undefined" ? ORGANIC_VIDEOS.length : 7;
       const videoCount = typeof ORGANIC_VIDEOS !== "undefined" ? ORGANIC_VIDEOS.reduce((n, g) => n + g.videos.length, 0) : 0;
       const mockRuns = (records.mockHistory || []).filter(m => String(m.id || "").startsWith("org-mock-"));
       const bestMock = mockRuns.length ? `${Math.max(...mockRuns.map(m => Number(m.pct) || 0))}%` : "—";
       const cards = [
-        { view: "org-lectures", icon: "⚛️", title: "Lectures 1–12", sub: "Six active-syllabus units with MCQs, matching, structures and notebook mechanisms.", badge: `${lectureQs.length} Questions · 6 Units`, footer: `${solved(lectureQs)}/${lectureQs.length} solved`, pct: lecturePct, color: "violet" },
-        { view: "org-oral", icon: "🎯", title: "Final & Oral Bank", sub: "Final Revision 26–27, official Oral Training, common names and guaranteed mechanisms.", badge: `${oralQs.length} Official Questions`, footer: `${solved(oralQs)}/${oralQs.length} solved`, pct: oralPct, color: "fuchsia" },
-        { view: "org-mocks", icon: "📝", title: "Organic Mock Exams", sub: "Formative, midterm, official Oral Exam simulator and full Written Final simulation.", badge: "4 Exam Papers", footer: `${mockRuns.length} runs · Best ${bestMock}`, pct: null, color: "emerald" },
-        { view: "org-videos", icon: "▶", title: "Organic Video Library", sub: "The Organic Chemistry Tutor plus Prof. Bassem's recommended SN1/SN2 3D animations.", badge: `${videoCount} Verified Videos`, footer: "6 lecture playlists", pct: null, color: "rose" }
+        { view: "org-lectures", icon: "⚛️", title: "Lectures 1–12", sub: `${unitCount} active-syllabus units with MCQs, matching, structures and notebook mechanisms.`, badge: `${lectureQs.length} Questions · ${unitCount} Units`, footer: `${solved(lectureQs)}/${lectureQs.length} solved`, pct: lecturePct, color: "violet" },
+        { view: "org-oral", icon: "🎯", title: "Final & Oral Bank", sub: "Focused revision decks for common names, 1-step conversions, mechanisms & oral training.", badge: `${oralQs.length} Final & Oral Questions`, footer: `${solved(oralQs)}/${oralQs.length} solved`, pct: oralPct, color: "fuchsia" },
+        { view: "org-mocks", icon: "📝", title: "Organic Mock Exams", sub: "Three full 75-question Written Final papers, deep Lect 1–6 / 7–12 mocks & Oral simulator.", badge: `${mockCount} Full Exam Papers`, footer: `${mockRuns.length} runs · Best ${bestMock}`, pct: null, color: "emerald" },
+        { view: "org-videos", icon: "▶", title: "Organic Video Library", sub: "The Organic Chemistry Tutor plus Prof. Bassem's recommended SN1/SN2 3D animations.", badge: `${videoCount} Verified Videos`, footer: `${playlistCount} lecture playlists`, pct: null, color: "rose" }
       ];
       const colors = {
         violet: "border-t-violet-500 bg-violet-50 dark:bg-violet-500/15 text-violet-700 dark:text-violet-300",
@@ -1510,19 +1517,18 @@
         const hasVideo = typeof ORGANIC_VIDEOS !== "undefined" && ORGANIC_VIDEOS.some(g => g.unitId === u.id);
         return `
           <div class="p-5 rounded-3xl rd-card rd-card-interactive flex flex-col justify-between gap-4 border-t-[3px] border-t-violet-400/80">
-            <div class="space-y-3">
+            <div class="space-y-2.5">
               <div class="flex items-start justify-between gap-3">
                 <div class="flex items-center gap-3 min-w-0">
                   <span class="w-11 h-11 rounded-2xl bg-violet-50 dark:bg-violet-500/15 flex items-center justify-center text-xl shrink-0">${u.icon}</span>
                   <div class="min-w-0"><span class="text-[10px] font-bold uppercase tracking-wider text-violet-600 dark:text-violet-300">${escapeHtml(u.code)}</span><h3 class="font-display text-[15px] font-extrabold text-slate-900 dark:text-white leading-snug">${escapeHtml(u.title)}</h3></div>
                 </div>
-                <span class="text-[10px] font-bold px-2 py-1 rounded-lg bg-violet-50 dark:bg-violet-500/15 text-violet-700 dark:text-violet-300 shrink-0" title="${escapeHtml(u.examTip)}">Exam Focus</span>
+                <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0 tabular-nums">${qs.length} Qs</span>
               </div>
-              <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">${escapeHtml(u.subtitle)}</p>
-              <p class="p-2.5 rounded-xl bg-amber-50/70 dark:bg-amber-500/10 border border-amber-200/60 dark:border-amber-500/20 text-[11px] text-amber-900 dark:text-amber-200 leading-relaxed"><strong>Exam tip:</strong> ${escapeHtml(u.examTip)}</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed line-clamp-2">${escapeHtml(u.subtitle)}</p>
             </div>
             <div class="space-y-3">
-              <div class="space-y-1"><div class="flex justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400"><span>${solvedCnt}/${allQs.length} solved · ${qs.length} selected</span><span>${pct}%</span></div><div class="h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div class="h-full rounded-full bg-violet-500" style="width:${pct}%"></div></div></div>
+              <div class="space-y-1"><div class="flex justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400"><span>${solvedCnt}/${allQs.length} solved</span><span class="tabular-nums">${pct}%</span></div><div class="h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div class="h-full rounded-full bg-violet-500" style="width:${pct}%"></div></div></div>
               <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
                 ${hasVideo ? `<button type="button" onclick="openOrganicFolder('org-videos'); openOrganicVideo('${u.id}', 0)" class="px-3 py-2 rounded-xl bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 text-xs font-bold">▶ Video</button>` : `<span></span>`}
                 <button type="button" onclick="startOrganicUnit('${u.id}', '${organicLectureFilter}')" ${qs.length ? "" : "disabled"} class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 disabled:opacity-40 text-white text-xs font-bold shadow-sm">Start Practice →</button>
@@ -1533,25 +1539,131 @@
       }).join("");
     }
 
+    function getOrganicOralDecks() {
+      if (typeof ORGANIC_QUESTIONS === "undefined") return [];
+      const allOrg = ORGANIC_QUESTIONS;
+      const oralPool = allOrg.filter(q => q.lec === "org-oral");
+      return [
+        {
+          id: "oral-common",
+          icon: "🏷️",
+          badge: "Written & Oral",
+          title: "Common Names & Nomenclature",
+          desc: "All 16 required common names (incl. o/m/p-cresol), IUPAC naming, and skeletal structure drawing.",
+          questions: oralPool.filter(q => /common name|cresol|iupac|nomenclature|draw the skeletal|draw the structure|write the name|chloropentan/i.test(q.prompt + " " + (q.slide || "")))
+        },
+        {
+          id: "oral-conversions",
+          icon: "🔁",
+          badge: "Written Final",
+          title: "1-Step Conversions & Complete Equations",
+          desc: "High-yield single-reagent conversions across alkanes, alkenes, alkynes, benzene, alcohols & Aspirin.",
+          questions: oralPool.filter(q => /convert|conversion|complete|reagent|equation|aspirin|kolbe|lindlar/i.test(q.prompt + " " + (q.slide || "")) && !/scientist|named rule/i.test(q.prompt + " " + (q.slide || "")))
+        },
+        {
+          id: "oral-mechanisms",
+          icon: "⚙️",
+          badge: "Guaranteed",
+          title: "Core Exam Mechanisms",
+          desc: "All 6 Written Final mechanisms (E1 dehydration, HBr addition, Nitration, Halogenation, FC Alkylation & Acylation) plus Oral SN1/SN2/SN2Ar.",
+          questions: allOrg.filter(q => /mechanism/i.test(q.prompt + " " + (q.slide || "")) && q.type === "org")
+        },
+        {
+          id: "oral-aromaticity",
+          icon: "⬡",
+          badge: "Written & Oral",
+          title: "Aromaticity & Directing Groups",
+          desc: "Hückel's 4n+2 rule (Aromatic / Anti-Aromatic / Non-Aromatic) and ortho/para vs meta directors.",
+          questions: allOrg.filter(q => (q.lec === "org-5" || q.lec === "org-6" || q.lec === "org-7" || q.lec === "org-oral") && /aromatic|hückel|huckel|director|activator|deactivator|cyclobutadiene|cyclooctatetraene|cyclopentadienyl|tropylium/i.test(q.prompt + " " + (q.slide || "")))
+        },
+        {
+          id: "oral-scientists",
+          icon: "🧪",
+          badge: "Written Final",
+          title: "8 Scientists & Named Rules",
+          desc: "Saytzeff, Markovnikov, Kharasch, Lindlar, Friedel-Crafts, Williamson, Kolbe & Grignard equations.",
+          questions: oralPool.filter(q => /scientist|named rule|saytzeff|markovnikov|kharasch|williamson|grignard|kolbe/i.test(q.prompt + " " + (q.slide || "")))
+        },
+        {
+          id: "oral-sheet",
+          icon: "🎤",
+          badge: "Oral Exam",
+          title: "Official Oral Training Sheet",
+          desc: "SN2 reactivity ranking, True/False checks, complete equations, and oral rapid-fire drills.",
+          questions: allOrg.filter(q => q.examWeight === "Oral Exam" || q.lec === "org-oral")
+        }
+      ].filter(d => d.questions.length > 0);
+    }
+
+    function startOrganicOralDeck(deckId) {
+      const deck = getOrganicOralDecks().find(d => d.id === deckId);
+      if (!deck || !deck.questions.length) { showToast("No questions in this deck yet."); return; }
+      const seen = new Set();
+      const uniqueQs = deck.questions.filter(q => { if (seen.has(q.id)) return false; seen.add(q.id); return true; });
+      startExamSession({
+        id: deck.id,
+        title: `Organic · ${deck.title}`,
+        isMock: false,
+        isOrganic: true,
+        mode: "dojo",
+        showTimer: false,
+        questions: prepareOrganicQuestions(uniqueQs),
+        startIdx: 0,
+        relaunch: () => startOrganicOralDeck(deckId)
+      });
+    }
+
     function renderOrganicOral() {
       const box = document.getElementById("org-oral-container");
       if (!box || typeof ORGANIC_QUESTIONS === "undefined") return;
-      const qs = ORGANIC_QUESTIONS.filter(q => q.lec === "org-oral");
-      const solvedCnt = qs.filter(q => records.solvedQuestions && records.solvedQuestions[q.id]).length;
-      const pct = qs.length ? Math.round(solvedCnt / qs.length * 100) : 0;
+      const oralQs = ORGANIC_QUESTIONS.filter(q => q.lec === "org-oral");
+      const solvedCnt = oralQs.filter(q => records.solvedQuestions && records.solvedQuestions[q.id]).length;
+      const pct = oralQs.length ? Math.round(solvedCnt / oralQs.length * 100) : 0;
+      const decks = getOrganicOralDecks();
+
       box.innerHTML = `
-        <div class="p-5 rounded-3xl rd-card border-t-[3px] border-t-fuchsia-500 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-3"><div><h2 class="font-display text-base font-extrabold text-slate-900 dark:text-white">Official Final & Oral Training</h2><p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Jump to any question, or start the complete bank in order.</p></div><span class="text-xs font-bold text-fuchsia-700 dark:text-fuchsia-300">${solvedCnt}/${qs.length} solved · ${pct}%</span></div>
-          <div class="h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div class="h-full rounded-full bg-fuchsia-500" style="width:${pct}%"></div></div>
+        <div class="p-5 rounded-3xl rd-card border-t-[3px] border-t-fuchsia-500 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <h2 class="font-display text-base font-extrabold text-slate-900 dark:text-white">Focused Revision &amp; Oral Decks</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Pick a topic deck below for clean, distraction-free Dojo practice — or launch the complete bank above.</p>
+          </div>
+          <div class="shrink-0 text-right">
+            <div class="text-xs font-extrabold text-fuchsia-600 dark:text-fuchsia-300 tabular-nums">${solvedCnt} / ${oralQs.length} oral bank solved (${pct}%)</div>
+          </div>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">${qs.map((q, i) => `
-          <button type="button" onclick="startOrganicUnit('org-oral', 'all', ${i})" class="text-left p-4 rounded-2xl rd-card rd-card-interactive space-y-2">
-            <div class="flex items-center justify-between gap-2"><span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-violet-50 dark:bg-violet-500/15 text-violet-700 dark:text-violet-300">${escapeHtml(q.examWeight || "PMC102")}</span><span class="text-[10px] font-semibold text-slate-400">${q.id} · ${q.pts} pts</span></div>
-            <div class="text-xs font-semibold text-slate-800 dark:text-slate-100 leading-relaxed whitespace-pre-line">${formatMathProse(q.prompt)}</div>
-          </button>
-        `).join("")}</div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">${decks.map(d => {
+          const seen = new Set();
+          const qs = d.questions.filter(q => { if (seen.has(q.id)) return false; seen.add(q.id); return true; });
+          const done = qs.filter(q => records.solvedQuestions && records.solvedQuestions[q.id]).length;
+          const dpct = qs.length ? Math.round((done / qs.length) * 100) : 0;
+          return `
+            <div class="p-5 rounded-3xl rd-card rd-card-interactive flex flex-col justify-between gap-4 border-t-[3px] border-t-fuchsia-400/80">
+              <div class="space-y-2.5">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="w-11 h-11 rounded-2xl bg-fuchsia-50 dark:bg-fuchsia-500/15 flex items-center justify-center text-xl shrink-0">${d.icon}</span>
+                    <div class="min-w-0">
+                      <span class="text-[10px] font-bold uppercase tracking-wider text-fuchsia-600 dark:text-fuchsia-300">${escapeHtml(d.badge)}</span>
+                      <h3 class="font-display text-[15px] font-extrabold text-slate-900 dark:text-white leading-snug">${escapeHtml(d.title)}</h3>
+                    </div>
+                  </div>
+                  <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0 tabular-nums">${qs.length} Qs</span>
+                </div>
+                <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">${escapeHtml(d.desc)}</p>
+              </div>
+              <div class="space-y-3">
+                <div class="space-y-1">
+                  <div class="flex justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400"><span>${done}/${qs.length} solved</span><span class="tabular-nums">${dpct}%</span></div>
+                  <div class="h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div class="h-full rounded-full bg-fuchsia-500" style="width:${dpct}%"></div></div>
+                </div>
+                <div class="flex justify-end pt-3 border-t border-slate-100 dark:border-slate-800">
+                  <button type="button" onclick="startOrganicOralDeck('${d.id}')" class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold shadow-sm">Start Deck →</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("")}</div>
       `;
-      renderMathInto(box);
     }
 
     function renderOrganicMocks() {
@@ -1678,7 +1790,7 @@
     function renderOrganicCheatSheet(tabName = "se") {
       const body = document.getElementById("org-sheets-body");
       if (!body || typeof ORGANIC_CHEAT_SHEETS === "undefined") return;
-      const tab = ["se", "directors", "aromaticity", "common"].includes(tabName) ? tabName : "se";
+      const tab = ["se", "reagents", "directors", "aromaticity", "common"].includes(tabName) ? tabName : "se";
       document.querySelectorAll("[data-org-sheet-tab]").forEach(btn => {
         const active = btn.dataset.orgSheetTab === tab;
         btn.setAttribute("aria-selected", String(active));
@@ -1687,28 +1799,118 @@
 
       if (tab === "se") {
         body.innerHTML = `
-          <section class="space-y-3"><div><h2 class="font-display text-base font-extrabold text-slate-900 dark:text-white">Benzene Electrophilic Substitution (SE) Table</h2><p class="text-xs text-slate-500 dark:text-slate-400">Reagents, electrophiles, products and exact mechanism requirements.</p></div>
-            <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800"><table class="w-full text-left text-xs"><thead class="bg-violet-50 dark:bg-violet-500/15 text-violet-800 dark:text-violet-200"><tr><th class="p-3">Reaction</th><th class="p-3">Reagent</th><th class="p-3">Electrophile</th><th class="p-3">Product</th><th class="p-3">Mechanism</th></tr></thead><tbody class="divide-y divide-slate-200 dark:divide-slate-800">${ORGANIC_CHEAT_SHEETS.seTable.map(r => `<tr class="align-top bg-white dark:bg-slate-900/40"><td class="p-3 font-extrabold text-slate-900 dark:text-white">${escapeHtml(r.reaction)}</td><td class="p-3 min-w-[160px]">$$${r.reagent}$$</td><td class="p-3 min-w-[150px]">$$${r.electrophile}$$</td><td class="p-3 min-w-[210px]"><div class="font-semibold text-slate-700 dark:text-slate-200 mb-2">${escapeHtml(r.product)}</div>${renderOrganicMoleculesHTML(r.smiles, null)}</td><td class="p-3 font-semibold text-violet-700 dark:text-violet-300 min-w-[150px]">${escapeHtml(r.mechInExam)}</td></tr>`).join("")}</tbody></table></div>
-          </section>
-          <section class="space-y-3"><h2 class="font-display text-base font-extrabold text-slate-900 dark:text-white">21 Essential Reagents</h2><div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">${ORGANIC_CHEAT_SHEETS.reagents.map(r => `<div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 flex gap-3"><span class="w-7 h-7 rounded-lg bg-violet-600 text-white text-xs font-extrabold flex items-center justify-center shrink-0">${r.num}</span><div><div class="text-xs font-extrabold text-violet-700 dark:text-violet-300">${escapeHtml(r.reagent)}</div><p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">${escapeHtml(r.role)}</p></div></div>`).join("")}</div></section>
-          <section class="space-y-3"><h2 class="font-display text-base font-extrabold text-slate-900 dark:text-white">8 Named Scientists & Rules</h2><div class="grid grid-cols-1 lg:grid-cols-2 gap-3">${ORGANIC_CHEAT_SHEETS.scientists.map(s => `<div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-violet-200/70 dark:border-violet-500/25 space-y-2"><h3 class="text-sm font-extrabold text-violet-700 dark:text-violet-300">${escapeHtml(s.name)}</h3><p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${escapeHtml(s.rule)}</p><div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 overflow-x-auto text-slate-900 dark:text-white">$$${s.eq}$$</div></div>`).join("")}</div></section>
+          <div class="space-y-3">
+            <p class="text-xs text-slate-500 dark:text-slate-400">Every Benzene Electrophilic Substitution reaction — Reagent, Electrophile &amp; Product at a glance.</p>
+            <div class="divide-y divide-slate-200 dark:divide-slate-800 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+              ${ORGANIC_CHEAT_SHEETS.seTable.map(r => `
+                <div class="p-3.5 bg-white dark:bg-slate-900/50 grid grid-cols-1 sm:grid-cols-4 gap-2 items-center text-xs">
+                  <div class="font-extrabold text-slate-900 dark:text-white">${escapeHtml(r.reaction)}</div>
+                  <div class="text-slate-700 dark:text-slate-200 overflow-x-auto">$$${r.reagent}$$</div>
+                  <div class="text-violet-700 dark:text-violet-300 font-semibold overflow-x-auto">$$${r.electrophile}$$</div>
+                  <div class="text-slate-700 dark:text-slate-200 font-bold">→ ${escapeHtml(r.product)}</div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      } else if (tab === "reagents") {
+        body.innerHTML = `
+          <div class="space-y-2.5">
+            <p class="text-xs text-slate-500 dark:text-slate-400">Quick reagent lookup — scan left to right.</p>
+            <div class="divide-y divide-slate-200/80 dark:divide-slate-800 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+              ${ORGANIC_CHEAT_SHEETS.reagents.map(r => `
+                <div class="px-4 py-2.5 bg-white dark:bg-slate-900/50 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 text-xs">
+                  <div class="sm:w-52 shrink-0 font-extrabold text-violet-700 dark:text-violet-300">${r.num}. ${escapeHtml(r.reagent)}</div>
+                  <div class="text-slate-600 dark:text-slate-300 leading-relaxed">${escapeHtml(r.role)}</div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
         `;
       } else if (tab === "directors") {
         const palette = {
-          emerald: "border-emerald-300 dark:border-emerald-500/35 bg-emerald-50/60 dark:bg-emerald-500/10 text-emerald-800 dark:text-emerald-200",
-          rose: "border-rose-300 dark:border-rose-500/35 bg-rose-50/60 dark:bg-rose-500/10 text-rose-800 dark:text-rose-200",
-          amber: "border-amber-300 dark:border-amber-500/35 bg-amber-50/60 dark:bg-amber-500/10 text-amber-900 dark:text-amber-200"
+          emerald: { box: "border-emerald-300/80 dark:border-emerald-500/30 bg-emerald-50/50 dark:bg-emerald-500/10", title: "text-emerald-800 dark:text-emerald-300", pill: "bg-white dark:bg-slate-900 border-emerald-200 dark:border-emerald-500/30" },
+          rose: { box: "border-rose-300/80 dark:border-rose-500/30 bg-rose-50/50 dark:bg-rose-500/10", title: "text-rose-800 dark:text-rose-300", pill: "bg-white dark:bg-slate-900 border-rose-200 dark:border-rose-500/30" },
+          amber: { box: "border-amber-300/80 dark:border-amber-500/30 bg-amber-50/50 dark:bg-amber-500/10", title: "text-amber-800 dark:text-amber-300", pill: "bg-white dark:bg-slate-900 border-amber-200 dark:border-amber-500/30" }
         };
-        body.innerHTML = ORGANIC_CHEAT_SHEETS.directors.map(group => `
-          <section class="p-4 rounded-3xl border ${palette[group.color] || palette.amber} space-y-3"><div><h2 class="font-display text-base font-extrabold">${escapeHtml(group.group)}</h2><p class="text-xs mt-1 opacity-80">${escapeHtml(group.mechanism)}</p></div><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">${group.items.map(item => `<div class="p-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-center"><h3 class="text-sm font-extrabold text-slate-900 dark:text-white">${escapeHtml(item.name)}</h3><div class="text-xs font-bold text-violet-600 dark:text-violet-300">${escapeHtml(item.formula)} · ${escapeHtml(item.strength)}</div>${renderOrganicMoleculesHTML(item.smiles, null, "", true)}</div>`).join("")}</div></section>
-        `).join("");
+        body.innerHTML = `<div class="space-y-3.5">${ORGANIC_CHEAT_SHEETS.directors.map(group => {
+          const p = palette[group.color] || palette.amber;
+          return `
+            <div class="p-4 rounded-2xl border ${p.box} space-y-2.5">
+              <div>
+                <h2 class="font-display text-sm font-extrabold ${p.title}">${escapeHtml(group.group)}</h2>
+                <p class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">${escapeHtml(group.mechanism)}</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                ${group.items.map(item => `
+                  <div class="px-3 py-1.5 rounded-xl border ${p.pill} text-xs flex items-center gap-2">
+                    <span class="font-extrabold text-slate-900 dark:text-white">${escapeHtml(item.formula)}</span>
+                    <span class="text-slate-600 dark:text-slate-300 font-semibold">${escapeHtml(item.name)}</span>
+                    <span class="text-[10px] text-slate-400">(${escapeHtml(item.strength)})</span>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          `;
+        }).join("")}</div>`;
       } else if (tab === "aromaticity") {
+        const cols = [
+          { key: "Aromatic", label: "Aromatic (4n + 2 πe)", cls: "border-emerald-300/80 dark:border-emerald-500/30 bg-emerald-50/40 dark:bg-emerald-500/10", h: "text-emerald-700 dark:text-emerald-300" },
+          { key: "Non-Aromatic", label: "Non-Aromatic (sp3 or non-planar)", cls: "border-amber-300/80 dark:border-amber-500/30 bg-amber-50/40 dark:bg-amber-500/10", h: "text-amber-700 dark:text-amber-300" },
+          { key: "Anti-Aromatic", label: "Anti-Aromatic (4n πe)", cls: "border-rose-300/80 dark:border-rose-500/30 bg-rose-50/40 dark:bg-rose-500/10", h: "text-rose-700 dark:text-rose-300" }
+        ];
         body.innerHTML = `
-          <section class="p-4 rounded-3xl bg-violet-50/70 dark:bg-violet-500/10 border border-violet-200 dark:border-violet-500/25 space-y-3"><h2 class="font-display text-base font-extrabold text-violet-800 dark:text-violet-200">Hückel Rule: 4n + 2 π Electrons</h2><p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Aromatic requires cyclic, planar, fully conjugated systems with 2, 6, 10… π electrons. Fully conjugated 4n systems are anti-aromatic; an sp3 break or non-planarity makes the compound non-aromatic.</p>${getOrganicCustomSvg("aromaticity_set1")}</section>
-          <section class="space-y-3"><h2 class="font-display text-base font-extrabold text-slate-900 dark:text-white">Complete Aromaticity Matrix</h2><div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">${ORGANIC_CHEAT_SHEETS.aromaticity.map(item => { const statusCls = item.status === "Aromatic" ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300" : item.status === "Anti-Aromatic" ? "bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300" : "bg-amber-50 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300"; return `<div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2"><div class="flex items-start justify-between gap-2"><h3 class="text-xs font-extrabold text-slate-900 dark:text-white">${escapeHtml(item.name)}</h3><span class="text-[10px] font-bold px-2 py-0.5 rounded-md ${statusCls}">${escapeHtml(item.status)}</span></div>${item.svgType ? getOrganicCustomSvg(item.svgType) : renderOrganicMoleculesHTML(item.smiles, null, "", true)}<div class="text-center text-xs font-extrabold text-violet-600 dark:text-violet-300">${escapeHtml(item.pi)}</div><p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">${escapeHtml(item.reason)}</p></div>`; }).join("")}</div></section>
+          <div class="space-y-3">
+            <p class="text-xs text-slate-500 dark:text-slate-400">Check cyclic, planar &amp; fully conjugated first — then apply Hückel's rule (4n + 2 = 2, 6, 10…).</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              ${cols.map(c => `
+                <div class="p-3.5 rounded-2xl border ${c.cls} space-y-2.5">
+                  <h2 class="font-display text-xs font-extrabold uppercase tracking-wider ${c.h}">${c.label}</h2>
+                  <div class="space-y-2">
+                    ${ORGANIC_CHEAT_SHEETS.aromaticity.filter(x => x.status === c.key).map(item => `
+                      <div class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-1">
+                        <div class="flex items-center justify-between gap-2 text-xs">
+                          <span class="font-bold text-slate-900 dark:text-white">${escapeHtml(item.name)}</span>
+                          <span class="text-[10.5px] font-extrabold text-violet-600 dark:text-violet-300 shrink-0">${escapeHtml(item.pi)}</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">${escapeHtml(item.reason)}</p>
+                      </div>
+                    `).join("")}
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
         `;
       } else {
-        body.innerHTML = `<section class="space-y-3"><div><h2 class="font-display text-base font-extrabold text-slate-900 dark:text-white">16 Must-Know Common Names</h2><p class="text-xs text-slate-500 dark:text-slate-400">Prof. Bassem's Final Revision common-name list with structures and IUPAC equivalents.</p></div><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">${ORGANIC_CHEAT_SHEETS.commonNames.map(item => `<div class="p-3 rounded-2xl bg-white dark:bg-slate-900 border border-violet-200/70 dark:border-violet-500/25 text-center"><h3 class="text-sm font-extrabold text-violet-700 dark:text-violet-300">${escapeHtml(item.name)}</h3><p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">${escapeHtml(item.iupac)}</p>${renderOrganicMoleculesHTML(item.smiles, null, "", true)}</div>`).join("")}</div></section>`;
+        body.innerHTML = `
+          <div class="space-y-5">
+            <section class="space-y-2.5">
+              <h2 class="font-display text-sm font-extrabold text-slate-900 dark:text-white">16 Common Names</h2>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                ${ORGANIC_CHEAT_SHEETS.commonNames.map(item => `
+                  <div class="p-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-center">
+                    <div class="text-xs font-extrabold text-violet-700 dark:text-violet-300">${escapeHtml(item.name)}</div>
+                    <div class="text-[10.5px] text-slate-400 truncate">${escapeHtml(item.iupac)}</div>
+                    ${renderOrganicMoleculesHTML(item.smiles, null, "", true)}
+                  </div>
+                `).join("")}
+              </div>
+            </section>
+            <section class="space-y-2.5">
+              <h2 class="font-display text-sm font-extrabold text-slate-900 dark:text-white">8 Scientists &amp; Named Rules</h2>
+              <div class="divide-y divide-slate-200/80 dark:divide-slate-800 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                ${ORGANIC_CHEAT_SHEETS.scientists.map(s => `
+                  <div class="p-3 bg-white dark:bg-slate-900/50 space-y-1 text-xs">
+                    <div class="font-extrabold text-violet-700 dark:text-violet-300">${escapeHtml(s.name)}</div>
+                    <div class="text-slate-600 dark:text-slate-300">${escapeHtml(s.rule)}</div>
+                    <div class="pt-1 text-slate-900 dark:text-white overflow-x-auto">$$${s.eq}$$</div>
+                  </div>
+                `).join("")}
+              </div>
+            </section>
+          </div>
+        `;
       }
       renderMathInto(body);
       hydrateSmilesSvgs(body);
@@ -2062,6 +2264,14 @@
       const allGrades = Object.values(records.lectures).map(x => x.bestPct).filter(v => typeof v === "number");
       const avgPct = allGrades.length ? Math.round(allGrades.reduce((a, b) => a + b, 0) / allGrades.length) : null;
 
+      const totalDecks =
+        (typeof LECTURES !== "undefined" ? LECTURES.length : 0) +
+        (typeof REVISION_LECTURES !== "undefined" ? REVISION_LECTURES.length : 0) +
+        (typeof MATH_LECTURES !== "undefined" ? MATH_LECTURES.length : 0) +
+        (typeof ORGANIC_LECTURES !== "undefined" ? ORGANIC_LECTURES.length : 0);
+      const orgMockCount = typeof ORGANIC_MOCKS !== "undefined" ? ORGANIC_MOCKS.length : 6;
+      const orgVideoCount = typeof ORGANIC_VIDEOS !== "undefined" ? ORGANIC_VIDEOS.length : 33;
+
       kpiGrid.innerHTML = `
         <div class="p-4 rounded-2xl rd-card border-t-[3px] border-t-indigo-500">
           <div class="flex items-center justify-between">
@@ -2069,7 +2279,7 @@
             <span class="w-6 h-6 rounded-lg bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 flex items-center justify-center text-xs">📚</span>
           </div>
           <div class="font-display text-2xl font-extrabold text-slate-900 dark:text-white mt-1.5 tabular-nums">${totalQBank}</div>
-          <div class="text-xs text-slate-500 dark:text-slate-400">Across 40 study decks</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400">Across ${totalDecks} study decks</div>
         </div>
         <div class="p-4 rounded-2xl rd-card border-t-[3px] border-t-sky-500">
           <div class="flex items-center justify-between">
@@ -2158,7 +2368,7 @@
             </div>
             <div>
               <h3 class="font-display text-xl font-extrabold text-slate-900 dark:text-white">Organic Chemistry 1</h3>
-              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">PMC102 — Active Lectures 1–12, Final &amp; Oral Bank, 4 Mocks, reference sheets and 33 videos.</p>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">PMC102 — Active Lectures 1–12, Final &amp; Oral Decks, ${orgMockCount} Full Mocks, reference sheets and ${orgVideoCount} videos.</p>
             </div>
           </div>
           <div class="space-y-3">
@@ -2167,7 +2377,7 @@
               <div class="w-full h-1.5 rounded-full bg-violet-100 dark:bg-slate-800 overflow-hidden"><div class="h-full rounded-full bg-violet-600" style="width:${orgProg}%"></div></div>
             </div>
             <div class="flex items-center justify-between pt-2.5 border-t border-violet-100/90 dark:border-slate-800 text-xs font-bold text-violet-600 dark:text-violet-400">
-              <span>${orgQBank} Questions · 4 Mocks</span>
+              <span>${orgQBank} Questions · ${orgMockCount} Mocks</span>
               <span class="group-hover:translate-x-1 transition-transform">→</span>
             </div>
           </div>
@@ -3773,6 +3983,7 @@
           const letters = ["A", "B", "C", "D"];
           keyHtml = `<div><strong>Answer:</strong> ${letters[q.answer]}. ${escapeHtml(q.options[q.answer])}</div>`;
           if (q.explanation) keyHtml += `<div class="mt-1 opacity-90"><strong>Exam Pearl:</strong> ${escapeHtml(keepPearl(q.explanation))}</div>`;
+          if (q.answerSmiles) keyHtml += `<div class="mt-2">${renderOrganicMoleculesHTML(q.answerSmiles, null, "Answer Structure", true)}</div>`;
         } else if (q.type === "match") {
           keyHtml = `<div><strong>Mark Scheme:</strong> ${escapeHtml(q.explanation)}</div>`;
         } else {
@@ -3791,6 +4002,7 @@
           </div>
           ${explainPanelHtml}
         `;
+        if (q.answerSmiles) hydrateSmilesSvgs(box);
         return;
       }
 
@@ -3832,6 +4044,7 @@
         const letters = ["A", "B", "C", "D"];
         detail = `<div><strong>Correct:</strong> ${letters[q.answer]}. ${escapeHtml(q.options[q.answer])}</div>`;
         if (q.explanation) detail += `<div class="opacity-90"><strong>Exam Pearl:</strong> ${escapeHtml(keepPearl(q.explanation))}</div>`;
+        if (q.answerSmiles) detail += `<div class="mt-2">${renderOrganicMoleculesHTML(q.answerSmiles, null, "Answer Structure", true)}</div>`;
       } else if (q.type === "match") {
         detail = `<div><strong>Key:</strong> ${escapeHtml(q.explanation)}</div>`;
       } else {
@@ -3852,6 +4065,7 @@
         ${explainPanelHtml}
       `;
       if (isExplainOpen) renderMathInto(box);
+      if (q.answerSmiles) hydrateSmilesSvgs(box);
     }
 
     function confirmExitExam() {
@@ -4025,6 +4239,8 @@
     }
 
     function getCFProxyUrl() {
+      const configured = String(window.PHARMADOJO_GEMINI_PROXY_URL || "").trim();
+      if (configured) return configured;
       const host = (window.location && window.location.hostname) || "";
       if (/\.pages\.dev$/i.test(host) && !getGeminiKey()) {
         return "/api/gemini";
@@ -4064,14 +4280,17 @@
 
       const url = proxyUrl
         ? proxyUrl
-        : `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(key)}`;
+        : "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent";
+      const headers = proxyUrl
+        ? { "Content-Type": "application/json" }
+        : { "Content-Type": "application/json", "x-goog-api-key": key };
 
       const delays = [1000, 2000, 4000];
       for (let attempt = 0; attempt <= delays.length; attempt++) {
         try {
           const resp = await fetch(url, {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers,
             body: JSON.stringify(payload)
           });
           if (resp.ok) {
