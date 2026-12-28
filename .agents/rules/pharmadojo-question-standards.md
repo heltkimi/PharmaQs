@@ -13,12 +13,11 @@ Apply these rules whenever creating, expanding, or updating any subject module i
      - `isOfficial: false` → AI-generated extra practice / mimicking questions.
    - Always render the clear **`Official`** (green pill) vs **`AI Gen`** (sky pill) badge (`#q-source-chip` and Results review cards) via `isOfficialQuestion(q)` / `getQuestionSourceMeta(q)` in `js/app.js`.
 
-2. **Always Put Most-Likely / Official Questions FIRST**
-   - Every lecture unit, topic deck, revision deck, mock exam, and random/shuffled drill MUST route through `prioritizeOfficialFirst(questions, shuffleWithinTiers)` in `js/app.js` so:
-     1. **Tier 0 (First):** Official final-revision / oral / formative / guaranteed high-yield questions (`isOfficial: true` + revision/oral/formative tag).
-     2. **Tier 1 (Second):** Remaining official sheet / lecture questions (`isOfficial: true`).
-     3. **Tier 2 (Third):** AI-generated practice questions (`isOfficial: false`).
-   - Never bury official revision or professor-given questions behind AI-generated questions.
+2. **Always Put Per-Lecture Official Revision & In-Lecture Questions FIRST**
+   - Clicking **Start** on ANY individual lecture (e.g., Lecture 1, Sheet 1, Unit 1) MUST open that lecture's **Official Revision / Formative / Training / In-Lecture** questions **FIRST** (`Official`), followed by that lecture's **AI-generated practice** questions (`AI Gen`).
+   - Never isolate a lecture's Official Revision questions only in a separate folder while leaving the main lecture deck full of AI Gen questions — pull each lecture's matching official revision questions into the front of that lecture automatically.
+   - Every lecture unit, topic deck, mock exam, and random/shuffled drill MUST route through `prioritizeOfficialFirst(questions, shuffleWithinTiers)` in `js/app.js` (Tier 0 Official Revision/Formative/Oral/Training → Tier 1 Official In-Lecture/Sheet → Tier 2 AI Gen).
+   - Show the clean `X Official · Y AI Gen` breakdown on every lecture/sheet card.
 
 3. **Keep UI Simple, Calm & Distraction-Free**
    - Do NOT put noisy brown/amber `Exam tip:` boxes on unit cards or dump walls of raw question prompts on browse views.

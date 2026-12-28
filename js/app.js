@@ -1116,9 +1116,9 @@
 
       if (bar) {
         const pills = [
-          { id: "all", label: `All Problems (${allSheetQs.length})` },
-          { id: "official", label: `Official Sheet Only (${offTotal})` },
-          { id: "practice", label: `Extra Practice Only (${extTotal})` }
+          { id: "all", label: `All Problems (${allSheetQs.length + MATH_QUESTIONS.filter(q => q.lec === "math-rev").length})` },
+          { id: "official", label: `Official Only (${offTotal + MATH_QUESTIONS.filter(q => q.lec === "math-rev").length})` },
+          { id: "practice", label: `AI Gen Only (${extTotal})` }
         ];
         bar.innerHTML = pills.map(p => `
           <button type="button" onclick="setMathSheetSourceFilter('${p.id}')" class="px-3.5 py-1.5 rounded-xl border text-xs font-bold transition-colors ${mathSheetSourceFilter === p.id ? "bg-dojo-500 border-dojo-500 text-white shadow-sm" : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-dojo-400"}">${p.label}</button>
@@ -1126,7 +1126,7 @@
       }
 
       grid.innerHTML = units.map(u => {
-        const allQs = MATH_QUESTIONS.filter(q => q.lec === u.id);
+        const allQs = getMathUnitQuestions(u.id);
         const offCnt = allQs.filter(q => q.isOfficial).length;
         const extCnt = allQs.length - offCnt;
         const qs = mathSheetSourceFilter === "official"
@@ -1144,7 +1144,7 @@
               <div class="flex items-start justify-between gap-2">
                 <div class="flex items-center gap-1.5">
                   <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">${escapeHtml(u.code)}</span>
-                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 tabular-nums">${offCnt} sheet + ${extCnt} extra</span>
+                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 tabular-nums">${offCnt} Official · ${extCnt} AI Gen</span>
                 </div>
                 ${rec
                   ? `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 tabular-nums">Best ${rec.bestPct}% (${getLetterGrade(rec.bestPct)})</span>`
@@ -1332,6 +1332,31 @@
       return false;
     }
 
+    const MATH_REV_SHEET_MAP = {
+      "math-1": new Set(["Domain", "Even / Odd", "Composition"]),
+      "math-2": new Set(["Log & Exp Identity"]),
+      "math-3": new Set(["Limits", "Limits at Infinity", "Continuity"]),
+      "math-4": new Set(["Derivatives", "Product Rule", "Quotient Rule", "Log Derivatives", "Chain Rule"])
+    };
+
+    function getMathUnitQuestions(unitId) {
+      if (typeof MATH_QUESTIONS === "undefined") return [];
+      const direct = MATH_QUESTIONS.filter(q => q.lec === unitId);
+      const revCats = MATH_REV_SHEET_MAP[unitId];
+      if (!revCats) return prioritizeOfficialFirst(direct);
+      const revMatching = MATH_QUESTIONS.filter(q => q.lec === "math-rev" && revCats.has(q.category));
+      return prioritizeOfficialFirst([...revMatching, ...direct]);
+    }
+
+    function getIBSLectureQuestions(lecId, isRev) {
+      if (isRev) {
+        return prioritizeOfficialFirst(REVISION_QUESTIONS.filter(q => q.lec === lecId));
+      }
+      const revQs = REVISION_QUESTIONS.filter(q => q.lec === `rev-${lecId}`);
+      const lecQs = QUESTIONS.filter(q => q.lec === lecId);
+      return prioritizeOfficialFirst([...revQs, ...lecQs]);
+    }
+
     function getQuestionPriorityTier(q) {
       const official = isOfficialQuestion(q);
       if (official) {
@@ -1341,7 +1366,7 @@
           lecStr === "org-oral" ||
           lecStr === "math-rev" ||
           lecStr.startsWith("rev-") ||
-          /Final Revision|Oral|Formative|Recording|Scientists|Imp\. Reagents|Guaranteed|Revision Sheet/i.test(slideText);
+          /Final Revision|Revision|Oral|Formative|Training|Recording|Scientists|Imp\. Reagents|Guaranteed|Revision Sheet/i.test(slideText);
         return highYield ? 0 : 1;
       }
       return 2;
@@ -1372,7 +1397,9 @@
     function startMathSheet(unitId, opts = {}) {
       if (typeof MATH_QUESTIONS === "undefined") return;
       const unit = MATH_UNITS.find(u => u.id === unitId);
-      let qs = MATH_QUESTIONS.filter(q => q.lec === unitId);
+      let qs = unitId === "math-rev"
+        ? MATH_QUESTIONS.filter(q => q.lec === unitId)
+        : getMathUnitQuestions(unitId);
       if (opts.sourceFilter === "official") {
         qs = qs.filter(q => q.isOfficial);
       } else if (opts.sourceFilter === "practice") {
@@ -1560,6 +1587,8 @@
             ? allQs.filter(q => q.type === "org")
             : allQs;
         const solvedCnt = allQs.filter(q => records.solvedQuestions && records.solvedQuestions[q.id]).length;
+        const offCnt = allQs.filter(q => isOfficialQuestion(q)).length;
+        const aiCnt = allQs.length - offCnt;
         const pct = allQs.length ? Math.round(solvedCnt / allQs.length * 100) : 0;
         const hasVideo = typeof ORGANIC_VIDEOS !== "undefined" && ORGANIC_VIDEOS.some(g => g.unitId === u.id);
         return `
@@ -1575,7 +1604,7 @@
               <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed line-clamp-2">${escapeHtml(u.subtitle)}</p>
             </div>
             <div class="space-y-3">
-              <div class="space-y-1"><div class="flex justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400"><span>${solvedCnt}/${allQs.length} solved</span><span class="tabular-nums">${pct}%</span></div><div class="h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div class="h-full rounded-full bg-violet-500" style="width:${pct}%"></div></div></div>
+              <div class="space-y-1"><div class="flex justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400"><span>${solvedCnt}/${allQs.length} solved · ${offCnt} Official · ${aiCnt} AI Gen</span><span class="tabular-nums">${pct}%</span></div><div class="h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div class="h-full rounded-full bg-violet-500" style="width:${pct}%"></div></div></div>
               <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
                 ${hasVideo ? `<button type="button" onclick="openOrganicFolder('org-videos'); openOrganicVideo('${u.id}', 0)" class="px-3 py-2 rounded-xl bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 text-xs font-bold">▶ Video</button>` : `<span></span>`}
                 <button type="button" onclick="startOrganicUnit('${u.id}', '${organicLectureFilter}')" ${qs.length ? "" : "disabled"} class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 disabled:opacity-40 text-white text-xs font-bold shadow-sm">Start Practice →</button>
@@ -2555,7 +2584,9 @@
     }
 
     function buildDeckCardHTML(item, pool, isRev, activeTypeFilter) {
-      const allUnitQs = pool.filter(q => q.lec === item.id);
+      const allUnitQs = getIBSLectureQuestions(item.id, isRev);
+      const offCnt = allUnitQs.filter(q => isOfficialQuestion(q)).length;
+      const aiCnt = allUnitQs.length - offCnt;
       const filteredQs = activeTypeFilter && activeTypeFilter !== "all"
         ? allUnitQs.filter(q => q.type === activeTypeFilter)
         : allUnitQs;
@@ -2576,7 +2607,10 @@
         <div class="p-5 rounded-3xl rd-card rd-card-interactive flex flex-col justify-between gap-4">
           <div class="space-y-2.5">
             <div class="flex items-start justify-between gap-2">
-              <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-dojo-50 text-dojo-600 dark:bg-dojo-500/20 dark:text-indigo-300">${escapeHtml(item.code)}</span>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-dojo-50 text-dojo-600 dark:bg-dojo-500/20 dark:text-indigo-300">${escapeHtml(item.code)}</span>
+                ${!isRev ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 tabular-nums">${offCnt} Official · ${aiCnt} AI Gen</span>` : `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 tabular-nums">${offCnt} Official</span>`}
+              </div>
               ${rec
                 ? `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 tabular-nums">Best ${rec.bestPct}% (${getLetterGrade(rec.bestPct)})</span>`
                 : solvedInDeck > 0
@@ -2777,11 +2811,10 @@
 
     // 1-Click ExamMate / RevisionDojo quick launch using active filter bar & Dojo Mode default!
     function quickStartDeck(lecId, isRev) {
-      const pool = isRev ? REVISION_QUESTIONS : QUESTIONS;
       const meta = (isRev ? REVISION_LECTURES : LECTURES).find(x => x.id === lecId);
       if (!meta) return;
       const typeFilter = isRev ? revTypeFilter : lecTypeFilter;
-      let selected = pool.filter(q => q.lec === lecId && (typeFilter === "all" || q.type === typeFilter));
+      let selected = getIBSLectureQuestions(lecId, isRev).filter(q => typeFilter === "all" || q.type === typeFilter);
       if (!selected.length) {
         showToast("No questions match the selected filter.");
         return;
@@ -2820,11 +2853,10 @@
     function openLectureConfig(lecId, isRev) {
       activeConfigLec = lecId;
       activeConfigIsRev = !!isRev;
-      const pool = isRev ? REVISION_QUESTIONS : QUESTIONS;
       const meta = (isRev ? REVISION_LECTURES : LECTURES).find(x => x.id === lecId);
       if (!meta) return;
 
-      const qs = pool.filter(q => q.lec === lecId);
+      const qs = getIBSLectureQuestions(lecId, isRev);
       document.getElementById("cfg-lec-num").textContent = meta.code;
       document.getElementById("cfg-lec-title").textContent = meta.title;
       document.getElementById("cfg-lec-prof").textContent = meta.prof;
@@ -2846,7 +2878,6 @@
     }
 
     function startConfiguredLecture() {
-      const pool = activeConfigIsRev ? REVISION_QUESTIONS : QUESTIONS;
       const meta = (activeConfigIsRev ? REVISION_LECTURES : LECTURES).find(x => x.id === activeConfigLec);
       if (!meta) return;
 
@@ -2859,7 +2890,7 @@
         return;
       }
 
-      let selected = pool.filter(q => q.lec === activeConfigLec && allowed.has(q.type));
+      let selected = getIBSLectureQuestions(activeConfigLec, activeConfigIsRev).filter(q => allowed.has(q.type));
       if (!selected.length) {
         showToast("No questions available for the selected types.");
         return;
