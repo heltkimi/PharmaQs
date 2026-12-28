@@ -1550,7 +1550,7 @@
           badge: "Written & Oral",
           title: "Common Names & Nomenclature",
           desc: "All 16 required common names (incl. o/m/p-cresol), IUPAC naming, and skeletal structure drawing.",
-          questions: oralPool.filter(q => /common name|cresol|iupac|nomenclature|draw the skeletal|draw the structure|write the name|chloropentan/i.test(q.prompt + " " + (q.slide || "")))
+          questions: oralPool.filter(q => /common name|cresol|iupac|nomenclature|draw |name the |structure of|chloropentan|anisole|aniline|acetophenone|acetanilide|toluene|phenol|benzaldehyde|benzoic/i.test(q.prompt + " " + (q.slide || "")))
         },
         {
           id: "oral-conversions",
@@ -1558,7 +1558,7 @@
           badge: "Written Final",
           title: "1-Step Conversions & Complete Equations",
           desc: "High-yield single-reagent conversions across alkanes, alkenes, alkynes, benzene, alcohols & Aspirin.",
-          questions: oralPool.filter(q => /convert|conversion|complete|reagent|equation|aspirin|kolbe|lindlar/i.test(q.prompt + " " + (q.slide || "")) && !/scientist|named rule/i.test(q.prompt + " " + (q.slide || "")))
+          questions: oralPool.filter(q => /convert|conversion|complete|reagent|equation|aspirin|kolbe|lindlar|→|->|gives|yields|product/i.test(q.prompt + " " + (q.slide || "")) && !/scientist|named rule/i.test(q.prompt + " " + (q.slide || "")))
         },
         {
           id: "oral-mechanisms",
@@ -1566,7 +1566,7 @@
           badge: "Guaranteed",
           title: "Core Exam Mechanisms",
           desc: "All 6 Written Final mechanisms (E1 dehydration, HBr addition, Nitration, Halogenation, FC Alkylation & Acylation) plus Oral SN1/SN2/SN2Ar.",
-          questions: allOrg.filter(q => /mechanism/i.test(q.prompt + " " + (q.slide || "")) && q.type === "org")
+          questions: allOrg.filter(q => /mechanism|electrophile|sigma complex|carbocation|backside attack|rate-determining|slow step/i.test(q.prompt + " " + (q.slide || "")))
         },
         {
           id: "oral-aromaticity",
@@ -1582,7 +1582,7 @@
           badge: "Written Final",
           title: "8 Scientists & Named Rules",
           desc: "Saytzeff, Markovnikov, Kharasch, Lindlar, Friedel-Crafts, Williamson, Kolbe & Grignard equations.",
-          questions: oralPool.filter(q => /scientist|named rule|saytzeff|markovnikov|kharasch|williamson|grignard|kolbe/i.test(q.prompt + " " + (q.slide || "")))
+          questions: allOrg.filter(q => /scientist|named rule|saytzeff|zaitsev|markovnikov|kharasch|lindlar|friedel|williamson|grignard|kolbe/i.test(q.prompt + " " + (q.explanation || "") + " " + (q.slide || "")))
         },
         {
           id: "oral-sheet",
