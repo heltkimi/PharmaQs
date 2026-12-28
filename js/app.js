@@ -1322,6 +1322,53 @@
       }).join("");
     }
 
+    // =========================================================================
+    // UNIVERSAL OFFICIAL-FIRST PRIORITY & SOURCE LABELING (ALL SUBJECTS)
+    // =========================================================================
+    function isOfficialQuestion(q) {
+      if (!q) return false;
+      if (typeof q.isOfficial === "boolean") return q.isOfficial;
+      if (String(q.lec || "").startsWith("rev-") || String(q.id || "").startsWith("rev-")) return true;
+      return false;
+    }
+
+    function getQuestionPriorityTier(q) {
+      const official = isOfficialQuestion(q);
+      if (official) {
+        const slideText = String(q.slide || "");
+        const lecStr = String(q.lec || "");
+        const highYield =
+          lecStr === "org-oral" ||
+          lecStr === "math-rev" ||
+          lecStr.startsWith("rev-") ||
+          /Final Revision|Oral|Formative|Recording|Scientists|Imp\. Reagents|Guaranteed|Revision Sheet/i.test(slideText);
+        return highYield ? 0 : 1;
+      }
+      return 2;
+    }
+
+    function prioritizeOfficialFirst(questions, shuffleWithinTiers = false) {
+      const list = Array.isArray(questions) ? questions.slice() : [];
+      const tiers = [[], [], []];
+      list.forEach(q => {
+        tiers[getQuestionPriorityTier(q)].push(q);
+      });
+      return tiers.flatMap(bucket => (shuffleWithinTiers ? shuffle(bucket) : bucket));
+    }
+
+    function getQuestionSourceMeta(q) {
+      if (isOfficialQuestion(q)) {
+        return {
+          label: "Official",
+          cls: "bg-emerald-50 text-emerald-700 border border-emerald-200/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30"
+        };
+      }
+      return {
+        label: "AI Gen",
+        cls: "bg-sky-50 text-sky-700 border border-sky-200/80 dark:bg-sky-500/15 dark:text-sky-300 dark:border-sky-500/30"
+      };
+    }
+
     function startMathSheet(unitId, opts = {}) {
       if (typeof MATH_QUESTIONS === "undefined") return;
       const unit = MATH_UNITS.find(u => u.id === unitId);
@@ -1338,7 +1385,7 @@
         showToast("No problems found in this sheet.");
         return;
       }
-      const list = opts.shuffle ? shuffle(qs) : qs.slice();
+      const list = prioritizeOfficialFirst(qs, !!opts.shuffle);
       startExamSession({
         id: unitId,
         title: unit ? `${unit.code} — ${unit.title}` : "Mathematics Sheet",
@@ -1357,7 +1404,7 @@
       const m = MATH_MOCKS.find(x => x.id === mockId);
       if (!m) return;
       const qMap = new Map(MATH_QUESTIONS.map(q => [q.id, q]));
-      const qs = m.questionIds.map(id => qMap.get(id)).filter(Boolean);
+      const qs = prioritizeOfficialFirst(m.questionIds.map(id => qMap.get(id)).filter(Boolean));
       if (!qs.length) return;
       startExamSession({
         id: m.id,
@@ -1374,7 +1421,7 @@
     function startAllMathSheetsMixed() {
       if (typeof MATH_QUESTIONS === "undefined") return;
       const pool = MATH_QUESTIONS.filter(q => q.lec !== "math-rev");
-      const picked = shuffle(pool).slice(0, 15);
+      const picked = prioritizeOfficialFirst(shuffle(pool).slice(0, 15));
       startExamSession({
         id: "math-mixed",
         title: "Mixed Mathematics Practice (Sheets 1–10)",
@@ -1736,8 +1783,8 @@
       if (!silent) window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function prepareOrganicQuestions(questions) {
-      return questions.map(q => {
+    function prepareOrganicQuestions(questions, shuffleWithinTiers = false) {
+      return prioritizeOfficialFirst(questions, shuffleWithinTiers).map(q => {
         const copy = JSON.parse(JSON.stringify(q));
         if (copy.type === "match") {
           copy.shuffledOptions = shuffle([...(copy.pairs || []).map(p => p.match), ...(copy.distractors || [])]);
@@ -2167,7 +2214,7 @@
           sub: `${question.id} · ${getLecShortLabel(question.lec)} · ${question.examWeight || "PMC102"}`,
           action: () => {
             closeModal("modal-search");
-            const unitQuestions = ORGANIC_QUESTIONS.filter(item => item.lec === question.lec);
+            const unitQuestions = prioritizeOfficialFirst(ORGANIC_QUESTIONS.filter(item => item.lec === question.lec));
             const questionIdx = unitQuestions.findIndex(item => item.id === question.id);
             startOrganicUnit(question.lec, "all", Math.max(0, questionIdx));
           }
@@ -2746,7 +2793,7 @@
         isRevision: !!isRev,
         mode: globalStudyMode,
         showTimer: globalStudyMode === "exam",
-        questions: selected.map(cloneAndShuffleQuestion),
+        questions: prioritizeOfficialFirst(selected).map(cloneAndShuffleQuestion),
         relaunch: () => quickStartDeck(lecId, isRev)
       });
     }
@@ -2817,9 +2864,8 @@
         showToast("No questions available for the selected types.");
         return;
       }
-      if (document.getElementById("cfg-shuffle")?.checked) {
-        selected = shuffle(selected);
-      }
+      const shouldShuffle = !!document.getElementById("cfg-shuffle")?.checked;
+      selected = prioritizeOfficialFirst(selected, shouldShuffle);
 
       closeModal("modal-lecture-config");
       startExamSession({
@@ -2846,7 +2892,7 @@
         isRevision: true,
         mode: globalStudyMode,
         showTimer: globalStudyMode === "exam",
-        questions: shuffle(list).map(cloneAndShuffleQuestion),
+        questions: prioritizeOfficialFirst(list, true).map(cloneAndShuffleQuestion),
         relaunch: () => startAllRevisionExam()
       });
     }
@@ -3058,15 +3104,17 @@
       const tm = TYPE_META[q.type] || TYPE_META.mcq;
       const typeChip = document.getElementById("q-type-chip");
       typeChip.textContent = q.type === "math"
-        ? (q.isOfficial ? "Official Sheet" : "Extra Practice")
+        ? "Math Sheet"
         : q.type === "org" && q.examWeight
           ? `${tm.label} · ${q.examWeight}`
           : tm.label;
-      typeChip.className = q.type === "math"
-        ? (q.isOfficial
-            ? "text-[11px] font-bold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300"
-            : "text-[11px] font-bold px-2.5 py-1 rounded-lg bg-sky-50 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300")
-        : `text-[11px] font-bold px-2.5 py-1 rounded-lg ${tm.cls}`;
+      typeChip.className = `text-[11px] font-bold px-2.5 py-1 rounded-lg ${tm.cls}`;
+      const sourceChip = document.getElementById("q-source-chip");
+      if (sourceChip) {
+        const srcMeta = getQuestionSourceMeta(q);
+        sourceChip.textContent = srcMeta.label;
+        sourceChip.className = `text-[11px] font-bold px-2.5 py-1 rounded-lg ${srcMeta.cls}`;
+      }
       document.getElementById("q-pts-badge").textContent = `${q.pts} pt${q.pts === 1 ? "" : "s"}`;
       document.getElementById("q-lec-chip").textContent = getLecShortLabel(q.lec);
 
@@ -4809,12 +4857,14 @@
         }
 
         const diag = getQuestionDiagram(q);
+        const srcMeta = getQuestionSourceMeta(q);
         return `
           <div class="review-card p-5 rounded-3xl bg-white dark:bg-[#121621] border ${borderCls} shadow-sm space-y-3.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex flex-wrap items-center gap-1.5">
                 <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 tabular-nums">Q ${idx + 1}</span>
                 <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-lg ${TYPE_META[q.type].cls}">${TYPE_META[q.type].label}</span>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-lg ${srcMeta.cls}">${srcMeta.label}</span>
                 <span class="text-[11px] font-semibold px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${escapeHtml(getLecShortLabel(q.lec))}</span>
                 ${flagged ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300">Flagged</span>` : ""}
               </div>
