@@ -25,8 +25,18 @@ if (typeof convertTFToMatching === "function") {
   convertTFToMatching(REVISION_QUESTIONS);
 }
 
-const ALL_BANK_QUESTIONS = [...REVISION_QUESTIONS, ...QUESTIONS, ...(typeof MATH_QUESTIONS !== "undefined" ? MATH_QUESTIONS : [])];
+const ALL_BANK_QUESTIONS = [
+  ...REVISION_QUESTIONS,
+  ...QUESTIONS,
+  ...(typeof MATH_QUESTIONS !== "undefined" ? MATH_QUESTIONS : []),
+  ...(typeof ORGANIC_QUESTIONS !== "undefined" ? ORGANIC_QUESTIONS : [])
+];
 const QUESTION_MAP = new Map(ALL_BANK_QUESTIONS.map(q => [q.id, q]));
+
+function updateBankTotalHeading() {
+  const heading = document.getElementById("admin-bank-total-heading");
+  if (heading) heading.textContent = `Browse & Edit Any Question (${ALL_BANK_QUESTIONS.length.toLocaleString()} Bank)`;
+}
 
 let app = null;
 let auth = null;
@@ -86,7 +96,7 @@ function formatDateRel(ts) {
 function populateLectureFilterDropdown() {
   const sel = document.getElementById("admin-q-lec-filter");
   if (!sel || sel.options.length > 1) return;
-  [...REVISION_LECTURES, ...LECTURES, ...(typeof MATH_UNITS !== "undefined" ? MATH_UNITS : [])].forEach(l => {
+  [...REVISION_LECTURES, ...LECTURES, ...(typeof MATH_UNITS !== "undefined" ? MATH_UNITS : []), ...(typeof ORGANIC_UNITS !== "undefined" ? ORGANIC_UNITS : [])].forEach(l => {
     const opt = document.createElement("option");
     opt.value = String(l.id);
     opt.textContent = `${l.code} — ${l.title}`;
@@ -526,7 +536,7 @@ function renderOverrides() {
   if (!box) return;
   const entries = Object.values(overridesMap);
   if (!entries.length) {
-    box.innerHTML = `<div class="p-6 rounded-2xl rd-card text-center text-xs text-slate-400">No active overrides — all 1,052 original questions are live.</div>`;
+    box.innerHTML = `<div class="p-6 rounded-2xl rd-card text-center text-xs text-slate-400">No active overrides — all ${ALL_BANK_QUESTIONS.length.toLocaleString()} original questions are live.</div>`;
     return;
   }
   box.innerHTML = entries.map(ov => {
@@ -658,7 +668,12 @@ async function saveReplacement() {
     replacement.answer = checked ? Number(checked.value) : 0;
     replacement.explanation = document.getElementById("edit-q-explanation").value.trim();
   } else {
-    replacement.modelAnswer = document.getElementById("edit-q-model").value.trim();
+    const textVal = document.getElementById("edit-q-model").value.trim();
+    if (type === "org" || type === "match") {
+      replacement.explanation = textVal;
+    } else {
+      replacement.modelAnswer = textVal;
+    }
     if (type === "quick") {
       const acc = document.getElementById("edit-q-accepted").value.split(",").map(s => s.trim()).filter(Boolean);
       if (acc.length) replacement.accepted = acc;
@@ -772,4 +787,5 @@ window.AdminApp = {
   exportOverridesJSON
 };
 
+updateBankTotalHeading();
 initFirebase();
