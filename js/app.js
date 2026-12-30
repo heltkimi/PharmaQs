@@ -940,7 +940,10 @@
 
       highlightNavLink(name);
       window.scrollTo({ top: 0, behavior: "smooth" });
+      window.PharmaCloud?.sendPresenceHeartbeat?.(true);
     }
+
+    window.getCurrentPharmaView = () => activeView;
 
     function navigateWithGuard(fn) {
       if (activeView === "exam" && currentExam && !currentExam.submitted) {
@@ -2330,6 +2333,7 @@
         wrap.classList.remove("hidden");
         wrap.scrollIntoView({ behavior: "smooth", block: "start" });
       }
+      window.PharmaCloud?.trackVideoPlay?.(`ana_${unitId}_${v.id}`);
     }
 
     function closeAnalyticalVideoPlayer(silent = false) {

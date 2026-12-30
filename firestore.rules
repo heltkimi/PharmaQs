@@ -38,23 +38,24 @@ rules_version = '2';
 // Collection: analytics_daily
 // Document ID: {dateId} (YYYY-MM-DD matching ^20[2-9][0-9]-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$)
 // Access: Public create/update (merge counter increments only); Admin read/delete.
-// Fields (strict schema; counters are non-negative ints, delta 0..100, never decremented or removed):
+// Fields (strict 15-field schema; counters are non-negative ints, delta 0..100, never decremented or removed):
 //   - date: string (required, == dateId, immutable on update)
 //   - updatedAt: timestamp (required, == request.time)
 //   - Core counters (optional int >= 0):
 //     visits, uniqueVisitors, questionsAnswered, questionsCorrect,
 //     sessionsCompleted, mocksCompleted, mockPctSum, videoPlays, reportsSubmitted
-//   - Lecture counters (optional int >= 0):
-//     lec_1, lec_2, lec_3, lec_4, lec_5, lec_7, lec_8, lec_9, lec_10, lec_11, lec_12,
-//     lec_rev-1..lec_rev-5, lec_rev-7..lec_rev-12 (emitted when client keeps '-'),
-//     lec_rev_1..lec_rev_5, lec_rev_7..lec_rev_12 (emitted when client normalizes '-' to '_'),
-//     lec_math-1..lec_math-10, lec_math-rev (MTH101 hyphenated),
-//     lec_math_1..lec_math_10, lec_math_rev (MTH101 underscored),
-//     lec_org-1..lec_org-7, lec_org-oral (PMC102 hyphenated),
-//     lec_org_1..lec_org_7, lec_org_oral (PMC102 underscored),
-//     lec_ana-1..lec_ana-8, lec_ana-schemes (PMCc101 hyphenated),
-//     lec_ana_1..lec_ana_8, lec_ana_schemes (PMCc101 underscored),
-//     lec_unknown
+//   - Subject-level counters (optional int >= 0):
+//     ibsSolved, mathSolved, orgSolved, anaSolved
+//
+// Collection: analytics_units
+// Document ID: {unitId} (string, 1..40 chars matching ^[a-zA-Z0-9_-]{1,40}$)
+// Access: Public create/update (merge counter increments only); Admin read/delete.
+// Fields (strict 5-field schema; counters are non-negative ints, delta 0..1, never decremented or removed):
+//   - unitId: string (required, 1..40 chars, == doc ID, immutable on update)
+//   - subject: string (required, enum: 'ibs' | 'math' | 'org' | 'ana' | 'other')
+//   - attempts: int (required on create, optional on update; int >= 0, create 0..1, update delta 0..1)
+//   - correct: int (optional; int >= 0, create 0..1, update delta 0..1)
+//   - updatedAt: timestamp (required, == request.time)
 //
 // Collection: analytics_visitors
 // Document ID: {visitorDocId} (must equal date + '_' + deviceId)
@@ -165,6 +166,13 @@ service cloud.firestore {
         dateStr.matches('^20[2-9][0-9]-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$');
     }
 
+    function isValidUnitId(unitId) {
+      return unitId is string &&
+        unitId.size() >= 1 &&
+        unitId.size() <= 40 &&
+        unitId.matches('^[a-zA-Z0-9_-]{1,40}$');
+    }
+
     // Validate a counter field on document creation: if present, must be int in [0, maxDelta]
     function isValidCounterCreate(data, field, maxDelta) {
       return !(field in data) ||
@@ -259,29 +267,11 @@ service cloud.firestore {
         'date', 'updatedAt',
         'visits', 'uniqueVisitors', 'questionsAnswered', 'questionsCorrect',
         'sessionsCompleted', 'mocksCompleted', 'mockPctSum', 'videoPlays', 'reportsSubmitted',
-        'lec_1', 'lec_2', 'lec_3', 'lec_4', 'lec_5',
-        'lec_7', 'lec_8', 'lec_9', 'lec_10', 'lec_11', 'lec_12',
-        'lec_rev-1', 'lec_rev-2', 'lec_rev-3', 'lec_rev-4', 'lec_rev-5',
-        'lec_rev-7', 'lec_rev-8', 'lec_rev-9', 'lec_rev-10', 'lec_rev-11', 'lec_rev-12',
-        'lec_rev_1', 'lec_rev_2', 'lec_rev_3', 'lec_rev_4', 'lec_rev_5',
-        'lec_rev_7', 'lec_rev_8', 'lec_rev_9', 'lec_rev_10', 'lec_rev_11', 'lec_rev_12',
-        'lec_math-1', 'lec_math-2', 'lec_math-3', 'lec_math-4', 'lec_math-5',
-        'lec_math-6', 'lec_math-7', 'lec_math-8', 'lec_math-9', 'lec_math-10', 'lec_math-rev',
-        'lec_math_1', 'lec_math_2', 'lec_math_3', 'lec_math_4', 'lec_math_5',
-        'lec_math_6', 'lec_math_7', 'lec_math_8', 'lec_math_9', 'lec_math_10', 'lec_math_rev',
-        'lec_org-1', 'lec_org-2', 'lec_org-3', 'lec_org-4', 'lec_org-5',
-        'lec_org-6', 'lec_org-7', 'lec_org-oral',
-        'lec_org_1', 'lec_org_2', 'lec_org_3', 'lec_org_4', 'lec_org_5',
-        'lec_org_6', 'lec_org_7', 'lec_org_oral',
-        'lec_ana-1', 'lec_ana-2', 'lec_ana-3', 'lec_ana-4',
-        'lec_ana-5', 'lec_ana-6', 'lec_ana-7', 'lec_ana-8', 'lec_ana-schemes',
-        'lec_ana_1', 'lec_ana_2', 'lec_ana_3', 'lec_ana_4',
-        'lec_ana_5', 'lec_ana_6', 'lec_ana_7', 'lec_ana_8', 'lec_ana_schemes',
-        'lec_unknown'
+        'ibsSolved', 'mathSolved', 'orgSolved', 'anaSolved'
       ];
     }
 
-    function areValidDailyCoreCountersCreate(data) {
+    function areValidDailyCountersCreate(data) {
       return isValidCounterCreate(data, 'visits', 100) &&
         isValidCounterCreate(data, 'uniqueVisitors', 100) &&
         isValidCounterCreate(data, 'questionsAnswered', 100) &&
@@ -290,115 +280,14 @@ service cloud.firestore {
         isValidCounterCreate(data, 'mocksCompleted', 100) &&
         isValidCounterCreate(data, 'mockPctSum', 100) &&
         isValidCounterCreate(data, 'videoPlays', 100) &&
-        isValidCounterCreate(data, 'reportsSubmitted', 100);
+        isValidCounterCreate(data, 'reportsSubmitted', 100) &&
+        isValidCounterCreate(data, 'ibsSolved', 100) &&
+        isValidCounterCreate(data, 'mathSolved', 100) &&
+        isValidCounterCreate(data, 'orgSolved', 100) &&
+        isValidCounterCreate(data, 'anaSolved', 100);
     }
 
-    function areValidDailyLecCountersCreate(data) {
-      return isValidCounterCreate(data, 'lec_1', 100) &&
-        isValidCounterCreate(data, 'lec_2', 100) &&
-        isValidCounterCreate(data, 'lec_3', 100) &&
-        isValidCounterCreate(data, 'lec_4', 100) &&
-        isValidCounterCreate(data, 'lec_5', 100) &&
-        isValidCounterCreate(data, 'lec_7', 100) &&
-        isValidCounterCreate(data, 'lec_8', 100) &&
-        isValidCounterCreate(data, 'lec_9', 100) &&
-        isValidCounterCreate(data, 'lec_10', 100) &&
-        isValidCounterCreate(data, 'lec_11', 100) &&
-        isValidCounterCreate(data, 'lec_12', 100) &&
-        isValidCounterCreate(data, 'lec_unknown', 100);
-    }
-
-    function areValidDailyRevCountersCreate(data) {
-      return isValidCounterCreate(data, 'lec_rev-1', 100) &&
-        isValidCounterCreate(data, 'lec_rev-2', 100) &&
-        isValidCounterCreate(data, 'lec_rev-3', 100) &&
-        isValidCounterCreate(data, 'lec_rev-4', 100) &&
-        isValidCounterCreate(data, 'lec_rev-5', 100) &&
-        isValidCounterCreate(data, 'lec_rev-7', 100) &&
-        isValidCounterCreate(data, 'lec_rev-8', 100) &&
-        isValidCounterCreate(data, 'lec_rev-9', 100) &&
-        isValidCounterCreate(data, 'lec_rev-10', 100) &&
-        isValidCounterCreate(data, 'lec_rev-11', 100) &&
-        isValidCounterCreate(data, 'lec_rev-12', 100) &&
-        isValidCounterCreate(data, 'lec_rev_1', 100) &&
-        isValidCounterCreate(data, 'lec_rev_2', 100) &&
-        isValidCounterCreate(data, 'lec_rev_3', 100) &&
-        isValidCounterCreate(data, 'lec_rev_4', 100) &&
-        isValidCounterCreate(data, 'lec_rev_5', 100) &&
-        isValidCounterCreate(data, 'lec_rev_7', 100) &&
-        isValidCounterCreate(data, 'lec_rev_8', 100) &&
-        isValidCounterCreate(data, 'lec_rev_9', 100) &&
-        isValidCounterCreate(data, 'lec_rev_10', 100) &&
-        isValidCounterCreate(data, 'lec_rev_11', 100) &&
-        isValidCounterCreate(data, 'lec_rev_12', 100);
-    }
-
-    function areValidDailyMathCountersCreate(data) {
-      return isValidCounterCreate(data, 'lec_math-1', 100) &&
-        isValidCounterCreate(data, 'lec_math-2', 100) &&
-        isValidCounterCreate(data, 'lec_math-3', 100) &&
-        isValidCounterCreate(data, 'lec_math-4', 100) &&
-        isValidCounterCreate(data, 'lec_math-5', 100) &&
-        isValidCounterCreate(data, 'lec_math-6', 100) &&
-        isValidCounterCreate(data, 'lec_math-7', 100) &&
-        isValidCounterCreate(data, 'lec_math-8', 100) &&
-        isValidCounterCreate(data, 'lec_math-9', 100) &&
-        isValidCounterCreate(data, 'lec_math-10', 100) &&
-        isValidCounterCreate(data, 'lec_math-rev', 100) &&
-        isValidCounterCreate(data, 'lec_math_1', 100) &&
-        isValidCounterCreate(data, 'lec_math_2', 100) &&
-        isValidCounterCreate(data, 'lec_math_3', 100) &&
-        isValidCounterCreate(data, 'lec_math_4', 100) &&
-        isValidCounterCreate(data, 'lec_math_5', 100) &&
-        isValidCounterCreate(data, 'lec_math_6', 100) &&
-        isValidCounterCreate(data, 'lec_math_7', 100) &&
-        isValidCounterCreate(data, 'lec_math_8', 100) &&
-        isValidCounterCreate(data, 'lec_math_9', 100) &&
-        isValidCounterCreate(data, 'lec_math_10', 100) &&
-        isValidCounterCreate(data, 'lec_math_rev', 100);
-    }
-
-    function areValidDailyOrgCountersCreate(data) {
-      return isValidCounterCreate(data, 'lec_org-1', 100) &&
-        isValidCounterCreate(data, 'lec_org-2', 100) &&
-        isValidCounterCreate(data, 'lec_org-3', 100) &&
-        isValidCounterCreate(data, 'lec_org-4', 100) &&
-        isValidCounterCreate(data, 'lec_org-5', 100) &&
-        isValidCounterCreate(data, 'lec_org-6', 100) &&
-        isValidCounterCreate(data, 'lec_org-7', 100) &&
-        isValidCounterCreate(data, 'lec_org-oral', 100) &&
-        isValidCounterCreate(data, 'lec_org_1', 100) &&
-        isValidCounterCreate(data, 'lec_org_2', 100) &&
-        isValidCounterCreate(data, 'lec_org_3', 100) &&
-        isValidCounterCreate(data, 'lec_org_4', 100) &&
-        isValidCounterCreate(data, 'lec_org_5', 100) &&
-        isValidCounterCreate(data, 'lec_org_6', 100) &&
-        isValidCounterCreate(data, 'lec_org_7', 100) &&
-        isValidCounterCreate(data, 'lec_org_oral', 100);
-    }
-
-    function areValidDailyAnaCountersCreate(data) {
-      return isValidCounterCreate(data, 'lec_ana-1', 100) &&
-        isValidCounterCreate(data, 'lec_ana-2', 100) &&
-        isValidCounterCreate(data, 'lec_ana-3', 100) &&
-        isValidCounterCreate(data, 'lec_ana-4', 100) &&
-        isValidCounterCreate(data, 'lec_ana-5', 100) &&
-        isValidCounterCreate(data, 'lec_ana-6', 100) &&
-        isValidCounterCreate(data, 'lec_ana-7', 100) &&
-        isValidCounterCreate(data, 'lec_ana-8', 100) &&
-        isValidCounterCreate(data, 'lec_ana-schemes', 100) &&
-        isValidCounterCreate(data, 'lec_ana_1', 100) &&
-        isValidCounterCreate(data, 'lec_ana_2', 100) &&
-        isValidCounterCreate(data, 'lec_ana_3', 100) &&
-        isValidCounterCreate(data, 'lec_ana_4', 100) &&
-        isValidCounterCreate(data, 'lec_ana_5', 100) &&
-        isValidCounterCreate(data, 'lec_ana_6', 100) &&
-        isValidCounterCreate(data, 'lec_ana_7', 100) &&
-        isValidCounterCreate(data, 'lec_ana_8', 100) &&
-        isValidCounterCreate(data, 'lec_ana_schemes', 100);
-    }
-
-    function areValidDailyCoreCountersUpdate(after, before, changed) {
+    function areValidDailyCountersUpdate(after, before, changed) {
       return isValidCounterUpdate(after, before, changed, 'visits', 100) &&
         isValidCounterUpdate(after, before, changed, 'uniqueVisitors', 100) &&
         isValidCounterUpdate(after, before, changed, 'questionsAnswered', 100) &&
@@ -407,126 +296,22 @@ service cloud.firestore {
         isValidCounterUpdate(after, before, changed, 'mocksCompleted', 100) &&
         isValidCounterUpdate(after, before, changed, 'mockPctSum', 100) &&
         isValidCounterUpdate(after, before, changed, 'videoPlays', 100) &&
-        isValidCounterUpdate(after, before, changed, 'reportsSubmitted', 100);
-    }
-
-    function areValidDailyLecCountersUpdate(after, before, changed) {
-      return isValidCounterUpdate(after, before, changed, 'lec_1', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_2', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_3', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_4', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_5', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_7', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_8', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_9', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_10', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_11', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_12', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_unknown', 100);
-    }
-
-    function areValidDailyRevCountersUpdate(after, before, changed) {
-      return isValidCounterUpdate(after, before, changed, 'lec_rev-1', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_rev-2', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_rev-3', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_rev-4', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_rev-5', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_rev-7', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_rev-8', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_rev-9', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_rev-10', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_rev-11', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_rev-12', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_rev_1', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_rev_2', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_rev_3', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_rev_4', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_rev_5', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_rev_7', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_rev_8', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_rev_9', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_rev_10', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_rev_11', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_rev_12', 100);
-    }
-
-    function areValidDailyMathCountersUpdate(after, before, changed) {
-      return isValidCounterUpdate(after, before, changed, 'lec_math-1', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_math-2', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_math-3', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_math-4', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_math-5', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_math-6', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_math-7', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_math-8', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_math-9', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_math-10', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_math-rev', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_math_1', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_math_2', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_math_3', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_math_4', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_math_5', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_math_6', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_math_7', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_math_8', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_math_9', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_math_10', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_math_rev', 100);
-    }
-
-    function areValidDailyOrgCountersUpdate(after, before, changed) {
-      return isValidCounterUpdate(after, before, changed, 'lec_org-1', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_org-2', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_org-3', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_org-4', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_org-5', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_org-6', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_org-7', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_org-oral', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_org_1', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_org_2', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_org_3', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_org_4', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_org_5', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_org_6', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_org_7', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_org_oral', 100);
-    }
-
-    function areValidDailyAnaCountersUpdate(after, before, changed) {
-      return isValidCounterUpdate(after, before, changed, 'lec_ana-1', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_ana-2', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_ana-3', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_ana-4', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_ana-5', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_ana-6', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_ana-7', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_ana-8', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_ana-schemes', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_ana_1', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_ana_2', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_ana_3', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_ana_4', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_ana_5', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_ana_6', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_ana_7', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_ana_8', 100) &&
-        isValidCounterUpdate(after, before, changed, 'lec_ana_schemes', 100);
+        isValidCounterUpdate(after, before, changed, 'reportsSubmitted', 100) &&
+        isValidCounterUpdate(after, before, changed, 'ibsSolved', 100) &&
+        isValidCounterUpdate(after, before, changed, 'mathSolved', 100) &&
+        isValidCounterUpdate(after, before, changed, 'orgSolved', 100) &&
+        isValidCounterUpdate(after, before, changed, 'anaSolved', 100);
     }
 
     function isValidAnalyticsDailyCreate(dateId, data) {
       return isValidDateId(dateId) &&
         hasOnlyAllowedFields(data, allowedAnalyticsDailyKeys()) &&
         hasRequiredFields(data, ['date', 'updatedAt']) &&
+        data.date is string &&
         data.date == dateId &&
+        data.updatedAt is timestamp &&
         data.updatedAt == request.time &&
-        areValidDailyCoreCountersCreate(data) &&
-        areValidDailyLecCountersCreate(data) &&
-        areValidDailyRevCountersCreate(data) &&
-        areValidDailyMathCountersCreate(data) &&
-        areValidDailyOrgCountersCreate(data) &&
-        areValidDailyAnaCountersCreate(data);
+        areValidDailyCountersCreate(data);
     }
 
     function isValidAnalyticsDailyUpdate(dateId, after, before) {
@@ -535,16 +320,47 @@ service cloud.firestore {
       return isValidDateId(dateId) &&
         hasOnlyAllowedFields(after, allowedAnalyticsDailyKeys()) &&
         hasRequiredFields(after, ['date', 'updatedAt']) &&
+        after.date is string &&
         after.date == dateId &&
         after.date == before.date &&
+        after.updatedAt is timestamp &&
         after.updatedAt == request.time &&
         diff.removedKeys().size() == 0 &&
-        areValidDailyCoreCountersUpdate(after, before, changed) &&
-        areValidDailyLecCountersUpdate(after, before, changed) &&
-        areValidDailyRevCountersUpdate(after, before, changed) &&
-        areValidDailyMathCountersUpdate(after, before, changed) &&
-        areValidDailyOrgCountersUpdate(after, before, changed) &&
-        areValidDailyAnaCountersUpdate(after, before, changed);
+        areValidDailyCountersUpdate(after, before, changed);
+    }
+
+    // --- 3b. analytics_units ---
+    function allowedAnalyticsUnitKeys() {
+      return ['unitId', 'subject', 'attempts', 'correct', 'updatedAt'];
+    }
+
+    function isValidAnalyticsUnitBase(unitId, data) {
+      return isValidUnitId(unitId) &&
+        hasOnlyAllowedFields(data, allowedAnalyticsUnitKeys()) &&
+        hasRequiredFields(data, ['unitId', 'subject', 'updatedAt']) &&
+        data.unitId is string &&
+        data.unitId == unitId &&
+        data.subject is string &&
+        data.subject in ['ibs', 'math', 'org', 'ana', 'other'] &&
+        data.updatedAt is timestamp &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidAnalyticsUnitCreate(unitId, data) {
+      return isValidAnalyticsUnitBase(unitId, data) &&
+        ('attempts' in data) &&
+        isValidCounterCreate(data, 'attempts', 1) &&
+        isValidCounterCreate(data, 'correct', 1);
+    }
+
+    function isValidAnalyticsUnitUpdate(unitId, after, before) {
+      let diff = after.diff(before);
+      let changed = diff.affectedKeys();
+      return isValidAnalyticsUnitBase(unitId, after) &&
+        after.unitId == before.unitId &&
+        diff.removedKeys().size() == 0 &&
+        isValidCounterUpdate(after, before, changed, 'attempts', 1) &&
+        isValidCounterUpdate(after, before, changed, 'correct', 1);
     }
 
     // --- 4. analytics_visitors ---
@@ -732,6 +548,13 @@ service cloud.firestore {
       allow read, delete: if isAdmin();
       allow create: if isValidAnalyticsDailyCreate(dateId, request.resource.data);
       allow update: if isValidAnalyticsDailyUpdate(dateId, request.resource.data, resource.data);
+    }
+
+    // 3b. Per-unit/per-lecture solve counters (public +0/+1 increment; admin-only read/delete)
+    match /analytics_units/{unitId} {
+      allow read, delete: if isAdmin();
+      allow create: if isValidAnalyticsUnitCreate(unitId, request.resource.data);
+      allow update: if isValidAnalyticsUnitUpdate(unitId, request.resource.data, resource.data);
     }
 
     // 4. Daily unique visitor records (public idempotent write; admin-only read/delete)

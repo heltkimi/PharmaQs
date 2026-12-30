@@ -612,53 +612,73 @@ async function fetchAndApplyQuestionOverrides() {
   }
 }
 
+function getSubjectForLec(lec) {
+  const s = String(lec || "");
+  if (s.startsWith("ana-")) return "ana";
+  if (s.startsWith("org-")) return "org";
+  if (s.startsWith("math-")) return "math";
+  return "ibs";
+}
+
 async function trackDailyVisit() {
   if (!cloudReady || !db) return;
   const dateId = getTodayDateId();
   const deviceId = getAnonDeviceId();
 
-  try {
-    await setDoc(doc(db, "analytics_daily", dateId), {
-      date: dateId,
-      visits: increment(1),
-      updatedAt: serverTimestamp()
-    }, { merge: true });
+  // 1. Increment daily visits independently (never blocks visitor recording)
+  setDoc(doc(db, "analytics_daily", dateId), {
+    date: dateId,
+    visits: increment(1),
+    updatedAt: serverTimestamp()
+  }, { merge: true }).catch(err => {
+    console.warn("Analytics daily visit write failed:", err?.code || err?.message || err);
+  });
 
-    const lastDay = localStorage.getItem(VISIT_STAMP_KEY);
-    if (lastDay !== dateId) {
-      const visitorDocId = `${dateId}_${deviceId}`;
-      const isMobile = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent || "");
+  // 2. Record daily unique visitor independently and only stamp localStorage after success
+  let lastDay = null;
+  try { lastDay = localStorage.getItem(VISIT_STAMP_KEY); } catch (e) {}
+  if (lastDay !== dateId) {
+    const visitorDocId = `${dateId}_${deviceId}`;
+    const isMobile = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent || "");
+    try {
       await setDoc(doc(db, "analytics_visitors", visitorDocId), {
         date: dateId,
         deviceId,
         deviceType: isMobile ? "mobile" : "desktop",
         ts: serverTimestamp()
       }, { merge: true });
-      await setDoc(doc(db, "analytics_daily", dateId), {
+      try { localStorage.setItem(VISIT_STAMP_KEY, dateId); } catch (e) {}
+      setDoc(doc(db, "analytics_daily", dateId), {
         date: dateId,
         uniqueVisitors: increment(1),
         updatedAt: serverTimestamp()
-      }, { merge: true });
-      localStorage.setItem(VISIT_STAMP_KEY, dateId);
+      }, { merge: true }).catch(err => {
+        console.warn("Analytics uniqueVisitors increment failed:", err?.code || err?.message || err);
+      });
+    } catch (err) {
+      console.warn("Analytics visitor write failed:", err?.code || err?.message || err);
     }
-  } catch (e) {}
+  }
 }
 
 let presenceTimer = null;
 let lastPresencePingAt = 0;
+let lastPresenceView = "";
 
 async function sendPresenceHeartbeat(force = false) {
   if (!cloudReady || !db) return;
   if (!force && document.visibilityState === "hidden") return;
-  const now = Date.now();
-  if (!force && now - lastPresencePingAt < 45000) return;
-  lastPresencePingAt = now;
-
-  const deviceId = getAnonDeviceId();
-  const isMobile = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent || "");
   const view = typeof window.getCurrentPharmaView === "function"
     ? String(window.getCurrentPharmaView() || "home").slice(0, 40)
     : "home";
+  const now = Date.now();
+  const minGap = force && view !== lastPresenceView ? 6000 : 45000;
+  if (lastPresencePingAt > 0 && now - lastPresencePingAt < minGap) return;
+  lastPresencePingAt = now;
+  lastPresenceView = view;
+
+  const deviceId = getAnonDeviceId();
+  const isMobile = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent || "");
   try {
     await setDoc(doc(db, "analytics_presence", deviceId), {
       deviceId,
@@ -667,7 +687,9 @@ async function sendPresenceHeartbeat(force = false) {
       view,
       lastSeen: serverTimestamp()
     });
-  } catch (e) {}
+  } catch (err) {
+    console.warn("Presence heartbeat write failed:", err?.code || err?.message || err);
+  }
 }
 
 function startPresenceHeartbeat() {
@@ -677,11 +699,11 @@ function startPresenceHeartbeat() {
     if (document.visibilityState === "visible") {
       sendPresenceHeartbeat(false);
     }
-  }, 60000);
+  }, 55000);
 
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible") {
-      sendPresenceHeartbeat(false);
+      sendPresenceHeartbeat(true);
     }
   });
 }
@@ -708,33 +730,48 @@ async function trackLoggedInVisitor(user) {
     try {
       localStorage.setItem(LOGGED_IN_STAMP_KEY, stamp);
     } catch (e) {}
-  } catch (e) {}
+  } catch (err) {
+    console.warn("Logged-in visitor write failed:", err?.code || err?.message || err);
+  }
 }
 
 async function trackQuestionAnswered(q, isCorrect) {
   if (!cloudReady || !db || !q || !q.id) return;
   const dateId = getTodayDateId();
-  const lecKey = String(q.lec || "unknown").replace(/[^a-zA-Z0-9_-]/g, "_");
-  try {
-    await Promise.all([
-      setDoc(doc(db, "analytics_daily", dateId), {
-        date: dateId,
-        questionsAnswered: increment(1),
-        questionsCorrect: increment(isCorrect ? 1 : 0),
-        [`lec_${lecKey}`]: increment(1),
-        updatedAt: serverTimestamp()
-      }, { merge: true }),
-      setDoc(doc(db, "analytics_questions", String(q.id)), {
-        questionId: String(q.id),
-        lec: String(q.lec || ""),
-        qType: String(q.type || ""),
-        attempts: increment(1),
-        correct: increment(isCorrect ? 1 : 0),
-        wrong: increment(isCorrect ? 0 : 1),
-        updatedAt: serverTimestamp()
-      }, { merge: true })
-    ]);
-  } catch (e) {}
+  const unitId = String(q.lec || "unknown").replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 40) || "unknown";
+  const subject = getSubjectForLec(q.lec);
+  const subjectField = `${subject}Solved`;
+
+  const results = await Promise.allSettled([
+    setDoc(doc(db, "analytics_daily", dateId), {
+      date: dateId,
+      questionsAnswered: increment(1),
+      questionsCorrect: increment(isCorrect ? 1 : 0),
+      [subjectField]: increment(1),
+      updatedAt: serverTimestamp()
+    }, { merge: true }),
+    setDoc(doc(db, "analytics_units", unitId), {
+      unitId,
+      subject,
+      attempts: increment(1),
+      correct: increment(isCorrect ? 1 : 0),
+      updatedAt: serverTimestamp()
+    }, { merge: true }),
+    setDoc(doc(db, "analytics_questions", String(q.id).slice(0, 60)), {
+      questionId: String(q.id).slice(0, 60),
+      lec: String(q.lec || "").slice(0, 30),
+      qType: String(q.type || "").slice(0, 20),
+      attempts: increment(1),
+      correct: increment(isCorrect ? 1 : 0),
+      wrong: increment(isCorrect ? 0 : 1),
+      updatedAt: serverTimestamp()
+    }, { merge: true })
+  ]);
+  results.forEach((r, idx) => {
+    if (r.status === "rejected") {
+      console.warn(`Analytics write #${idx} failed:`, r.reason?.code || r.reason?.message || r.reason);
+    }
+  });
 }
 
 async function trackSessionCompleted(summary) {
@@ -755,7 +792,9 @@ async function trackSessionCompleted(summary) {
       payload.questionsCorrect = increment(Math.min(100, summary.batchCorrect || 0));
     }
     await setDoc(doc(db, "analytics_daily", dateId), payload, { merge: true });
-  } catch (e) {}
+  } catch (err) {
+    console.warn("Session completed write failed:", err?.code || err?.message || err);
+  }
 }
 
 async function trackVideoPlay(videoId) {
@@ -767,7 +806,9 @@ async function trackVideoPlay(videoId) {
       videoPlays: increment(1),
       updatedAt: serverTimestamp()
     }, { merge: true });
-  } catch (e) {}
+  } catch (err) {
+    console.warn("Video play write failed:", err?.code || err?.message || err);
+  }
 }
 
 async function submitQuestionReport(report) {
