@@ -30,7 +30,8 @@ const ALL_BANK_QUESTIONS = [
   ...QUESTIONS,
   ...(typeof MATH_QUESTIONS !== "undefined" ? MATH_QUESTIONS : []),
   ...(typeof ORGANIC_QUESTIONS !== "undefined" ? ORGANIC_QUESTIONS : []),
-  ...(typeof ANALYTICAL_QUESTIONS !== "undefined" ? ANALYTICAL_QUESTIONS : [])
+  ...(typeof ANALYTICAL_QUESTIONS !== "undefined" ? ANALYTICAL_QUESTIONS : []),
+  ...(typeof ORIENTATION_QUESTIONS !== "undefined" ? ORIENTATION_QUESTIONS : [])
 ];
 const QUESTION_MAP = new Map(ALL_BANK_QUESTIONS.map(q => [q.id, q]));
 
@@ -39,7 +40,8 @@ const ALL_UNITS_META = [
   ...LECTURES.map(u => ({ id: String(u.id), subject: "ibs", label: `IBS · ${u.code}` })),
   ...(typeof MATH_UNITS !== "undefined" ? MATH_UNITS.map(u => ({ id: String(u.id), subject: "math", label: `Math · ${u.code}` })) : []),
   ...(typeof ORGANIC_UNITS !== "undefined" ? ORGANIC_UNITS.map(u => ({ id: String(u.id), subject: "org", label: `Organic · ${u.code}` })) : []),
-  ...(typeof ANALYTICAL_UNITS !== "undefined" ? ANALYTICAL_UNITS.map(u => ({ id: String(u.id), subject: "ana", label: `Analytical · ${u.code}` })) : [])
+  ...(typeof ANALYTICAL_UNITS !== "undefined" ? ANALYTICAL_UNITS.map(u => ({ id: String(u.id), subject: "ana", label: `Analytical · ${u.code}` })) : []),
+  ...(typeof ORIENTATION_UNITS !== "undefined" ? ORIENTATION_UNITS.map(u => ({ id: String(u.id), subject: "ori", label: `Orientation · ${u.code}` })) : [])
 ];
 const UNIT_LABEL_MAP = new Map(ALL_UNITS_META.map(u => [u.id, u]));
 
@@ -65,6 +67,11 @@ const VIEW_LABELS = {
   "ana-schemes": "Analytical Schemes & Oral",
   "ana-mocks": "Analytical Mocks",
   "ana-videos": "Analytical Videos",
+  "ori-hub": "Orientation Hub",
+  "ori-lectures": "Orientation Lectures 1–12",
+  "ori-decks": "Orientation High-Yield Decks",
+  "ori-mocks": "Orientation Mocks",
+  "ori-videos": "Orientation Videos",
   exam: "Solving Questions",
   results: "Viewing Results"
 };
@@ -127,6 +134,7 @@ function isSyntheticTestDoc(id) {
 
 function getSubjectOfLec(lecId) {
   const s = String(lecId || "");
+  if (s.startsWith("ori-") || s.startsWith("ori_")) return "ori";
   if (s.startsWith("ana-") || s.startsWith("ana_")) return "ana";
   if (s.startsWith("org-") || s.startsWith("org_")) return "org";
   if (s.startsWith("math-") || s.startsWith("math_")) return "math";
@@ -709,12 +717,13 @@ function renderAnalytics() {
   }
 
   // Subject Breakdown (combines new subject counters + legacy lec_* fields)
-  const subTotals = { ibs: 0, math: 0, org: 0, ana: 0 };
+  const subTotals = { ibs: 0, math: 0, org: 0, ana: 0, ori: 0 };
   rangedDaily.forEach(d => {
     subTotals.ibs += Number(d.ibsSolved) || 0;
     subTotals.math += Number(d.mathSolved) || 0;
     subTotals.org += Number(d.orgSolved) || 0;
     subTotals.ana += Number(d.anaSolved) || 0;
+    subTotals.ori += Number(d.oriSolved) || 0;
     Object.keys(d).forEach(k => {
       if (k.startsWith("lec_") && typeof d[k] === "number") {
         const sub = getSubjectOfLec(k.slice(4));
@@ -727,7 +736,8 @@ function renderAnalytics() {
     { id: "ibs", name: "IBS 1", bar: "bg-indigo-500", text: "text-indigo-600 dark:text-indigo-300" },
     { id: "math", name: "Mathematics (MTH101)", bar: "bg-emerald-500", text: "text-emerald-600 dark:text-emerald-300" },
     { id: "org", name: "Organic Chemistry 1", bar: "bg-violet-500", text: "text-violet-600 dark:text-violet-300" },
-    { id: "ana", name: "Analytical Chemistry 1", bar: "bg-cyan-500", text: "text-cyan-600 dark:text-cyan-300" }
+    { id: "ana", name: "Analytical Chemistry 1", bar: "bg-cyan-500", text: "text-cyan-600 dark:text-cyan-300" },
+    { id: "ori", name: "Pharmacy Orientation", bar: "bg-amber-500", text: "text-amber-600 dark:text-amber-300" }
   ];
   const maxSub = Math.max(1, ...Object.values(subTotals));
   const subBox = document.getElementById("analytics-subject-bars");
@@ -1085,7 +1095,7 @@ async function saveReplacement() {
     replacement.explanation = document.getElementById("edit-q-explanation").value.trim();
   } else {
     const textVal = document.getElementById("edit-q-model").value.trim();
-    if (type === "org" || type === "ana" || type === "math" || type === "match") {
+    if (type === "org" || type === "ana" || type === "ori" || type === "math" || type === "match") {
       replacement.explanation = textVal;
     } else {
       replacement.modelAnswer = textVal;

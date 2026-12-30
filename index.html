@@ -289,6 +289,53 @@
               </button>
             </div>
           </div>
+
+          <div>
+            <div class="px-2.5 mb-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-500">Orientation · PCTc101</div>
+            <div class="space-y-0.5">
+              <button data-nav="ori-hub" onclick="navigateWithGuard(() => openOrientationHub())" class="sidebar-link w-full flex items-center justify-between px-3 py-2 rounded-xl text-[13px] font-semibold transition-colors">
+                <span class="flex items-center gap-2.5">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                  <span>Orientation Overview</span>
+                </span>
+              </button>
+              <button data-nav="ori-lectures" onclick="navigateWithGuard(() => openOrientationFolder('ori-lectures'))" class="sidebar-link w-full flex items-center justify-between px-3 py-2 rounded-xl text-[13px] font-semibold transition-colors">
+                <span class="flex items-center gap-2.5">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+                  <span>Lectures 1–12</span>
+                </span>
+                <span id="nav-badge-ori-lecs" class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-white/10 text-amber-200 tabular-nums">505</span>
+              </button>
+              <button data-nav="ori-decks" onclick="navigateWithGuard(() => openOrientationFolder('ori-decks'))" class="sidebar-link w-full flex items-center justify-between px-3 py-2 rounded-xl text-[13px] font-semibold transition-colors">
+                <span class="flex items-center gap-2.5">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                  <span>High-Yield Decks</span>
+                </span>
+                <span id="nav-badge-ori-decks" class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-white/10 text-amber-200 tabular-nums">6</span>
+              </button>
+              <button data-nav="ori-mocks" onclick="navigateWithGuard(() => openOrientationFolder('ori-mocks'))" class="sidebar-link w-full flex items-center justify-between px-3 py-2 rounded-xl text-[13px] font-semibold transition-colors">
+                <span class="flex items-center gap-2.5">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <span>Orientation Mocks</span>
+                </span>
+                <span id="nav-badge-ori-mocks" class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300">6</span>
+              </button>
+              <button data-nav="ori-videos" onclick="navigateWithGuard(() => openOrientationFolder('ori-videos'))" class="sidebar-link w-full flex items-center justify-between px-3 py-2 rounded-xl text-[13px] font-semibold transition-colors">
+                <span class="flex items-center gap-2.5">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="3"/><polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none"/></svg>
+                  <span>Orientation Videos</span>
+                </span>
+                <span id="nav-badge-ori-videos" class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-amber-500/20 text-amber-300 tabular-nums">35</span>
+              </button>
+              <button type="button" onclick="openOrientationCheatSheet()" class="sidebar-link w-full flex items-center justify-between px-3 py-2 rounded-xl text-[13px] font-medium text-slate-300 hover:bg-white/[0.06] hover:text-white transition-colors">
+                <span class="flex items-center gap-2.5">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 9h8M8 13h5M8 17h3"/></svg>
+                  <span>Reference Sheets</span>
+                </span>
+                <span class="text-[10px] font-semibold text-amber-300">Ref</span>
+              </button>
+            </div>
+          </div>
         </nav>
       </div>
 
@@ -756,6 +803,99 @@
             <div id="ana-vid-switcher" class="px-5 py-3 bg-slate-50/90 dark:bg-slate-900/70 border-t border-slate-200/70 dark:border-slate-800 flex flex-wrap items-center gap-2"></div>
           </div>
           <div id="ana-videos-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- ==================== PHARMACY ORIENTATION, LEGISLATION & ETHICS (PCTc101) ==================== -->
+        <section id="view-ori-hub" class="hidden view-enter space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="space-y-1">
+              <button onclick="goToHomeScreen()" class="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-amber-600 dark:hover:text-amber-400 inline-flex items-center gap-1">← Dashboard</button>
+              <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Pharmacy Orientation · PCTc101</h1>
+              <p class="text-sm text-slate-500 dark:text-slate-400">Assoc. Prof. Noha Alaa, Dr. Salma Fereig &amp; Prof. Hesham ElShazly — Dosage Forms, Prescriptions, Calculations, Ethics, Pharmacy Law &amp; Clinical Pharmacy.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="openOrientationCheatSheet()" class="px-3.5 py-2 rounded-xl border border-amber-300/70 dark:border-amber-500/35 bg-amber-50/80 dark:bg-amber-500/15 text-amber-800 dark:text-amber-200 text-xs font-bold hover:bg-amber-100 dark:hover:bg-amber-500/25 transition-colors">📋 Reference Sheets</button>
+              <button type="button" onclick="openOrientationFolder('ori-lectures')" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-sm transition-colors">Start Lectures 1–12 →</button>
+            </div>
+          </div>
+          <div id="ori-hub-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <section id="view-ori-lectures" class="hidden view-enter space-y-6">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div class="space-y-1">
+              <button onclick="openOrientationHub()" class="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-amber-600 dark:hover:text-amber-400 inline-flex items-center gap-1">← Orientation Hub</button>
+              <h1 class="font-display text-2xl font-extrabold text-slate-900 dark:text-white">Orientation Lectures (1–12)</h1>
+              <p class="text-sm text-slate-500 dark:text-slate-400">Official practice sheets, calculation assignments, and sample quiz questions always appear first in every unit.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="openOrientationCheatSheet()" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-amber-500 transition-colors">📋 Reference Sheets</button>
+              <button type="button" onclick="startOrientationRandomDrill()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-sm transition-colors">🎲 Random 15 Drill</button>
+            </div>
+          </div>
+          <div id="ori-lectures-filter-bar" class="flex flex-wrap items-center gap-2"></div>
+          <div id="ori-lectures-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <section id="view-ori-decks" class="hidden view-enter space-y-6">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div class="space-y-1">
+              <button onclick="openOrientationHub()" class="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-amber-600 dark:hover:text-amber-400 inline-flex items-center gap-1">← Orientation Hub</button>
+              <h1 class="font-display text-2xl font-extrabold text-slate-900 dark:text-white">High-Yield Orientation Decks</h1>
+              <p class="text-sm text-slate-500 dark:text-slate-400">Focused topic decks for Official Qs, Pharmaceutical Calculations, Scientific Terms &amp; Complete, Prescriptions, Drug Acts &amp; Schedules, and Ethics/Clinical Care.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="openOrientationCheatSheet('drugActs')" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-amber-500 transition-colors">📋 Drug Acts Timeline</button>
+              <button type="button" onclick="startOrientationDeck('ori-official-all')" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-sm transition-colors">Start All Official Qs →</button>
+            </div>
+          </div>
+          <div id="ori-decks-container" class="space-y-4"></div>
+        </section>
+
+        <section id="view-ori-mocks" class="hidden view-enter space-y-6">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div class="space-y-1">
+              <button onclick="openOrientationHub()" class="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-amber-600 dark:hover:text-amber-400 inline-flex items-center gap-1">← Orientation Hub</button>
+              <h1 class="font-display text-2xl font-extrabold text-slate-900 dark:text-white">Orientation Mock Exams (1–6)</h1>
+              <p class="text-sm text-slate-500 dark:text-slate-400">Two distinct 75-question 2-hour Written Final papers (75%-weighted), Lectures 1–4 Quiz Simulator, Calculations Intensive, Ethics/Law Mock &amp; High-Yield Traps.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="openOrientationCheatSheet()" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-amber-500 transition-colors">📋 Reference Sheets</button>
+              <button type="button" onclick="startOrientationRandomDrill()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-sm transition-colors">🎲 Random 15 Drill</button>
+            </div>
+          </div>
+          <div id="ori-mocks-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <section id="view-ori-videos" class="hidden view-enter space-y-6">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div class="space-y-1">
+              <button onclick="openOrientationHub()" class="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-amber-600 dark:hover:text-amber-400 inline-flex items-center gap-1">← Orientation Hub</button>
+              <h1 class="font-display text-2xl font-extrabold text-slate-900 dark:text-white">Orientation Video Library</h1>
+              <p class="text-sm text-slate-500 dark:text-slate-400">Curated lessons by <strong class="text-slate-700 dark:text-slate-200">Amanda PharmD</strong>, <strong class="text-slate-700 dark:text-slate-200">The Organic Chemistry Tutor</strong> &amp; pharmacy educators across all 12 lectures.</p>
+            </div>
+            <button type="button" onclick="openOrientationCheatSheet()" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-amber-500 transition-colors">📋 Reference Sheets</button>
+          </div>
+          <div id="ori-video-player-wrap" class="hidden rounded-3xl rd-card overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span id="ori-vid-unit-badge" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-50 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300">Lecture 1</span>
+                  <span id="ori-vid-channel-badge" class="text-[11px] font-bold text-slate-500 dark:text-slate-400">▶ Amanda PharmD</span>
+                </div>
+                <h2 id="ori-vid-player-title" class="font-display text-sm sm:text-base font-extrabold text-slate-900 dark:text-white truncate mt-0.5">Video Title</h2>
+              </div>
+              <div class="flex items-center gap-2">
+                <a id="ori-vid-yt-link" href="#" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-amber-400 transition-colors">Open on YouTube ↗</a>
+                <button type="button" onclick="closeOrientationVideoPlayer()" class="px-3 py-1.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold">✕ Close</button>
+              </div>
+            </div>
+            <div class="bg-black aspect-video w-full">
+              <iframe id="ori-vid-iframe" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <div id="ori-vid-switcher" class="px-5 py-3 bg-slate-50/90 dark:bg-slate-900/70 border-t border-slate-200/70 dark:border-slate-800 flex flex-wrap items-center gap-2"></div>
+          </div>
+          <div id="ori-videos-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
         </section>
 
         <!-- ==================== VIEW 1: IBS 1 HUB (4 FOLDERS) ==================== -->
@@ -1423,6 +1563,30 @@
     </div>
   </dialog>
 
+  <!-- ==================== NATIVE DIALOG: PCTc101 ORIENTATION REFERENCE SHEETS ==================== -->
+  <dialog id="modal-ori-sheets" closedby="any" aria-labelledby="ori-sheets-title" class="rd-dialog w-full max-w-4xl">
+    <div class="rounded-3xl bg-white dark:bg-[#121621] border border-slate-200 dark:border-slate-800 shadow-2xl p-5 sm:p-6 max-h-[88dvh] overflow-y-auto space-y-5">
+      <div class="flex items-start justify-between gap-3 sticky top-0 bg-white/95 dark:bg-[#121621]/95 backdrop-blur-sm pb-3 border-b border-slate-100 dark:border-slate-800 z-10">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-amber-50 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300">PCTc101 · Pharmacy Orientation, Legislation &amp; Ethics</span>
+          <h1 id="ori-sheets-title" class="font-display text-lg font-extrabold text-slate-900 dark:text-white mt-1">Pharmacy Orientation Reference Sheets</h1>
+        </div>
+        <button type="button" onclick="closeModal('modal-ori-sheets')" aria-label="Close" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+      </div>
+      <div id="ori-sheet-tabs" class="flex flex-wrap gap-1.5" role="tablist" aria-label="Orientation reference sheets">
+        <button type="button" role="tab" data-ori-sheet-tab="calculations" onclick="renderOrientationCheatSheet('calculations')" class="px-3 py-1.5 rounded-xl border text-xs font-bold transition-colors">Calculations</button>
+        <button type="button" role="tab" data-ori-sheet-tab="dosageRx" onclick="renderOrientationCheatSheet('dosageRx')" class="px-3 py-1.5 rounded-xl border text-xs font-bold transition-colors">Dosage Forms &amp; Rx</button>
+        <button type="button" role="tab" data-ori-sheet-tab="drugActs" onclick="renderOrientationCheatSheet('drugActs')" class="px-3 py-1.5 rounded-xl border text-xs font-bold transition-colors">Drug Acts (1906–1994)</button>
+        <button type="button" role="tab" data-ori-sheet-tab="schedules" onclick="renderOrientationCheatSheet('schedules')" class="px-3 py-1.5 rounded-xl border text-xs font-bold transition-colors">Schedules C-I to C-V</button>
+        <button type="button" role="tab" data-ori-sheet-tab="ethicsClinical" onclick="renderOrientationCheatSheet('ethicsClinical')" class="px-3 py-1.5 rounded-xl border text-xs font-bold transition-colors">Ethics, Licenses &amp; Clinical</button>
+      </div>
+      <div id="ori-sheets-body" class="space-y-4"></div>
+      <div class="flex justify-end pt-2 border-t border-slate-100 dark:border-slate-800">
+        <button type="button" onclick="closeModal('modal-ori-sheets')" class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-bold">Done</button>
+      </div>
+    </div>
+  </dialog>
+
   <!-- ==================== NATIVE DIALOG: CONFIRM ==================== -->
   <dialog id="modal-confirm" aria-labelledby="confirm-title" class="rd-dialog w-full max-w-sm">
     <div class="rounded-3xl bg-white dark:bg-[#121621] border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-4">
@@ -1447,8 +1611,9 @@
   <script src="js/math-data.js?v=2"></script>
   <script src="js/organic-data.js?v=2"></script>
   <script src="js/analytical-data.js?v=1"></script>
-  <script src="js/app.js?v=19"></script>
+  <script src="js/orientation-data.js?v=1"></script>
+  <script src="js/app.js?v=20"></script>
   <script src="js/ambient-particles.js?v=9"></script>
-  <script type="module" src="js/firebase-client.js?v=15"></script>
+  <script type="module" src="js/firebase-client.js?v=16"></script>
 </body>
 </html>

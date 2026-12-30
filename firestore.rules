@@ -38,21 +38,21 @@ rules_version = '2';
 // Collection: analytics_daily
 // Document ID: {dateId} (YYYY-MM-DD matching ^20[2-9][0-9]-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$)
 // Access: Public create/update (merge counter increments only); Admin read/delete.
-// Fields (strict 15-field schema; counters are non-negative ints, delta 0..100, never decremented or removed):
+// Fields (strict 16-field schema; counters are non-negative ints, delta 0..100, never decremented or removed):
 //   - date: string (required, == dateId, immutable on update)
 //   - updatedAt: timestamp (required, == request.time)
 //   - Core counters (optional int >= 0):
 //     visits, uniqueVisitors, questionsAnswered, questionsCorrect,
 //     sessionsCompleted, mocksCompleted, mockPctSum, videoPlays, reportsSubmitted
 //   - Subject-level counters (optional int >= 0):
-//     ibsSolved, mathSolved, orgSolved, anaSolved
+//     ibsSolved, mathSolved, orgSolved, anaSolved, oriSolved
 //
 // Collection: analytics_units
 // Document ID: {unitId} (string, 1..40 chars matching ^[a-zA-Z0-9_-]{1,40}$)
 // Access: Public create/update (merge counter increments only); Admin read/delete.
 // Fields (strict 5-field schema; counters are non-negative ints, delta 0..1, never decremented or removed):
 //   - unitId: string (required, 1..40 chars, == doc ID, immutable on update)
-//   - subject: string (required, enum: 'ibs' | 'math' | 'org' | 'ana' | 'other')
+//   - subject: string (required, enum: 'ibs' | 'math' | 'org' | 'ana' | 'ori' | 'other')
 //   - attempts: int (required on create, optional on update; int >= 0, create 0..1, update delta 0..1)
 //   - correct: int (optional; int >= 0, create 0..1, update delta 0..1)
 //   - updatedAt: timestamp (required, == request.time)
@@ -267,7 +267,7 @@ service cloud.firestore {
         'date', 'updatedAt',
         'visits', 'uniqueVisitors', 'questionsAnswered', 'questionsCorrect',
         'sessionsCompleted', 'mocksCompleted', 'mockPctSum', 'videoPlays', 'reportsSubmitted',
-        'ibsSolved', 'mathSolved', 'orgSolved', 'anaSolved'
+        'ibsSolved', 'mathSolved', 'orgSolved', 'anaSolved', 'oriSolved'
       ];
     }
 
@@ -284,7 +284,8 @@ service cloud.firestore {
         isValidCounterCreate(data, 'ibsSolved', 100) &&
         isValidCounterCreate(data, 'mathSolved', 100) &&
         isValidCounterCreate(data, 'orgSolved', 100) &&
-        isValidCounterCreate(data, 'anaSolved', 100);
+        isValidCounterCreate(data, 'anaSolved', 100) &&
+        isValidCounterCreate(data, 'oriSolved', 100);
     }
 
     function areValidDailyCountersUpdate(after, before, changed) {
@@ -300,7 +301,8 @@ service cloud.firestore {
         isValidCounterUpdate(after, before, changed, 'ibsSolved', 100) &&
         isValidCounterUpdate(after, before, changed, 'mathSolved', 100) &&
         isValidCounterUpdate(after, before, changed, 'orgSolved', 100) &&
-        isValidCounterUpdate(after, before, changed, 'anaSolved', 100);
+        isValidCounterUpdate(after, before, changed, 'anaSolved', 100) &&
+        isValidCounterUpdate(after, before, changed, 'oriSolved', 100);
     }
 
     function isValidAnalyticsDailyCreate(dateId, data) {
@@ -341,7 +343,7 @@ service cloud.firestore {
         data.unitId is string &&
         data.unitId == unitId &&
         data.subject is string &&
-        data.subject in ['ibs', 'math', 'org', 'ana', 'other'] &&
+        data.subject in ['ibs', 'math', 'org', 'ana', 'ori', 'other'] &&
         data.updatedAt is timestamp &&
         data.updatedAt == request.time;
     }

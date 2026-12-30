@@ -614,6 +614,7 @@ async function fetchAndApplyQuestionOverrides() {
 
 function getSubjectForLec(lec) {
   const s = String(lec || "");
+  if (s.startsWith("ori-")) return "ori";
   if (s.startsWith("ana-")) return "ana";
   if (s.startsWith("org-")) return "org";
   if (s.startsWith("math-")) return "math";
@@ -875,7 +876,7 @@ async function askGeminiTutor({ questionContext, history = [], userMessage }) {
   }
 
   const systemInstruction = [
-    "You are PharmaDojo's friendly Year 1 Pharmacy (BUE) study tutor covering IBS 1, Mathematics (MTH101), Organic Chemistry 1 (PMC102), and Pharmaceutical Analytical Chemistry 1 (PMCc101).",
+    "You are PharmaDojo's friendly Year 1 Pharmacy (BUE) study tutor covering IBS 1, Mathematics (MTH101), Organic Chemistry 1 (PMC102), Pharmaceutical Analytical Chemistry 1 (PMCc101), and Pharmacy Orientation, Legislation & Ethics (PCTc101).",
     "Always explain concepts in clear, simple English suited for a first-year pharmacy student.",
     "Avoid unexplained abbreviations — always write out full terms (for example, write 'extracellular matrix' instead of 'ECM', 'sarcoplasmic reticulum' instead of 'SR').",
     "Stay strictly focused on the student's current question and active lecture syllabus.",
