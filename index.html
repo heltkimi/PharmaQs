@@ -244,14 +244,48 @@
           </div>
 
           <div>
-            <div class="px-2.5 mb-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-500">Upcoming</div>
+            <div class="px-2.5 mb-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-500">Analytical · PMCc101</div>
             <div class="space-y-0.5">
-              <button data-nav="empty-ana" onclick="navigateWithGuard(() => openEmptyFolder('Analytical Chemistry', 'This Analytical Chemistry folder is ready for upcoming lecture slides, Dojo practice decks, and mock exams.'))" class="sidebar-link w-full flex items-center justify-between px-3 py-2 rounded-xl text-[13px] font-medium transition-colors">
+              <button data-nav="ana-hub" onclick="navigateWithGuard(() => openAnalyticalHub())" class="sidebar-link w-full flex items-center justify-between px-3 py-2 rounded-xl text-[13px] font-semibold transition-colors">
                 <span class="flex items-center gap-2.5">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6"/><path d="M10 3v7.4a2 2 0 0 1-.5 1.3L4 19a2 2 0 0 0 1.5 3.3h13A2 2 0 0 0 20 19l-5.5-7.3a2 2 0 0 1-.5-1.3V3"/></svg>
-                  <span>Analytical</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6"/><path d="M10 3v7.4a2 2 0 0 1-.5 1.3L4 19a2 2 0 0 0 1.5 3.3h13A2 2 0 0 0 20 19l-5.5-7.3a2 2 0 0 1-.5-1.3V3"/></svg>
+                  <span>Analytical Overview</span>
                 </span>
-                <span class="text-[10px] font-semibold text-slate-500">Soon</span>
+              </button>
+              <button data-nav="ana-lectures" onclick="navigateWithGuard(() => openAnalyticalFolder('ana-lectures'))" class="sidebar-link w-full flex items-center justify-between px-3 py-2 rounded-xl text-[13px] font-semibold transition-colors">
+                <span class="flex items-center gap-2.5">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+                  <span>Lectures 1–12</span>
+                </span>
+                <span id="nav-badge-ana-lecs" class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-white/10 text-cyan-200 tabular-nums">490</span>
+              </button>
+              <button data-nav="ana-schemes" onclick="navigateWithGuard(() => openAnalyticalFolder('ana-schemes'))" class="sidebar-link w-full flex items-center justify-between px-3 py-2 rounded-xl text-[13px] font-semibold transition-colors">
+                <span class="flex items-center gap-2.5">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                  <span>Schemes &amp; Oral Bank</span>
+                </span>
+                <span id="nav-badge-ana-schemes" class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-white/10 text-cyan-200 tabular-nums">6</span>
+              </button>
+              <button data-nav="ana-mocks" onclick="navigateWithGuard(() => openAnalyticalFolder('ana-mocks'))" class="sidebar-link w-full flex items-center justify-between px-3 py-2 rounded-xl text-[13px] font-semibold transition-colors">
+                <span class="flex items-center gap-2.5">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <span>Analytical Mocks</span>
+                </span>
+                <span id="nav-badge-ana-mocks" class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300">6</span>
+              </button>
+              <button data-nav="ana-videos" onclick="navigateWithGuard(() => openAnalyticalFolder('ana-videos'))" class="sidebar-link w-full flex items-center justify-between px-3 py-2 rounded-xl text-[13px] font-semibold transition-colors">
+                <span class="flex items-center gap-2.5">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="3"/><polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none"/></svg>
+                  <span>Analytical Videos</span>
+                </span>
+                <span id="nav-badge-ana-videos" class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-cyan-500/20 text-cyan-300 tabular-nums">32</span>
+              </button>
+              <button type="button" onclick="openAnalyticalCheatSheet()" class="sidebar-link w-full flex items-center justify-between px-3 py-2 rounded-xl text-[13px] font-medium text-slate-300 hover:bg-white/[0.06] hover:text-white transition-colors">
+                <span class="flex items-center gap-2.5">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 9h8M8 13h5M8 17h3"/></svg>
+                  <span>Reference Sheets</span>
+                </span>
+                <span class="text-[10px] font-semibold text-amber-300">Ref</span>
               </button>
             </div>
           </div>
@@ -629,6 +663,99 @@
             <div id="org-vid-switcher" class="px-5 py-3 bg-slate-50/90 dark:bg-slate-900/70 border-t border-slate-200/70 dark:border-slate-800 flex flex-wrap items-center gap-2"></div>
           </div>
           <div id="org-videos-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- ==================== ANALYTICAL CHEMISTRY 1 (PMCc101) ==================== -->
+        <section id="view-ana-hub" class="hidden view-enter space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="space-y-1">
+              <button onclick="goToHomeScreen()" class="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-cyan-600 dark:hover:text-cyan-400 inline-flex items-center gap-1">← Dashboard</button>
+              <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Analytical Chemistry 1 · PMCc101</h1>
+              <p class="text-sm text-slate-500 dark:text-slate-400">Prof. Heba Wagdy &amp; Dr. Manar Elhassan — Lectures 1–12, Stoichiometry, Equilibrium, Anion &amp; Cation Qualitative Schemes.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="openAnalyticalCheatSheet()" class="px-3.5 py-2 rounded-xl border border-cyan-300/70 dark:border-cyan-500/35 bg-cyan-50/80 dark:bg-cyan-500/15 text-cyan-700 dark:text-cyan-200 text-xs font-bold hover:bg-cyan-100 dark:hover:bg-cyan-500/25 transition-colors">📋 Reference Sheets</button>
+              <button type="button" onclick="openAnalyticalFolder('ana-lectures')" class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold shadow-sm transition-colors">Start Lectures 1–12 →</button>
+            </div>
+          </div>
+          <div id="ana-hub-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <section id="view-ana-lectures" class="hidden view-enter space-y-6">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div class="space-y-1">
+              <button onclick="openAnalyticalHub()" class="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-cyan-600 dark:hover:text-cyan-400 inline-flex items-center gap-1">← Analytical Hub</button>
+              <h1 class="font-display text-2xl font-extrabold text-slate-900 dark:text-white">Analytical Chemistry Lectures (1–12)</h1>
+              <p class="text-sm text-slate-500 dark:text-slate-400">Official in-lecture practice questions appear first in every unit, followed by AI-generated extra drills.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="openAnalyticalCheatSheet()" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-cyan-500 transition-colors">📋 Reference Sheets</button>
+              <button type="button" onclick="startAnalyticalRandomDrill()" class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold shadow-sm transition-colors">🎲 Random 15 Drill</button>
+            </div>
+          </div>
+          <div id="ana-lectures-filter-bar" class="flex flex-wrap items-center gap-2"></div>
+          <div id="ana-lectures-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <section id="view-ana-schemes" class="hidden view-enter space-y-6">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div class="space-y-1">
+              <button onclick="openAnalyticalHub()" class="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-cyan-600 dark:hover:text-cyan-400 inline-flex items-center gap-1">← Analytical Hub</button>
+              <h1 class="font-display text-2xl font-extrabold text-slate-900 dark:text-white">Schemes &amp; Oral Bank</h1>
+              <p class="text-sm text-slate-500 dark:text-slate-400">Focused decks for mixture separations, precipitate colors, named tests, Give-Reason questions, and official practice problems.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="openAnalyticalCheatSheet('special')" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-cyan-500 transition-colors">📋 Named Tests Sheet</button>
+              <button type="button" onclick="startAnalyticalSchemeDeck('ana-official-all')" class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold shadow-sm transition-colors">Start All Official Qs →</button>
+            </div>
+          </div>
+          <div id="ana-schemes-container" class="space-y-4"></div>
+        </section>
+
+        <section id="view-ana-mocks" class="hidden view-enter space-y-6">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div class="space-y-1">
+              <button onclick="openAnalyticalHub()" class="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-cyan-600 dark:hover:text-cyan-400 inline-flex items-center gap-1">← Analytical Hub</button>
+              <h1 class="font-display text-2xl font-extrabold text-slate-900 dark:text-white">Analytical Mock Exams (1–6)</h1>
+              <p class="text-sm text-slate-500 dark:text-slate-400">Three distinct 75-question Written Final papers, General Chemistry &amp; Qualitative deep mocks, and an Official Oral Exam simulator.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="openAnalyticalCheatSheet()" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-cyan-500 transition-colors">📋 Reference Sheets</button>
+              <button type="button" onclick="startAnalyticalRandomDrill()" class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold shadow-sm transition-colors">🎲 Random 15 Drill</button>
+            </div>
+          </div>
+          <div id="ana-mocks-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <section id="view-ana-videos" class="hidden view-enter space-y-6">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div class="space-y-1">
+              <button onclick="openAnalyticalHub()" class="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-cyan-600 dark:hover:text-cyan-400 inline-flex items-center gap-1">← Analytical Hub</button>
+              <h1 class="font-display text-2xl font-extrabold text-slate-900 dark:text-white">Analytical Chemistry Video Library</h1>
+              <p class="text-sm text-slate-500 dark:text-slate-400">Curated lessons by <strong class="text-slate-700 dark:text-slate-200">The Organic Chemistry Tutor</strong> plus Dr. Manar's official slide lab demonstrations.</p>
+            </div>
+            <button type="button" onclick="openAnalyticalCheatSheet()" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-cyan-500 transition-colors">📋 Reference Sheets</button>
+          </div>
+          <div id="ana-video-player-wrap" class="hidden rounded-3xl rd-card overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span id="ana-vid-unit-badge" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-cyan-50 dark:bg-cyan-500/20 text-cyan-700 dark:text-cyan-300">Lecture 1</span>
+                  <span id="ana-vid-channel-badge" class="text-[11px] font-bold text-slate-500 dark:text-slate-400">▶ The Organic Chemistry Tutor</span>
+                </div>
+                <h2 id="ana-vid-player-title" class="font-display text-sm sm:text-base font-extrabold text-slate-900 dark:text-white truncate mt-0.5">Video Title</h2>
+              </div>
+              <div class="flex items-center gap-2">
+                <a id="ana-vid-yt-link" href="#" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-cyan-400 transition-colors">Open on YouTube ↗</a>
+                <button type="button" onclick="closeAnalyticalVideoPlayer()" class="px-3 py-1.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold">✕ Close</button>
+              </div>
+            </div>
+            <div class="bg-black aspect-video w-full">
+              <iframe id="ana-vid-iframe" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <div id="ana-vid-switcher" class="px-5 py-3 bg-slate-50/90 dark:bg-slate-900/70 border-t border-slate-200/70 dark:border-slate-800 flex flex-wrap items-center gap-2"></div>
+          </div>
+          <div id="ana-videos-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
         </section>
 
         <!-- ==================== VIEW 1: IBS 1 HUB (4 FOLDERS) ==================== -->
@@ -1272,6 +1399,30 @@
     </div>
   </dialog>
 
+  <!-- ==================== NATIVE DIALOG: PMCc101 ANALYTICAL REFERENCE SHEETS ==================== -->
+  <dialog id="modal-ana-sheets" closedby="any" aria-labelledby="ana-sheets-title" class="rd-dialog w-full max-w-4xl">
+    <div class="rounded-3xl bg-white dark:bg-[#121621] border border-slate-200 dark:border-slate-800 shadow-2xl p-5 sm:p-6 max-h-[88dvh] overflow-y-auto space-y-5">
+      <div class="flex items-start justify-between gap-3 sticky top-0 bg-white/95 dark:bg-[#121621]/95 backdrop-blur-sm pb-3 border-b border-slate-100 dark:border-slate-800 z-10">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-cyan-50 dark:bg-cyan-500/20 text-cyan-700 dark:text-cyan-300">PMCc101 · Prof. Heba Wagdy &amp; Dr. Manar Elhassan</span>
+          <h1 id="ana-sheets-title" class="font-display text-lg font-extrabold text-slate-900 dark:text-white mt-1">Analytical Chemistry Reference Sheets</h1>
+        </div>
+        <button type="button" onclick="closeModal('modal-ana-sheets')" aria-label="Close" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+      </div>
+      <div id="ana-sheet-tabs" class="flex flex-wrap gap-1.5" role="tablist" aria-label="Analytical reference sheets">
+        <button type="button" role="tab" data-ana-sheet-tab="formulas" onclick="renderAnalyticalCheatSheet('formulas')" class="px-3 py-1.5 rounded-xl border text-xs font-bold transition-colors">Formulas</button>
+        <button type="button" role="tab" data-ana-sheet-tab="anions" onclick="renderAnalyticalCheatSheet('anions')" class="px-3 py-1.5 rounded-xl border text-xs font-bold transition-colors">Anion Groups</button>
+        <button type="button" role="tab" data-ana-sheet-tab="cations" onclick="renderAnalyticalCheatSheet('cations')" class="px-3 py-1.5 rounded-xl border text-xs font-bold transition-colors">6 Cation Groups</button>
+        <button type="button" role="tab" data-ana-sheet-tab="special" onclick="renderAnalyticalCheatSheet('special')" class="px-3 py-1.5 rounded-xl border text-xs font-bold transition-colors">Named Tests</button>
+        <button type="button" role="tab" data-ana-sheet-tab="flames" onclick="renderAnalyticalCheatSheet('flames')" class="px-3 py-1.5 rounded-xl border text-xs font-bold transition-colors">Flame Tests</button>
+      </div>
+      <div id="ana-sheets-body" class="space-y-4"></div>
+      <div class="flex justify-end pt-2 border-t border-slate-100 dark:border-slate-800">
+        <button type="button" onclick="closeModal('modal-ana-sheets')" class="px-5 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-sm font-bold">Done</button>
+      </div>
+    </div>
+  </dialog>
+
   <!-- ==================== NATIVE DIALOG: CONFIRM ==================== -->
   <dialog id="modal-confirm" aria-labelledby="confirm-title" class="rd-dialog w-full max-w-sm">
     <div class="rounded-3xl bg-white dark:bg-[#121621] border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-4">
@@ -1295,8 +1446,9 @@
   <script src="js/questions-data.js?v=9"></script>
   <script src="js/math-data.js?v=2"></script>
   <script src="js/organic-data.js?v=2"></script>
-  <script src="js/app.js?v=17"></script>
+  <script src="js/analytical-data.js?v=1"></script>
+  <script src="js/app.js?v=18"></script>
   <script src="js/ambient-particles.js?v=9"></script>
-  <script type="module" src="js/firebase-client.js?v=13"></script>
+  <script type="module" src="js/firebase-client.js?v=14"></script>
 </body>
 </html>

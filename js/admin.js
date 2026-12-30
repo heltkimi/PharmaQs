@@ -29,7 +29,8 @@ const ALL_BANK_QUESTIONS = [
   ...REVISION_QUESTIONS,
   ...QUESTIONS,
   ...(typeof MATH_QUESTIONS !== "undefined" ? MATH_QUESTIONS : []),
-  ...(typeof ORGANIC_QUESTIONS !== "undefined" ? ORGANIC_QUESTIONS : [])
+  ...(typeof ORGANIC_QUESTIONS !== "undefined" ? ORGANIC_QUESTIONS : []),
+  ...(typeof ANALYTICAL_QUESTIONS !== "undefined" ? ANALYTICAL_QUESTIONS : [])
 ];
 const QUESTION_MAP = new Map(ALL_BANK_QUESTIONS.map(q => [q.id, q]));
 
@@ -96,7 +97,7 @@ function formatDateRel(ts) {
 function populateLectureFilterDropdown() {
   const sel = document.getElementById("admin-q-lec-filter");
   if (!sel || sel.options.length > 1) return;
-  [...REVISION_LECTURES, ...LECTURES, ...(typeof MATH_UNITS !== "undefined" ? MATH_UNITS : []), ...(typeof ORGANIC_UNITS !== "undefined" ? ORGANIC_UNITS : [])].forEach(l => {
+  [...REVISION_LECTURES, ...LECTURES, ...(typeof MATH_UNITS !== "undefined" ? MATH_UNITS : []), ...(typeof ORGANIC_UNITS !== "undefined" ? ORGANIC_UNITS : []), ...(typeof ANALYTICAL_UNITS !== "undefined" ? ANALYTICAL_UNITS : [])].forEach(l => {
     const opt = document.createElement("option");
     opt.value = String(l.id);
     opt.textContent = `${l.code} — ${l.title}`;
@@ -669,7 +670,7 @@ async function saveReplacement() {
     replacement.explanation = document.getElementById("edit-q-explanation").value.trim();
   } else {
     const textVal = document.getElementById("edit-q-model").value.trim();
-    if (type === "org" || type === "match") {
+    if (type === "org" || type === "ana" || type === "math" || type === "match") {
       replacement.explanation = textVal;
     } else {
       replacement.modelAnswer = textVal;

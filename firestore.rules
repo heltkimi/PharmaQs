@@ -52,6 +52,8 @@ rules_version = '2';
 //     lec_math_1..lec_math_10, lec_math_rev (MTH101 underscored),
 //     lec_org-1..lec_org-7, lec_org-oral (PMC102 hyphenated),
 //     lec_org_1..lec_org_7, lec_org_oral (PMC102 underscored),
+//     lec_ana-1..lec_ana-8, lec_ana-schemes (PMCc101 hyphenated),
+//     lec_ana_1..lec_ana_8, lec_ana_schemes (PMCc101 underscored),
 //     lec_unknown
 //
 // Collection: analytics_visitors
@@ -271,6 +273,10 @@ service cloud.firestore {
         'lec_org-6', 'lec_org-7', 'lec_org-oral',
         'lec_org_1', 'lec_org_2', 'lec_org_3', 'lec_org_4', 'lec_org_5',
         'lec_org_6', 'lec_org_7', 'lec_org_oral',
+        'lec_ana-1', 'lec_ana-2', 'lec_ana-3', 'lec_ana-4',
+        'lec_ana-5', 'lec_ana-6', 'lec_ana-7', 'lec_ana-8', 'lec_ana-schemes',
+        'lec_ana_1', 'lec_ana_2', 'lec_ana_3', 'lec_ana_4',
+        'lec_ana_5', 'lec_ana_6', 'lec_ana_7', 'lec_ana_8', 'lec_ana_schemes',
         'lec_unknown'
       ];
     }
@@ -371,6 +377,27 @@ service cloud.firestore {
         isValidCounterCreate(data, 'lec_org_oral', 100);
     }
 
+    function areValidDailyAnaCountersCreate(data) {
+      return isValidCounterCreate(data, 'lec_ana-1', 100) &&
+        isValidCounterCreate(data, 'lec_ana-2', 100) &&
+        isValidCounterCreate(data, 'lec_ana-3', 100) &&
+        isValidCounterCreate(data, 'lec_ana-4', 100) &&
+        isValidCounterCreate(data, 'lec_ana-5', 100) &&
+        isValidCounterCreate(data, 'lec_ana-6', 100) &&
+        isValidCounterCreate(data, 'lec_ana-7', 100) &&
+        isValidCounterCreate(data, 'lec_ana-8', 100) &&
+        isValidCounterCreate(data, 'lec_ana-schemes', 100) &&
+        isValidCounterCreate(data, 'lec_ana_1', 100) &&
+        isValidCounterCreate(data, 'lec_ana_2', 100) &&
+        isValidCounterCreate(data, 'lec_ana_3', 100) &&
+        isValidCounterCreate(data, 'lec_ana_4', 100) &&
+        isValidCounterCreate(data, 'lec_ana_5', 100) &&
+        isValidCounterCreate(data, 'lec_ana_6', 100) &&
+        isValidCounterCreate(data, 'lec_ana_7', 100) &&
+        isValidCounterCreate(data, 'lec_ana_8', 100) &&
+        isValidCounterCreate(data, 'lec_ana_schemes', 100);
+    }
+
     function areValidDailyCoreCountersUpdate(after, before, changed) {
       return isValidCounterUpdate(after, before, changed, 'visits', 100) &&
         isValidCounterUpdate(after, before, changed, 'uniqueVisitors', 100) &&
@@ -467,6 +494,27 @@ service cloud.firestore {
         isValidCounterUpdate(after, before, changed, 'lec_org_oral', 100);
     }
 
+    function areValidDailyAnaCountersUpdate(after, before, changed) {
+      return isValidCounterUpdate(after, before, changed, 'lec_ana-1', 100) &&
+        isValidCounterUpdate(after, before, changed, 'lec_ana-2', 100) &&
+        isValidCounterUpdate(after, before, changed, 'lec_ana-3', 100) &&
+        isValidCounterUpdate(after, before, changed, 'lec_ana-4', 100) &&
+        isValidCounterUpdate(after, before, changed, 'lec_ana-5', 100) &&
+        isValidCounterUpdate(after, before, changed, 'lec_ana-6', 100) &&
+        isValidCounterUpdate(after, before, changed, 'lec_ana-7', 100) &&
+        isValidCounterUpdate(after, before, changed, 'lec_ana-8', 100) &&
+        isValidCounterUpdate(after, before, changed, 'lec_ana-schemes', 100) &&
+        isValidCounterUpdate(after, before, changed, 'lec_ana_1', 100) &&
+        isValidCounterUpdate(after, before, changed, 'lec_ana_2', 100) &&
+        isValidCounterUpdate(after, before, changed, 'lec_ana_3', 100) &&
+        isValidCounterUpdate(after, before, changed, 'lec_ana_4', 100) &&
+        isValidCounterUpdate(after, before, changed, 'lec_ana_5', 100) &&
+        isValidCounterUpdate(after, before, changed, 'lec_ana_6', 100) &&
+        isValidCounterUpdate(after, before, changed, 'lec_ana_7', 100) &&
+        isValidCounterUpdate(after, before, changed, 'lec_ana_8', 100) &&
+        isValidCounterUpdate(after, before, changed, 'lec_ana_schemes', 100);
+    }
+
     function isValidAnalyticsDailyCreate(dateId, data) {
       return isValidDateId(dateId) &&
         hasOnlyAllowedFields(data, allowedAnalyticsDailyKeys()) &&
@@ -477,7 +525,8 @@ service cloud.firestore {
         areValidDailyLecCountersCreate(data) &&
         areValidDailyRevCountersCreate(data) &&
         areValidDailyMathCountersCreate(data) &&
-        areValidDailyOrgCountersCreate(data);
+        areValidDailyOrgCountersCreate(data) &&
+        areValidDailyAnaCountersCreate(data);
     }
 
     function isValidAnalyticsDailyUpdate(dateId, after, before) {
@@ -494,7 +543,8 @@ service cloud.firestore {
         areValidDailyLecCountersUpdate(after, before, changed) &&
         areValidDailyRevCountersUpdate(after, before, changed) &&
         areValidDailyMathCountersUpdate(after, before, changed) &&
-        areValidDailyOrgCountersUpdate(after, before, changed);
+        areValidDailyOrgCountersUpdate(after, before, changed) &&
+        areValidDailyAnaCountersUpdate(after, before, changed);
     }
 
     // --- 4. analytics_visitors ---

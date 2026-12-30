@@ -625,6 +625,7 @@
     let BASE_QUESTIONS = [];
     let BASE_REVISION_QUESTIONS = [];
     let BASE_ORGANIC_QUESTIONS = [];
+    let BASE_ANALYTICAL_QUESTIONS = [];
     let activeOverridesMap = {};
 
     function snapshotBaseQuestionBanks() {
@@ -636,6 +637,9 @@
       }
       if (!BASE_ORGANIC_QUESTIONS.length && typeof ORGANIC_QUESTIONS !== "undefined") {
         BASE_ORGANIC_QUESTIONS = ORGANIC_QUESTIONS.map(q => JSON.parse(JSON.stringify(q)));
+      }
+      if (!BASE_ANALYTICAL_QUESTIONS.length && typeof ANALYTICAL_QUESTIONS !== "undefined") {
+        BASE_ANALYTICAL_QUESTIONS = ANALYTICAL_QUESTIONS.map(q => JSON.parse(JSON.stringify(q)));
       }
     }
 
@@ -672,6 +676,13 @@
         if (activeView === "org-lectures") renderOrganicLectures();
         if (activeView === "org-oral") renderOrganicOral();
         if (activeView === "org-mocks") renderOrganicMocks();
+      }
+      if (typeof ANALYTICAL_QUESTIONS !== "undefined") {
+        rebuildPoolWithOverrides(BASE_ANALYTICAL_QUESTIONS, ANALYTICAL_QUESTIONS, activeOverridesMap);
+        renderAnalyticalHub();
+        if (activeView === "ana-lectures") renderAnalyticalLectures();
+        if (activeView === "ana-schemes") renderAnalyticalSchemes();
+        if (activeView === "ana-mocks") renderAnalyticalMocks();
       }
       renderHomeScreen();
       renderIBSHub();
@@ -814,6 +825,7 @@
       "ibs-revision", "ibs-lectures", "ibs-videos",
       "math-hub", "math-sheets", "math-revision", "math-mocks", "math-videos",
       "org-hub", "org-lectures", "org-oral", "org-mocks", "org-videos",
+      "ana-hub", "ana-lectures", "ana-schemes", "ana-mocks", "ana-videos",
       "exam", "results"
     ];
 
@@ -872,6 +884,18 @@
       if (badgeOrgVids && typeof ORGANIC_VIDEOS !== "undefined") {
         badgeOrgVids.textContent = String(ORGANIC_VIDEOS.reduce((s, g) => s + g.videos.length, 0));
       }
+      const badgeAnaLecs = document.getElementById("nav-badge-ana-lecs");
+      const badgeAnaMocks = document.getElementById("nav-badge-ana-mocks");
+      const badgeAnaVids = document.getElementById("nav-badge-ana-videos");
+      if (badgeAnaLecs && typeof ANALYTICAL_QUESTIONS !== "undefined") {
+        badgeAnaLecs.textContent = String(ANALYTICAL_QUESTIONS.length);
+      }
+      if (badgeAnaMocks && typeof ANALYTICAL_MOCKS !== "undefined") {
+        badgeAnaMocks.textContent = String(ANALYTICAL_MOCKS.length);
+      }
+      if (badgeAnaVids && typeof ANALYTICAL_VIDEOS !== "undefined") {
+        badgeAnaVids.textContent = String(ANALYTICAL_VIDEOS.reduce((s, g) => s + g.videos.length, 0));
+      }
     }
 
     function highlightNavLink(viewName) {
@@ -898,6 +922,9 @@
       }
       if (activeView === "org-videos" && name !== "org-videos") {
         closeOrganicVideoPlayer(true);
+      }
+      if (activeView === "ana-videos" && name !== "ana-videos") {
+        closeAnalyticalVideoPlayer(true);
       }
       activeView = name;
       ALL_VIEWS.forEach(v => {
@@ -1992,6 +2019,490 @@
       hydrateSmilesSvgs(body);
     }
 
+    // =========================================================================
+    // 8C. ANALYTICAL CHEMISTRY 1 (PMCc101) — HUB, LECTURES, SCHEMES, MOCKS & VIDEOS
+    // =========================================================================
+    let analyticalLectureFilter = "all";
+
+    function openAnalyticalHub() {
+      renderAnalyticalHub();
+      switchView("ana-hub");
+    }
+
+    function openAnalyticalFolder(viewName) {
+      if (viewName === "ana-lectures") { renderAnalyticalLectures(); switchView("ana-lectures"); }
+      else if (viewName === "ana-schemes") { renderAnalyticalSchemes(); switchView("ana-schemes"); }
+      else if (viewName === "ana-mocks") { renderAnalyticalMocks(); switchView("ana-mocks"); }
+      else if (viewName === "ana-videos") { renderAnalyticalVideos(); switchView("ana-videos"); }
+      else { openAnalyticalHub(); }
+    }
+
+    function renderAnalyticalHub() {
+      const grid = document.getElementById("ana-hub-grid");
+      if (!grid || typeof ANALYTICAL_QUESTIONS === "undefined") return;
+      const allQs = ANALYTICAL_QUESTIONS;
+      const officialQs = allQs.filter(q => isOfficialQuestion(q));
+      const solved = list => list.filter(q => records.solvedQuestions && records.solvedQuestions[q.id]).length;
+      const allPct = allQs.length ? Math.round((solved(allQs) / allQs.length) * 100) : 0;
+      const offPct = officialQs.length ? Math.round((solved(officialQs) / officialQs.length) * 100) : 0;
+      const unitCount = typeof ANALYTICAL_UNITS !== "undefined" ? ANALYTICAL_UNITS.length : 8;
+      const mockCount = typeof ANALYTICAL_MOCKS !== "undefined" ? ANALYTICAL_MOCKS.length : 6;
+      const playlistCount = typeof ANALYTICAL_VIDEOS !== "undefined" ? ANALYTICAL_VIDEOS.length : 8;
+      const videoCount = typeof ANALYTICAL_VIDEOS !== "undefined" ? ANALYTICAL_VIDEOS.reduce((n, g) => n + g.videos.length, 0) : 0;
+      const mockRuns = (records.mockHistory || []).filter(m => String(m.id || "").startsWith("ana-mock-"));
+      const bestMock = mockRuns.length ? `${Math.max(...mockRuns.map(m => Number(m.pct) || 0))}%` : "—";
+      const cards = [
+        { view: "ana-lectures", icon: "🧪", title: "Lectures 1–12", sub: `${unitCount} lecture units with Official in-lecture questions first, followed by AI Gen drills.`, badge: `${allQs.length} Questions · ${unitCount} Units`, footer: `${solved(allQs)}/${allQs.length} solved`, pct: allPct, color: "cyan" },
+        { view: "ana-schemes", icon: "🔬", title: "Schemes & Oral Bank", sub: "Focused topic decks for separations, precipitate colors, named tests, Give-Reason & Official Qs.", badge: `${officialQs.length} Official Qs · 6 Decks`, footer: `${solved(officialQs)}/${officialQs.length} official solved`, pct: offPct, color: "teal" },
+        { view: "ana-mocks", icon: "📝", title: "Analytical Mock Exams", sub: "Three full 75-question Written Final papers, General & Qualitative mocks & Oral Simulator.", badge: `${mockCount} Full Exam Papers`, footer: `${mockRuns.length} runs · Best ${bestMock}`, pct: null, color: "emerald" },
+        { view: "ana-videos", icon: "▶", title: "Analytical Video Library", sub: "The Organic Chemistry Tutor plus Dr. Manar's official slide lab demonstrations.", badge: `${videoCount} Verified Videos`, footer: `${playlistCount} lecture playlists`, pct: null, color: "rose" }
+      ];
+      const colors = {
+        cyan: "border-t-cyan-500 bg-cyan-50 dark:bg-cyan-500/15 text-cyan-700 dark:text-cyan-300",
+        teal: "border-t-teal-500 bg-teal-50 dark:bg-teal-500/15 text-teal-700 dark:text-teal-300",
+        emerald: "border-t-emerald-500 bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300",
+        rose: "border-t-rose-500 bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300"
+      };
+      grid.innerHTML = cards.map(c => `
+        <button type="button" onclick="openAnalyticalFolder('${c.view}')" class="group text-left p-6 rounded-3xl rd-card rd-card-interactive border-t-[3px] ${colors[c.color].split(" ")[0]} flex flex-col justify-between gap-5">
+          <div class="space-y-3.5">
+            <div class="flex items-center justify-between gap-3">
+              <span class="w-11 h-11 rounded-2xl ${colors[c.color].split(" ").slice(1).join(" ")} flex items-center justify-center text-xl">${c.icon}</span>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full ${colors[c.color].split(" ").slice(1).join(" ")}">${escapeHtml(c.badge)}</span>
+            </div>
+            <div>
+              <h2 class="font-display text-lg font-extrabold text-slate-900 dark:text-white">${escapeHtml(c.title)}</h2>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">${escapeHtml(c.sub)}</p>
+            </div>
+          </div>
+          <div class="space-y-2.5">
+            ${c.pct !== null ? `<div class="space-y-1"><div class="flex justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400"><span>${escapeHtml(c.footer)}</span><span>${c.pct}%</span></div><div class="h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div class="h-full rounded-full bg-cyan-500" style="width:${c.pct}%"></div></div></div>` : `<div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">${escapeHtml(c.footer)}</div>`}
+            <div class="flex items-center justify-between text-xs font-bold text-cyan-600 dark:text-cyan-400"><span>Open ${escapeHtml(c.title)}</span><span class="group-hover:translate-x-1 transition-transform">→</span></div>
+          </div>
+        </button>
+      `).join("");
+    }
+
+    function setAnalyticalLectureFilter(f) {
+      analyticalLectureFilter = ["all", "objective", "ana"].includes(f) ? f : "all";
+      renderAnalyticalLectures();
+    }
+
+    function renderAnalyticalLectures() {
+      const grid = document.getElementById("ana-lectures-grid");
+      const bar = document.getElementById("ana-lectures-filter-bar");
+      if (!grid || typeof ANALYTICAL_UNITS === "undefined" || typeof ANALYTICAL_QUESTIONS === "undefined") return;
+      const allQsTotal = ANALYTICAL_QUESTIONS;
+      const filters = [
+        ["all", `All (${allQsTotal.length})`],
+        ["objective", `MCQs & Matching (${allQsTotal.filter(q => q.type === "mcq" || q.type === "match").length})`],
+        ["ana", `Calculations & Schemes (${allQsTotal.filter(q => q.type === "ana").length})`]
+      ];
+      if (bar) {
+        bar.innerHTML = filters.map(([id, label]) => `<button type="button" onclick="setAnalyticalLectureFilter('${id}')" class="px-3.5 py-1.5 rounded-xl border text-xs font-bold transition-colors ${analyticalLectureFilter === id ? "bg-cyan-600 border-cyan-600 text-white shadow-sm" : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-cyan-400"}">${label}</button>`).join("");
+      }
+      grid.innerHTML = ANALYTICAL_UNITS.map(u => {
+        const allQs = ANALYTICAL_QUESTIONS.filter(q => q.lec === u.id);
+        const qs = analyticalLectureFilter === "objective"
+          ? allQs.filter(q => q.type === "mcq" || q.type === "match")
+          : analyticalLectureFilter === "ana"
+            ? allQs.filter(q => q.type === "ana")
+            : allQs;
+        const solvedCnt = allQs.filter(q => records.solvedQuestions && records.solvedQuestions[q.id]).length;
+        const offCnt = allQs.filter(q => isOfficialQuestion(q)).length;
+        const aiCnt = allQs.length - offCnt;
+        const pct = allQs.length ? Math.round((solvedCnt / allQs.length) * 100) : 0;
+        const hasVideo = typeof ANALYTICAL_VIDEOS !== "undefined" && ANALYTICAL_VIDEOS.some(g => g.unitId === u.id);
+        return `
+          <div class="p-5 rounded-3xl rd-card rd-card-interactive flex flex-col justify-between gap-4 border-t-[3px] border-t-cyan-400/80">
+            <div class="space-y-2.5">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="w-11 h-11 rounded-2xl bg-cyan-50 dark:bg-cyan-500/15 flex items-center justify-center text-xl shrink-0">${u.icon}</span>
+                  <div class="min-w-0"><span class="text-[10px] font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-300">${escapeHtml(u.code)}</span><h3 class="font-display text-[15px] font-extrabold text-slate-900 dark:text-white leading-snug">${escapeHtml(u.title)}</h3></div>
+                </div>
+                <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0 tabular-nums">${qs.length} Qs</span>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed line-clamp-2">${escapeHtml(u.subtitle)}</p>
+            </div>
+            <div class="space-y-3">
+              <div class="space-y-1"><div class="flex justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400"><span>${solvedCnt}/${allQs.length} solved · ${offCnt} Official · ${aiCnt} AI Gen</span><span class="tabular-nums">${pct}%</span></div><div class="h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div class="h-full rounded-full bg-cyan-500" style="width:${pct}%"></div></div></div>
+              <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+                ${hasVideo ? `<button type="button" onclick="openAnalyticalFolder('ana-videos'); openAnalyticalVideo('${u.id}', 0)" class="px-3 py-2 rounded-xl bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 text-xs font-bold">▶ Video</button>` : `<span></span>`}
+                <button type="button" onclick="startAnalyticalUnit('${u.id}', '${analyticalLectureFilter}')" ${qs.length ? "" : "disabled"} class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-700 disabled:opacity-40 text-white text-xs font-bold shadow-sm">Start Practice →</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function getAnalyticalSchemeDecks() {
+      if (typeof ANALYTICAL_QUESTIONS === "undefined") return [];
+      const all = ANALYTICAL_QUESTIONS;
+      return [
+        {
+          id: "ana-official-all",
+          icon: "⭐",
+          badge: "Official First",
+          title: "All Official In-Lecture Practice Qs",
+          desc: "Every official end-of-lecture practice question, worked example, and Give-Reason problem from Lectures 1–12.",
+          questions: all.filter(q => isOfficialQuestion(q))
+        },
+        {
+          id: "ana-calc",
+          icon: "⚖️",
+          badge: "Lectures 1–5",
+          title: "Stoichiometry, Equilibrium & pH Calculations",
+          desc: "Moles, percent composition, limiting reagent, percent yield, Kc, Ksp, Le Châtelier, pH, and redox.",
+          questions: all.filter(q => (q.lec === "ana-2" || q.lec === "ana-3") && (q.type === "ana" || /mole|limiting|yield|percent|molar|equilibrium|kc|ksp|ph|redox|oxidiz/i.test(q.prompt)))
+        },
+        {
+          id: "ana-separations",
+          icon: "🧪",
+          badge: "Written & Oral",
+          title: "Anion & Cation Mixture Separations",
+          desc: "Step-by-step separation schemes for carbonate/bicarbonate, sulphur group, halides, nitrite/nitrate, cyanogens, P/As & Cation Groups I–VI.",
+          questions: all.filter(q => /separat|mixture|distinguish|differentiate|filtrate|supernatant|residue/i.test(q.prompt + " " + (q.explanation || "")))
+        },
+        {
+          id: "ana-colors",
+          icon: "🎨",
+          badge: "Written & Oral",
+          title: "Precipitate Colors & Flame Tests",
+          desc: "Identify anions and cations by precipitate color (AgCl, CdS, Cu2[Fe(CN)6], MnS, Prussian blue, etc.) and flame colors.",
+          questions: all.filter(q => /color|colour|precipitate|ppt|flame|yellow|blue|brown|green|pink|red|violet|lilac|crimson|black|white/i.test(q.prompt))
+        },
+        {
+          id: "ana-named",
+          icon: "🔬",
+          badge: "High Yield",
+          title: "Named & Confirmatory Tests",
+          desc: "Chromyl chloride, Brown ring, Sulphamic acid, Vogel's, Bettendorf's, Scheele's green, Gutzeit's, Rhodamine-B, Aluminon, DMG, Magneson & cobalt glass.",
+          questions: all.filter(q => /chromyl|brown ring|sulphamic|sulfamic|vogel|prussian|turnbull|bettendorf|scheele|magnesia|molybdate|gutzeit|rhodamine|aluminon|bismuthate|dmg|dimethylglyoxime|magneson|uranyl|hexanitritocobaltate|cobalt blue glass/i.test(q.prompt + " " + (q.explanation || "")))
+        },
+        {
+          id: "ana-why",
+          icon: "💡",
+          badge: "Give Reason",
+          title: "Give-Reason & Common-Ion Effect",
+          desc: "High-frequency 'Why?' questions: NH4Cl common-ion effect, Pb²⁺ in Groups I & II, HgS Ksp, amphoteric hydroxides & testing NH4⁺ on the original sample.",
+          questions: all.filter(q => /why |reason|explain|common[- ]ion|ksp|amphoteric|original sample|suppress/i.test(q.prompt + " " + (q.explanation || "")))
+        }
+      ].filter(d => d.questions.length > 0);
+    }
+
+    function startAnalyticalSchemeDeck(deckId) {
+      const deck = getAnalyticalSchemeDecks().find(d => d.id === deckId);
+      if (!deck || !deck.questions.length) { showToast("No questions in this deck yet."); return; }
+      const seen = new Set();
+      const uniqueQs = deck.questions.filter(q => { if (seen.has(q.id)) return false; seen.add(q.id); return true; });
+      startExamSession({
+        id: deck.id,
+        title: `Analytical · ${deck.title}`,
+        isMock: false,
+        isAnalytical: true,
+        mode: "dojo",
+        showTimer: false,
+        questions: prepareAnalyticalQuestions(uniqueQs),
+        startIdx: 0,
+        relaunch: () => startAnalyticalSchemeDeck(deckId)
+      });
+    }
+
+    function renderAnalyticalSchemes() {
+      const box = document.getElementById("ana-schemes-container");
+      if (!box || typeof ANALYTICAL_QUESTIONS === "undefined") return;
+      const officialQs = ANALYTICAL_QUESTIONS.filter(q => isOfficialQuestion(q));
+      const solvedCnt = officialQs.filter(q => records.solvedQuestions && records.solvedQuestions[q.id]).length;
+      const pct = officialQs.length ? Math.round((solvedCnt / officialQs.length) * 100) : 0;
+      const decks = getAnalyticalSchemeDecks();
+
+      box.innerHTML = `
+        <div class="p-5 rounded-3xl rd-card border-t-[3px] border-t-cyan-500 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <h2 class="font-display text-base font-extrabold text-slate-900 dark:text-white">Focused Qualitative &amp; Oral Decks</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Official in-lecture questions always appear first inside every deck, followed by AI-generated extra drills.</p>
+          </div>
+          <div class="shrink-0 text-right">
+            <div class="text-xs font-extrabold text-cyan-600 dark:text-cyan-300 tabular-nums">${solvedCnt} / ${officialQs.length} official solved (${pct}%)</div>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">${decks.map(d => {
+          const seen = new Set();
+          const qs = d.questions.filter(q => { if (seen.has(q.id)) return false; seen.add(q.id); return true; });
+          const done = qs.filter(q => records.solvedQuestions && records.solvedQuestions[q.id]).length;
+          const offCnt = qs.filter(q => isOfficialQuestion(q)).length;
+          const aiCnt = qs.length - offCnt;
+          const dpct = qs.length ? Math.round((done / qs.length) * 100) : 0;
+          return `
+            <div class="p-5 rounded-3xl rd-card rd-card-interactive flex flex-col justify-between gap-4 border-t-[3px] border-t-teal-400/80">
+              <div class="space-y-2.5">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="w-11 h-11 rounded-2xl bg-cyan-50 dark:bg-cyan-500/15 flex items-center justify-center text-xl shrink-0">${d.icon}</span>
+                    <div class="min-w-0">
+                      <span class="text-[10px] font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-300">${escapeHtml(d.badge)}</span>
+                      <h3 class="font-display text-[15px] font-extrabold text-slate-900 dark:text-white leading-snug">${escapeHtml(d.title)}</h3>
+                    </div>
+                  </div>
+                  <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0 tabular-nums">${qs.length} Qs</span>
+                </div>
+                <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">${escapeHtml(d.desc)}</p>
+              </div>
+              <div class="space-y-3">
+                <div class="space-y-1">
+                  <div class="flex justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400"><span>${done}/${qs.length} solved · ${offCnt} Official${aiCnt > 0 ? ` · ${aiCnt} AI Gen` : ""}</span><span class="tabular-nums">${dpct}%</span></div>
+                  <div class="h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div class="h-full rounded-full bg-cyan-500" style="width:${dpct}%"></div></div>
+                </div>
+                <div class="flex justify-end pt-3 border-t border-slate-100 dark:border-slate-800">
+                  <button type="button" onclick="startAnalyticalSchemeDeck('${d.id}')" class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold shadow-sm">Start Deck →</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("")}</div>
+      `;
+    }
+
+    function renderAnalyticalMocks() {
+      const grid = document.getElementById("ana-mocks-grid");
+      if (!grid || typeof ANALYTICAL_MOCKS === "undefined") return;
+      grid.innerHTML = ANALYTICAL_MOCKS.map((m, i) => {
+        const runs = (records.mockHistory || []).filter(h => h.id === m.id);
+        const best = runs.length ? Math.max(...runs.map(r => Number(r.pct) || 0)) : null;
+        return `
+          <div class="p-5 rounded-3xl rd-card rd-card-interactive border-t-[3px] border-t-cyan-500 flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2"><span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-cyan-50 dark:bg-cyan-500/20 text-cyan-700 dark:text-cyan-300">Analytical Mock ${i + 1}</span>${best !== null ? `<span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">Best ${best}%</span>` : `<span class="text-[11px] text-slate-400">~${m.timeMin} min</span>`}</div>
+              <div><h3 class="font-display text-base font-extrabold text-slate-900 dark:text-white">${escapeHtml(m.title)}</h3><p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">${escapeHtml(m.subtitle)}</p></div>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-slate-800"><span class="text-xs font-semibold text-slate-500 dark:text-slate-400">📝 ${m.questionIds.length} questions</span><button type="button" onclick="startAnalyticalMock('${m.id}')" class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold shadow-sm">Start Mock →</button></div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderAnalyticalVideos() {
+      const grid = document.getElementById("ana-videos-grid");
+      if (!grid || typeof ANALYTICAL_VIDEOS === "undefined") return;
+      grid.innerHTML = ANALYTICAL_VIDEOS.map(g => `
+        <div class="p-5 rounded-3xl rd-card flex flex-col justify-between gap-4 border-t-[3px] border-t-cyan-400">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2"><span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-cyan-50 dark:bg-cyan-500/20 text-cyan-700 dark:text-cyan-300">${escapeHtml(g.code)}</span><span class="text-[10.5px] font-bold text-slate-500 dark:text-slate-400">${g.videos.length} lessons</span></div>
+            <h3 class="font-display text-[15px] font-extrabold text-slate-900 dark:text-white leading-snug">${escapeHtml(g.title)}</h3>
+            <div class="space-y-1.5">${g.videos.map((v, vi) => `
+              <button type="button" onclick="openAnalyticalVideo('${g.unitId}', ${vi})" class="w-full text-left px-3 py-2 rounded-xl border border-slate-200/80 dark:border-white/10 bg-slate-50/70 dark:bg-white/[0.04] hover:border-cyan-400 hover:bg-cyan-50/50 dark:hover:bg-cyan-500/10 transition-colors flex items-center justify-between gap-2.5">
+                <span class="flex items-center gap-2 min-w-0"><span class="w-6 h-6 rounded-lg bg-cyan-600 text-white text-[10px] font-extrabold flex items-center justify-center shrink-0">▶</span><span class="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">${escapeHtml(v.title)}</span></span>
+                <span class="text-[10px] font-semibold text-slate-400 shrink-0 hidden lg:inline">${escapeHtml(v.channel)}</span>
+              </button>
+            `).join("")}</div>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-slate-800"><button type="button" onclick="startAnalyticalUnit('${g.unitId}')" class="text-xs font-bold text-cyan-600 dark:text-cyan-400 hover:underline">Practice this unit →</button><button type="button" onclick="openAnalyticalVideo('${g.unitId}', 0)" class="px-3.5 py-1.5 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold">▶ Watch First</button></div>
+        </div>
+      `).join("");
+    }
+
+    function openAnalyticalVideo(unitId, vidIdx = 0) {
+      if (typeof ANALYTICAL_VIDEOS === "undefined") return;
+      const group = ANALYTICAL_VIDEOS.find(g => g.unitId === unitId);
+      if (!group || !group.videos.length) return;
+      const idx = Math.max(0, Math.min(group.videos.length - 1, Number(vidIdx) || 0));
+      const v = group.videos[idx];
+      const wrap = document.getElementById("ana-video-player-wrap");
+      const iframe = document.getElementById("ana-vid-iframe");
+      const badge = document.getElementById("ana-vid-unit-badge");
+      const channel = document.getElementById("ana-vid-channel-badge");
+      const title = document.getElementById("ana-vid-player-title");
+      const link = document.getElementById("ana-vid-yt-link");
+      const switcher = document.getElementById("ana-vid-switcher");
+      if (badge) badge.textContent = group.code.replace(" Videos", "");
+      if (channel) channel.textContent = `▶ ${v.channel}`;
+      if (title) title.textContent = v.title;
+      if (link) link.href = `https://www.youtube.com/watch?v=${v.id}`;
+      if (iframe) iframe.src = `https://www.youtube.com/embed/${v.id}?rel=0&modestbranding=1`;
+      if (switcher) {
+        switcher.innerHTML = group.videos.map((item, i) => `
+          <button type="button" onclick="openAnalyticalVideo('${group.unitId}', ${i})" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition-colors ${i === idx ? "bg-cyan-600 border-cyan-600 text-white" : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-cyan-400"}">${i + 1}. ${escapeHtml(item.title)}</button>
+        `).join("");
+      }
+      if (wrap) {
+        wrap.classList.remove("hidden");
+        wrap.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function closeAnalyticalVideoPlayer(silent = false) {
+      const wrap = document.getElementById("ana-video-player-wrap");
+      const iframe = document.getElementById("ana-vid-iframe");
+      if (iframe) iframe.src = "about:blank";
+      if (wrap) wrap.classList.add("hidden");
+      if (!silent) window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function prepareAnalyticalQuestions(questions, shuffleWithinTiers = false) {
+      return prioritizeOfficialFirst(questions, shuffleWithinTiers).map(q => {
+        const copy = JSON.parse(JSON.stringify(q));
+        if (copy.type === "match") {
+          copy.shuffledOptions = shuffle([...(copy.pairs || []).map(p => p.match), ...(copy.distractors || [])]);
+        }
+        return copy;
+      });
+    }
+
+    function startAnalyticalUnit(unitId, filterMode = "all", startIdx = 0) {
+      if (typeof ANALYTICAL_QUESTIONS === "undefined") return;
+      const unit = ANALYTICAL_UNITS.find(u => u.id === unitId);
+      let qs = ANALYTICAL_QUESTIONS.filter(q => q.lec === unitId);
+      if (filterMode === "objective" || filterMode === "mcq") qs = qs.filter(q => q.type === "mcq" || q.type === "match");
+      if (filterMode === "ana") qs = qs.filter(q => q.type === "ana");
+      if (!qs.length) { showToast("No Analytical questions match this filter."); return; }
+      startExamSession({
+        id: unitId,
+        title: unit ? `${unit.code} — ${unit.title}` : "PMCc101 Analytical Chemistry",
+        isMock: false,
+        isAnalytical: true,
+        mode: "dojo",
+        showTimer: true,
+        questions: prepareAnalyticalQuestions(qs),
+        startIdx,
+        relaunch: () => startAnalyticalUnit(unitId, filterMode, startIdx)
+      });
+    }
+
+    function startAnalyticalMock(mockId) {
+      if (typeof ANALYTICAL_MOCKS === "undefined") return;
+      const mock = ANALYTICAL_MOCKS.find(m => m.id === mockId);
+      if (!mock) return;
+      const qMap = new Map(ANALYTICAL_QUESTIONS.map(q => [q.id, q]));
+      const qs = mock.questionIds.map(id => qMap.get(id)).filter(Boolean);
+      if (!qs.length) return;
+      startExamSession({
+        id: mock.id,
+        title: mock.title,
+        isMock: true,
+        isAnalytical: true,
+        mode: "dojo",
+        showTimer: true,
+        questions: prepareAnalyticalQuestions(qs),
+        relaunch: () => startAnalyticalMock(mockId)
+      });
+    }
+
+    function startAnalyticalRandomDrill() {
+      if (typeof ANALYTICAL_QUESTIONS === "undefined") return;
+      const picked = shuffle(ANALYTICAL_QUESTIONS).slice(0, 15);
+      startExamSession({
+        id: "ana-random-15",
+        title: "PMCc101 Random 15 Drill",
+        isMock: true,
+        isAnalytical: true,
+        mode: "dojo",
+        showTimer: true,
+        questions: prepareAnalyticalQuestions(picked),
+        relaunch: () => startAnalyticalRandomDrill()
+      });
+    }
+
+    function openAnalyticalCheatSheet(tabName = "formulas") {
+      renderAnalyticalCheatSheet(tabName);
+      openModal("modal-ana-sheets");
+    }
+
+    function renderAnalyticalCheatSheet(tabName = "formulas") {
+      const body = document.getElementById("ana-sheets-body");
+      if (!body || typeof ANALYTICAL_CHEAT_SHEETS === "undefined") return;
+      const tab = ["formulas", "anions", "cations", "special", "flames"].includes(tabName) ? tabName : "formulas";
+      document.querySelectorAll("[data-ana-sheet-tab]").forEach(btn => {
+        const active = btn.dataset.anaSheetTab === tab;
+        btn.setAttribute("aria-selected", String(active));
+        btn.className = `px-3 py-2 rounded-xl border text-xs font-bold transition-colors ${active ? "bg-cyan-600 border-cyan-600 text-white" : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-cyan-400"}`;
+      });
+
+      if (tab === "formulas") {
+        body.innerHTML = `
+          <div class="space-y-3">
+            <p class="text-xs text-slate-500 dark:text-slate-400">Core Stoichiometry, Equilibrium, Ksp &amp; pH formulas for Lectures 1–5.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${(ANALYTICAL_CHEAT_SHEETS.formulas || []).map(f => `
+                <div class="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 space-y-1">
+                  <div class="text-xs font-extrabold text-cyan-700 dark:text-cyan-300">${escapeHtml(f.name)}</div>
+                  <div class="font-mono text-xs font-bold text-slate-900 dark:text-white">${escapeHtml(f.formula)}</div>
+                  <div class="text-[11px] text-slate-500 dark:text-slate-400">${escapeHtml(f.note)}</div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      } else if (tab === "anions") {
+        body.innerHTML = `
+          <div class="space-y-3">
+            <p class="text-xs text-slate-500 dark:text-slate-400">All 6 Anion Groups — Dry tests and defining Wet observations at a glance.</p>
+            <div class="divide-y divide-slate-200 dark:divide-slate-800 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+              ${(ANALYTICAL_CHEAT_SHEETS.anions || []).map(a => `
+                <div class="p-3.5 bg-white dark:bg-slate-900/50 grid grid-cols-1 sm:grid-cols-12 gap-2 items-start text-xs">
+                  <div class="sm:col-span-3"><div class="font-extrabold text-cyan-700 dark:text-cyan-300">${escapeHtml(a.group)}</div><div class="font-mono text-[11px] text-slate-500 dark:text-slate-400">${escapeHtml(a.ions)}</div></div>
+                  <div class="sm:col-span-4 text-slate-700 dark:text-slate-200"><span class="text-[10px] font-bold uppercase text-slate-400 block">Dry Test</span>${escapeHtml(a.dry)}</div>
+                  <div class="sm:col-span-5 text-slate-700 dark:text-slate-200"><span class="text-[10px] font-bold uppercase text-slate-400 block">Key Wet / Separation</span>${escapeHtml(a.keyWet)}</div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      } else if (tab === "cations") {
+        body.innerHTML = `
+          <div class="space-y-3">
+            <p class="text-xs text-slate-500 dark:text-slate-400">Systematic separation of Cation Groups I–VI by selective precipitation.</p>
+            <div class="divide-y divide-slate-200 dark:divide-slate-800 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+              ${(ANALYTICAL_CHEAT_SHEETS.cations || []).map(c => `
+                <div class="p-3.5 bg-white dark:bg-slate-900/50 grid grid-cols-1 sm:grid-cols-12 gap-2 items-start text-xs">
+                  <div class="sm:col-span-2 font-extrabold text-cyan-700 dark:text-cyan-300">${escapeHtml(c.group)}</div>
+                  <div class="sm:col-span-3 font-semibold text-slate-800 dark:text-slate-100">${escapeHtml(c.reagent)}</div>
+                  <div class="sm:col-span-3 font-mono text-[11px] text-slate-600 dark:text-slate-300">${escapeHtml(c.ions)}</div>
+                  <div class="sm:col-span-4 text-slate-600 dark:text-slate-300">${escapeHtml(c.ppt)}</div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      } else if (tab === "special") {
+        body.innerHTML = `
+          <div class="space-y-3">
+            <p class="text-xs text-slate-500 dark:text-slate-400">Every named &amp; confirmatory test asked in Written and Oral exams.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${(ANALYTICAL_CHEAT_SHEETS.special || []).map(s => `
+                <div class="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 space-y-1 text-xs">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-extrabold text-cyan-700 dark:text-cyan-300">${escapeHtml(s.test)}</span>
+                    <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded-md bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">${escapeHtml(s.ion)}</span>
+                  </div>
+                  <div class="text-slate-500 dark:text-slate-400"><strong>Reagent:</strong> ${escapeHtml(s.reagent)}</div>
+                  <div class="text-slate-800 dark:text-slate-100 font-medium">${escapeHtml(s.result)}</div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      } else {
+        body.innerHTML = `
+          <div class="space-y-3">
+            <p class="text-xs text-slate-500 dark:text-slate-400">Flame test colors using a conc. HCl-cleaned Platinum wire. Use <strong>Cobalt Blue Glass</strong> to filter out intense golden-yellow Na⁺ so lilac K⁺ is visible.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
+              ${(ANALYTICAL_CHEAT_SHEETS.flames || []).map(f => `
+                <div class="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-center space-y-2">
+                  <div class="w-8 h-8 rounded-full mx-auto shadow-sm border border-white/20" style="background:${escapeHtml(f.hex || "#06b6d4")}"></div>
+                  <div class="font-display font-extrabold text-base text-slate-900 dark:text-white">${escapeHtml(f.ion)}</div>
+                  <div class="text-xs font-bold text-cyan-700 dark:text-cyan-300">${escapeHtml(f.color)}</div>
+                  <div class="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">${escapeHtml(f.note)}</div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }
+      renderMathInto(body);
+    }
+
     function openEmptyFolder(title, desc) {
       document.getElementById("empty-folder-title").textContent = title;
       document.getElementById("empty-folder-desc").textContent = desc;
@@ -2253,6 +2764,41 @@
           title: "PMC102 Master Organic Chemistry Reference Sheets",
           sub: "SE reactions, 21 reagents, directors, aromaticity and 16 common names",
           action: () => { closeModal("modal-search"); openOrganicCheatSheet(); }
+        },
+        ...(typeof ANALYTICAL_UNITS !== "undefined" ? ANALYTICAL_UNITS.map(u => ({
+          tag: "Analytical Unit",
+          title: `${u.code}: ${u.title}`,
+          sub: `${u.prof} · PMCc101 Analytical Chemistry`,
+          action: () => { closeModal("modal-search"); startAnalyticalUnit(u.id); }
+        })) : []),
+        ...(typeof ANALYTICAL_MOCKS !== "undefined" ? ANALYTICAL_MOCKS.map(m => ({
+          tag: "Analytical Mock",
+          title: m.title,
+          sub: `PMCc101 · ${m.questionIds.length} questions`,
+          action: () => { closeModal("modal-search"); startAnalyticalMock(m.id); }
+        })) : []),
+        ...(typeof ANALYTICAL_VIDEOS !== "undefined" ? ANALYTICAL_VIDEOS.flatMap(g => g.videos.map((v, vi) => ({
+          tag: "Analytical Video",
+          title: v.title,
+          sub: `${g.code} · ${v.channel}`,
+          action: () => { closeModal("modal-search"); openAnalyticalFolder("ana-videos"); openAnalyticalVideo(g.unitId, vi); }
+        }))) : []),
+        ...(typeof ANALYTICAL_QUESTIONS !== "undefined" ? ANALYTICAL_QUESTIONS.map(question => ({
+          tag: `Analytical ${question.type.toUpperCase()}`,
+          title: question.prompt,
+          sub: `${question.id} · ${getLecShortLabel(question.lec)} · ${question.isOfficial ? "Official" : "AI Gen"}`,
+          action: () => {
+            closeModal("modal-search");
+            const unitQuestions = prioritizeOfficialFirst(ANALYTICAL_QUESTIONS.filter(item => item.lec === question.lec));
+            const questionIdx = unitQuestions.findIndex(item => item.id === question.id);
+            startAnalyticalUnit(question.lec, "all", Math.max(0, questionIdx));
+          }
+        })) : []),
+        {
+          tag: "Analytical Ref",
+          title: "PMCc101 Analytical Chemistry Reference Sheets",
+          sub: "Stoichiometry & Ksp formulas, 6 Anion Groups, 6 Cation Groups, Named Tests & Flame Colors",
+          action: () => { closeModal("modal-search"); openAnalyticalCheatSheet(); }
         }
       ];
 
@@ -2322,7 +2868,8 @@
       const ibsQBank = QUESTIONS.length + REVISION_QUESTIONS.length;
       const mathQBank = typeof MATH_QUESTIONS !== "undefined" ? MATH_QUESTIONS.length : 0;
       const orgQBank = typeof ORGANIC_QUESTIONS !== "undefined" ? ORGANIC_QUESTIONS.length : 0;
-      const totalQBank = ibsQBank + mathQBank + orgQBank;
+      const anaQBank = typeof ANALYTICAL_QUESTIONS !== "undefined" ? ANALYTICAL_QUESTIONS.length : 0;
+      const totalQBank = ibsQBank + mathQBank + orgQBank + anaQBank;
       const doneLecs = LECTURES.filter(l => records.lectures[l.id]).length;
       const doneRevs = REVISION_LECTURES.filter(r => records.lectures[r.id]).length;
       const totalUnits = LECTURES.length + REVISION_LECTURES.length;
@@ -2335,6 +2882,10 @@
         ? ORGANIC_QUESTIONS.filter(q => records.solvedQuestions && records.solvedQuestions[q.id]).length
         : 0;
       const orgProg = orgQBank > 0 ? Math.round((orgSolvedCnt / orgQBank) * 100) : 0;
+      const anaSolvedCnt = typeof ANALYTICAL_QUESTIONS !== "undefined"
+        ? ANALYTICAL_QUESTIONS.filter(q => records.solvedQuestions && records.solvedQuestions[q.id]).length
+        : 0;
+      const anaProg = anaQBank > 0 ? Math.round((anaSolvedCnt / anaQBank) * 100) : 0;
       const streak = computeStreak();
 
       const allGrades = Object.values(records.lectures).map(x => x.bestPct).filter(v => typeof v === "number");
@@ -2343,10 +2894,13 @@
       const totalDecks =
         (typeof LECTURES !== "undefined" ? LECTURES.length : 0) +
         (typeof REVISION_LECTURES !== "undefined" ? REVISION_LECTURES.length : 0) +
-        (typeof MATH_LECTURES !== "undefined" ? MATH_LECTURES.length : 0) +
-        (typeof ORGANIC_LECTURES !== "undefined" ? ORGANIC_LECTURES.length : 0);
+        (typeof MATH_UNITS !== "undefined" ? MATH_UNITS.length : 0) +
+        (typeof ORGANIC_UNITS !== "undefined" ? ORGANIC_UNITS.length : 0) +
+        (typeof ANALYTICAL_UNITS !== "undefined" ? ANALYTICAL_UNITS.length : 0);
       const orgMockCount = typeof ORGANIC_MOCKS !== "undefined" ? ORGANIC_MOCKS.length : 6;
-      const orgVideoCount = typeof ORGANIC_VIDEOS !== "undefined" ? ORGANIC_VIDEOS.length : 33;
+      const orgVideoCount = typeof ORGANIC_VIDEOS !== "undefined" ? ORGANIC_VIDEOS.reduce((n, g) => n + g.videos.length, 0) : 33;
+      const anaMockCount = typeof ANALYTICAL_MOCKS !== "undefined" ? ANALYTICAL_MOCKS.length : 6;
+      const anaVideoCount = typeof ANALYTICAL_VIDEOS !== "undefined" ? ANALYTICAL_VIDEOS.reduce((n, g) => n + g.videos.length, 0) : 32;
 
       kpiGrid.innerHTML = `
         <div class="p-4 rounded-2xl rd-card border-t-[3px] border-t-indigo-500">
@@ -2459,22 +3013,28 @@
           </div>
         </button>
 
-        <button onclick="openEmptyFolder('Analytical Chemistry', 'This Analytical Chemistry folder is ready for upcoming lecture slides, Dojo practice decks, and mock exams.')" class="group text-left p-6 rounded-3xl rd-card rd-card-muted rd-card-interactive border-t-[4px] border-t-slate-300 bg-slate-50/90 flex flex-col justify-between gap-5">
+        <button onclick="openAnalyticalHub()" class="group text-left p-6 rounded-3xl rd-card rd-card-featured rd-card-interactive border-t-[4px] border-t-cyan-500 bg-gradient-to-br from-cyan-50/75 via-white to-white flex flex-col justify-between gap-5">
           <div class="space-y-4">
             <div class="flex items-center justify-between gap-2">
-              <div class="w-11 h-11 rounded-2xl bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-400 flex items-center justify-center">
+              <div class="w-11 h-11 rounded-2xl bg-cyan-600 text-white shadow-sm shadow-cyan-500/25 flex items-center justify-center">
                 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6"/><path d="M10 3v7.4a2 2 0 0 1-.5 1.3L4 19a2 2 0 0 0 1.5 3.3h13A2 2 0 0 0 20 19l-5.5-7.3a2 2 0 0 1-.5-1.3V3"/></svg>
               </div>
-              <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-400">Coming Soon</span>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-100/90 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300">Active</span>
             </div>
             <div>
-              <h3 class="font-display text-xl font-extrabold text-slate-900 dark:text-white">Analytical Chemistry</h3>
-              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">Reserved module folder for titrations, equilibria, and spectroscopy practice.</p>
+              <h3 class="font-display text-xl font-extrabold text-slate-900 dark:text-white">Analytical Chemistry 1</h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">PMCc101 — Lectures 1–12, Stoichiometry, Equilibrium, Anion &amp; Cation Schemes, ${anaMockCount} Mocks &amp; ${anaVideoCount} videos.</p>
             </div>
           </div>
-          <div class="flex items-center justify-between pt-2.5 border-t border-slate-200/80 dark:border-slate-800 text-xs font-semibold text-slate-500 dark:text-slate-400">
-            <span>0 Lectures</span>
-            <span class="group-hover:translate-x-1 transition-transform">→</span>
+          <div class="space-y-3">
+            <div class="space-y-1">
+              <div class="flex justify-between text-[11px] font-semibold"><span class="text-slate-500 dark:text-slate-400">Progress</span><span class="text-cyan-600 dark:text-cyan-400 tabular-nums">${anaProg}%</span></div>
+              <div class="w-full h-1.5 rounded-full bg-cyan-100 dark:bg-slate-800 overflow-hidden"><div class="h-full rounded-full bg-cyan-600" style="width:${anaProg}%"></div></div>
+            </div>
+            <div class="flex items-center justify-between pt-2.5 border-t border-cyan-100/90 dark:border-slate-800 text-xs font-bold text-cyan-600 dark:text-cyan-400">
+              <span>${anaQBank} Questions · ${anaMockCount} Mocks</span>
+              <span class="group-hover:translate-x-1 transition-transform">→</span>
+            </div>
           </div>
         </button>
       `;
@@ -3026,6 +3586,7 @@
         isRevision: !!cfg.isRevision,
         isMath: !!cfg.isMath,
         isOrganic: !!cfg.isOrganic,
+        isAnalytical: !!cfg.isAnalytical,
         mode: cfg.mode || "dojo",
         showTimer: cfg.showTimer !== false,
         questions: cfg.questions,
@@ -3081,7 +3642,7 @@
       const q = currentExam.questions[idx];
       const ans = currentExam.answers[idx];
       if (q.type === "mcq") return typeof ans === "number";
-      if (q.type === "math" || q.type === "org") return currentExam.overrides[idx] !== undefined || ans === "done";
+      if (q.type === "math" || q.type === "org" || q.type === "ana") return currentExam.overrides[idx] !== undefined || ans === "done";
       if (q.type === "match") {
         if (!ans || typeof ans !== "object") return false;
         return q.pairs.every((_, pi) => Boolean(ans[pi]));
@@ -3090,6 +3651,10 @@
     }
 
     function getLecShortLabel(lecId) {
+      if (typeof ANALYTICAL_UNITS !== "undefined") {
+        const a = ANALYTICAL_UNITS.find(x => x.id === lecId);
+        if (a) return a.code;
+      }
       if (typeof ORGANIC_UNITS !== "undefined") {
         const o = ORGANIC_UNITS.find(x => x.id === lecId);
         if (o) return o.code;
@@ -3112,7 +3677,8 @@
       short: { label: "Short Answer", cls: "bg-amber-50 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300" },
       long: { label: "Long Answer", cls: "bg-rose-50 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300" },
       math: { label: "Notebook Problem", cls: "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300" },
-      org: { label: "Mechanism / Structure", cls: "bg-violet-50 text-violet-700 dark:bg-violet-500/20 dark:text-violet-300" }
+      org: { label: "Mechanism / Structure", cls: "bg-violet-50 text-violet-700 dark:bg-violet-500/20 dark:text-violet-300" },
+      ana: { label: "Calculation / Scheme", cls: "bg-cyan-50 text-cyan-700 dark:bg-cyan-500/20 dark:text-cyan-300" }
     };
 
     function renderCurrentQuestion() {
@@ -3136,7 +3702,7 @@
       const typeChip = document.getElementById("q-type-chip");
       typeChip.textContent = q.type === "math"
         ? "Math Sheet"
-        : q.type === "org" && q.examWeight
+        : (q.type === "org" || q.type === "ana") && q.examWeight
           ? `${tm.label} · ${q.examWeight}`
           : tm.label;
       typeChip.className = `text-[11px] font-bold px-2.5 py-1 rounded-lg ${tm.cls}`;
@@ -3182,8 +3748,8 @@
 
       // Prompt
       const promptEl = document.getElementById("q-prompt");
-      if (q.type === "math" || q.type === "org") {
-        promptEl.className = `math-prompt-box font-display text-[17px] sm:text-[19px] font-bold text-slate-900 dark:text-white leading-[1.6] mb-6 ${q.type === "org" ? "whitespace-pre-line" : ""}`;
+      if (q.type === "math" || q.type === "org" || q.type === "ana") {
+        promptEl.className = `math-prompt-box font-display text-[17px] sm:text-[19px] font-bold text-slate-900 dark:text-white leading-[1.6] mb-6 ${q.type === "org" || q.type === "ana" ? "whitespace-pre-line" : ""}`;
         promptEl.innerHTML = formatMathProse(q.prompt);
       } else {
         promptEl.className = "font-display text-[17px] sm:text-[20px] font-bold text-slate-900 dark:text-white leading-[1.45] mb-6";
@@ -3310,6 +3876,27 @@
             ${!checkedDojo ? `<div class="pt-1 flex flex-wrap items-center justify-between gap-2"><button type="button" onclick="revealMathSolution()" class="px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs sm:text-sm font-extrabold shadow-sm shadow-violet-500/25 transition-all">Reveal Structure &amp; Solution →</button><span class="text-[11px] text-slate-400 hidden sm:inline">or press <kbd class="kbd">Enter</kbd></span></div>` : ""}
           </div>
         `;
+      } else if (q.type === "ana") {
+        const hintOpen = !!currentExam.mathHintsOpen[idx];
+        inputArea.innerHTML = `
+          <div class="p-4 sm:p-5 rounded-2xl bg-cyan-50/75 dark:bg-cyan-500/10 border border-cyan-200/80 dark:border-cyan-500/25 space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2.5">
+              <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-xl bg-cyan-500/15 text-cyan-600 dark:text-cyan-300 flex items-center justify-center text-base shrink-0">📓</span>
+                <div>
+                  <div class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white">Notebook Solve · PMCc101</div>
+                  <div class="text-[11px] text-slate-500 dark:text-slate-400">Work out the calculation, separation scheme, or justification in your notebook, then reveal the full solution.</div>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${q.hint ? `<button type="button" onclick="toggleMathHint()" class="px-3 py-1.5 rounded-xl border ${hintOpen ? "border-amber-400 bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-200" : "border-cyan-200 dark:border-cyan-500/30 bg-white dark:bg-white/[0.05] text-slate-600 dark:text-slate-300 hover:border-amber-400"} text-xs font-bold transition-colors">💡 ${hintOpen ? "Hide Hint" : "Hint"}</button>` : ""}
+                <button type="button" onclick="openAnalyticalCheatSheet()" class="px-3 py-1.5 rounded-xl border border-cyan-200 dark:border-cyan-500/30 bg-white dark:bg-white/[0.05] text-cyan-700 dark:text-cyan-300 text-xs font-bold transition-colors">📋 Ref Sheets</button>
+              </div>
+            </div>
+            ${hintOpen && q.hint ? `<div class="p-3 rounded-xl bg-amber-50/80 dark:bg-amber-500/10 border border-amber-200/80 dark:border-amber-500/25 text-xs sm:text-[13px] text-amber-900 dark:text-amber-200 leading-relaxed"><strong>Hint:</strong> ${formatMathProse(q.hint)}</div>` : ""}
+            ${!checkedDojo ? `<div class="pt-1 flex flex-wrap items-center justify-between gap-2"><button type="button" onclick="revealMathSolution()" class="px-5 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs sm:text-sm font-extrabold shadow-sm shadow-cyan-500/25 transition-all">Reveal Worked Solution →</button><span class="text-[11px] text-slate-400 hidden sm:inline">or press <kbd class="kbd">Enter</kbd></span></div>` : ""}
+          </div>
+        `;
       } else if (q.type === "quick") {
         inputArea.innerHTML = `
           <div class="space-y-2">
@@ -3350,8 +3937,8 @@
       const dojoCheckBtn = document.getElementById("btn-dojo-check");
       const dojoPeekBtn = document.getElementById("btn-dojo-peek");
       const dojoExplainBtn = document.getElementById("btn-dojo-explain");
-      const showDojoCheck = currentExam.mode === "dojo" && !checkedDojo && !currentExam.dojoPending[idx] && q.type !== "mcq" && q.type !== "math" && q.type !== "org";
-      const showDojoPeek = currentExam.mode === "dojo" && !checkedDojo && !currentExam.dojoPending[idx] && q.type !== "math" && q.type !== "org";
+      const showDojoCheck = currentExam.mode === "dojo" && !checkedDojo && !currentExam.dojoPending[idx] && q.type !== "mcq" && q.type !== "math" && q.type !== "org" && q.type !== "ana";
+      const showDojoPeek = currentExam.mode === "dojo" && !checkedDojo && !currentExam.dojoPending[idx] && q.type !== "math" && q.type !== "org" && q.type !== "ana";
       if (dojoCheckBtn) dojoCheckBtn.classList.toggle("hidden", !showDojoCheck);
       if (dojoPeekBtn) dojoPeekBtn.classList.toggle("hidden", !showDojoPeek);
       if (dojoExplainBtn) dojoExplainBtn.classList.toggle("hidden", !showDojoPeek);
@@ -3359,7 +3946,7 @@
       renderDojoFeedback();
       renderPalette();
       const card = document.getElementById("question-card");
-      if (q.type === "math" || q.type === "org") {
+      if (q.type === "math" || q.type === "org" || q.type === "ana") {
         renderMathInto(card);
       }
       if (q.smiles || q.svgType || q.answerSmiles) {
@@ -3497,6 +4084,7 @@
       const answered = isQuestionAnswered(idx);
       const userAns = currentExam.answers[idx];
       const lecObj =
+        (typeof ANALYTICAL_UNITS !== "undefined" ? ANALYTICAL_UNITS.find(x => x.id === q.lec) : null) ||
         (typeof ORGANIC_UNITS !== "undefined" ? ORGANIC_UNITS.find(x => x.id === q.lec) : null) ||
         (typeof MATH_UNITS !== "undefined" ? MATH_UNITS.find(x => x.id === q.lec) : null) ||
         REVISION_LECTURES.find(x => x.id === q.lec) ||
@@ -3526,7 +4114,7 @@
             </div>
           `);
         }
-      } else if (q.type === "math" || q.type === "org") {
+      } else if (q.type === "math" || q.type === "org" || q.type === "ana") {
         const stepLines = (q.steps || []).map((st, si) => `
           <div class="p-2.5 rounded-xl bg-white dark:bg-[#141827] border border-slate-200/70 dark:border-white/10">
             <div class="text-[11px] font-bold text-indigo-600 dark:text-indigo-300">Step ${si + 1}: ${escapeHtml(st.title)}</div>
@@ -3542,7 +4130,7 @@
               <div class="text-[10.5px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 mb-0.5">Final Answer</div>
               <div class="text-slate-900 dark:text-white overflow-x-auto">$$${q.finalAnswer}$$</div>
             </div>
-            ${q.type === "org" && q.explanation ? `<p class="text-slate-600 dark:text-slate-300 leading-relaxed"><strong>Exam Pearl:</strong> ${escapeHtml(q.explanation)}</p>` : ""}
+            ${(q.type === "org" || q.type === "ana") && q.explanation ? `<p class="text-slate-600 dark:text-slate-300 leading-relaxed"><strong>Exam Pearl:</strong> ${escapeHtml(q.explanation)}</p>` : ""}
           </div>
         `);
       } else if (q.type === "match") {
@@ -3597,8 +4185,16 @@
     }
 
     function buildQuestionTutorContext(q, idx) {
+      const lecStr = String(q.lec || "");
+      const courseName = lecStr.startsWith("org-")
+        ? "Course: PMC102 Organic Chemistry 1 (BUE)"
+        : lecStr.startsWith("ana-")
+          ? "Course: PMCc101 Pharmaceutical Analytical Chemistry 1 (BUE)"
+          : lecStr.startsWith("math-")
+            ? "Course: MTH101 Mathematics (BUE)"
+            : "Course: IBS 1 Integrated Body System 1 (BUE)";
       const lines = [
-        String(q.lec || "").startsWith("org-") ? "Course: PMC102 Organic Chemistry 1 (BUE)" : "Course: BUE Pharmacy Year 1",
+        courseName,
         `Question Type: ${q.type}`,
         `Lecture: ${getLecShortLabel(q.lec)}`,
         q.slide ? `Slide Reference: ${q.slide}` : "",
@@ -3612,7 +4208,7 @@
         if (typeof currentExam.answers[idx] === "number") {
           lines.push(`Student Selected: ${letters[currentExam.answers[idx]]}. ${q.options[currentExam.answers[idx]]}`);
         }
-      } else if (q.type === "math" || q.type === "org") {
+      } else if (q.type === "math" || q.type === "org" || q.type === "ana") {
         if (q.hint) lines.push(`Strategy Hint: ${q.hint}`);
         if (Array.isArray(q.steps)) {
           lines.push("Worked Steps:\n" + q.steps.map((s, i) => `${i + 1}. ${s.title}: ${s.math}`).join("\n"));
@@ -3622,7 +4218,7 @@
           lines.push("Answer Structure SMILES: " + answers.map(a => `${a.label ? `${a.label}: ` : ""}${a.smiles}`).join(" | "));
         }
         if (q.finalAnswer) lines.push(`Final Answer: ${q.finalAnswer}`);
-        if (q.type === "org" && q.explanation) lines.push(`Exam Pearl: ${q.explanation}`);
+        if ((q.type === "org" || q.type === "ana") && q.explanation) lines.push(`Exam Pearl: ${q.explanation}`);
       } else if (q.type === "match") {
         lines.push("Correct Pairs: " + (q.pairs || []).map(p => `${p.term ?? p[0] ?? ""} = ${p.match ?? p[1] ?? ""}`).join("; "));
         if (q.explanation) lines.push(`Explanation: ${q.explanation}`);
@@ -4002,8 +4598,8 @@
       const explainBtnHtml = `<button type="button" onclick="toggleDojoExplain()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border ${isExplainOpen ? "border-indigo-400 bg-indigo-600 text-white" : "border-indigo-300/80 dark:border-indigo-400/40 bg-indigo-50 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-200 hover:bg-indigo-100 dark:hover:bg-indigo-500/30"} text-[11px] font-bold transition-colors">${isExplainOpen ? "✕ Hide Explain" : "💡 Explain & Ask Gemini"}</button>`;
       const explainPanelHtml = renderExplainPanelHTML(q, idx);
 
-      // Dedicated worked solutions for Math and Organic notebook problems
-      if (q.type === "math" || q.type === "org") {
+      // Dedicated worked solutions for Math, Organic and Analytical notebook problems
+      if (q.type === "math" || q.type === "org" || q.type === "ana") {
         const pickedScore = currentExam.overrides[idx];
         const halfPts = Number((q.pts / 2).toFixed(1));
         const stepsHtml = (q.steps || []).map((st, si) => `
@@ -4020,7 +4616,7 @@
           <div class="p-4 sm:p-5 rounded-2xl bg-indigo-50/60 dark:bg-[#101528] border border-indigo-200/80 dark:border-indigo-500/30 space-y-3.5 text-xs sm:text-[13px]">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2">
-                <span class="font-display font-extrabold text-dojo-700 dark:text-indigo-200 text-sm">📘 ${q.type === "org" ? "Organic Structure & Mechanism Solution" : "Step-by-Step Worked Solution"}</span>
+                <span class="font-display font-extrabold text-dojo-700 dark:text-indigo-200 text-sm">📘 ${q.type === "org" ? "Organic Structure & Mechanism Solution" : q.type === "ana" ? "Analytical Worked Solution & Scheme" : "Step-by-Step Worked Solution"}</span>
                 ${pickedScore !== undefined
                   ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${pickedScore >= q.pts ? "bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300" : pickedScore > 0 ? "bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-200" : "bg-rose-100 dark:bg-rose-500/20 text-rose-700 dark:text-rose-300"}">${pickedScore} / ${q.pts} pts</span>`
                   : ""}
@@ -4037,7 +4633,7 @@
               <div class="text-slate-900 dark:text-white overflow-x-auto">$$${q.finalAnswer}$$</div>
             </div>
 
-            ${q.type === "org" && q.explanation ? `<div class="p-3 rounded-xl bg-amber-50/80 dark:bg-amber-500/10 border border-amber-200/70 dark:border-amber-500/25 text-amber-900 dark:text-amber-200 leading-relaxed"><strong>Exam Pearl:</strong> ${escapeHtml(q.explanation)}</div>` : ""}
+            ${(q.type === "org" || q.type === "ana") && q.explanation ? `<div class="p-3 rounded-xl bg-amber-50/80 dark:bg-amber-500/10 border border-amber-200/70 dark:border-amber-500/25 text-amber-900 dark:text-amber-200 leading-relaxed"><strong>Exam Pearl:</strong> ${escapeHtml(q.explanation)}</div>` : ""}
 
             <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-indigo-200/60 dark:border-indigo-500/20">
               <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400">How did your notebook solution compare?</span>
@@ -4148,11 +4744,13 @@
     }
 
     function confirmExitExam() {
-      const goBack = currentExam && currentExam.isOrganic
-        ? () => openOrganicHub()
-        : currentExam && currentExam.isMath
-          ? () => openMathHub()
-          : () => openIBS1();
+      const goBack = currentExam && currentExam.isAnalytical
+        ? () => openAnalyticalHub()
+        : currentExam && currentExam.isOrganic
+          ? () => openOrganicHub()
+          : currentExam && currentExam.isMath
+            ? () => openMathHub()
+            : () => openIBS1();
       navigateWithGuard(goBack);
     }
 
@@ -4196,7 +4794,7 @@
     }
 
     function evaluateSingleQuestion(q, ans) {
-      if (q.type === "math" || q.type === "org") {
+      if (q.type === "math" || q.type === "org" || q.type === "ana") {
         return { earned: 0, max: q.pts };
       }
       if (q.type === "mcq") {
@@ -4456,42 +5054,7 @@
         if (!isQuestionAnswered(idx)) return;
         if (q.type === "def" || q.type === "short" || q.type === "long") {
           targets.push(idx);
-        } else if (q.type === "math") {
-        const hintOpen = !!currentExam.mathHintsOpen[idx];
-        inputArea.innerHTML = `
-          <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/85 dark:bg-[#0E1322] border border-slate-200/80 dark:border-white/10 space-y-3.5">
-            <div class="flex flex-wrap items-center justify-between gap-2.5">
-              <div class="flex items-center gap-2.5">
-                <span class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 flex items-center justify-center text-base shrink-0">📓</span>
-                <div>
-                  <div class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white">Solve this problem in your notebook</div>
-                  <div class="text-[11px] text-slate-500 dark:text-slate-400">Work out the steps on paper first, then reveal the clear typeset solution below.</div>
-                </div>
-              </div>
-              <div class="flex items-center gap-1.5">
-                ${q.hint ? `<button type="button" onclick="toggleMathHint()" class="px-3 py-1.5 rounded-xl border ${hintOpen ? "border-amber-400 bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-200" : "border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.05] text-slate-600 dark:text-slate-300 hover:border-amber-400"} text-xs font-bold transition-colors">💡 ${hintOpen ? "Hide Hint" : "Hint"}</button>` : ""}
-                <button type="button" onclick="openMathFormulaSheet()" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.05] text-slate-600 dark:text-slate-300 hover:border-indigo-400 text-xs font-bold transition-colors">📐 Formula Sheet</button>
-              </div>
-            </div>
-
-            ${hintOpen && q.hint ? `
-              <div class="p-3 rounded-xl bg-amber-50/80 dark:bg-amber-500/10 border border-amber-200/80 dark:border-amber-500/25 text-xs sm:text-[13px] text-amber-900 dark:text-amber-200 leading-relaxed">
-                <strong>Hint:</strong> ${formatMathProse(q.hint)}
-              </div>
-            ` : ""}
-
-            ${!checkedDojo ? `
-              <div class="pt-1 flex flex-wrap items-center justify-between gap-2">
-                <button type="button" onclick="revealMathSolution()" class="px-5 py-2.5 rounded-xl bg-dojo-500 hover:bg-dojo-600 text-white text-xs sm:text-sm font-extrabold shadow-sm shadow-indigo-500/25 transition-all inline-flex items-center gap-2">
-                  <span>Reveal Step-by-Step Solution</span>
-                  <span>→</span>
-                </button>
-                <span class="text-[11px] text-slate-400 hidden sm:inline">or press <kbd class="kbd">Enter</kbd></span>
-              </div>
-            ` : ""}
-          </div>
-        `;
-      } else if (q.type === "quick") {
+        } else if (q.type === "quick") {
           const ev = evaluateSingleQuestion(q, currentExam.answers[idx]);
           if (ev.earned < q.pts) targets.push(idx);
         }
@@ -4721,7 +5284,10 @@
       document.getElementById("res-title").textContent = currentExam.title;
       const backHubBtn = document.getElementById("res-back-hub-btn");
       if (backHubBtn) {
-        if (currentExam.isOrganic) {
+        if (currentExam.isAnalytical) {
+          backHubBtn.textContent = "← Analytical Hub";
+          backHubBtn.onclick = () => openAnalyticalHub();
+        } else if (currentExam.isOrganic) {
           backHubBtn.textContent = "← Organic Hub";
           backHubBtn.onclick = () => openOrganicHub();
         } else if (currentExam.isMath) {
@@ -4743,7 +5309,7 @@
       `;
 
       const bd = document.getElementById("res-breakdown");
-      const order = ["mcq", "match", "quick", "def", "short", "long", "math", "org"];
+      const order = ["mcq", "match", "quick", "def", "short", "long", "math", "org", "ana"];
       bd.innerHTML = order.filter(t => sum.byType[t]).map(t => {
         const d = sum.byType[t];
         const p = d.max > 0 ? Math.round((d.earned / d.max) * 100) : 0;
@@ -4838,7 +5404,7 @@
               </div>
             `;
           }).join("")}</div>`;
-        } else if (q.type === "math" || q.type === "org") {
+        } else if (q.type === "math" || q.type === "org" || q.type === "ana") {
           const stepsHtml = (q.steps || []).map((st, si) => `
             <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
               <div class="text-[11px] font-bold text-indigo-600 dark:text-indigo-300">Step ${si + 1}: ${escapeHtml(st.title)}</div>
@@ -4854,7 +5420,7 @@
                 <div class="text-[10px] font-extrabold uppercase text-emerald-700 dark:text-emerald-300 mb-0.5">Final Answer</div>
                 <div class="text-slate-900 dark:text-white overflow-x-auto">$$${q.finalAnswer}$$</div>
               </div>
-              ${q.type === "org" && q.explanation ? `<div class="p-3 rounded-xl bg-amber-50/70 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/25 text-amber-900 dark:text-amber-200"><strong>Exam Pearl:</strong> ${escapeHtml(q.explanation)}</div>` : ""}
+              ${(q.type === "org" || q.type === "ana") && q.explanation ? `<div class="p-3 rounded-xl bg-amber-50/70 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/25 text-amber-900 dark:text-amber-200"><strong>Exam Pearl:</strong> ${escapeHtml(q.explanation)}</div>` : ""}
               <div class="flex flex-wrap items-center gap-1.5 text-[11px] pt-1 no-print">
                 <span class="font-bold text-slate-400">Self-Grade:</span>
                 ${[0, halfPts, q.pts].map(v => `<button type="button" onclick="overrideReviewScore(${idx}, ${v})" class="px-2.5 py-1 rounded-lg border font-bold ${sc.earned === v ? "bg-dojo-500 text-white border-dojo-500" : "border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"}">${v}</button>`).join("")}
@@ -4904,14 +5470,14 @@
                 ${statusBadge}
               </div>
             </div>
-            <div class="font-display text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-snug ${q.type === "math" || q.type === "org" ? "math-prompt-box whitespace-pre-line" : ""}">${q.type === "math" || q.type === "org" ? formatMathProse(q.prompt) : escapeHtml(q.prompt)}</div>
+            <div class="font-display text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-snug ${q.type === "math" || q.type === "org" || q.type === "ana" ? "math-prompt-box whitespace-pre-line" : ""}">${q.type === "math" || q.type === "org" || q.type === "ana" ? formatMathProse(q.prompt) : escapeHtml(q.prompt)}</div>
             ${q.smiles || q.svgType ? `<div class="p-3 rounded-xl bg-violet-50/60 dark:bg-violet-500/10 border border-violet-200 dark:border-violet-500/25">${renderOrganicMoleculesHTML(q.smiles, q.svgType)}</div>` : q.customSvg ? `<div class="max-w-md mx-auto p-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">${q.customSvg}</div>` : (diag ? `<div class="max-w-md mx-auto p-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">${diag.svg}</div>` : "")}
             ${bodyHtml}
             <div class="text-[11px] font-medium text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800">📄 ${escapeHtml(getQuestionSlideLabel(q))}</div>
           </div>
         `;
       }).join("");
-      if (currentExam.isMath || currentExam.isOrganic) renderMathInto(box);
+      if (currentExam.isMath || currentExam.isOrganic || currentExam.isAnalytical) renderMathInto(box);
       if (currentExam.isOrganic) hydrateSmilesSvgs(box);
     }
 
@@ -4975,9 +5541,10 @@
       const isRev = String(q.lec || "").startsWith("rev-");
       const isMathQ = String(q.lec || "").startsWith("math-");
       const isOrganicQ = String(q.lec || "").startsWith("org-");
+      const isAnalyticalQ = String(q.lec || "").startsWith("ana-");
       const payload = {
         questionId: q.id,
-        bank: isOrganicQ ? "organic" : (isMathQ ? "math" : (isRev ? "revision" : "lectures")),
+        bank: isAnalyticalQ ? "analytical" : (isOrganicQ ? "organic" : (isMathQ ? "math" : (isRev ? "revision" : "lectures"))),
         lec: String(q.lec || ""),
         lecLabel: getLecShortLabel(q.lec),
         qType: q.type,
@@ -5180,7 +5747,7 @@
         e.preventDefault();
         const idx = currentExam.idx;
         const q = currentExam.questions[idx];
-        if ((q.type === "math" || q.type === "org") && currentExam.mode === "dojo" && !currentExam.dojoChecked[idx]) {
+        if ((q.type === "math" || q.type === "org" || q.type === "ana") && currentExam.mode === "dojo" && !currentExam.dojoChecked[idx]) {
           revealMathSolution();
           return;
         }
