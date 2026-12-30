@@ -2894,7 +2894,10 @@
 
     function getQuestionSlideLabel(q) {
       if (!q) return "";
-      if (String(q.lec || "").startsWith("org-")) return q.slide ? `PMC102 · ${q.slide}` : "PMC102 · Organic Chemistry 1";
+      const lec = String(q.lec || "");
+      if (lec.startsWith("ori-")) return q.slide ? `PCTc101 · ${q.slide}` : "PCTc101 · Pharmacy Orientation";
+      if (lec.startsWith("ana-")) return q.slide ? `PMCc101 · ${q.slide}` : "PMCc101 · Analytical Chemistry 1";
+      if (lec.startsWith("org-")) return q.slide ? `PMC102 · ${q.slide}` : "PMC102 · Organic Chemistry 1";
       if (q.slide) return /^(Rev|Final|MTH101|Sheet)/i.test(q.slide) ? q.slide : `Revision IBS-I • ${q.slide}`;
       if (REV_SLIDE_RANGES[q.lec]) return REV_SLIDE_RANGES[q.lec];
       const lecObj = LECTURES.find(l => l.id === q.lec);

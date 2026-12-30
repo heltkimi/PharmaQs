@@ -626,7 +626,7 @@ function renderAnalytics() {
     <div class="p-4 rounded-2xl rd-card border-t-[3px] border-t-cyan-500">
       <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Video Plays</div>
       <div class="font-display text-2xl font-extrabold text-cyan-600 dark:text-cyan-400 mt-1 tabular-nums">${totalVideos}</div>
-      <div class="text-[11px] text-slate-500 dark:text-slate-400">All 4 subjects</div>
+      <div class="text-[11px] text-slate-500 dark:text-slate-400">All 5 subjects</div>
     </div>
   `;
 
